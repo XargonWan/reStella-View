@@ -153,7 +153,7 @@ func Open(path, systemDir, saveDir string) (*Core, error) {
 	setVideo(purego.NewCallback(videoCallback))
 	setAudio(purego.NewCallback(audioSampleCallback))
 	setAudioBatch(purego.NewCallback(audioBatchCallback))
-	setPoll(purego.NewCallback(func() {}))
+	setPoll(purego.NewCallback(func() uintptr { return 0 })) // Windows callbacks must return exactly one uintptr
 	setInput(purego.NewCallback(inputCallback))
 	initFn()
 	return c, nil
@@ -297,10 +297,10 @@ func envCallback(cmd uintptr, data uintptr) uintptr {
 	return 0 // unsupported: GET_VARIABLE, log interface, hardware render, ...
 }
 
-func videoCallback(data, width, height, pitch uintptr) {
+func videoCallback(data, width, height, pitch uintptr) uintptr {
 	c := current
 	if c == nil || data == 0 {
-		return // duplicated frame
+		return 0 // duplicated frame
 	}
 	w, h := int(width), int(height)
 	src := unsafe.Slice((*byte)(unsafe.Pointer(data)), int(pitch)*h)
@@ -345,12 +345,14 @@ func videoCallback(data, width, height, pitch uintptr) {
 	}
 	c.frameSeq++
 	c.mu.Unlock()
+	return 0
 }
 
-func audioSampleCallback(l, r uintptr) {
+func audioSampleCallback(l, r uintptr) uintptr {
 	if c := current; c != nil && c.audio != nil {
 		c.audio([]int16{int16(l), int16(r)})
 	}
+	return 0
 }
 
 func audioBatchCallback(data, frames uintptr) uintptr {
