@@ -36,6 +36,28 @@ uv run restella build --out dist          # static site + JSON API under dist/ap
 python3 -m http.server -d dist 8000
 ```
 
+## User guide: tuning in with RetroArch
+
+> The reStella Client and libreStella are **not implemented yet**, so RetroArch cannot connect to the
+> service by itself. Until then you can follow the schedule by hand and launch the content yourself.
+> The steps below only use features of the unmodified Snes9x core that were checked in its source
+> (see [docs/emulation-notes.md](docs/emulation-notes.md)); they have not been tested end to end here.
+
+1. **Check what is on air.** Open the website (https://xargonwan.github.io/reStella-View/) or fetch
+   `api/v1/schedules/<YYYY-Www>.json`. Times are UTC; the site shows them in your local time zone.
+2. **Install a SNES core** in RetroArch: *Load Core -> Download a Core -> Nintendo - SNES / SFC (Snes9x)*.
+3. **Provide the BS-X BIOS yourself.** Put your own dump named `BS-X.bin` in RetroArch's *system* directory
+   (Settings -> Directories -> System/BIOS). reStella View does not distribute it and will not tell you where to find it.
+4. **Get the content for the program.** Each entry's `content_id` matches a manifest in `api/v1/catalog.json`.
+   It lists the exact name, region, revision and hashes. Use only files you own or that the manifest marks as
+   `station_hosted` (authorised). Check your file against the listed SHA-256.
+5. **Launch it at broadcast time.** *Load Content* with the Snes9x core and pick the file. BS-X ROMs
+   are detected by header and run on top of the BIOS from step 3.
+6. **Saves.** Keep Memory Pack / save data in RetroArch's saves directory, separate from any temporary or patched files.
+
+If the live schedule is unreachable, use `api/v1/schedules/fallback.json` (a looping 7-day schedule).
+The planned client will automate steps 1-5 (schedule, local scan, patching, countdown, launch).
+
 ## Layout
 
 ```
