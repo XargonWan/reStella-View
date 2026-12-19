@@ -75,7 +75,7 @@ def main() -> int:
             cid = f"{base[:56]}_{n}"; n += 1
         ids[cid] = z.stem
         magazine = bool(re.search(r"magazine|goodspress|nintendo power", info["title"], re.I))
-        sc = {"weight": 0.5 if info["soundlink"] else 1.0, "min_repeat_hours": 24, "fallback_eligible": not info["soundlink"]}
+        sc = {"slot": "news_wall" if magazine else "broadcast_station", "weight": 0.5 if info["soundlink"] else 1.0, "min_repeat_hours": 24, "fallback_eligible": not info["soundlink"]}
         m = {
             "protocol_version": 1, "id": cid, "title": info["title"] + (f" ({', '.join(info['extra'])})" if info["extra"] else ""),
             "description": "Satellaview broadcast content." + (" Originally accompanied by SoundLink audio, which is not part of the ROM." if info["soundlink"] else ""),

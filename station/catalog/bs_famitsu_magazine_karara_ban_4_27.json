@@ -33,6 +33,7 @@
   "license": "user-owned",
   "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
   "scheduling": {
+    "slot": "news_wall",
     "weight": 1.0,
     "min_repeat_hours": 24,
     "fallback_eligible": true

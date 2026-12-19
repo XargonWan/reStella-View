@@ -158,6 +158,32 @@
     },
     "scheduling": {
       "$ref": "#/$defs/scheduling"
+    },
+    "dialogue": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "character": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_]{0,31}$"
+        },
+        "text": {
+          "type": "object",
+          "required": [
+            "en"
+          ],
+          "additionalProperties": {
+            "type": "string"
+          },
+          "propertyNames": {
+            "pattern": "^[a-z]{2}$"
+          }
+        }
+      },
+      "description": "Optional custom line used instead of the template description."
     }
   },
   "$defs": {
@@ -340,6 +366,11 @@
         "fallback_eligible": {
           "type": "boolean",
           "default": false
+        },
+        "slot": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_]{0,31}$",
+          "description": "Slot (building) this content airs in; defaults to the first station slot."
         }
       }
     }

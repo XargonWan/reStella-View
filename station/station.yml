@@ -5,7 +5,70 @@ slogan: One station. One sky. One community.
 filler_content: station_interlude
 default_min_repeat_hours: 6
 same_category_penalty: 0.5
-# Replays are aired this many hours after the original start, so that
-# listeners in other time zones get a second chance (UTC based).
+# Replays are aired this many hours after the original start (UTC based).
 replay_offsets_hours: [8, 16]
 weeks_ahead: 2
+
+# Characters speak the dialogue lines of the schedule. `mugshot` is the BS-X mugshot index
+# (SatellaWave list, 0-16); 16 = BS-X logo until Stella has her own graphics.
+characters:
+  - id: stella
+    name: Stella
+    mugshot: 16
+
+# Slots are the BS-X "buildings": parallel timelines that are on air at the same time.
+# kind: building | npc ; building_id / npc id as in SatellaWave's lists
+# (buildings: 1 News Wall, 2 Broadcast Station, 7 Stadium, 12 Game Museum, 15 Event Plaza ...).
+slots:
+  - id: broadcast_station
+    name: Broadcast Station
+    kind: building
+    building_id: 2
+    mugshot: 16
+    host: stella
+    greeting:
+      en: "Welcome to the Broadcast Station! Today's programs are on air."
+      it: "Benvenuto alla Broadcast Station! I programmi di oggi sono in onda."
+      ja: "ほうそうきょくへようこそ！きょうの番組をおたのしみください。"
+  - id: news_wall
+    name: News Wall
+    kind: building
+    building_id: 1
+    mugshot: 16
+    host: stella
+    greeting:
+      en: "News Wall: read the latest digital magazines here."
+      it: "News Wall: leggi qui le ultime riviste digitali."
+      ja: "ニュースかべ：あたらしい電子雑誌をよもう。"
+
+# Ordinary messages come from these templates (no external AI). Placeholders:
+# {title} {event_title}. Entries reference a template by key (`say`).
+dialogue:
+  welcome:
+    en: "Welcome to reStella View! One station. One sky. One community."
+    it: "Benvenuto su reStella View! Una stazione. Un cielo. Una community."
+    ja: "ようこそ、reStella Viewへ！ひとつの局、ひとつの空。"
+  program_start:
+    en: "Now on air: {title}!"
+    it: "In onda ora: {title}!"
+    ja: "いま放送中：{title}！"
+  event_start:
+    en: "Special broadcast: {event_title}! Don't miss it!"
+    it: "Trasmissione speciale: {event_title}! Non perdertela!"
+    ja: "とくべつ番組：{event_title}！おたのしみに！"
+  replay:
+    en: "Replay: {title}. Catch it again!"
+    it: "Replica: {title}. Guardala ancora!"
+    ja: "さいほうそう：{title}。もういちど！"
+  premiere:
+    en: "Premiere! {title} is on air for the first time!"
+    it: "Anteprima! {title} va in onda per la prima volta!"
+    ja: "はつほうそう！{title}がはじまります！"
+  interlude:
+    en: "You're tuned to reStella View. See you at the next broadcast!"
+    it: "Sei sintonizzato su reStella View. Alla prossima trasmissione!"
+    ja: "reStella Viewをごらんです。つぎの放送でまたね！"
+  missing_files:
+    en: "Oh no! You're missing some required files."
+    it: "Oh no! Mancano dei file necessari."
+    ja: "たいへん！ひつような ファイルが たりません。"

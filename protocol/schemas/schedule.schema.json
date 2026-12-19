@@ -135,9 +135,30 @@
           },
           "event_title": {
             "type": "string"
+          },
+          "slot": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_]{0,31}$"
+          },
+          "say": {
+            "type": "string",
+            "description": "Dialogue template key (station.json dialogue.<key>)."
+          },
+          "host": {
+            "type": "string",
+            "description": "Character id speaking the line."
           }
         }
       }
+    },
+    "slots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_]{0,31}$"
+      },
+      "description": "Parallel timelines (BS-X buildings). Entries never overlap inside one slot."
     }
   }
 }

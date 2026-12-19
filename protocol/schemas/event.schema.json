@@ -56,6 +56,11 @@
       "type": "boolean",
       "default": false,
       "description": "True = may be spliced into an already published schedule."
+    },
+    "slot": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_]{0,31}$",
+      "description": "Slot (building) the event runs in; defaults to the first station slot."
     }
   }
 }

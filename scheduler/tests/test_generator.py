@@ -149,3 +149,62 @@ def test_published_week_never_rewritten(tmp_path):
     assert main(["--root", str(tmp_path), "validate"]) == 0
     assert main(["--root", str(tmp_path), "build", "--out", str(tmp_path / "dist")]) == 0
     assert (tmp_path / "dist" / "api" / "v1" / "schedules" / "index.json").exists()
+
+
+def _two_slots(station):
+    st = copy.deepcopy(station)
+    st["characters"] = [{"id": "stella", "name": "Stella", "mugshot": 16}]
+    st["slots"] = [{"id": "alpha", "name": "Alpha", "host": "stella"}, {"id": "beta", "name": "Beta", "host": "stella"}]
+    return st
+
+
+def test_parallel_slots_are_independent_and_valid(data):
+    s, c, e = data
+    st = _two_slots(s)
+    c = copy.deepcopy(c)
+    c["demo_orbit_racer"]["scheduling"]["slot"] = "beta"
+    c["demo_nebula_puzzle"]["scheduling"]["slot"] = "beta"
+    doc, _ = g.generate_week(st, c, e, "2026-W50")
+    assert doc["slots"] == ["alpha", "beta"]
+    assert g.check_schedule(doc, c) == []
+    L.validate(doc, "schedule", "two-slots")
+    by = {sl: [x for x in doc["entries"] if x["slot"] == sl] for sl in doc["slots"]}
+    assert all(x["content_id"] in ("demo_orbit_racer", "demo_nebula_puzzle", "demo_station_id") for x in by["beta"])
+    assert not any(x["content_id"] in ("demo_orbit_racer", "demo_nebula_puzzle") for x in by["alpha"])
+    # both slots are on air at the same time
+    assert by["alpha"][0]["start"] == by["beta"][0]["start"]
+    assert len({x["id"] for x in doc["entries"]}) == len(doc["entries"])
+
+
+def test_event_in_other_slot_does_not_touch_first(data):
+    s, c, e = data
+    st = _two_slots(s)
+    ev = {**e[0], "id": "beta_only", "slot": "beta"}
+    d1, _ = g.generate_week(st, c, e, WEEK)
+    d2, _ = g.generate_week(st, c, e + [ev], WEEK)
+    a1 = [x for x in d1["entries"] if x["slot"] == "alpha"]
+    a2 = [x for x in d2["entries"] if x["slot"] == "alpha"]
+    assert a1 == a2                                   # other slots are untouched
+    assert any(x.get("event_id") == "beta_only" and x["slot"] == "beta" for x in d2["entries"])
+
+
+def test_dialogue_keys_and_hosts(data):
+    s, c, e = data
+    st = _two_slots(s)
+    doc, _ = g.generate_week(st, c, e, WEEK)
+    keys = {x["say"] for x in doc["entries"]}
+    assert {"program_start", "event_start", "premiere"} <= keys
+    assert all(x["host"] == "stella" for x in doc["entries"])
+    first_event = next(x for x in doc["entries"] if x.get("announcement"))
+    assert first_event["say"] == "event_start"
+
+
+def test_slot_override_only_touches_its_slot(data):
+    s, c, e = data
+    st = _two_slots(s)
+    doc, _ = g.generate_week(st, c, e, "2026-W50")
+    ov = {"id": "beta_emergency", "title": "Emergency", "start": "2026-12-09T10:07:00Z", "duration_minutes": 30,
+          "content": ["demo_orbit_racer"], "priority": 100, "override": True, "slot": "beta"}
+    new, applied = g.splice_overrides(doc, c, e + [ov])
+    assert applied == ["beta_emergency"] and g.check_schedule(new, c) == []
+    assert [x for x in new["entries"] if x["slot"] == "alpha"] == [x for x in doc["entries"] if x["slot"] == "alpha"]

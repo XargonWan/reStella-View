@@ -20,6 +20,11 @@ Transport: static JSON over HTTPS. Base path `/api/v1/`. All timestamps are UTC,
 6. Manifests are data only. Never execute anything from a manifest. Verify every download against its SHA-256.
    `user_provided` files have no URL by schema and must be matched locally by hash; never upload local file info.
 
+## Slots, host and dialogue
+`station.json` lists `slots` (parallel timelines, BS-X buildings), `characters` and `dialogue` templates. A schedule has `slots: [...]`;
+every entry has `slot`, `host` (character) and `say` (template key). Entries of different slots overlap in time, entries of one slot never do.
+Clients render `dialogue[say][lang]` (fallback `en`), replacing `{title}` and `{event_title}`.
+
 ## Schedule entry sources
 `auto`, `event`, `replay` (with `replay_of`), `premiere`, `filler` (may be `truncated`).
 

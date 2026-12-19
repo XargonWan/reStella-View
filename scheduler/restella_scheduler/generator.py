@@ -1,7 +1,10 @@
 """Deterministic weekly schedule generation.
 
-All times are UTC. The same (week, catalog, station config, events) always
-yields byte-identical output.
+All times are UTC. The same (week, catalog, station config, events) always yields
+byte-identical output.
+
+A station has one or more *slots* (BS-X "buildings"): independent, parallel timelines.
+Entries never overlap inside a slot; different slots run at the same time.
 """
 from __future__ import annotations
 
@@ -13,10 +16,15 @@ from .loader import canonical_hash, catalog_version, fmt_utc, parse_utc
 
 REFERENCE_MONDAY = datetime(2001, 1, 1, tzinfo=timezone.utc)  # fallback loop anchor
 MIN = timedelta(minutes=1)
+DEFAULT_SLOT = {"id": "main", "name": "Main"}
 
 
 class ScheduleError(Exception):
     pass
+
+
+def slots_of(station: dict) -> list[dict]:
+    return station.get("slots") or [DEFAULT_SLOT]
 
 
 def week_bounds(week_id: str) -> tuple[datetime, datetime]:
@@ -37,17 +45,21 @@ def make_seed(week_id: str, cat_version: str, config_hash: str) -> str:
     return hashlib.sha256(f"{week_id}|{cat_version}|{config_hash}".encode()).hexdigest()
 
 
-def _entry(m: dict, start: datetime, end: datetime, source: str, **extra) -> dict:
+def item_slot(m: dict, default: str) -> str:
+    return m.get("scheduling", {}).get("slot", default)
+
+
+def _entry(m: dict, start: datetime, end: datetime, source: str, slot: str, **extra) -> dict:
     e = {
-        "id": f"{start.strftime('%Y%m%dT%H%M')}-{m['id']}",
-        "start": fmt_utc(start), "end": fmt_utc(end),
+        "id": f"{start.strftime('%Y%m%dT%H%M')}-{slot}-{m['id']}",
+        "start": fmt_utc(start), "end": fmt_utc(end), "slot": slot,
         "content_id": m["id"], "title": m["title"], "category": m["category"], "source": source,
     }
     e.update(extra)
     return e
 
 
-def event_entries(ev: dict, catalog: dict, source: str = "event", shift: timedelta = timedelta(0),
+def event_entries(ev: dict, catalog: dict, slot: str, source: str = "event", shift: timedelta = timedelta(0),
                   replay_of: str | None = None) -> list[dict]:
     """Split an event into one entry per content item (equal durations, remainder to the last)."""
     start = parse_utc(ev["start"]) + shift
@@ -64,7 +76,7 @@ def event_entries(ev: dict, catalog: dict, source: str = "event", shift: timedel
             extra["replay_of"] = replay_of
         if ev.get("announcement") and i == 0 and not replay_of:
             extra["announcement"] = True
-        out.append(_entry(catalog[cid], cur, cur + dur * MIN, source, **extra))
+        out.append(_entry(catalog[cid], cur, cur + dur * MIN, source, slot, **extra))
         cur += dur * MIN
     return out
 
@@ -94,7 +106,7 @@ def _in_season(m: dict, d: datetime) -> bool:
 
 
 def _select_events(events: list[dict], lo: datetime, hi: datetime) -> tuple[list[dict], list[str]]:
-    """Resolve conflicts: higher priority wins; equal priority overlap is an error."""
+    """Resolve conflicts inside ONE slot: higher priority wins; equal priority overlap is an error."""
     warnings: list[str] = []
     cand = []
     for e in events:
@@ -108,7 +120,7 @@ def _select_events(events: list[dict], lo: datetime, hi: datetime) -> tuple[list
         clash = [k for k in kept if _overlaps(s, t, k[1], k[2])]
         for k in clash:
             if k[0].get("priority", 50) == e.get("priority", 50):
-                raise ScheduleError(f"events {k[0]['id']!r} and {e['id']!r} overlap with equal priority")
+                raise ScheduleError(f"events {k[0]['id']!r} and {e['id']!r} overlap with equal priority in the same slot")
         if clash:
             warnings.append(f"event {e['id']!r} dropped: overlaps higher-priority {clash[0][0]['id']!r}")
             continue
@@ -130,8 +142,9 @@ def _autoschedulable(m: dict) -> bool:
 
 
 class _Filler:
-    def __init__(self, station, catalog, rng, week_start, ignore_season=False, fallback_only=False):
+    def __init__(self, station, catalog, rng, week_start, slot, default_slot, ignore_season=False, fallback_only=False):
         self.st, self.cat, self.rng, self.ws = station, catalog, rng, week_start
+        self.slot, self.default_slot = slot, default_slot
         self.ignore_season, self.fallback_only = ignore_season, fallback_only
         self.last_end: dict[str, datetime] = {}
         self.prev_category: str | None = None
@@ -145,6 +158,8 @@ class _Filler:
         for cid in sorted(self.cat):
             m = self.cat[cid]
             sc = m.get("scheduling", {})
+            if item_slot(m, self.default_slot) != self.slot:
+                continue
             if not _autoschedulable(m) or sc.get("weight", 1) <= 0:
                 continue
             if self.fallback_only and not sc.get("fallback_eligible"):
@@ -192,98 +207,133 @@ def _fill(fl: _Filler, filler_item: dict, a: datetime, b: datetime) -> list[dict
     while cur < b:
         m = fl.pick(cur, b - cur)
         if m is None:
-            e = _entry(filler_item, cur, b, "filler", truncated=True)
+            e = _entry(filler_item, cur, b, "filler", fl.slot, truncated=True)
             out.append(e); fl.note(e)
             break
         end = cur + m["duration_minutes"] * MIN
-        e = _entry(m, cur, end, "auto")
+        e = _entry(m, cur, end, "auto", fl.slot)
         out.append(e); fl.note(e)
         cur = end
+    return out
+
+
+def decorate(entries: list[dict], station: dict) -> list[dict]:
+    """Attach the speaking character and dialogue template key to every entry."""
+    chars = [c["id"] for c in station.get("characters", [])]
+    hosts = {s["id"]: s.get("host") for s in station.get("slots", [])}
+    out = []
+    for e in entries:
+        if e["source"] == "premiere":
+            say = "premiere"
+        elif e["source"] == "replay":
+            say = "replay"
+        elif e["source"] == "filler":
+            say = "interlude"
+        elif e.get("announcement"):
+            say = "event_start"
+        else:
+            say = "program_start"
+        host = hosts.get(e["slot"]) or (chars[0] if chars else None)
+        out.append({**e, "say": say, **({"host": host} if host else {})})
     return out
 
 
 def _base_doc(station, kind, week_id, start, end, seed, cat_version, config_hash, entries) -> dict:
     doc = {
         "protocol_version": 1, "station_id": station["id"], "kind": kind,
+        "slots": [s["id"] for s in slots_of(station)],
         "start": fmt_utc(start), "end": fmt_utc(end), "seed": seed,
         "catalog_version": cat_version, "config_hash": config_hash, "revision": 1,
-        "entries": entries,
+        "entries": sorted(decorate(entries, station), key=lambda e: (e["start"], e["slot"])),
     }
     if week_id:
         doc["week"] = week_id
     return doc
 
 
+def _slot_rng(seed: str, slot: str, first: bool) -> random.Random:
+    # The first slot keeps the plain seed (stable output for single-slot stations).
+    return random.Random(int(seed, 16) if first else int(hashlib.sha256(f"{seed}|{slot}".encode()).hexdigest(), 16))
+
+
 def generate_week(station: dict, catalog: dict, events: list[dict], week_id: str) -> tuple[dict, list[str]]:
     lo, hi = week_bounds(week_id)
     cv, ch = catalog_version(catalog), canonical_hash(station)
     seed = make_seed(week_id, cv, ch)
-    rng = random.Random(int(seed, 16))
     filler_item = catalog[station["filler_content"]]
+    slots = [s["id"] for s in slots_of(station)]
+    default = slots[0]
+    all_entries: list[dict] = []
+    warnings: list[str] = []
 
-    chosen, warnings = _select_events(events, lo, hi)
-    fixed: list[dict] = []
-    for ev in chosen:
-        fixed += event_entries(ev, catalog)
-    taken = [(parse_utc(e["start"]), parse_utc(e["end"])) for e in fixed]
+    for si, slot in enumerate(slots):
+        rng = _slot_rng(seed, slot, si == 0)
+        mine = [e for e in events if e.get("slot", default) == slot]
+        chosen, w = _select_events(mine, lo, hi)
+        warnings += [f"[{slot}] {x}" for x in w]
+        fixed: list[dict] = []
+        for ev in chosen:
+            fixed += event_entries(ev, catalog, slot)
+        taken = [(parse_utc(e["start"]), parse_utc(e["end"])) for e in fixed]
 
-    def free(s, t):
-        return all(not _overlaps(s, t, a, b) for a, b in taken) and lo <= s and t <= hi
+        def free(s, t):
+            return all(not _overlaps(s, t, a, b) for a, b in taken) and lo <= s and t <= hi
 
-    # Premieres: reserved exactly at premiere_at when the slot is free.
-    for cid in sorted(catalog):
-        m = catalog[cid]
-        pa = m.get("scheduling", {}).get("premiere_at")
-        if pa:
-            s = parse_utc(pa); t = s + m["duration_minutes"] * MIN
-            if free(s, t):
-                fixed.append(_entry(m, s, t, "premiere", premiere=True)); taken.append((s, t))
-    # Replays of events, one per configured offset, only into free slots.
-    for ev in chosen:
-        if not ev.get("replay"):
-            continue
-        for off in station.get("replay_offsets_hours", []):
-            shift = timedelta(hours=off)
-            if off * 60 < ev["duration_minutes"]:
-                warnings.append(f"replay of {ev['id']!r} at +{off}h skipped: offset shorter than event")
+        # Premieres: reserved exactly at premiere_at when the slot is free.
+        for cid in sorted(catalog):
+            m = catalog[cid]
+            pa = m.get("scheduling", {}).get("premiere_at")
+            if pa and item_slot(m, default) == slot:
+                s = parse_utc(pa); t = s + m["duration_minutes"] * MIN
+                if free(s, t):
+                    fixed.append(_entry(m, s, t, "premiere", slot, premiere=True)); taken.append((s, t))
+        # Replays of events, one per configured offset, only into free slots.
+        for ev in chosen:
+            if not ev.get("replay"):
                 continue
-            ents = event_entries(ev, catalog, "replay", shift, replay_of=ev["id"])
-            s, t = parse_utc(ents[0]["start"]), parse_utc(ents[-1]["end"])
-            if free(s, t):
-                fixed += ents; taken.append((s, t))
-            else:
-                warnings.append(f"replay of {ev['id']!r} at +{off}h skipped: slot not free")
+            for off in station.get("replay_offsets_hours", []):
+                if off * 60 < ev["duration_minutes"]:
+                    warnings.append(f"[{slot}] replay of {ev['id']!r} at +{off}h skipped: offset shorter than event")
+                    continue
+                ents = event_entries(ev, catalog, slot, "replay", timedelta(hours=off), replay_of=ev["id"])
+                s, t = parse_utc(ents[0]["start"]), parse_utc(ents[-1]["end"])
+                if free(s, t):
+                    fixed += ents; taken.append((s, t))
+                else:
+                    warnings.append(f"[{slot}] replay of {ev['id']!r} at +{off}h skipped: slot not free")
 
-    fixed.sort(key=lambda e: e["start"])
-    fl = _Filler(station, catalog, rng, lo)
-    entries: list[dict] = []
-    cur = lo
-    for f in fixed + [None]:
-        gap_end = parse_utc(f["start"]) if f else hi
-        if cur < gap_end:
-            entries += _fill(fl, filler_item, cur, gap_end)
-        if f:
-            entries.append(f); fl.note(f)
-            cur = parse_utc(f["end"])
-    return _base_doc(station, "weekly", week_id, lo, hi, seed, cv, ch, entries), warnings
+        fixed.sort(key=lambda e: e["start"])
+        fl = _Filler(station, catalog, rng, lo, slot, default)
+        cur = lo
+        for f in fixed + [None]:
+            gap_end = parse_utc(f["start"]) if f else hi
+            if cur < gap_end:
+                all_entries += _fill(fl, filler_item, cur, gap_end)
+            if f:
+                all_entries.append(f); fl.note(f)
+                cur = parse_utc(f["end"])
+    return _base_doc(station, "weekly", week_id, lo, hi, seed, cv, ch, all_entries), warnings
 
 
 def generate_fallback(station: dict, catalog: dict) -> dict:
-    """A 7-day loop built only from fallback_eligible items, anchored at a fixed Monday."""
+    """A 7-day loop per slot built only from fallback_eligible items, anchored at a fixed Monday."""
     lo, hi = REFERENCE_MONDAY, REFERENCE_MONDAY + timedelta(days=7)
     cv, ch = catalog_version(catalog), canonical_hash(station)
     seed = make_seed("fallback", cv, ch)
-    rng = random.Random(int(seed, 16))
-    fl = _Filler(station, catalog, rng, lo, ignore_season=True, fallback_only=True)
-    entries = _fill(fl, catalog[station["filler_content"]], lo, hi)
+    slots = [s["id"] for s in slots_of(station)]
+    entries: list[dict] = []
+    for si, slot in enumerate(slots):
+        fl = _Filler(station, catalog, _slot_rng(seed, slot, si == 0), lo, slot, slots[0], ignore_season=True, fallback_only=True)
+        entries += _fill(fl, catalog[station["filler_content"]], lo, hi)
     doc = _base_doc(station, "fallback", None, lo, hi, seed, cv, ch, entries)
     doc["loop"] = True
     return doc
 
 
 def splice_overrides(doc: dict, catalog: dict, events: list[dict]) -> tuple[dict, list[str]]:
-    """Apply override events to an already published schedule, touching only overlapping slots."""
+    """Apply override events to an already published schedule, touching only overlapping slots/times."""
     lo, hi = parse_utc(doc["start"]), parse_utc(doc["end"])
+    default = (doc.get("slots") or [DEFAULT_SLOT["id"]])[0]
     done = set(doc.get("overrides", []))
     todo = [e for e in events if e.get("override") and e["id"] not in done
             and _overlaps(parse_utc(e["start"]), parse_utc(e["start"]) + e["duration_minutes"] * MIN, lo, hi)]
@@ -293,40 +343,53 @@ def splice_overrides(doc: dict, catalog: dict, events: list[dict]) -> tuple[dict
     entries = list(doc["entries"])
     applied: list[str] = []
     for ev in todo:
+        slot = ev.get("slot", default)
         s = parse_utc(ev["start"]); t = s + ev["duration_minutes"] * MIN
-        new = _clip(event_entries(ev, catalog), lo, hi)
+        new = _clip(event_entries(ev, catalog, slot), lo, hi)
         kept: list[dict] = []
         for e in entries:
             es, et = parse_utc(e["start"]), parse_utc(e["end"])
-            if not _overlaps(es, et, s, t):
+            if e.get("slot", default) != slot or not _overlaps(es, et, s, t):
                 kept.append(e); continue
             if e.get("source") == "event" and e.get("event_id") != ev["id"] and (
                     next((x for x in events if x["id"] == e.get("event_id")), {}).get("priority", 50) >= ev.get("priority", 50)):
                 raise ScheduleError(f"override {ev['id']!r} collides with event {e.get('event_id')!r} of >= priority")
             if es < s:
-                kept.append({**e, "end": fmt_utc(s), "id": e["id"], "truncated": True})
+                kept.append({**e, "end": fmt_utc(s), "truncated": True})
             if et > t:
-                kept.append({**e, "start": fmt_utc(t), "id": f"{t.strftime('%Y%m%dT%H%M')}-{e['content_id']}", "truncated": True})
-        entries = sorted(kept + new, key=lambda e: e["start"])
+                kept.append({**e, "start": fmt_utc(t), "id": f"{t.strftime('%Y%m%dT%H%M')}-{slot}-{e['content_id']}", "truncated": True})
+        entries = sorted(kept + new, key=lambda e: (e["start"], e.get("slot", default)))
         applied.append(ev["id"])
     out = {**doc, "entries": entries, "overrides": sorted(done | set(applied)), "revision": doc["revision"] + 1}
     return out, applied
 
 
 def check_schedule(doc: dict, catalog: dict) -> list[str]:
-    """Integrity: contiguous, non-overlapping, covering [start,end), known content."""
+    """Integrity per slot: contiguous, non-overlapping, covering [start,end), known content, known slots."""
     problems: list[str] = []
     lo, hi = parse_utc(doc["start"]), parse_utc(doc["end"])
-    cur = lo
+    declared = doc.get("slots") or [DEFAULT_SLOT["id"]]
+    by_slot: dict[str, list[dict]] = {s: [] for s in declared}
     for e in doc["entries"]:
-        s, t = parse_utc(e["start"]), parse_utc(e["end"])
-        if s != cur:
-            problems.append(f"{'gap' if s > cur else 'overlap'} at {fmt_utc(cur)} (entry {e['id']} starts {e['start']})")
-        if t <= s:
-            problems.append(f"entry {e['id']} has non-positive length")
+        sl = e.get("slot", declared[0])
+        if sl not in by_slot:
+            problems.append(f"entry {e['id']} uses undeclared slot {sl!r}")
+            by_slot[sl] = []
+        by_slot[sl].append(e)
         if e["content_id"] not in catalog:
             problems.append(f"entry {e['id']} references unknown content {e['content_id']!r}")
-        cur = t
-    if cur != hi:
-        problems.append(f"schedule ends at {fmt_utc(cur)}, expected {fmt_utc(hi)}")
+    ids = [e["id"] for e in doc["entries"]]
+    if len(ids) != len(set(ids)):
+        problems.append("duplicate entry ids")
+    for slot, ents in by_slot.items():
+        cur = lo
+        for e in sorted(ents, key=lambda x: x["start"]):
+            s, t = parse_utc(e["start"]), parse_utc(e["end"])
+            if s != cur:
+                problems.append(f"[{slot}] {'gap' if s > cur else 'overlap'} at {fmt_utc(cur)} (entry {e['id']} starts {e['start']})")
+            if t <= s:
+                problems.append(f"[{slot}] entry {e['id']} has non-positive length")
+            cur = t
+        if cur != hi:
+            problems.append(f"[{slot}] schedule ends at {fmt_utc(cur)}, expected {fmt_utc(hi)}")
     return problems

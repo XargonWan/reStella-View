@@ -85,7 +85,37 @@ def load_events(root: Path) -> list[dict]:
     return events
 
 
+def _sjis_len(text: str) -> int:
+    return len(text.replace("\n", "\r").encode("cp932", errors="replace"))
+
+
+def check_station(station: dict, catalog: dict[str, dict]) -> None:
+    """Slots, characters and dialogue limits (BS-X strings are Shift-JIS with fixed maximum lengths)."""
+    chars = {c["id"] for c in station.get("characters", [])}
+    slots = [s["id"] for s in station.get("slots", [])]
+    if len(set(slots)) != len(slots):
+        raise DataError("duplicate slot ids in station.yml")
+    for s in station.get("slots", []):
+        if s.get("host") and s["host"] not in chars:
+            raise DataError(f"slot {s['id']}: unknown host character {s['host']!r}")
+        for lang, text in s.get("greeting", {}).items():
+            if _sjis_len(text) > 254:
+                raise DataError(f"slot {s['id']}: greeting[{lang}] longer than 254 Shift-JIS bytes")
+    for key, texts in station.get("dialogue", {}).items():
+        for lang, text in texts.items():
+            if key == "welcome" and _sjis_len(text) > 99:
+                raise DataError(f"dialogue.welcome[{lang}] longer than 99 Shift-JIS bytes")
+    for m in catalog.values():
+        sl = m.get("scheduling", {}).get("slot")
+        if sl and slots and sl not in slots:
+            raise DataError(f"{m['id']}: unknown slot {sl!r}")
+
+
 def check_references(station: dict, catalog: dict[str, dict], events: list[dict]) -> None:
+    check_station(station, catalog)
+    for e in events:
+        if e.get("slot") and station.get("slots") and e["slot"] not in [s["id"] for s in station["slots"]]:
+            raise DataError(f"event {e['id']}: unknown slot {e['slot']!r}")
     if station["filler_content"] not in catalog:
         raise DataError(f"filler_content {station['filler_content']!r} not in catalog")
     for e in events:
