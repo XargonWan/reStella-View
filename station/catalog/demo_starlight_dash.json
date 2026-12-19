@@ -1,0 +1,26 @@
+{
+  "protocol_version": 1,
+  "id": "demo_starlight_dash",
+  "title": "Starlight Dash (demo)",
+  "description": "Placeholder homebrew action game.",
+  "category": "homebrew",
+  "genres": [
+    "action"
+  ],
+  "duration_minutes": 30,
+  "region": "any",
+  "revision": "1",
+  "availability": "placeholder",
+  "files": [],
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "placeholder",
+  "license": "CC0-1.0",
+  "provenance": "Placeholder entry for pipeline testing. Carries no real content; replace with an authorised manifest.",
+  "scheduling": {
+    "weight": 3,
+    "min_repeat_hours": 8,
+    "fallback_eligible": true
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "protocol_version": 1,
+  "id": "demo_orbit_racer",
+  "title": "Orbit Racer (demo)",
+  "description": "Placeholder racing demo.",
+  "category": "demo",
+  "genres": [
+    "racing"
+  ],
+  "duration_minutes": 20,
+  "region": "any",
+  "revision": "1",
+  "availability": "placeholder",
+  "files": [],
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "placeholder",
+  "license": "CC0-1.0",
+  "provenance": "Placeholder entry for pipeline testing. Carries no real content; replace with an authorised manifest.",
+  "scheduling": {
+    "weight": 2,
+    "fallback_eligible": true
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "protocol_version": 1,
+  "id": "demo_gazette_ep1",
+  "title": "Stella Gazette #1",
+  "description": "Placeholder community magazine, episode 1.",
+  "category": "episodic",
+  "genres": [
+    "magazine"
+  ],
+  "duration_minutes": 15,
+  "region": "any",
+  "revision": "1",
+  "availability": "placeholder",
+  "files": [],
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "placeholder",
+  "license": "CC0-1.0",
+  "provenance": "Placeholder entry for pipeline testing. Carries no real content; replace with an authorised manifest.",
+  "scheduling": {
+    "episodic": {
+      "series": "stella_gazette",
+      "episode": 1
+    },
+    "weight": 4
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "protocol_version": 1,
+  "id": "demo_premiere",
+  "title": "Premiere Night Demo",
+  "description": "Placeholder premiere, reserved at premiere_at.",
+  "category": "demo",
+  "genres": [],
+  "duration_minutes": 40,
+  "region": "any",
+  "revision": "1",
+  "availability": "placeholder",
+  "files": [],
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "placeholder",
+  "license": "CC0-1.0",
+  "provenance": "Placeholder entry for pipeline testing. Carries no real content; replace with an authorised manifest.",
+  "scheduling": {
+    "premiere_at": "2026-12-21T12:00:00Z",
+    "weight": 1
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "protocol_version": 1,
+  "id": "demo_station_id",
+  "title": "Station ID",
+  "description": "Short station identification jingle slot.",
+  "category": "interlude",
+  "genres": [],
+  "duration_minutes": 5,
+  "region": "any",
+  "revision": "1",
+  "availability": "placeholder",
+  "files": [],
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "placeholder",
+  "license": "CC0-1.0",
+  "provenance": "Placeholder entry for pipeline testing. Carries no real content; replace with an authorised manifest.",
+  "scheduling": {
+    "auto": false,
+    "fallback_eligible": true
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "protocol_version": 1,
+  "id": "christmas_homebrew",
+  "title": "Christmas Homebrew (demo)",
+  "description": "Placeholder seasonal homebrew.",
+  "category": "homebrew",
+  "genres": [
+    "seasonal"
+  ],
+  "duration_minutes": 60,
+  "region": "any",
+  "revision": "1",
+  "availability": "placeholder",
+  "files": [],
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "placeholder",
+  "license": "CC0-1.0",
+  "provenance": "Placeholder entry for pipeline testing. Carries no real content; replace with an authorised manifest.",
+  "scheduling": {
+    "seasonal": {
+      "from": "12-01",
+      "to": "12-31"
+    },
+    "weight": 4
+  }
+}

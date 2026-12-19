@@ -1,0 +1,10 @@
+id: new_year_countdown
+title: New Year Countdown
+start: "2026-12-31T22:00:00Z"
+duration_minutes: 120
+priority: 90
+content:
+  - demo_starlight_dash
+  - demo_orbit_racer
+announcement: true
+replay: true

@@ -1,0 +1,11 @@
+protocol_version: 1
+id: restella
+name: reStella View
+slogan: One station. One sky. One community.
+filler_content: demo_station_id
+default_min_repeat_hours: 6
+same_category_penalty: 0.5
+# Replays are aired this many hours after the original start, so that
+# listeners in other time zones get a second chance (UTC based).
+replay_offsets_hours: [8, 16]
+weeks_ahead: 2

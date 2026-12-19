@@ -1,0 +1,23 @@
+{
+  "protocol_version": 1,
+  "id": "demo_anniversary",
+  "title": "Broadcast Anniversary (demo)",
+  "description": "Aired with a boosted weight on its anniversary date.",
+  "category": "special_event",
+  "genres": [],
+  "duration_minutes": 30,
+  "region": "any",
+  "revision": "1",
+  "availability": "placeholder",
+  "files": [],
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "placeholder",
+  "license": "CC0-1.0",
+  "provenance": "Placeholder entry for pipeline testing. Carries no real content; replace with an authorised manifest.",
+  "scheduling": {
+    "anniversary": "04-23",
+    "weight": 0.2
+  }
+}
