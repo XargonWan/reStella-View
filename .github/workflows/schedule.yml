@@ -1,0 +1,39 @@
+name: Publish schedule
+# Weekly: generate upcoming weeks (published weeks are never rewritten), apply
+# explicit override events, commit, deploy, announce on Discord (optional).
+on:
+  schedule:
+    - cron: "17 3 * * 6"   # Saturdays 03:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: schedule
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - run: uv run pytest -q
+      - run: uv run restella generate
+      - run: uv run restella apply-overrides
+      - run: uv run restella validate
+      - name: Discord announcement (no-op without secret)
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python3 scripts/discord_notify.py weekly
+      - name: Commit published schedules
+        run: |
+          git config user.name "reStella Station"
+          git config user.email "station@users.noreply.github.com"
+          git add station/schedules station/state
+          git diff --cached --quiet || git commit -m "chore(schedule): publish upcoming weeks"
+          git push
+  deploy:
+    needs: generate
+    uses: ./.github/workflows/pages.yml

@@ -1,0 +1,23 @@
+name: Broadcast reminders
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: reminders
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    if: ${{ vars.DISCORD_REMINDERS == 'true' }}   # opt-in: set repo variable
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python3 scripts/discord_notify.py reminder
+      - run: |
+          git config user.name "reStella Station"
+          git config user.email "station@users.noreply.github.com"
+          git add station/state
+          git diff --cached --quiet || (git commit -m "chore(notify): record sent reminders" && git push)
