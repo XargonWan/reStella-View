@@ -110,3 +110,59 @@ def test_unsafe_zip_member_name(tmp_path, monkeypatch):
         f.writestr("../../evil.sfc", b"x" * 1024)
     out = materialize({"path": str(z), "member": "../../evil.sfc", "sha256": "ab" * 32})
     assert out.parent == tmp_path / "c" / "content" / ("ab" * 32)
+
+
+def test_watch_launch_starts_ready_show_once(env, capsys, monkeypatch):
+    (env["system"] / "BS-X.bin").write_bytes(b"bios"); (env["roms"] / "a.sfc").write_bytes(env["rom"])
+    monkeypatch.setenv("RESTELLA_FRONTEND", "true")           # stand-in frontend: exits 0 immediately
+    calls = []
+    real_sleep = cli.time.sleep
+    def fake_sleep(_):
+        calls.append(1)
+        if len(calls) >= 2:
+            raise KeyboardInterrupt
+    monkeypatch.setattr(cli.time, "sleep", fake_sleep)
+    seen = []
+    real_call = cli.subprocess.call
+    monkeypatch.setattr(cli.subprocess, "call", lambda cmd: seen.append(cmd) or real_call(cmd))
+    code = cli.main(["watch", "--launch", "--now", NOW.strftime(FMT)])
+    assert code == 0 and len(seen) == 1 and seen[0][0] == "true" and seen[0][-1] == str(env["roms"] / "a.sfc")
+
+
+def _tk_or_skip():
+    tk = pytest.importorskip("tkinter")
+    try:
+        root = tk.Tk()
+    except tk.TclError:
+        pytest.skip("no display")
+    return root
+
+
+def test_gui_populates_and_launches(env, monkeypatch):
+    import time
+    from restella_launcher import gui
+    from restella_launcher.config import Config
+    (env["system"] / "BS-X.bin").write_bytes(b"bios"); (env["roms"] / "a.sfc").write_bytes(env["rom"])
+    root = _tk_or_skip()
+    cfg = Config.load(); cfg.frontend_command = ["true"]
+    app = gui.App(root, cfg, NOW.strftime(FMT))
+    deadline = time.time() + 10
+    while not app.rows and time.time() < deadline:
+        root.update(); time.sleep(0.05)
+    assert [r["id"] for r in app.rows] == ["e1", "e2"]
+    assert app.btn_launch.instate(["!disabled"])
+    assert "Show A" in app.now_title.cget("text")
+    app.launch("now")
+    deadline = time.time() + 10
+    while "exited" not in app.status.cget("text") and time.time() < deadline:
+        root.update(); time.sleep(0.05)
+    assert "Frontend exited (0)" in app.status.cget("text")
+    root.destroy()
+
+
+def test_gui_requirement_text_has_hashes_only(env):
+    from restella_launcher.gui import requirement_text
+    row = {"title": "T", "requirements": {"status": "missing_rom", "files": [], "missing": [
+        {"kind": "rom", "title": "T", "region": "NTSC-J", "revision": "1", "sha256": "a" * 64, "sha1": "b" * 40, "crc32": "c" * 8}]}}
+    t = requirement_text(row)
+    assert "a" * 64 in t and "http" not in t

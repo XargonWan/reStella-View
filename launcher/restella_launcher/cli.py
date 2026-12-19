@@ -196,7 +196,7 @@ def cmd_watch(a, cfg: Config) -> int:
             print(exc, file=sys.stderr); return E_DATA
         out = ["\x1b[2J\x1b[H" if not a.once else "", "\x1b[1;33m*  reStella View  -  One station. One sky. One community.\x1b[0m"]
         if st.offline or st.fallback:
-            out.append("   (offline cache)" if st.offline else "" + ("  [fallback schedule]" if st.fallback else ""))
+            out.append("   " + ("(offline cache) " if st.offline else "") + ("[fallback schedule]" if st.fallback else ""))
         cur = next((r for r in rows if r["on_air"]), None)
         out.append("")
         if cur:
@@ -219,12 +219,22 @@ def cmd_watch(a, cfg: Config) -> int:
             return OK
         if a.launch and cur and cur["id"] not in launched and cur["requirements"]["status"] == READY:
             launched.add(cur["id"])
-            a.entry = "now"
+            a.entry, a.dry_run = "now", False
             cmd_launch(a, cfg)
         try:
             time.sleep(a.interval)
         except KeyboardInterrupt:
             return OK
+
+
+def cmd_gui(a, cfg: Config) -> int:
+    try:
+        from . import gui
+    except ImportError:                                   # Python built without Tk
+        print("Tk is not available in this Python; falling back to the text screen (try: python3 -m tkinter).", file=sys.stderr)
+        a.once, a.launch, a.interval = False, True, 1.0
+        return cmd_watch(a, cfg)
+    return gui.run(cfg, a.now, getattr(a, "auto_close", None))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -240,6 +250,7 @@ def main(argv: list[str] | None = None) -> int:
     c = sub.add_parser("config", parents=[common], help="show/set configuration")
     c.add_argument("--base-url"); c.add_argument("--rom-dir", action="append"); c.add_argument("--frontend", help='e.g. "flatpak run org.libretro.RetroArch"')
     c.set_defaults(fn=cmd_config)
+    s = sub.add_parser("gui", parents=[common], help="graphical launcher (default when started without arguments)"); s.add_argument("--auto-close", type=int, help=argparse.SUPPRESS); s.set_defaults(fn=cmd_gui)
     sub.add_parser("update", parents=[common], help="download schedule and catalog").set_defaults(fn=cmd_update)
     s = sub.add_parser("scan", parents=[common], help="scan local folders (offline)"); s.add_argument("dirs", nargs="*"); s.set_defaults(fn=cmd_scan)
     s = sub.add_parser("schedule", parents=[common], help="what is on air and what is next"); s.add_argument("-n", "--count", type=int, default=12); s.set_defaults(fn=cmd_schedule)
@@ -248,6 +259,8 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("launch", parents=[common], help="start the Libretro frontend"); s.add_argument("entry", nargs="?", default="now"); s.add_argument("--dry-run", action="store_true"); s.set_defaults(fn=cmd_launch)
     s = sub.add_parser("watch", parents=[common], help="live schedule screen"); s.add_argument("--once", action="store_true"); s.add_argument("--launch", action="store_true", help="auto-start ready shows")
     s.add_argument("--interval", type=float, default=1.0); s.set_defaults(fn=cmd_watch)
+    if argv is None and len(sys.argv) == 1:
+        argv = ["gui"]                                    # double-click / plain run opens the window
     a = ap.parse_args(argv)
     cfg = Config.load()
     try:

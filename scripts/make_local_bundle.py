@@ -20,8 +20,13 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 export RESTELLA_CONFIG_DIR="$HERE/data/config" RESTELLA_CACHE_DIR="$HERE/data/cache"
 export RESTELLA_ROM_DIRS="$HERE/roms" RESTELLA_SYSTEM_DIR="$HERE/system" RESTELLA_CORE="$HERE/cores/snes9x_libretro.so"
 [ -n "$RESTELLA_FRONTEND" ] || export RESTELLA_FRONTEND="retroarch"
-[ $# -gt 0 ] || set -- watch --launch
-exec python3 "$HERE/restella-launcher.pyz" "$@"
+[ $# -gt 0 ] || set -- gui
+# prefer a Python that has Tk (graphical mode); otherwise any python3 (the launcher then falls back to the text screen)
+PY=python3
+for c in python3 /usr/bin/python3 python3.12 python3.13 python3.11; do
+  if command -v "$c" >/dev/null 2>&1 && "$c" -c "import tkinter" >/dev/null 2>&1; then PY="$c"; break; fi
+done
+exec "$PY" "$HERE/restella-launcher.pyz" "$@"
 """
 RUN_BAT = """@echo off
 set HERE=%~dp0
@@ -31,11 +36,11 @@ set RESTELLA_ROM_DIRS=%HERE%roms
 set RESTELLA_SYSTEM_DIR=%HERE%system
 set RESTELLA_CORE=%HERE%cores\\snes9x_libretro.dll
 if "%RESTELLA_FRONTEND%"=="" set RESTELLA_FRONTEND=retroarch
-if "%~1"=="" (python "%HERE%restella-launcher.pyz" watch --launch) else (python "%HERE%restella-launcher.pyz" %*)
+if "%~1"=="" (python "%HERE%restella-launcher.pyz" gui) else (python "%HERE%restella-launcher.pyz" %*)
 """
 README = """reStella View - local portable bundle (private, not for redistribution)
 
-  ./run.sh                 live schedule screen, auto-starts shows whose files you have (Ctrl-C to quit)
+  ./run.sh                 graphical launcher (falls back to the text screen without Tk)\n  ./run.sh watch --launch  text screen that auto-starts shows whose files you have (Ctrl-C to quit)
   ./run.sh schedule        what is on now / next
   ./run.sh status next     what is missing, if anything
   ./run.sh launch now      start RetroArch with the current show
