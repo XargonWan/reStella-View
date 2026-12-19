@@ -1,0 +1,347 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://restella-view.example/protocol/v1/manifest.schema.json",
+  "title": "reStella content manifest",
+  "type": "object",
+  "required": [
+    "protocol_version",
+    "id",
+    "title",
+    "category",
+    "duration_minutes",
+    "license",
+    "provenance"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "protocol_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_]{1,63}$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "category": {
+      "enum": [
+        "commercial_snes",
+        "satellaview_original",
+        "memory_pack",
+        "rom_hack",
+        "patch",
+        "homebrew",
+        "open_source_game",
+        "demo",
+        "magazine",
+        "episodic",
+        "soundlink",
+        "special_event",
+        "interlude"
+      ]
+    },
+    "genres": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "duration_minutes": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1440
+    },
+    "region": {
+      "enum": [
+        "NTSC-J",
+        "NTSC-U",
+        "PAL",
+        "any"
+      ]
+    },
+    "revision": {
+      "type": "string"
+    },
+    "availability": {
+      "enum": [
+        "placeholder",
+        "user_provided",
+        "station_hosted",
+        "mixed"
+      ],
+      "description": "placeholder = pipeline-test entry carrying no real content."
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/file"
+      }
+    },
+    "bios_required": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "sha1": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "crc32": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}$"
+        }
+      }
+    },
+    "patches": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/patch"
+      }
+    },
+    "expected_result_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "core": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "min_version": {
+          "type": "string"
+        }
+      }
+    },
+    "load_mode": {
+      "enum": [
+        "placeholder",
+        "rom",
+        "rom_patched",
+        "bsx_rom",
+        "bsx_memory_pack",
+        "audio",
+        "document"
+      ]
+    },
+    "license": {
+      "type": "string",
+      "minLength": 1,
+      "description": "SPDX id, or 'user-owned' for commercial content the user supplies."
+    },
+    "provenance": {
+      "type": "string",
+      "minLength": 1
+    },
+    "scheduling": {
+      "$ref": "#/$defs/scheduling"
+    }
+  },
+  "$defs": {
+    "file": {
+      "type": "object",
+      "required": [
+        "role",
+        "name",
+        "sha256",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "role": {
+          "enum": [
+            "rom",
+            "bios",
+            "memory_pack",
+            "patch",
+            "audio",
+            "data"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "sha1": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "crc32": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}$"
+        },
+        "source": {
+          "enum": [
+            "user_provided",
+            "station_hosted"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        }
+      },
+      "if": {
+        "properties": {
+          "source": {
+            "const": "user_provided"
+          }
+        }
+      },
+      "then": {
+        "not": {
+          "required": [
+            "url"
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "url"
+        ]
+      }
+    },
+    "patch": {
+      "type": "object",
+      "required": [
+        "id",
+        "format",
+        "sha256",
+        "url",
+        "license",
+        "applies_to_sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_]{1,63}$"
+        },
+        "format": {
+          "enum": [
+            "ips",
+            "bps"
+          ]
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "license": {
+          "type": "string"
+        },
+        "applies_to_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "result_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "scheduling": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "auto": {
+          "type": "boolean",
+          "default": true,
+          "description": "False = never picked by the generator (events/fillers only)."
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0,
+          "default": 1
+        },
+        "min_repeat_hours": {
+          "type": "number",
+          "minimum": 0
+        },
+        "seasonal": {
+          "type": "object",
+          "required": [
+            "from",
+            "to"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "type": "string",
+              "pattern": "^\\d{2}-\\d{2}$"
+            },
+            "to": {
+              "type": "string",
+              "pattern": "^\\d{2}-\\d{2}$"
+            }
+          }
+        },
+        "anniversary": {
+          "type": "string",
+          "pattern": "^\\d{2}-\\d{2}$"
+        },
+        "premiere_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+        },
+        "episodic": {
+          "type": "object",
+          "required": [
+            "series",
+            "episode"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "series": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_]{1,63}$"
+            },
+            "episode": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "fallback_eligible": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    }
+  }
+}

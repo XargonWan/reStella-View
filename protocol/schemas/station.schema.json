@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://restella-view.example/protocol/v1/station.schema.json",
+  "title": "reStella station config",
+  "type": "object",
+  "required": [
+    "protocol_version",
+    "id",
+    "name",
+    "filler_content"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "protocol_version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_]{1,63}$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "slogan": {
+      "type": "string"
+    },
+    "filler_content": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_]{1,63}$"
+    },
+    "default_min_repeat_hours": {
+      "type": "number",
+      "minimum": 0
+    },
+    "replay_offsets_hours": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 167
+      }
+    },
+    "same_category_penalty": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "weeks_ahead": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 8
+    }
+  }
+}
