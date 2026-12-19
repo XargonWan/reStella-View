@@ -39,7 +39,7 @@ function renderEvents(){
   const box=$("events"),panel=$("special-broadcasts");box.replaceChildren();
   const groups=[],last=new Map();
   for(const e of [...events].sort((a,b)=>Date.parse(a.start)-Date.parse(b.start))){
-    const key=JSON.stringify([e.slot||"broadcast_station",e.source,e.event_id||e.event_title||e.content_id||e.title]);
+    const key=JSON.stringify([e.slot||"broadcast_station",e.source,e.event_id||e.event_title||"",e.content_id||e.title]);
     const prev=last.get(key);
     if(prev&&Date.parse(prev.end)===Date.parse(e.start)){prev.end=e.end;prev.parts.push(e);}
     else{const group={start:e.start,end:e.end,parts:[e]};groups.push(group);last.set(key,group);}
