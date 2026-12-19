@@ -25,7 +25,7 @@ Latest release: `restella-view-windows-x64.exe`, `restella-view-linux-x86_64.App
 ## Updates and folders
 * The client checks GitHub Releases at start (disable with `"no_update_check": true` in `config.json`) and shows an **Update vX available** button. Windows exe and AppImage replace themselves and restart; Android hands the verified APK to the system installer. Other installs (e.g. a plain binary) open the release page. Downloads are checked against `SHA256SUMS.txt` (detects corruption; it is not a signature).
 * CLI: `restella-client -check-update`, `restella-client -install-update`.
-* **Add folder** (ROM folders) and **Choose folder** (BIOS) open an in-app browser that works with mouse, touch and keyboard; on Android it lists internal memory and SD cards. Chosen folders are stored in `config.json`.
+* **Add folder** (ROM folders) and **Choose file** (BS-X BIOS, any file name: it is checked by its header and copied as `BS-X.bin` into the app's system folder, the original is left untouched) open an in-app browser that works with mouse, touch and keyboard; on Android it lists internal memory and SD cards. Chosen folders are stored in `config.json`.
 
 ## Controls
 Arrows, Z/X = B/A, A/S = Y/X, Q/W = L/R, Enter = Start, Backspace = Select, Esc = back to the menu. Gamepads (standard mapping) and the on-screen pad on touch devices.

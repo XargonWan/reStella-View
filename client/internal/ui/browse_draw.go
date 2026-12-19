@@ -22,7 +22,7 @@ func (g *Game) drawBrowser(dst *ebiten.Image) {
 	if len(l) > 0 {
 		drawText(dst, l[0], vpX+30, vpY+ty2, 16, colFG, false)
 	}
-	if b.dir != "" {
+	if b.dir != "" && !b.fileMode {
 		info := "no ROM/ZIP files directly in this folder"
 		if b.romCount > 0 {
 			info = itoa(b.romCount) + " ROM/ZIP files in this folder"
@@ -46,17 +46,20 @@ func (g *Game) drawBrowser(dst *ebiten.Image) {
 		}
 		fillRect(area, vpX+16, y, vpW-32, brRowH-4, bg)
 		label := ""
-		if b.dir == "" {
+		switch {
+		case b.dir == "":
 			label = b.roots[i].Label + "   " + b.roots[i].Path
-		} else {
+		case i < len(b.names):
 			label = "[ ] " + b.names[i]
+		default:
+			label = "    " + b.files[i-len(b.names)]
 		}
 		if len(label) > 0 {
 			drawText(area, wrapOne(label, vpW-70, 17), vpX+28, y+8, 17, colFG, false)
 		}
 	}
 	if n == 0 && b.dir != "" {
-		drawText(dst, "No sub-folders here. Use this folder, or go up.", vpX+28, brListY+10, 16, colMuted, false)
+		drawText(dst, "Nothing to show here. Go up, or pick another place.", vpX+28, brListY+10, 16, colMuted, false)
 	}
 	if n == 0 && b.dir == "" {
 		drawText(dst, "No storage found.", vpX+28, brListY+10, 16, colMuted, false)
@@ -67,7 +70,7 @@ func (g *Game) drawBrowser(dst *ebiten.Image) {
 		if on {
 			c = color.RGBA{0x2c, 0x7a, 0x56, 0xff}
 		}
-		if !on && label == "Use this folder" {
+		if !on && (label == "Use this folder" || b.fileMode && label != "Up" && label != "Cancel") {
 			tc = colMuted
 		}
 		fillRect(dst, r.x, r.y, r.w, r.h, c)
@@ -75,6 +78,10 @@ func (g *Game) drawBrowser(dst *ebiten.Image) {
 		drawText(dst, label, r.x+r.w/2-textWidth(label, 17, true)/2, r.y+brBtnH/2-10, 17, tc, true)
 	}
 	button(brUp, "Up", false)
-	button(brUse, "Use this folder", b.dir != "")
+	if b.fileMode {
+		button(brUse, "Tap the file to select it", false)
+	} else {
+		button(brUse, "Use this folder", b.dir != "")
+	}
 	button(brCancel, "Cancel", false)
 }

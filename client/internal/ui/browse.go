@@ -29,10 +29,14 @@ type browser struct {
 	dir         string // "" = list of roots
 	roots       []root
 	names       []string
+	files       []string // file mode: selectable files in dir
+	fileMode    bool
+	exts        []string
 	sel         int
 	scroll      float64
 	romCount    int
 	onPick      func(path string)
+	onFile      func(path string) // file mode: called with the chosen file
 	ptr         pointer
 }
 
@@ -84,21 +88,34 @@ func browseRoots() []root {
 	return out
 }
 
-func listDirs(dir string) (names []string, roms int, err error) {
+func listDirs(dir string, exts []string) (names, files []string, roms int, err error) {
 	ents, err := os.ReadDir(dir)
 	if err != nil {
-		return nil, 0, err
+		return nil, nil, 0, err
 	}
 	for _, e := range ents {
 		n := e.Name()
 		if e.IsDir() && !strings.HasPrefix(n, ".") {
 			names = append(names, n)
+		} else if !e.IsDir() && hasExt(n, exts) {
+			files = append(files, n)
 		} else if !e.IsDir() && (hasRomExt(n) || strings.HasSuffix(strings.ToLower(n), ".zip")) {
 			roms++
 		}
 	}
 	sort.Slice(names, func(i, j int) bool { return strings.ToLower(names[i]) < strings.ToLower(names[j]) })
-	return names, roms, nil
+	sort.Slice(files, func(i, j int) bool { return strings.ToLower(files[i]) < strings.ToLower(files[j]) })
+	return names, files, roms, nil
+}
+
+func hasExt(n string, exts []string) bool {
+	l := strings.ToLower(n)
+	for _, e := range exts {
+		if strings.HasSuffix(l, e) {
+			return true
+		}
+	}
+	return false
 }
 
 func hasRomExt(n string) bool {
@@ -122,14 +139,29 @@ func (g *Game) openBrowser(title, start string, onPick func(string)) {
 	g.mode = modeBrowse
 }
 
+// openFileBrowser lets the user pick one file (any name) with the given extensions.
+func (g *Game) openFileBrowser(title, start string, exts []string, onFile func(string)) {
+	b := &g.br
+	*b = browser{title: title, fileMode: true, exts: exts, roots: browseRoots()}
+	b.onFile = func(p string) {
+		g.closeBrowser()
+		onFile(p)
+	}
+	if st, err := os.Stat(start); start != "" && err == nil && st.IsDir() {
+		b.enter(start)
+	}
+	g.prevMode = g.mode
+	g.mode = modeBrowse
+}
+
 func (b *browser) enter(dir string) {
-	names, roms, err := listDirs(dir)
+	names, files, roms, err := listDirs(dir, b.exts)
 	b.note = ""
 	if err != nil {
 		b.note = "Cannot open this folder (no permission?)"
 		return
 	}
-	b.dir, b.names, b.romCount, b.sel, b.scroll = dir, names, roms, 0, 0
+	b.dir, b.names, b.files, b.romCount, b.sel, b.scroll = dir, names, files, roms, 0, 0
 }
 
 func (b *browser) up() {
@@ -146,7 +178,7 @@ func (b *browser) up() {
 		parent = ""
 	}
 	if parent == "" {
-		b.dir, b.names, b.romCount, b.sel, b.scroll, b.note = "", nil, 0, 0, 0, ""
+		b.dir, b.names, b.files, b.romCount, b.sel, b.scroll, b.note = "", nil, nil, 0, 0, 0, ""
 		return
 	}
 	b.enter(parent)
@@ -156,7 +188,7 @@ func (b *browser) rows() int {
 	if b.dir == "" {
 		return len(b.roots)
 	}
-	return len(b.names)
+	return len(b.names) + len(b.files)
 }
 
 func (b *browser) open(i int) {
@@ -168,6 +200,8 @@ func (b *browser) open(i int) {
 	}
 	if i >= 0 && i < len(b.names) {
 		b.enter(filepath.Join(b.dir, b.names[i]))
+	} else if i >= len(b.names) && i < b.rows() && b.onFile != nil {
+		b.onFile(filepath.Join(b.dir, b.files[i-len(b.names)]))
 	}
 }
 
@@ -251,7 +285,7 @@ func abs(a int) int {
 
 func (g *Game) browsePick() {
 	b := &g.br
-	if b.dir == "" {
+	if b.dir == "" || b.fileMode {
 		return
 	}
 	pick, dir := b.onPick, b.dir

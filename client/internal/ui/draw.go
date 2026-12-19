@@ -9,6 +9,7 @@ import (
 
 	"github.com/hajimehoshi/ebiten/v2"
 
+	"github.com/XargonWan/reStella-View/client/internal/bios"
 	"github.com/XargonWan/reStella-View/client/internal/config"
 	"github.com/XargonWan/reStella-View/client/internal/corefind"
 	"github.com/XargonWan/reStella-View/client/internal/libretro"
@@ -234,6 +235,9 @@ func (g *Game) drawBottom(dst *ebiten.Image, d *station.Data) {
 	}
 	if g.mode == modeBrowse {
 		hint = "Up/Down: select    Enter: open    Backspace: up    F: use this folder    Esc: cancel"
+		if g.br.fileMode {
+			hint = "Up/Down: select    Enter: open / choose file    Backspace: up    Esc: cancel"
+		}
 		if g.touch {
 			hint = "Tap a folder to open it, drag to scroll"
 		}
@@ -555,11 +559,25 @@ func (g *Game) drawSetup(dst *ebiten.Image, x0, w, y, btnW float64) float64 {
 	} else {
 		row(false, "Snes9x core not found: set core_path in config.json to a core you already have.", "", nil)
 	}
-	row(biosOK, "BS-X BIOS (your own BS-X.bin) in: "+sys, "Choose folder", func() {
-		g.openBrowser("Folder containing BS-X.bin", "", func(p string) {
-			g.cfg.SystemDir = p
+	biosLabel := "BS-X BIOS (your own dump, any file name): " + sys
+	if !biosOK {
+		biosLabel = "BS-X BIOS not found. Pick your own dump (1 MiB, any name; internal memory or SD card)."
+	}
+	row(biosOK, biosLabel, "Choose file", func() {
+		start := sys
+		if !biosOK {
+			start = "" // empty system folder: start from the storage list (internal memory / SD card)
+		}
+		g.openFileBrowser("Select your BS-X BIOS file", start, []string{".bin", ".sfc", ".smc", ".rom"}, func(p string) {
+			dest := config.Sub("system")
+			out, err := bios.Install(p, dest)
+			if err != nil {
+				g.say("Not a BS-X BIOS: %v", err)
+				return
+			}
+			g.cfg.SystemDir = dest
 			_ = g.cfg.Save()
-			g.say("BIOS folder set")
+			g.say("BS-X BIOS installed: %s", out)
 		})
 	})
 	g.mu.Lock()

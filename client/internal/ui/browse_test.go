@@ -57,3 +57,25 @@ func TestBrowseRootsUsesAndroidStorageHook(t *testing.T) {
 		t.Fatal("hook root missing")
 	}
 }
+
+func TestFileModeListsAndPicksFiles(t *testing.T) {
+	base := t.TempDir()
+	_ = os.MkdirAll(filepath.Join(base, "dir"), 0o755)
+	_ = os.WriteFile(filepath.Join(base, "bs-x.sfc"), []byte{1}, 0o644)
+	_ = os.WriteFile(filepath.Join(base, "readme.txt"), []byte{1}, 0o644)
+	var picked string
+	b := &browser{fileMode: true, exts: []string{".bin", ".sfc"}, roots: []root{{"T", base}}, onFile: func(p string) { picked = p }}
+	b.open(0)
+	if b.rows() != 2 || len(b.files) != 1 || b.files[0] != "bs-x.sfc" {
+		t.Fatalf("rows=%d files=%v", b.rows(), b.files)
+	}
+	b.open(0) // the directory
+	if b.dir != filepath.Join(base, "dir") {
+		t.Fatalf("%q", b.dir)
+	}
+	b.up()
+	b.open(1) // the file
+	if picked != filepath.Join(base, "bs-x.sfc") {
+		t.Fatalf("picked %q", picked)
+	}
+}
