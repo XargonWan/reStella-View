@@ -24,6 +24,28 @@ class ScheduleError(Exception):
     pass
 
 
+def _mins(hhmm: str) -> int:
+    h, m = hhmm.split(":")
+    return int(h) * 60 + int(m)
+
+
+def dayparts_of(station: dict) -> list[dict]:
+    """Daily windows (UTC) like the original Super Famicom Hour layout. `exclusive` windows only air items bound to them."""
+    out = []
+    for d in station.get("dayparts", []):
+        out.append({**d, "_from": _mins(d["from"]), "_to": _mins(d["to"])})
+    return out
+
+
+def daypart_at(dps: list[dict], t: datetime) -> tuple[dict | None, datetime]:
+    """(daypart containing t or None, end of the current segment: next daypart boundary or midnight)."""
+    m = t.hour * 60 + t.minute
+    bounds = sorted({0, 1440} | {d["_from"] for d in dps} | {d["_to"] for d in dps})
+    nxt = next(b for b in bounds if b > m)
+    dp = next((d for d in dps if d["_from"] <= m < d["_to"]), None)
+    return dp, t.replace(hour=0, minute=0, second=0, microsecond=0) + nxt * MIN
+
+
 def slots_of(station: dict) -> list[dict]:
     return station.get("slots") or [DEFAULT_SLOT]
 
@@ -181,6 +203,7 @@ def _autoschedulable(m: dict) -> bool:
 class _Filler:
     def __init__(self, station, catalog, rng, week_start, slot, default_slot, ignore_season=False, fallback_only=False):
         self.st, self.cat, self.rng, self.ws = station, catalog, rng, week_start
+        self.dps = dayparts_of(station)
         self.slot, self.default_slot = slot, default_slot
         self.ignore_season, self.fallback_only = ignore_season, fallback_only
         self.last_end: dict[str, datetime] = {}
@@ -190,12 +213,18 @@ class _Filler:
         self.last_end[e["content_id"]] = parse_utc(e["end"])
         self.prev_category = e["category"]
 
-    def _candidates(self, now: datetime, remaining: timedelta, strict: bool) -> list[dict]:
+    def _candidates(self, now: datetime, remaining: timedelta, strict: bool, dp: dict | None = None) -> list[dict]:
         out = []
         for cid in sorted(self.cat):
             m = self.cat[cid]
             sc = m.get("scheduling", {})
             if item_slot(m, self.default_slot) != self.slot:
+                continue
+            bound = sc.get("daypart")
+            grp = (dp.get("group") or dp["id"]) if dp else None
+            if bound and grp != bound:
+                continue                      # e.g. SoundLink items only air in their window(s)
+            if dp is not None and dp.get("exclusive") and bound != grp:
                 continue
             if not _autoschedulable(m) or sc.get("weight", 1) <= 0:
                 continue
@@ -219,9 +248,9 @@ class _Filler:
             out.append(m)
         return out
 
-    def pick(self, now: datetime, remaining: timedelta) -> dict | None:
+    def pick(self, now: datetime, remaining: timedelta, dp: dict | None = None) -> dict | None:
         for strict in (True, False):
-            c = self._candidates(now, remaining, strict)
+            c = self._candidates(now, remaining, strict, dp)
             if c and not strict:
                 # Repeat window cannot be honoured: prefer the least recently aired half.
                 epoch = datetime.min.replace(tzinfo=timezone.utc)
@@ -242,7 +271,7 @@ class _Filler:
 
 
 def _series_blocks(catalog: dict, slot: str, default: str, week_start: datetime, lo: datetime, hi: datetime,
-                   seed: str, free) -> list[dict]:
+                   seed: str, free, station: dict | None = None) -> list[dict]:
     """One block per active series per week: its next parts back-to-back, continuing last week's block.
 
     A series with N parts airs `run = ceil(N/2)` parts per week for two weeks, then rests for two weeks
@@ -262,6 +291,27 @@ def _series_blocks(catalog: dict, slot: str, default: str, week_start: datetime,
         if pos >= arc:
             continue
         block = parts[pos * run:(pos + 1) * run]
+        dpid = parts[0].get("scheduling", {}).get("daypart")
+        dp = next((d for d in dayparts_of(station) if d["id"] == dpid), None) if station else None   # live window = id equals the group name
+        if dp:
+            # one part per day, same time, consecutive days (the original weekly episodes ran in the same window)
+            rng = random.Random(int(hashlib.sha256(f"{seed}|{slot}|{sid}".encode()).hexdigest(), 16))
+            days = [d for d in range(0, 7 - len(block) + 1)
+                    if all(free(lo + timedelta(days=d + k, minutes=dp["_from"]),
+                                lo + timedelta(days=d + k, minutes=dp["_from"]) + m["duration_minutes"] * MIN)
+                           for k, m in enumerate(block))]
+            if not days:
+                continue
+            d0 = rng.choice(days)
+            placed = []
+            for k, m in enumerate(block):
+                st = lo + timedelta(days=d0 + k, minutes=dp["_from"])
+                placed.append(_entry(m, st, st + m["duration_minutes"] * MIN, "series", slot, daypart=dp["id"],
+                                     series={"id": sid, "part": m["scheduling"]["series"]["part"], "parts": n}))
+            out += placed
+            for e in placed:
+                free.taken.append((parse_utc(e["start"]), parse_utc(e["end"])))
+            continue
         total = sum(m["duration_minutes"] for m in block) * MIN
         rng = random.Random(int(hashlib.sha256(f"{seed}|{slot}|{sid}".encode()).hexdigest(), 16))
         cands, t = [], lo
@@ -287,13 +337,18 @@ def _series_blocks(catalog: dict, slot: str, default: str, week_start: datetime,
 def _fill(fl: _Filler, filler_item: dict, a: datetime, b: datetime) -> list[dict]:
     out, cur = [], a
     while cur < b:
-        m = fl.pick(cur, b - cur)
+        dp, seg_end = daypart_at(fl.dps, cur)
+        seg_b = min(b, seg_end)
+        m = fl.pick(cur, seg_b - cur, dp)
         if m is None:
-            e = _entry(filler_item, cur, b, "filler", fl.slot, truncated=True)
+            extra = {"daypart": dp["id"]} if dp else {}
+            e = _entry(filler_item, cur, seg_b, "filler", fl.slot, truncated=True, **extra)
             out.append(e); fl.note(e)
-            break
+            cur = seg_b
+            continue
         end = cur + m["duration_minutes"] * MIN
-        e = _entry(m, cur, end, "auto", fl.slot)
+        extra = {"daypart": dp["id"]} if dp else {}
+        e = _entry(m, cur, end, "auto", fl.slot, **extra)
         out.append(e); fl.note(e)
         cur = end
     return out
@@ -310,9 +365,12 @@ def decorate(entries: list[dict], station: dict) -> list[dict]:
         elif e["source"] == "replay":
             say = "replay"
         elif e["source"] == "filler":
-            say = "interlude"
+            dpc = next((d for d in station.get("dayparts", []) if d["id"] == e.get("daypart")), {})
+            say = "interlude" if dpc.get("rebroadcast") else dpc.get("say", "interlude")
         elif e["source"] == "series":
             say = "series_part"
+        elif e.get("daypart") and next((d for d in station.get("dayparts", []) if d["id"] == e["daypart"] and d.get("say")), None) and e["source"] == "auto":
+            say = next(d["say"] for d in station["dayparts"] if d["id"] == e["daypart"])
         elif e.get("announcement"):
             say = "event_start"
         else:
@@ -392,7 +450,7 @@ def generate_week(station: dict, catalog: dict, events: list[dict], week_id: str
                 else:
                     warnings.append(f"[{slot}] replay of {ev['id']!r} at +{off}h skipped: slot not free")
 
-        fixed += _series_blocks(catalog, slot, default, lo, lo, hi, seed, free)
+        fixed += _series_blocks(catalog, slot, default, lo, lo, hi, seed, free, station)
         fixed.sort(key=lambda e: e["start"])
         fl = _Filler(station, catalog, rng, lo, slot, default)
         cur = lo

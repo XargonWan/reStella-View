@@ -3,11 +3,11 @@
   "id": "bs_media_strawberry_volume_12",
   "title": "Media Strawberry Volume 12",
   "description": "Satellaview broadcast content.",
-  "category": "satellaview_original",
+  "category": "magazine",
   "genres": [
     "satellaview"
   ],
-  "duration_minutes": 30,
+  "duration_minutes": 10,
   "region": "NTSC-J",
   "revision": "1",
   "availability": "user_provided",
@@ -33,9 +33,9 @@
   "license": "user-owned",
   "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
   "scheduling": {
-    "slot": "broadcast_station",
+    "slot": "news_wall",
     "weight": 1.0,
-    "min_repeat_hours": 24,
+    "min_repeat_hours": 3,
     "fallback_eligible": true
   }
 }

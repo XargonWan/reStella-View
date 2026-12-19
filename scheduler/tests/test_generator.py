@@ -1,4 +1,5 @@
 import copy
+from datetime import datetime
 import json
 from pathlib import Path
 
@@ -318,3 +319,90 @@ def test_weeks_to_publish_respects_lead_days():
     wed = datetime(2026, 12, 16, 12, 0, tzinfo=timezone.utc)
     assert weeks_to_publish(wed, 3) == ["2026-W51"]
     assert weeks_to_publish(sat, 3, ahead=2) == ["2026-W51", "2026-W52", "2026-W53"]
+
+
+# ---------- dayparts (SoundLink windows) ----------
+def _dp_station(station):
+    st = copy.deepcopy(station)
+    st["dayparts"] = [
+        {"id": "radio", "from": "07:00", "to": "08:00", "exclusive": True, "say": "radio_hour"},
+        {"id": "soundlink_encore", "group": "soundlink", "from": "08:00", "to": "09:00", "exclusive": True, "rebroadcast": True, "say": "soundlink_replay"},
+        {"id": "soundlink", "from": "09:00", "to": "10:00", "exclusive": True, "say": "soundlink_window"},
+    ]
+    return st
+
+
+def _dp_catalog(catalog):
+    c = _with_series(catalog)
+    for i in range(1, 5):
+        c[f"series_demo_p{i}"]["duration_minutes"] = 60
+        c[f"series_demo_p{i}"]["scheduling"]["daypart"] = "soundlink"
+    for i in range(6):
+        m = copy.deepcopy(c["demo_orbit_racer"]); m["id"] = f"sl_game_{i}"; m["title"] = f"SL {i}"
+        m["duration_minutes"] = 60; m["scheduling"] = {"daypart": "soundlink", "weight": 1}
+        c[m["id"]] = m
+    return c
+
+
+def _hm(iso):
+    return iso[11:16]
+
+
+def test_exclusive_windows_only_air_bound_content(data):
+    s, c, e = data
+    st, c = _dp_station(s), _dp_catalog(c)
+    doc, _ = g.generate_week(st, c, [], "2026-W40")
+    assert g.check_schedule(doc, c) == []
+    L.validate(doc, "schedule", "dp")
+    for x in doc["entries"]:
+        h = _hm(x["start"])
+        in_win = "07:00" <= h < "10:00"
+        bound = c[x["content_id"]].get("scheduling", {}).get("daypart")
+        if x["source"] == "filler":
+            continue
+        if in_win:
+            assert bound == "soundlink", (x["start"], x["content_id"])      # nothing else inside the windows
+        else:
+            assert bound is None, (x["start"], x["content_id"])             # SoundLink never leaks out
+        if bound:
+            assert x["end"][11:16] in ("08:00", "09:00", "10:00")           # exactly one-hour windows
+    live = [x for x in doc["entries"] if _hm(x["start"]) == "09:00" and x["source"] != "filler"]
+    assert len(live) == 7                                                    # one live SoundLink game every day
+    assert any(x["say"] == "soundlink_window" for x in live if x["source"] == "auto")
+
+
+def test_filler_in_windows_uses_dayparts_say(data):
+    s, c, e = data
+    st = _dp_station(s)
+    doc, _ = g.generate_week(st, _dp_catalog(c), [], "2026-W40")
+    radio = [x for x in doc["entries"] if x.get("daypart") == "radio"]
+    assert len(radio) == 7 and all(x["say"] == "radio_hour" and x["source"] == "filler" for x in radio)
+    enc = [x for x in doc["entries"] if x.get("daypart") == "soundlink_encore" and x["source"] == "filler"]
+    assert all(x["say"] == "interlude" for x in enc)
+
+
+def test_daypart_series_one_part_per_day_consecutive(data):
+    s, c, e = data
+    st, c = _dp_station(s), _dp_catalog(c)
+    for wk in ("2026-W40", "2026-W41"):
+        doc, _ = g.generate_week(st, c, [], wk)
+        ser = [x for x in doc["entries"] if x["source"] == "series"]
+        if ser:
+            days = [x["start"][:10] for x in ser]
+            assert len(set(days)) == len(days) and all(_hm(x["start"]) == "09:00" for x in ser)   # same window, one per day
+            d = [datetime.fromisoformat(x.replace("Z", "+00:00")).date().toordinal() for x in days]
+            assert d == list(range(d[0], d[0] + len(d)))                                            # consecutive days
+            assert [x["series"]["part"] for x in ser] == sorted(x["series"]["part"] for x in ser)
+
+
+def test_dayparts_validation(data):
+    s, c, e = data
+    st = copy.deepcopy(s); st["dayparts"] = [{"id": "a", "from": "09:00", "to": "10:00"}, {"id": "b", "from": "09:30", "to": "11:00"}]
+    with pytest.raises(L.DataError):
+        L.check_station(st, c)
+    st["dayparts"] = [{"id": "a", "from": "10:00", "to": "09:00"}]
+    with pytest.raises(L.DataError):
+        L.check_station(st, c)
+    c2 = copy.deepcopy(c); c2["demo_orbit_racer"]["scheduling"]["daypart"] = "nope"
+    with pytest.raises(L.DataError):
+        L.check_station(_dp_station(s), c2)

@@ -44,7 +44,8 @@
         "episodic",
         "soundlink",
         "special_event",
-        "interlude"
+        "interlude",
+        "data_broadcast"
       ]
     },
     "genres": {
@@ -390,6 +391,10 @@
             }
           },
           "description": "Multi-part series. Parts 1..N are aired in order, consecutively, so viewers progress through the story."
+        },
+        "daypart": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9_]{0,31}$"
         }
       }
     }

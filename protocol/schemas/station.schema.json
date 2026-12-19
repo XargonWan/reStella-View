@@ -152,6 +152,50 @@
       "minimum": 0,
       "maximum": 14,
       "description": "A week is published only when it starts within this many days."
+    },
+    "dayparts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "from",
+          "to"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_]{0,31}$"
+          },
+          "from": {
+            "type": "string",
+            "pattern": "^\\d{2}:\\d{2}$"
+          },
+          "to": {
+            "type": "string",
+            "pattern": "^\\d{2}:\\d{2}$"
+          },
+          "exclusive": {
+            "type": "boolean"
+          },
+          "say": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_]{0,31}$",
+            "description": "Content bound to this group may air here (defaults to the daypart id). Used for rebroadcast windows."
+          },
+          "rebroadcast": {
+            "type": "boolean"
+          }
+        }
+      },
+      "description": "Daily windows in UTC. Items with scheduling.daypart only air inside their window; exclusive windows air nothing else."
     }
   }
 }

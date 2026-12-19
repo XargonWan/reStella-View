@@ -22,8 +22,43 @@ import zipfile
 import zlib
 from pathlib import Path
 
-SLOT_MIN = 30
-MAGAZINE_MIN = 20
+# Historical pacing (docs/history.md): data slots were 20 min of game + 10 min of magazine (from 17 July 1995),
+# SoundLink games ran in a fixed one-hour window.
+GAME_MIN, MAGAZINE_MIN, SOUNDLINK_MIN = 20, 10, 60
+
+# Titles listed as magazines / data broadcasts in Wikipedia's "List of Satellaview broadcasts".
+MAGAZINE_RE = re.compile(r"magazine|goodspress|wide shou|bakushow|b dash|cheap de gorgeous|columbus|dandan|do-re-mi|famitsu|fenek|"
+                         r"game tora|freud|media strawberry|coin toss|nintendo hp|nintendo power|pokekame|sousa sentai|st\. ?giga pg|"
+                         r"tora maga|waiwai check|satespo|yung hakase|digital magazine", re.I)
+DATA_RE = re.compile(r"chrono trigger|sd gundam|same game|ryouma de yuku|data pack", re.I)
+TOURNAMENT_RE = re.compile(r"excitebike|f-zero grand prix|mahjong taikai|bass|derby|bombliss|sumo", re.I)
+SPORT_RE = re.compile(r"formation soccer|volley|fire pro|golf|waialae|tee shot|^f-zero$|baseball", re.I)
+PUZZLE_RE = re.compile(r"picross|puyo|panepon|panel de pon|lemmings|shanghai|dr\. mario|wario no mori|hakkun|hoshi kuzushi|arkanoid|"
+                       r"mario paint|dezaemon|tsumeshougi|undake|pinball|guruguru", re.I)
+
+
+# Wikipedia's "Original game for Satellaview" column (hand-matched keywords).
+ORIGINAL_RE = re.compile(r"radical dreamers|treasure conflix|dynami tracer|hakkun|special tee shot|konae|r no shosai|pico pico|"
+                         r"kodomo chousadan|satella walker|spriggan|yatterman|maria|kikikai|jewel of live|cock-a-doodle|"
+                         r"logos panic|gal kan|koi wa balance|ryouma|dokapon gaiden|nintama|yuuki nae|daibakushou", re.I)
+
+
+def classify(title: str, soundlink: bool) -> dict:
+    """Editorial building assignment (not recorded history; see docs/history.md)."""
+    if MAGAZINE_RE.search(title):
+        return {"slot": "news_wall", "category": "magazine", "minutes": MAGAZINE_MIN}
+    if DATA_RE.search(title):
+        return {"slot": "game_museum", "category": "data_broadcast", "minutes": MAGAZINE_MIN}
+    if soundlink:
+        slot = "stadium" if TOURNAMENT_RE.search(title) else "broadcast_station"
+        return {"slot": slot, "category": "satellaview_original", "minutes": SOUNDLINK_MIN, "daypart": "soundlink"}
+    if SPORT_RE.search(title) or TOURNAMENT_RE.search(title):
+        return {"slot": "stadium", "category": "satellaview_original", "minutes": GAME_MIN}
+    if PUZZLE_RE.search(title):
+        return {"slot": "game_factory", "category": "satellaview_original", "minutes": GAME_MIN}
+    if title.startswith("BS ") or ORIGINAL_RE.search(title):
+        return {"slot": "broadcast_station", "category": "satellaview_original", "minutes": GAME_MIN}
+    return {"slot": "game_museum", "category": "satellaview_original", "minutes": GAME_MIN}
 
 
 def slug(s: str) -> str:
@@ -93,13 +128,15 @@ def main() -> int:
         while cid in ids:
             cid = f"{base[:56]}_{n}"; n += 1
         ids[cid] = z.stem
-        magazine = bool(re.search(r"magazine|goodspress|nintendo power", info["title"], re.I))
-        sc = {"slot": "news_wall" if magazine else "broadcast_station", "weight": 0.5 if info["soundlink"] else 1.0, "min_repeat_hours": 24, "fallback_eligible": not info["soundlink"]}
+        cl = classify(info["title"], info["soundlink"])
+        sc = {"slot": cl["slot"], "weight": 1.0, "min_repeat_hours": 24 if cl.get("daypart") else 3, "fallback_eligible": not info["soundlink"]}
+        if cl.get("daypart"):
+            sc["daypart"] = cl["daypart"]
         m = {
             "protocol_version": 1, "id": cid, "title": info["title"] + (f" ({', '.join(info['extra'])})" if info["extra"] else ""),
             "description": "Satellaview broadcast content." + (" Originally accompanied by SoundLink audio, which is not part of the ROM." if info["soundlink"] else ""),
-            "category": "magazine" if magazine else "satellaview_original",
-            "genres": ["satellaview"], "duration_minutes": MAGAZINE_MIN if magazine else SLOT_MIN,
+            "category": cl["category"],
+            "genres": ["satellaview"], "duration_minutes": cl["minutes"],
             "region": "NTSC-J", "revision": "1", "availability": "user_provided",
             "files": [{"role": "rom", "name": Path(roms[0]).name, **h, "source": "user_provided"}],
             "bios_required": {"name": "BS-X.bin", "region": "NTSC-J"},

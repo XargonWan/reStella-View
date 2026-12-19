@@ -7,7 +7,7 @@
   "genres": [
     "satellaview"
   ],
-  "duration_minutes": 30,
+  "duration_minutes": 20,
   "region": "NTSC-J",
   "revision": "1",
   "availability": "user_provided",
@@ -33,9 +33,9 @@
   "license": "user-owned",
   "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
   "scheduling": {
-    "slot": "broadcast_station",
+    "slot": "game_museum",
     "weight": 1.0,
-    "min_repeat_hours": 24,
+    "min_repeat_hours": 3,
     "fallback_eligible": true
   }
 }

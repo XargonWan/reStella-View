@@ -105,7 +105,19 @@ def check_station(station: dict, catalog: dict[str, dict]) -> None:
         for lang, text in texts.items():
             if key == "welcome" and _sjis_len(text) > 99:
                 raise DataError(f"dialogue.welcome[{lang}] longer than 99 Shift-JIS bytes")
+    dps = {d["id"]: d for d in station.get("dayparts", [])}
+    groups = {d.get("group") or d["id"] for d in dps.values()}
+    for d in dps.values():
+        if d["from"] >= d["to"]:
+            raise DataError(f"daypart {d['id']}: from must be before to (windows cannot cross midnight)")
+    spans = sorted((d["from"], d["to"], d["id"]) for d in dps.values())
+    for a, b in zip(spans, spans[1:]):
+        if b[0] < a[1]:
+            raise DataError(f"dayparts {a[2]} and {b[2]} overlap")
     for m in catalog.values():
+        dp = m.get("scheduling", {}).get("daypart")
+        if dp and dp not in groups:
+            raise DataError(f"{m['id']}: unknown daypart {dp!r}")
         sl = m.get("scheduling", {}).get("slot")
         if sl and slots and sl not in slots:
             raise DataError(f"{m['id']}: unknown slot {sl!r}")

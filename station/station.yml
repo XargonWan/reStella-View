@@ -3,7 +3,8 @@ id: restella
 name: reStella View
 slogan: One station. One sky. One community.
 filler_content: station_interlude
-default_min_repeat_hours: 6
+# Data broadcasts were a carousel (the same few titles repeated every hour), so the default repeat gap is short.
+default_min_repeat_hours: 2
 same_category_penalty: 0.5
 # Replays are aired this many hours after the original start (UTC based).
 replay_offsets_hours: [8, 16]
@@ -18,30 +19,110 @@ characters:
     name: Stella
     mugshot: 16
 
-# Slots are the BS-X "buildings": parallel timelines that are on air at the same time.
-# kind: building | npc ; building_id / npc id as in SatellaWave's lists
-# (buildings: 1 News Wall, 2 Broadcast Station, 7 Stadium, 12 Game Museum, 15 Event Plaza ...).
+# Daily layout in UTC, modelled on the original "Super Famicom Hour" (JST = UTC+9, see docs/history.md):
+#   data broadcast 12-16 JST and 19-26 JST, audio block 16-19 JST with the SoundLink games in the last hour.
+# Exclusive windows air only content bound to them (SoundLink games) and radio-style interludes.
+dayparts:
+  - id: radio
+    from: "07:00"
+    to: "08:00"
+    exclusive: true
+    say: radio_hour
+    description: "16-17 JST: audio programmes (Super Famicom Hour talk radio); no data content"
+  - id: soundlink_replay_a
+    group: soundlink
+    from: "08:00"
+    to: "09:00"
+    exclusive: true
+    rebroadcast: true
+    say: soundlink_replay
+    description: "17-18 JST: SoundLink encore window (1996 layout: only 18-19 JST was live, the other SoundLink hours were reruns)"
+  - id: soundlink
+    from: "09:00"
+    to: "10:00"
+    exclusive: true
+    say: soundlink_window
+    description: "18-19 JST: the live SoundLink game hour (fixed window, everyone plays together)"
+  - id: soundlink_replay_b
+    group: soundlink
+    from: "16:00"
+    to: "17:00"
+    exclusive: true
+    rebroadcast: true
+    say: soundlink_replay
+    description: "25-26 JST: second SoundLink encore window"
+
+# Slots are the BS-X "buildings": parallel timelines on air at the same time. building_id = SatellaWave's list
+# (1 News Wall, 2 Broadcast Station, 7 Stadium, 10 Game Factory, 12 Game Museum, 15 Event Plaza).
+# Roles follow the 1995 building guide (Famitsu, 27 June 1995, quoted in docs/history.md); the exact mapping of
+# each title to a building is an editorial choice made by the importer rules, not recorded history.
 slots:
   - id: broadcast_station
     name: Broadcast Station
     kind: building
     building_id: 2
-    mugshot: 16
+    mugshot: 8
     host: stella
+    description: "St.GIGA's own building: SoundLink games and station productions."
     greeting:
-      en: "Welcome to the Broadcast Station! Today's programs are on air."
-      it: "Benvenuto alla Broadcast Station! I programmi di oggi sono in onda."
-      ja: "ほうそうきょくへようこそ！きょうの番組をおたのしみください。"
+      en: "Welcome to the Broadcast Station! SoundLink games start at the top of the SoundLink hour."
+      it: "Benvenuto alla Broadcast Station! I giochi SoundLink iniziano all'ora del SoundLink."
+      ja: "ほうそうきょくへようこそ！サウンドリンクゲームは、じかんになったらはじまるよ。"
   - id: news_wall
     name: News Wall
     kind: building
     building_id: 1
-    mugshot: 16
+    mugshot: 8
     host: stella
+    description: "The wall-newspaper office: digital magazines and news."
     greeting:
-      en: "News Wall: read the latest digital magazines here."
-      it: "News Wall: leggi qui le ultime riviste digitali."
-      ja: "ニュースかべ：あたらしい電子雑誌をよもう。"
+      en: "News Wall: today's digital magazines, one short issue at a time."
+      it: "News Wall: le riviste digitali di oggi, un numero breve alla volta."
+      ja: "かべしんぶんしゃ：きょうのデジタルマガジンをどうぞ。"
+  - id: game_factory
+    name: Game Factory
+    kind: building
+    building_id: 10
+    mugshot: 8
+    host: stella
+    description: "Home of Tamori's Picross lessons: puzzle and creation games."
+    greeting:
+      en: "Game Factory: puzzles and game-making tools, fresh from the line!"
+      it: "Game Factory: puzzle e strumenti per creare giochi, appena usciti!"
+      ja: "ゲームこうじょう：パズルや、ゲームづくりのソフトがならんでるよ。"
+  - id: stadium
+    name: Stadium
+    kind: building
+    building_id: 7
+    mugshot: 8
+    host: stella
+    description: "Sports games and tournaments."
+    greeting:
+      en: "Stadium: sports, racing and tournaments. Get ready to compete!"
+      it: "Stadium: sport, corse e tornei. Preparati a gareggiare!"
+      ja: "きょうぎじょう：スポーツやレースのたいかいだよ。がんばってね！"
+  - id: game_museum
+    name: Game Museum
+    kind: building
+    building_id: 12
+    mugshot: 8
+    host: stella
+    description: "Everything about games: classic Super Famicom titles and data packs."
+    greeting:
+      en: "Game Museum: classic games to revisit, and data to explore."
+      it: "Game Museum: giochi classici da rivedere e dati da esplorare."
+      ja: "ゲームはくぶつかん：なつかしいゲームと、しりょうがそろってるよ。"
+  - id: event_plaza
+    name: Event Plaza
+    kind: building
+    building_id: 15
+    mugshot: 8
+    host: stella
+    description: "Special events: seasonal broadcasts, anniversaries, premieres."
+    greeting:
+      en: "Event Plaza: special broadcasts appear here, only for a limited time!"
+      it: "Event Plaza: le trasmissioni speciali compaiono qui, solo per un periodo limitato!"
+      ja: "イベントひろば：とくべつな放送が、きげんつきで はじまるよ！"
 
 # Ordinary messages come from these templates (no external AI). Placeholders:
 # {title} {event_title}. Entries reference a template by key (`say`).
@@ -70,6 +151,18 @@ dialogue:
     en: "You're tuned to reStella View. See you at the next broadcast!"
     it: "Sei sintonizzato su reStella View. Alla prossima trasmissione!"
     ja: "reStella Viewをごらんです。つぎの放送でまたね！"
+  radio_hour:
+    en: "Radio hour: no downloads now, the broadcast station is on the air with talk and music."
+    it: "Ora radio: niente download adesso, la stazione trasmette parlato e musica."
+    ja: "ラジオのじかん：いまは ダウンロードおやすみ。おはなしと おんがくをどうぞ。"
+  soundlink_window:
+    en: "SoundLink hour! Everyone plays the same game at the same time."
+    it: "L'ora SoundLink! Tutti giocano allo stesso gioco nello stesso momento."
+    ja: "サウンドリンクのじかん！みんなで おなじゲームを いっしょに あそぼう。"
+  soundlink_replay:
+    en: "SoundLink encore: {title}. Play it again!"
+    it: "Bis SoundLink: {title}. Rigioca!"
+    ja: "サウンドリンク アンコール：{title}。もういちど あそぼう！"
   series_part:
     en: "Part {part} of {parts}: {title}. The story continues!"
     it: "Parte {part} di {parts}: {title}. La storia continua!"

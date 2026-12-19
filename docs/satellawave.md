@@ -21,6 +21,9 @@ directory (`BS-X.bin`).
 
 Then it copies your `BS-X.bin` next to the files as content and starts the core, so the town lists the schedule.
 
+## Buildings
+Six buildings are broadcast (Broadcast Station, News Wall, Game Factory, Stadium, Game Museum, Event Plaza), chosen from the documented town and their roles; see [history.md](history.md) for sources and what is editorial.
+
 ## Slots, characters and dialogue in the schedule
 * `station.yml` `slots` = parallel timelines = BS-X buildings (`building_id`, `mugshot` as in SatellaWave's lists). Entries never overlap
   *inside* a slot; different slots are on air together. Manifests choose a slot with `scheduling.slot`, events with `slot`.

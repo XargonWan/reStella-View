@@ -91,7 +91,7 @@ scripts/      Discord notifier, repository compliance check
   still go in `station/events/` by pull request.
 * **Series progression.** Multi-part programs (`scheduling.series`, e.g. *Zelda no Densetsu - Inishie no Sekiban* parts 1-4) always air in
   order, back to back as one block; a series runs `ceil(N/2)` parts per week for two weeks (so the story continues next week), then rests.
-* **Slots** are the BS-X buildings (Broadcast Station, News Wall): parallel timelines, each with its own programme. Entries carry a host
+* **Slots** are the BS-X buildings (Broadcast Station, News Wall, Game Factory, Stadium, Game Museum, Event Plaza): parallel timelines, each with its own programme, paced like the original (20-min games, 10-min magazines, one-hour live SoundLink window; see [docs/history.md](docs/history.md)). Entries carry a host
   character and a dialogue template ([docs/satellawave.md](docs/satellawave.md)).
 * Order inside a slot: events (priority wins) -> premieres -> replays -> series blocks -> weighted filler honouring seasons, anniversaries,
   and minimum repeat intervals.
