@@ -22,6 +22,7 @@ See [docs/copyright.md](docs/copyright.md).
 | Protocol v1 JSON Schemas (`protocol/`) | **working** |
 | GitHub Actions (CI, weekly publish, Pages, Discord) | written, **not yet run on GitHub** |
 | Website (`website/`) | working static MVP (en/it/ja) |
+| Launcher CLI (`launcher/`) | **working** (schedule, hash matching, JSON `prepare`, RetroArch command), Linux tested |
 | libreStella (C API) | draft header only - [libreStella/](libreStella/) |
 | Client (Libretro frontend) | not started - [client/](client/) |
 | Satellaview hardware emulation (level 2) | not started, see [docs/emulation-notes.md](docs/emulation-notes.md) |
@@ -40,25 +41,30 @@ python3 -m http.server -d dist 8000
 
 ## User guide: tuning in with RetroArch
 
-> The reStella Client and libreStella are **not implemented yet**, so RetroArch cannot connect to the
-> service by itself. Until then you can follow the schedule by hand and launch the content yourself.
-> The steps below only use features of the unmodified Snes9x core that were checked in its source
-> (see [docs/emulation-notes.md](docs/emulation-notes.md)); they have not been tested end to end here.
+You need: [RetroArch](https://www.retroarch.com/) with the **Snes9x** core, your own `BS-X.bin` BIOS, and your own copies of the
+programs you want to watch (see [Accepted files](https://xargonwan.github.io/reStella-View/files.html) for the exact hashes;
+file names do not matter and ZIPs are fine). reStella View does not provide any of these.
 
-1. **Check what is on air.** Open the website (https://xargonwan.github.io/reStella-View/) or fetch
-   `api/v1/schedules/<YYYY-Www>.json`. Times are UTC; the site shows them in your local time zone.
-2. **Install a SNES core** in RetroArch: *Load Core -> Download a Core -> Nintendo - SNES / SFC (Snes9x)*.
-3. **Provide the BS-X BIOS yourself.** Put your own dump named `BS-X.bin` in RetroArch's *system* directory
-   (Settings -> Directories -> System/BIOS). reStella View does not distribute it and will not tell you where to find it.
-4. **Get the content for the program.** Each entry's `content_id` matches a manifest in `api/v1/catalog.json`.
-   It lists the exact name, region, revision and hashes. Use only files you own or that the manifest marks as
-   `station_hosted` (authorised). Check your file against the listed SHA-256.
-5. **Launch it at broadcast time.** *Load Content* with the Snes9x core and pick the file. BS-X ROMs
-   are detected by header and run on top of the BIOS from step 3.
-6. **Saves.** Keep Memory Pack / save data in RetroArch's saves directory, separate from any temporary or patched files.
+**With the launcher (recommended)**
 
-If the live schedule is unreachable, use `api/v1/schedules/fallback.json` (a looping 7-day schedule).
-The planned client will automate steps 1-5 (schedule, local scan, patching, countdown, launch).
+```sh
+uv sync                                   # once, from a checkout of this repo
+uv run restella-launcher config --rom-dir /path/to/your/roms \
+        --system-dir /path/to/retroarch/system \
+        --core /path/to/retroarch/cores/snes9x_libretro.so
+uv run restella-launcher watch            # schedule screen; Ready shows can be started with `launch now`
+uv run restella-launcher launch now       # starts RetroArch with the current show
+```
+
+`Missing ROM` tells you the exact title, region, revision and hashes required; `Missing BIOS` means `BS-X.bin` is not in the system directory.
+Details, JSON mode and integration with other frontends: [launcher/README.md](launcher/README.md).
+
+**By hand**: look at the schedule on the website (your local time), then in RetroArch load the Snes9x core and *Load Content* with the
+matching file. The core loads `BS-X.bin` from the system directory for BS-X ROMs (checked in the core source, see
+[docs/emulation-notes.md](docs/emulation-notes.md)). Keep saves/Memory Pack data in RetroArch's saves directory.
+
+Status: schedule, matching and command generation are tested; actually running a broadcast in RetroArch has not been verified
+end to end (no `BS-X.bin` was available in the test environment).
 
 ## Layout
 
@@ -67,6 +73,7 @@ station/      catalog/ events/ schedules/ station.yml   (all data, reviewed via 
 scheduler/    Python generator, validator, publisher
 protocol/     public spec + JSON Schemas (v1)
 website/      static site (GitHub Pages)
+launcher/     restella-launcher: schedule screen, local matching, starts the frontend
 libreStella/  C/C++ core library (planned; draft C API header)
 client/       standalone Libretro client (planned)
 docs/         architecture, ADRs, copyright policy, emulation notes

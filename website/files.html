@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1030">
+<title>Accepted files | reStella View</title>
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+<style>
+ .tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.85rem}
+ th,td{text-align:left;padding:7px 10px;border-bottom:1px solid #344477;vertical-align:top}
+ td.h{font-family:ui-monospace,monospace;font-size:.75rem;word-break:break-all;min-width:150px}
+ input[type=search]{width:100%;max-width:420px;padding:10px 12px;border-radius:8px;border:1px solid #465486;background:#1b2451;color:var(--fg);font:inherit}
+</style>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="./"><img class="logo" src="logo.png" alt="reStella View" width="450" height="150"></a></header>
+<main>
+<section class="panel" style="margin-top:24px">
+  <h1 style="margin-top:0">Accepted files</h1>
+  <p>reStella View does <strong>not</strong> distribute or link to these files. To receive a broadcast you must supply your own copy;
+  the launcher recognises it by <strong>hash</strong> (file name does not matter) and never uploads anything about your files.
+  Hashes are computed on the data without a 512-byte copier header, and ZIP archives are read automatically.
+  You also need your own <code>BS-X.bin</code> BIOS in the frontend's system directory.</p>
+  <p><input id="q" type="search" placeholder="Filter by title or hash…" aria-label="Filter"> <span id="count" class="note"></span></p>
+  <p><a class="button small" href="api/v1/accepted-files.json">JSON</a> <a class="button small secondary" href="./">Back to schedule</a></p>
+  <div class="tablewrap"><table><thead><tr><th>Title</th><th>Region</th><th>Rev</th><th>Size</th><th>SHA-256</th><th>SHA-1</th><th>CRC32</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+</main>
+<script>
+fetch("api/v1/accepted-files.json").then(r=>r.json()).then(d=>{
+  const tb=document.getElementById("rows"), q=document.getElementById("q"), c=document.getElementById("count");
+  const render=()=>{const s=q.value.toLowerCase().trim();tb.textContent="";let n=0;
+    for(const f of d.files){ if(s&&!(f.title+" "+f.sha256+" "+f.sha1+" "+f.crc32).toLowerCase().includes(s)) continue; n++;
+      const tr=document.createElement("tr");
+      for(const [v,cls] of [[f.title],[f.region],[f.revision],[f.size],[f.sha256,"h"],[f.sha1,"h"],[f.crc32,"h"]]){const td=document.createElement("td");td.textContent=v??"";if(cls)td.className=cls;tr.append(td);}
+      tb.append(tr);}
+    c.textContent=n+" / "+d.files.length;};
+  q.addEventListener("input",render);render();
+}).catch(e=>{document.getElementById("count").textContent=String(e)});
+</script>
+</body></html>
