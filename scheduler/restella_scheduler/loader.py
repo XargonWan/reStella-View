@@ -92,6 +92,12 @@ def check_references(station: dict, catalog: dict[str, dict], events: list[dict]
         for cid in e["content"]:
             if cid not in catalog:
                 raise DataError(f"event {e['id']}: unknown content {cid!r}")
+    seen: dict[str, str] = {}
+    for m in catalog.values():
+        for f in m.get("files", []):
+            if f["sha256"] in seen and seen[f["sha256"]] != m["id"]:
+                raise DataError(f"same file hash in {seen[f['sha256']]!r} and {m['id']!r}")
+            seen[f["sha256"]] = m["id"]
     series: dict[str, list[int]] = {}
     for m in catalog.values():
         ep = m.get("scheduling", {}).get("episodic")

@@ -2,7 +2,8 @@ from pathlib import Path
 import pytest
 from restella_scheduler import loader as L
 
-ROOT = Path(__file__).resolve().parents[2]
+REPO = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parent / "fixtures"  # fixed demo station, independent of live data
 
 
 @pytest.fixture(scope="session")

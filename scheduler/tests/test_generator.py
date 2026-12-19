@@ -7,7 +7,8 @@ from restella_scheduler import generator as g
 from restella_scheduler import loader as L
 from restella_scheduler.cli import main
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parent / "fixtures"
+REPO = Path(__file__).resolve().parents[2]
 WEEK = "2026-W52"  # contains Christmas Special + New Year Countdown (Mon 21 - Sun 27 Dec)
 WEEK_NY = "2026-W53"
 
@@ -135,9 +136,10 @@ def parse_utc(s):
 
 
 def test_published_week_never_rewritten(tmp_path):
-    for d in ("station", "protocol"):
-        import shutil
-        shutil.copytree(ROOT / d, tmp_path / d)
+    import shutil
+    shutil.copytree(ROOT / "station", tmp_path / "station")
+    shutil.copytree(REPO / "protocol", tmp_path / "protocol")
+    (tmp_path / "website").mkdir()
     assert main(["--root", str(tmp_path), "generate", "--week", WEEK]) == 0
     p = tmp_path / "station" / "schedules" / f"{WEEK}.json"
     p.write_text(p.read_text().replace("Christmas Special", "Hand Edited"))

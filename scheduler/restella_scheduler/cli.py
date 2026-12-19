@@ -118,6 +118,13 @@ def cmd_build(root: Path, args) -> int:
     _dump(api / "station.json", station)
     _dump(api / "catalog.json", {"protocol_version": 1, "catalog_version": L.catalog_version(catalog),
                                  "items": [catalog[k] for k in sorted(catalog)]})
+    accepted = [
+        {"content_id": m["id"], "title": m["title"], "region": m.get("region", "any"), "revision": m.get("revision", ""),
+         "role": f["role"], "name": f["name"], "size": f.get("size"), "sha256": f["sha256"],
+         "sha1": f.get("sha1"), "crc32": f.get("crc32")}
+        for m in (catalog[k] for k in sorted(catalog)) for f in m.get("files", []) if f["source"] == "user_provided"]
+    _dump(api / "accepted-files.json", {"protocol_version": 1, "note": "Hashes of files the user must supply. "
+          "reStella View does not distribute or link to these files.", "files": accepted})
     shutil.copytree(root / "protocol" / "schemas", api / "schemas")
     (out / ".nojekyll").write_text("")
     print(f"built {out} ({len(weeks)} weekly schedules)")

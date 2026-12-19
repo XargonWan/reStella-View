@@ -1,10 +1,12 @@
 id: christmas_special
-title: Christmas Special
+title: Christmas Special - Zelda no Densetsu Marathon
 start: "2026-12-24T18:00:00Z"
 duration_minutes: 120
 priority: 100
 content:
-  - christmas_homebrew
-  - community_magazine
+  - bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_1_wa
+  - bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_2_wa
+  - bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_3_wa
+  - bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_4_wa
 announcement: true
-replay: false
+replay: true

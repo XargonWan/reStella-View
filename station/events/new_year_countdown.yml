@@ -1,10 +1,12 @@
 id: new_year_countdown
-title: New Year Countdown
+title: New Year Grand Prix - BS F-Zero
 start: "2026-12-31T22:00:00Z"
 duration_minutes: 120
 priority: 90
 content:
-  - demo_starlight_dash
-  - demo_orbit_racer
+  - bs_bs_f_zero_grand_prix_dai_1_shuu_knight_league
+  - bs_bs_f_zero_grand_prix_dai_2_shuu_queen_league
+  - bs_bs_f_zero_grand_prix_dai_3_shuu_king_league
+  - bs_bs_f_zero_grand_prix_dai_4_shuu_ace_league
 announcement: true
 replay: true
