@@ -11,6 +11,8 @@ reStella View is independent from Nintendo. It distributes **metadata, manifests
 explicitly authorised content only** - never commercial ROMs, BIOS files or Memory Packs.
 See [docs/copyright.md](docs/copyright.md).
 
+**Live schedule: https://xargonwan.github.io/reStella-View/**
+
 ## Status
 
 | Component | State |
