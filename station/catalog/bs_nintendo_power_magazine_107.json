@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_nintendo_power_magazine_107",
+  "title": "Nintendo Power Magazine 107",
+  "description": "Satellaview broadcast content.",
+  "category": "magazine",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 20,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Nintendo Power Magazine 107 (Japan) (BS).sfc",
+      "size": 524288,
+      "sha256": "0a5b75df148cfa07c788195fafdccbda8776739ac60f044ddcf368dfb58d3420",
+      "sha1": "d991321ff6cbbbcaf780297d597330f6f74fd2ce",
+      "crc32": "f3ed881c",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

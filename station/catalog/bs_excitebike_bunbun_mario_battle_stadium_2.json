@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_excitebike_bunbun_mario_battle_stadium_2",
+  "title": "Excitebike - Bunbun Mario Battle - Stadium 2",
+  "description": "Satellaview broadcast content. Originally accompanied by SoundLink audio, which is not part of the ROM.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Excitebike - Bunbun Mario Battle - Stadium 2 (Japan) (BS SoundLink).sfc",
+      "size": 1048576,
+      "sha256": "a932b8f1858eca86f8c1042fb183281e465e45b7748fb5fa43d199c1bae0780c",
+      "sha1": "964ffe8fdd80f194f076ad066f5c22314a8343b8",
+      "crc32": "ff355121",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 0.5,
+    "min_repeat_hours": 24,
+    "fallback_eligible": false
+  }
+}

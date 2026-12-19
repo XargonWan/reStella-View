@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_super_bomber_man",
+  "title": "Super Bomber Man",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Super Bomber Man (Japan) (En) (BS).sfc",
+      "size": 1048576,
+      "sha256": "9d729b03a206d2dc3b4a423767e7d1ad3f076ce990d29f8654a950e6d4022257",
+      "sha1": "c8c35ae511395e050e092fddbb9645060518ce5b",
+      "crc32": "9b1b125b",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_wario_no_mori_futatabi",
+  "title": "Wario no Mori - Futatabi",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Wario no Mori - Futatabi (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "aa0335af75bedb508998314651ab9cd112b9ffc8e1f0bbdf6d9dd744b59bfa54",
+      "sha1": "da8215203827e5f9d8d4eac57f7eb9c2f975404e",
+      "crc32": "ac096de4",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

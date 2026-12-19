@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_shanghai_banri_no_choujou",
+  "title": "Shanghai - Banri no Choujou",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Shanghai - Banri no Choujou (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "0057f145f60fec7e1288e4579161b900855075f937081dbdf8c606a48cd0a220",
+      "sha1": "540796404ffa4a7c0fbcdc0fcf4b4ce0027096c1",
+      "crc32": "bd681869",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

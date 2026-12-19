@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_ikari_no_yousai",
+  "title": "Ikari no Yousai",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Ikari no Yousai (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "010a8c2e6551272fc4d6042fe4d998b01d3eaff981475ade25613bcf1ad27f37",
+      "sha1": "6954a0f3979869f5ae322e51d9d90cfc6d341f2f",
+      "crc32": "721bc7ca",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

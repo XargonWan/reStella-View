@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_lemmings",
+  "title": "Lemmings",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Lemmings (Japan) (En) (BS).sfc",
+      "size": 1048576,
+      "sha256": "de7f783e2041ba8beb4e28bacd56dc9240b1fd865aaaecd937e1bf1c727e91f2",
+      "sha1": "16d31b379d3aa212b9b0d2235b41e85c35aad7bc",
+      "crc32": "25e19b04",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

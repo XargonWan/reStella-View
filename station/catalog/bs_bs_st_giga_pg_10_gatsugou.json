@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_bs_st_giga_pg_10_gatsugou",
+  "title": "BS St. Giga PG - 10 Gatsugou",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "BS St. Giga PG - 10 Gatsugou (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "fbed2509990ae05a89a559c680e16f78298d9eb79d0cd59354f210c9e9054a04",
+      "sha1": "96a033da8058d8b768366ec270f0466f47925e13",
+      "crc32": "3d059ca1",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

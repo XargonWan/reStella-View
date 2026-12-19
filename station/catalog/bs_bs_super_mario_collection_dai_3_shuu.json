@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_bs_super_mario_collection_dai_3_shuu",
+  "title": "BS Super Mario Collection - Dai-3-shuu",
+  "description": "Satellaview broadcast content. Originally accompanied by SoundLink audio, which is not part of the ROM.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "BS Super Mario Collection - Dai-3-shuu (Japan) (BS SoundLink).sfc",
+      "size": 1048576,
+      "sha256": "7447dba68ccafcdedeb282ba92df4fb47a76844294afb861de90364b81f8af27",
+      "sha1": "dc46efaea7fa27f514aa04f21c82f33db0930f13",
+      "crc32": "81042dab",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 0.5,
+    "min_repeat_hours": 24,
+    "fallback_eligible": false
+  }
+}

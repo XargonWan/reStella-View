@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_kodomo_chousadan_mighty_pockets_chousa_2_hanzai_toshi_big",
+  "title": "Kodomo Chousadan Mighty Pockets - Chousa 2 - Hanzai Toshi Big Apple",
+  "description": "Satellaview broadcast content. Originally accompanied by SoundLink audio, which is not part of the ROM.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Kodomo Chousadan Mighty Pockets - Chousa 2 - Hanzai Toshi Big Apple (Japan) (BS SoundLink).sfc",
+      "size": 1048576,
+      "sha256": "613f56f2eb31af7075934213717cddc1ae4834b2be39d4f0648fd6c542cf4a4c",
+      "sha1": "408ac8d9c78dad14f109562fbd3149fe0114fc57",
+      "crc32": "188c9acb",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 0.5,
+    "min_repeat_hours": 24,
+    "fallback_eligible": false
+  }
+}

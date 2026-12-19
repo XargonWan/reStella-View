@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_zootto_mahjong_event_version",
+  "title": "Zootto Mahjong! - Event Version",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Zootto Mahjong! - Event Version (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "bbe47796b28fdf73cbe488ab79f71caa472202cab658ce027ca7ca875697939b",
+      "sha1": "ccdef08d2c8ecd500b86a26e75345ca9b3920bf1",
+      "crc32": "5d2c918d",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

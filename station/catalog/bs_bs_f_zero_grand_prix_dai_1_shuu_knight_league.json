@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_bs_f_zero_grand_prix_dai_1_shuu_knight_league",
+  "title": "BS F-Zero Grand Prix - Dai-1-shuu - Knight League",
+  "description": "Satellaview broadcast content. Originally accompanied by SoundLink audio, which is not part of the ROM.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "BS F-Zero Grand Prix - Dai-1-shuu - Knight League (Japan) (BS SoundLink).sfc",
+      "size": 1048576,
+      "sha256": "2c429068e4cfc7e2d6597ce71cd851dd367399dfa47120372542fe5ed7ba19e1",
+      "sha1": "d8940f36d2a8f8a12154ca9ca7575217477c0c9e",
+      "crc32": "83034d82",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 0.5,
+    "min_repeat_hours": 24,
+    "fallback_eligible": false
+  }
+}

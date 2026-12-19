@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_famitsu_magazine_karara_ban_4_27",
+  "title": "Famitsu Magazine Karara Ban (4-27)",
+  "description": "Satellaview broadcast content.",
+  "category": "magazine",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 20,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Famitsu Magazine Karara Ban (Japan) (4-27) (BS).sfc",
+      "size": 524288,
+      "sha256": "10bfbba8594de0d7f9298f91073857a381a6a38ad201ef03d7dd38510c4f99db",
+      "sha1": "57c14d389b216b01616caad704a998d7d03dc155",
+      "crc32": "d8bc7bea",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

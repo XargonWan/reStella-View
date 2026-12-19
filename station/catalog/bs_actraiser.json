@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_actraiser",
+  "title": "Actraiser",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Actraiser (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "9de3d593b8bfe7f22f45b514bb4de5319e08eee8f1baa09d60a032e8ea40858b",
+      "sha1": "918f93b8b385d5df28eb731a36a684ad86e050b6",
+      "crc32": "6b5f9845",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

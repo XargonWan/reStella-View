@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_3_wa",
+  "title": "BS Zelda no Densetsu - Inishie no Sekiban - Dai-3-wa",
+  "description": "Satellaview broadcast content. Originally accompanied by SoundLink audio, which is not part of the ROM.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "BS Zelda no Densetsu - Inishie no Sekiban - Dai-3-wa (Japan) (BS SoundLink).sfc",
+      "size": 1048576,
+      "sha256": "bca6044eee447db3ca966732502283b02910adef5a47e000ee266e4e19ee3470",
+      "sha1": "25efee5199c9da0805306edac3367d60253ea828",
+      "crc32": "c251d4fa",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 0.5,
+    "min_repeat_hours": 24,
+    "fallback_eligible": false
+  }
+}

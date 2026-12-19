@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_bs_tantei_club_yuki_ni_kieta_kako_zenpen",
+  "title": "BS Tantei Club - Yuki ni Kieta Kako - Zenpen",
+  "description": "Satellaview broadcast content. Originally accompanied by SoundLink audio, which is not part of the ROM.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "BS Tantei Club - Yuki ni Kieta Kako - Zenpen (Japan) (BS SoundLink).sfc",
+      "size": 1048576,
+      "sha256": "3aa00fe6a820255dd98b1f655e7295de3d323c693e8aeb04550c64c8e85c2fab",
+      "sha1": "c082f21c81c0a3648d448e68c0fcf59af8e73a59",
+      "crc32": "dc3354e8",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 0.5,
+    "min_repeat_hours": 24,
+    "fallback_eligible": false
+  }
+}

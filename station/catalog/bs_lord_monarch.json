@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_lord_monarch",
+  "title": "Lord Monarch",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Lord Monarch (Japan) (BS).sfc",
+      "size": 524288,
+      "sha256": "47331fabd782e61ffafdf28eac134a88d0e4c377a87524e469291aef9c7f4254",
+      "sha1": "0df17b3e6f0bdf5bb7cc81a379842711d8c2dd8a",
+      "crc32": "d3dedfcc",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

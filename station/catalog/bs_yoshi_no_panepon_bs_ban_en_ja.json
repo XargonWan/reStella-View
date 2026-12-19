@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_yoshi_no_panepon_bs_ban_en_ja",
+  "title": "Yoshi no Panepon - BS Ban (En,Ja)",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Yoshi no Panepon - BS Ban (Japan) (En,Ja) (BS).sfc",
+      "size": 1048576,
+      "sha256": "cb30c9bed75a1e56b752cc95cb1b864e42ac29561bf7a69a2eb7d77a03e324e8",
+      "sha1": "0e13049e2f0e5fd3e65d36bdad790e1312392476",
+      "crc32": "6775b6ca",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

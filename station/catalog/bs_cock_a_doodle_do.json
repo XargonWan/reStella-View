@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_cock_a_doodle_do",
+  "title": "Cock-A-Doodle-Do",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Cock-A-Doodle-Do (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "9d39c45a92d4831bd0c664e1ea992c9b0e4dc3f92854ecb3beab5d3eed631791",
+      "sha1": "1ea437e679549f76a362619657a0875d25d3a4ef",
+      "crc32": "2e831a4d",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

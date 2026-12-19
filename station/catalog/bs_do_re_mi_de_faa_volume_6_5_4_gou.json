@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_do_re_mi_de_faa_volume_6_5_4_gou",
+  "title": "Do-Re-Mi de Faa Volume 6 - 5-4 Gou",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Do-Re-Mi de Faa Volume 6 - 5-4 Gou (Japan) (BS).sfc",
+      "size": 524288,
+      "sha256": "be5ce29f908cf80219cc820f5da7ef9a0cc4b62a41f8a8786ed0b9b8cd7e9427",
+      "sha1": "13beba44f974c4b4139a6303b14c0a5239156a02",
+      "crc32": "0849123e",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

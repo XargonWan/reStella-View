@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_waiwai_check_3_21_saihousou_yuki_no_waiwai_kids_3_16_ban",
+  "title": "Waiwai Check 3-21 Saihousou + Yuki no Waiwai Kids 3-16 Ban",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Waiwai Check 3-21 Saihousou + Yuki no Waiwai Kids 3-16 Ban (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "362775bffa9cee687080b5109b2f214d839b517687e41d439102b1645324d0a5",
+      "sha1": "fe67f40912e7c4d290eeb175a2bd2122bfa3ae8c",
+      "crc32": "17239e91",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

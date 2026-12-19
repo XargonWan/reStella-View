@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_undake_30_same_game_daisakusen_mario_version",
+  "title": "Undake 30 Same Game Daisakusen - Mario Version",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Undake 30 Same Game Daisakusen - Mario Version (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "9a909251defa55c822aa3b185efee6dfe9037e18fd524172da5721a85a659fb5",
+      "sha1": "507c7a51c851c54eca7185492536be80954a62b2",
+      "crc32": "15e27754",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_super_puyo_puyo_tsuu_remix",
+  "title": "Super Puyo Puyo Tsuu Remix",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Super Puyo Puyo Tsuu Remix (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "6d4f7d3c0fa7a92243fa9079beaa61dbbb93f52791c3b9eabc26acf3814bbbba",
+      "sha1": "a33d7dd85c0b79865c6c77a6b49694b67614488e",
+      "crc32": "5fc1fd18",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

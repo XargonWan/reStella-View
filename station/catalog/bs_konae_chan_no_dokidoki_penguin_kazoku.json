@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_konae_chan_no_dokidoki_penguin_kazoku",
+  "title": "Konae-chan no Dokidoki Penguin Kazoku",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Konae-chan no Dokidoki Penguin Kazoku (Japan) (BS).sfc",
+      "size": 262144,
+      "sha256": "c0b0e30d93f1933582ad424e3e3acee58ba7f492af09365e233077562076af5a",
+      "sha1": "6193ad723ba3d2434bfe8fc70a593d1eabe821de",
+      "crc32": "218b11f8",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

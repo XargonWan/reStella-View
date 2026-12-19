@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_yuuki_nae_no_ge_mu_no_tsubo",
+  "title": "Yuuki Nae no GE-MU no Tsubo",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Yuuki Nae no GE-MU no Tsubo (Japan) (BS).sfc",
+      "size": 524288,
+      "sha256": "20b1fc8b6fa4ca994f362d9c97677d065a76a3081e9ba16e803e0c7b3c55e968",
+      "sha1": "ce70937945e84db5d5e0cf1d9bd622d2c69adff3",
+      "crc32": "2c889959",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

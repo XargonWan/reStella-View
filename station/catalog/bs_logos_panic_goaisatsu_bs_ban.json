@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_logos_panic_goaisatsu_bs_ban",
+  "title": "Logos Panic Goaisatsu BS Ban",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Logos Panic Goaisatsu BS Ban (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "ba226cb5fd93ea06cc7a98e4f92795f45774b7a73f42051e0fc5e9a4ca7d4ca5",
+      "sha1": "a36cdb6ca4a01eea4cd68568241cc82db7ba5cbc",
+      "crc32": "c6f54c8d",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

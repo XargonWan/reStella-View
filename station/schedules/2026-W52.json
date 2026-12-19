@@ -1,0 +1,3209 @@
+{
+  "protocol_version": 1,
+  "station_id": "restella",
+  "kind": "weekly",
+  "start": "2026-12-21T00:00:00Z",
+  "end": "2026-12-28T00:00:00Z",
+  "seed": "e4db05ffa9188db7adc9fe782e9411c6d980b45ad85dabe8fc0274542a490bfe",
+  "catalog_version": "d4a43e1b63df7d8b",
+  "config_hash": "4db589227eae259a",
+  "revision": 1,
+  "entries": [
+    {
+      "id": "20261221T0000-bs_bs_f_zero_grand_prix_dai_4_shuu_ace_league",
+      "start": "2026-12-21T00:00:00Z",
+      "end": "2026-12-21T00:30:00Z",
+      "content_id": "bs_bs_f_zero_grand_prix_dai_4_shuu_ace_league",
+      "title": "BS F-Zero Grand Prix - Dai-4-shuu - Ace League",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T0030-bs_excitebike_bunbun_mario_battle_stadium_4",
+      "start": "2026-12-21T00:30:00Z",
+      "end": "2026-12-21T01:00:00Z",
+      "content_id": "bs_excitebike_bunbun_mario_battle_stadium_4",
+      "title": "Excitebike - Bunbun Mario Battle - Stadium 4",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T0100-bs_bs_marvelous_time_athletic_course_dai_2_shuu",
+      "start": "2026-12-21T01:00:00Z",
+      "end": "2026-12-21T01:30:00Z",
+      "content_id": "bs_bs_marvelous_time_athletic_course_dai_2_shuu",
+      "title": "BS Marvelous - Time Athletic Course - Dai-2-shuu",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T0130-bs_let_s_pachinko_nante_gindama_1",
+      "start": "2026-12-21T01:30:00Z",
+      "end": "2026-12-21T02:00:00Z",
+      "content_id": "bs_let_s_pachinko_nante_gindama_1",
+      "title": "Let's Pachinko Nante Gindama 1",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T0200-bs_sutte_hakkun_event_version",
+      "start": "2026-12-21T02:00:00Z",
+      "end": "2026-12-21T02:30:00Z",
+      "content_id": "bs_sutte_hakkun_event_version",
+      "title": "Sutte Hakkun - Event Version",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T0230-bs_digital_magazine_busters_bs_8_23_gou",
+      "start": "2026-12-21T02:30:00Z",
+      "end": "2026-12-21T02:50:00Z",
+      "content_id": "bs_digital_magazine_busters_bs_8_23_gou",
+      "title": "Digital Magazine Busters BS - 8-23 Gou",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T0250-bs_albert_odyssey",
+      "start": "2026-12-21T02:50:00Z",
+      "end": "2026-12-21T03:20:00Z",
+      "content_id": "bs_albert_odyssey",
+      "title": "Albert Odyssey",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T0320-bs_lemmings",
+      "start": "2026-12-21T03:20:00Z",
+      "end": "2026-12-21T03:50:00Z",
+      "content_id": "bs_lemmings",
+      "title": "Lemmings",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T0350-bs_table_game_daisyugo_shougi_mahjong_hanafuda",
+      "start": "2026-12-21T03:50:00Z",
+      "end": "2026-12-21T04:20:00Z",
+      "content_id": "bs_table_game_daisyugo_shougi_mahjong_hanafuda",
+      "title": "Table Game Daisyugo!! Shougi Mahjong Hanafuda",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T0420-bs_zelda_no_densetsu_kamigami_no_triforce",
+      "start": "2026-12-21T04:20:00Z",
+      "end": "2026-12-21T04:50:00Z",
+      "content_id": "bs_zelda_no_densetsu_kamigami_no_triforce",
+      "title": "Zelda no Densetsu - Kamigami no Triforce",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T0450-bs_goodspress_7_gatsugou",
+      "start": "2026-12-21T04:50:00Z",
+      "end": "2026-12-21T05:10:00Z",
+      "content_id": "bs_goodspress_7_gatsugou",
+      "title": "GoodsPress - 7 Gatsugou",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T0510-bs_daibakushou_jinsei_gekijou",
+      "start": "2026-12-21T05:10:00Z",
+      "end": "2026-12-21T05:40:00Z",
+      "content_id": "bs_daibakushou_jinsei_gekijou",
+      "title": "Daibakushou Jinsei Gekijou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T0540-bs_tora_maga_daisakusen_12_21_1997",
+      "start": "2026-12-21T05:40:00Z",
+      "end": "2026-12-21T06:10:00Z",
+      "content_id": "bs_tora_maga_daisakusen_12_21_1997",
+      "title": "Tora Maga Daisakusen (12-21-1997)",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T0610-bs_bs_marvelous_time_athletic_course_dai_3_shuu",
+      "start": "2026-12-21T06:10:00Z",
+      "end": "2026-12-21T06:40:00Z",
+      "content_id": "bs_bs_marvelous_time_athletic_course_dai_3_shuu",
+      "title": "BS Marvelous - Time Athletic Course - Dai-3-shuu",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T0640-bs_super_puyo_puyo_tsuu_bs_ban",
+      "start": "2026-12-21T06:40:00Z",
+      "end": "2026-12-21T07:10:00Z",
+      "content_id": "bs_super_puyo_puyo_tsuu_bs_ban",
+      "title": "Super Puyo Puyo Tsuu BS Ban",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T0710-bs_nintendo_power_magazine_107",
+      "start": "2026-12-21T07:10:00Z",
+      "end": "2026-12-21T07:30:00Z",
+      "content_id": "bs_nintendo_power_magazine_107",
+      "title": "Nintendo Power Magazine 107",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T0730-bs_kirby_no_omochabako_pinball",
+      "start": "2026-12-21T07:30:00Z",
+      "end": "2026-12-21T08:00:00Z",
+      "content_id": "bs_kirby_no_omochabako_pinball",
+      "title": "Kirby no Omochabako - Pinball",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T0800-bs_super_aleste",
+      "start": "2026-12-21T08:00:00Z",
+      "end": "2026-12-21T08:30:00Z",
+      "content_id": "bs_super_aleste",
+      "title": "Super Aleste",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T0830-bs_super_tsumeshougi_1000",
+      "start": "2026-12-21T08:30:00Z",
+      "end": "2026-12-21T09:00:00Z",
+      "content_id": "bs_super_tsumeshougi_1000",
+      "title": "Super Tsumeshougi 1000",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T0900-bs_golf_daisuki_o_b_club",
+      "start": "2026-12-21T09:00:00Z",
+      "end": "2026-12-21T09:30:00Z",
+      "content_id": "bs_golf_daisuki_o_b_club",
+      "title": "Golf Daisuki! O.B. Club",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T0930-bs_super_famicom_wars_bs_ban_tsukinowa_jima",
+      "start": "2026-12-21T09:30:00Z",
+      "end": "2026-12-21T10:00:00Z",
+      "content_id": "bs_super_famicom_wars_bs_ban_tsukinowa_jima",
+      "title": "Super Famicom Wars - BS Ban - Tsukinowa-jima",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T1000-bs_wario_no_mori_futatabi",
+      "start": "2026-12-21T10:00:00Z",
+      "end": "2026-12-21T10:30:00Z",
+      "content_id": "bs_wario_no_mori_futatabi",
+      "title": "Wario no Mori - Futatabi",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T1030-bs_famitsu_magazine_karara_ban_4_27",
+      "start": "2026-12-21T10:30:00Z",
+      "end": "2026-12-21T10:50:00Z",
+      "content_id": "bs_famitsu_magazine_karara_ban_4_27",
+      "title": "Famitsu Magazine Karara Ban (4-27)",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T1050-bs_darius_force",
+      "start": "2026-12-21T10:50:00Z",
+      "end": "2026-12-21T11:20:00Z",
+      "content_id": "bs_darius_force",
+      "title": "Darius Force",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T1120-bs_ryouma_de_yuku_data_pack",
+      "start": "2026-12-21T11:20:00Z",
+      "end": "2026-12-21T11:50:00Z",
+      "content_id": "bs_ryouma_de_yuku_data_pack",
+      "title": "Ryouma de Yuku (Data Pack)",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T1150-bs_kid_klown_no_crazy_chase",
+      "start": "2026-12-21T11:50:00Z",
+      "end": "2026-12-21T12:20:00Z",
+      "content_id": "bs_kid_klown_no_crazy_chase",
+      "title": "Kid Klown no Crazy Chase",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T1220-bs_super_ninja_kun",
+      "start": "2026-12-21T12:20:00Z",
+      "end": "2026-12-21T12:50:00Z",
+      "content_id": "bs_super_ninja_kun",
+      "title": "Super Ninja-kun",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T1250-bs_super_puyo_puyo_tsuu_remix",
+      "start": "2026-12-21T12:50:00Z",
+      "end": "2026-12-21T13:20:00Z",
+      "content_id": "bs_super_puyo_puyo_tsuu_remix",
+      "title": "Super Puyo Puyo Tsuu Remix",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T1320-bs_kirby_no_omochabako_baseball",
+      "start": "2026-12-21T13:20:00Z",
+      "end": "2026-12-21T13:50:00Z",
+      "content_id": "bs_kirby_no_omochabako_baseball",
+      "title": "Kirby no Omochabako - Baseball",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T1350-bs_same_game_chara_data_shuu_bsrom",
+      "start": "2026-12-21T13:50:00Z",
+      "end": "2026-12-21T14:20:00Z",
+      "content_id": "bs_same_game_chara_data_shuu_bsrom",
+      "title": "Same Game - Chara Data Shuu (BSROM)",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T1420-bs_kodomo_chousadan_mighty_pockets_chousa_2_hanzai_toshi_big",
+      "start": "2026-12-21T14:20:00Z",
+      "end": "2026-12-21T14:50:00Z",
+      "content_id": "bs_kodomo_chousadan_mighty_pockets_chousa_2_hanzai_toshi_big",
+      "title": "Kodomo Chousadan Mighty Pockets - Chousa 2 - Hanzai Toshi Big Apple",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T1450-bs_freud_no_chousenjou_dai_4_gou",
+      "start": "2026-12-21T14:50:00Z",
+      "end": "2026-12-21T15:20:00Z",
+      "content_id": "bs_freud_no_chousenjou_dai_4_gou",
+      "title": "Freud no Chousenjou - Dai-4-gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T1520-bs_bakushow_mondai_no_silicon_chounaikai_2_8",
+      "start": "2026-12-21T15:20:00Z",
+      "end": "2026-12-21T15:50:00Z",
+      "content_id": "bs_bakushow_mondai_no_silicon_chounaikai_2_8",
+      "title": "Bakushow Mondai no Silicon Chounaikai (2-8)",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T1550-bs_chrono_trigger_music_library",
+      "start": "2026-12-21T15:50:00Z",
+      "end": "2026-12-21T16:20:00Z",
+      "content_id": "bs_chrono_trigger_music_library",
+      "title": "Chrono Trigger - Music Library",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T1620-bs_konae_chan_no_dokidoki_penguin_kazoku",
+      "start": "2026-12-21T16:20:00Z",
+      "end": "2026-12-21T16:50:00Z",
+      "content_id": "bs_konae_chan_no_dokidoki_penguin_kazoku",
+      "title": "Konae-chan no Dokidoki Penguin Kazoku",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T1650-bs_f_zero",
+      "start": "2026-12-21T16:50:00Z",
+      "end": "2026-12-21T17:20:00Z",
+      "content_id": "bs_f_zero",
+      "title": "F-Zero",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T1720-bs_excitebike_bunbun_mario_battle_stadium_1",
+      "start": "2026-12-21T17:20:00Z",
+      "end": "2026-12-21T17:50:00Z",
+      "content_id": "bs_excitebike_bunbun_mario_battle_stadium_1",
+      "title": "Excitebike - Bunbun Mario Battle - Stadium 1",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T1750-bs_bs_tantei_club_yuki_ni_kieta_kako_zenpen",
+      "start": "2026-12-21T17:50:00Z",
+      "end": "2026-12-21T18:20:00Z",
+      "content_id": "bs_bs_tantei_club_yuki_ni_kieta_kako_zenpen",
+      "title": "BS Tantei Club - Yuki ni Kieta Kako - Zenpen",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T1820-bs_nintama_rantarou_2",
+      "start": "2026-12-21T18:20:00Z",
+      "end": "2026-12-21T18:50:00Z",
+      "content_id": "bs_nintama_rantarou_2",
+      "title": "Nintama Rantarou 2",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T1850-bs_dezaemon_bsx_version_bs_x_shooting",
+      "start": "2026-12-21T18:50:00Z",
+      "end": "2026-12-21T19:20:00Z",
+      "content_id": "bs_dezaemon_bsx_version_bs_x_shooting",
+      "title": "Dezaemon BSX Version - BS-X Shooting",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T1920-bs_firemen_the",
+      "start": "2026-12-21T19:20:00Z",
+      "end": "2026-12-21T19:50:00Z",
+      "content_id": "bs_firemen_the",
+      "title": "Firemen, The",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T1950-bs_spriggan_powered_bs_prelude",
+      "start": "2026-12-21T19:50:00Z",
+      "end": "2026-12-21T20:20:00Z",
+      "content_id": "bs_spriggan_powered_bs_prelude",
+      "title": "Spriggan Powered BS - Prelude",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T2020-bs_gal_kan_bazooka_dai_5_kan",
+      "start": "2026-12-21T20:20:00Z",
+      "end": "2026-12-21T20:50:00Z",
+      "content_id": "bs_gal_kan_bazooka_dai_5_kan",
+      "title": "Gal Kan Bazooka - Dai-5-kan",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T2050-bs_shanghai_banri_no_choujou",
+      "start": "2026-12-21T20:50:00Z",
+      "end": "2026-12-21T21:20:00Z",
+      "content_id": "bs_shanghai_banri_no_choujou",
+      "title": "Shanghai - Banri no Choujou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T2120-bs_chrono_trigger_character_zukan",
+      "start": "2026-12-21T21:20:00Z",
+      "end": "2026-12-21T21:50:00Z",
+      "content_id": "bs_chrono_trigger_character_zukan",
+      "title": "Chrono Trigger - Character Zukan",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T2150-bs_bs_super_mario_usa_power_challenge_dai_4_kai",
+      "start": "2026-12-21T21:50:00Z",
+      "end": "2026-12-21T22:20:00Z",
+      "content_id": "bs_bs_super_mario_usa_power_challenge_dai_4_kai",
+      "title": "BS Super Mario USA - Power Challenge - Dai-4-kai",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T2220-bs_tamori_no_picross_6_13",
+      "start": "2026-12-21T22:20:00Z",
+      "end": "2026-12-21T22:50:00Z",
+      "content_id": "bs_tamori_no_picross_6_13",
+      "title": "Tamori no Picross (6-13)",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T2250-bs_cock_a_doodle_do",
+      "start": "2026-12-21T22:50:00Z",
+      "end": "2026-12-21T23:20:00Z",
+      "content_id": "bs_cock_a_doodle_do",
+      "title": "Cock-A-Doodle-Do",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T2320-bs_satella_walker_2_sate_bou_o_sukuidase",
+      "start": "2026-12-21T23:20:00Z",
+      "end": "2026-12-21T23:50:00Z",
+      "content_id": "bs_satella_walker_2_sate_bou_o_sukuidase",
+      "title": "Satella Walker 2 - Sate Bou o Sukuidase!",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261221T2350-bs_columbus_no_tamagoyaki_dai_2_kai",
+      "start": "2026-12-21T23:50:00Z",
+      "end": "2026-12-22T00:20:00Z",
+      "content_id": "bs_columbus_no_tamagoyaki_dai_2_kai",
+      "title": "Columbus no Tamagoyaki - Dai-2-kai",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T0020-bs_kirby_no_omochabako_guruguru_ball",
+      "start": "2026-12-22T00:20:00Z",
+      "end": "2026-12-22T00:50:00Z",
+      "content_id": "bs_kirby_no_omochabako_guruguru_ball",
+      "title": "Kirby no Omochabako - Guruguru Ball",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T0050-bs_fenek_6_gatsugou",
+      "start": "2026-12-22T00:50:00Z",
+      "end": "2026-12-22T01:20:00Z",
+      "content_id": "bs_fenek_6_gatsugou",
+      "title": "Fenek - 6 Gatsugou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T0120-bs_freud_no_chousenjou_dai_2_gou",
+      "start": "2026-12-22T01:20:00Z",
+      "end": "2026-12-22T01:50:00Z",
+      "content_id": "bs_freud_no_chousenjou_dai_2_gou",
+      "title": "Freud no Chousenjou - Dai-2-gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T0150-bs_goodspress_3_gatsugou",
+      "start": "2026-12-22T01:50:00Z",
+      "end": "2026-12-22T02:10:00Z",
+      "content_id": "bs_goodspress_3_gatsugou",
+      "title": "GoodsPress - 3 Gatsugou",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T0210-bs_b_dash_2_gatsugou",
+      "start": "2026-12-22T02:10:00Z",
+      "end": "2026-12-22T02:40:00Z",
+      "content_id": "bs_b_dash_2_gatsugou",
+      "title": "B Dash - 2 Gatsugou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T0240-bs_super_fire_pro_wrestling",
+      "start": "2026-12-22T02:40:00Z",
+      "end": "2026-12-22T03:10:00Z",
+      "content_id": "bs_super_fire_pro_wrestling",
+      "title": "Super Fire Pro Wrestling",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T0310-bs_goodspress_6_gatsugou",
+      "start": "2026-12-22T03:10:00Z",
+      "end": "2026-12-22T03:30:00Z",
+      "content_id": "bs_goodspress_6_gatsugou",
+      "title": "GoodsPress - 6 Gatsugou",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T0330-bs_columbus_no_tamagoyaki_dai_3_kai",
+      "start": "2026-12-22T03:30:00Z",
+      "end": "2026-12-22T04:00:00Z",
+      "content_id": "bs_columbus_no_tamagoyaki_dai_3_kai",
+      "title": "Columbus no Tamagoyaki - Dai-3-kai",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T0400-bs_bs_shin_onigashima_dai_3_wa_kataribe_no_koya",
+      "start": "2026-12-22T04:00:00Z",
+      "end": "2026-12-22T04:30:00Z",
+      "content_id": "bs_bs_shin_onigashima_dai_3_wa_kataribe_no_koya",
+      "title": "BS Shin Onigashima - Dai-3-wa - Kataribe no Koya",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T0430-bs_bs_f_zero_grand_prix_dai_1_shuu_knight_league",
+      "start": "2026-12-22T04:30:00Z",
+      "end": "2026-12-22T05:00:00Z",
+      "content_id": "bs_bs_f_zero_grand_prix_dai_1_shuu_knight_league",
+      "title": "BS F-Zero Grand Prix - Dai-1-shuu - Knight League",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T0500-bs_super_nazo_puyo_rulue_no_roux",
+      "start": "2026-12-22T05:00:00Z",
+      "end": "2026-12-22T05:30:00Z",
+      "content_id": "bs_super_nazo_puyo_rulue_no_roux",
+      "title": "Super Nazo Puyo - Rulue no Roux",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T0530-bs_dr_mario",
+      "start": "2026-12-22T05:30:00Z",
+      "end": "2026-12-22T06:00:00Z",
+      "content_id": "bs_dr_mario",
+      "title": "Dr. Mario",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T0600-bs_zootto_mahjong_preview_ban",
+      "start": "2026-12-22T06:00:00Z",
+      "end": "2026-12-22T06:30:00Z",
+      "content_id": "bs_zootto_mahjong_preview_ban",
+      "title": "Zootto Mahjong! - Preview Ban",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T0630-bs_monopoly_2_bs_red_cup",
+      "start": "2026-12-22T06:30:00Z",
+      "end": "2026-12-22T07:00:00Z",
+      "content_id": "bs_monopoly_2_bs_red_cup",
+      "title": "Monopoly 2 BS - Red Cup",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T0700-bs_let_s_pachinko_nante_gindama_2",
+      "start": "2026-12-22T07:00:00Z",
+      "end": "2026-12-22T07:30:00Z",
+      "content_id": "bs_let_s_pachinko_nante_gindama_2",
+      "title": "Let's Pachinko Nante Gindama 2",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T0730-bs_let_s_pachinko_nante_gindama_4",
+      "start": "2026-12-22T07:30:00Z",
+      "end": "2026-12-22T08:00:00Z",
+      "content_id": "bs_let_s_pachinko_nante_gindama_4",
+      "title": "Let's Pachinko Nante Gindama 4",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T0800-bs_digital_magazine_busters_bs_8_23_gou",
+      "start": "2026-12-22T08:00:00Z",
+      "end": "2026-12-22T08:20:00Z",
+      "content_id": "bs_digital_magazine_busters_bs_8_23_gou",
+      "title": "Digital Magazine Busters BS - 8-23 Gou",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T0820-bs_bs_nintendo_hp_5_31_gou",
+      "start": "2026-12-22T08:20:00Z",
+      "end": "2026-12-22T08:50:00Z",
+      "content_id": "bs_bs_nintendo_hp_5_31_gou",
+      "title": "BS Nintendo HP - 5-31 Gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T0850-bs_yung_hakase_no_shinsatsushitsu_dai_2_gou",
+      "start": "2026-12-22T08:50:00Z",
+      "end": "2026-12-22T09:20:00Z",
+      "content_id": "bs_yung_hakase_no_shinsatsushitsu_dai_2_gou",
+      "title": "Yung Hakase no Shinsatsushitsu - Dai-2-gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T0920-bs_bs_marvelous_camp_arnold_course_dai_3_shuu",
+      "start": "2026-12-22T09:20:00Z",
+      "end": "2026-12-22T09:50:00Z",
+      "content_id": "bs_bs_marvelous_camp_arnold_course_dai_3_shuu",
+      "title": "BS Marvelous - Camp Arnold Course - Dai-3-shuu",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T0950-bs_digital_magazine_busters_bs_5_10_gou",
+      "start": "2026-12-22T09:50:00Z",
+      "end": "2026-12-22T10:10:00Z",
+      "content_id": "bs_digital_magazine_busters_bs_5_10_gou",
+      "title": "Digital Magazine Busters BS - 5-10 Gou",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T1010-bs_sousa_sentai_wappers_mission_01",
+      "start": "2026-12-22T10:10:00Z",
+      "end": "2026-12-22T10:40:00Z",
+      "content_id": "bs_sousa_sentai_wappers_mission_01",
+      "title": "Sousa Sentai Wappers - Mission 01",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T1040-bs_3_ji_no_wide_shou_6_gatsugou",
+      "start": "2026-12-22T10:40:00Z",
+      "end": "2026-12-22T11:10:00Z",
+      "content_id": "bs_3_ji_no_wide_shou_6_gatsugou",
+      "title": "3-ji no Wide Shou - 6 Gatsugou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T1110-bs_columbus_no_tamagoyaki_dai_1_kai",
+      "start": "2026-12-22T11:10:00Z",
+      "end": "2026-12-22T11:40:00Z",
+      "content_id": "bs_columbus_no_tamagoyaki_dai_1_kai",
+      "title": "Columbus no Tamagoyaki - Dai-1-kai",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T1140-bs_sutte_hakkun_bs_version_2_xxxx_06_03",
+      "start": "2026-12-22T11:40:00Z",
+      "end": "2026-12-22T12:10:00Z",
+      "content_id": "bs_sutte_hakkun_bs_version_2_xxxx_06_03",
+      "title": "Sutte Hakkun - BS Version 2 (xxxx-06-03)",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T1210-bs_media_strawberry_volume_12",
+      "start": "2026-12-22T12:10:00Z",
+      "end": "2026-12-22T12:40:00Z",
+      "content_id": "bs_media_strawberry_volume_12",
+      "title": "Media Strawberry Volume 12",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T1240-bs_dandan_belt_conveyor_gyuunyuu_no_maki",
+      "start": "2026-12-22T12:40:00Z",
+      "end": "2026-12-22T13:10:00Z",
+      "content_id": "bs_dandan_belt_conveyor_gyuunyuu_no_maki",
+      "title": "Dandan Belt Conveyor - Gyuunyuu no Maki",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T1310-bs_bs_st_giga_pg_10_gatsugou",
+      "start": "2026-12-22T13:10:00Z",
+      "end": "2026-12-22T13:40:00Z",
+      "content_id": "bs_bs_st_giga_pg_10_gatsugou",
+      "title": "BS St. Giga PG - 10 Gatsugou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T1340-bs_famitsu_magazine_karara_ban_4_27",
+      "start": "2026-12-22T13:40:00Z",
+      "end": "2026-12-22T14:00:00Z",
+      "content_id": "bs_famitsu_magazine_karara_ban_4_27",
+      "title": "Famitsu Magazine Karara Ban (4-27)",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T1400-bs_gambler_jiko_chuushinha_2_dorapon_quest",
+      "start": "2026-12-22T14:00:00Z",
+      "end": "2026-12-22T14:30:00Z",
+      "content_id": "bs_gambler_jiko_chuushinha_2_dorapon_quest",
+      "title": "Gambler Jiko Chuushinha 2 - Dorapon Quest",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T1430-bs_bs_super_mario_usa_power_challenge_dai_2_kai",
+      "start": "2026-12-22T14:30:00Z",
+      "end": "2026-12-22T15:00:00Z",
+      "content_id": "bs_bs_super_mario_usa_power_challenge_dai_2_kai",
+      "title": "BS Super Mario USA - Power Challenge - Dai-2-kai",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T1500-bs_bs_nichibutsu_mahjong_renshuu_mahjong_nimantou",
+      "start": "2026-12-22T15:00:00Z",
+      "end": "2026-12-22T15:30:00Z",
+      "content_id": "bs_bs_nichibutsu_mahjong_renshuu_mahjong_nimantou",
+      "title": "BS Nichibutsu Mahjong - Renshuu Mahjong - Nimantou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T1530-bs_undake_30_same_game_daisakusen_mario_version",
+      "start": "2026-12-22T15:30:00Z",
+      "end": "2026-12-22T16:00:00Z",
+      "content_id": "bs_undake_30_same_game_daisakusen_mario_version",
+      "title": "Undake 30 Same Game Daisakusen - Mario Version",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T1600-bs_super_puyo_puyo",
+      "start": "2026-12-22T16:00:00Z",
+      "end": "2026-12-22T16:30:00Z",
+      "content_id": "bs_super_puyo_puyo",
+      "title": "Super Puyo Puyo",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T1630-bs_bs_f_zero_grand_prix_dai_2_shuu_queen_league",
+      "start": "2026-12-22T16:30:00Z",
+      "end": "2026-12-22T17:00:00Z",
+      "content_id": "bs_bs_f_zero_grand_prix_dai_2_shuu_queen_league",
+      "title": "BS F-Zero Grand Prix - Dai-2-shuu - Queen League",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T1700-bs_game_tora_no_taikoban_5_17_gou",
+      "start": "2026-12-22T17:00:00Z",
+      "end": "2026-12-22T17:30:00Z",
+      "content_id": "bs_game_tora_no_taikoban_5_17_gou",
+      "title": "Game Tora no Taikoban - 5-17 Gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T1730-bs_bs_marvelous_camp_arnold_course_dai_1_shuu",
+      "start": "2026-12-22T17:30:00Z",
+      "end": "2026-12-22T18:00:00Z",
+      "content_id": "bs_bs_marvelous_camp_arnold_course_dai_1_shuu",
+      "title": "BS Marvelous - Camp Arnold Course - Dai-1-shuu",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T1800-bs_goodspress_7_gatsugou",
+      "start": "2026-12-22T18:00:00Z",
+      "end": "2026-12-22T18:20:00Z",
+      "content_id": "bs_goodspress_7_gatsugou",
+      "title": "GoodsPress - 7 Gatsugou",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T1820-bs_cu_on_pa_sfc",
+      "start": "2026-12-22T18:20:00Z",
+      "end": "2026-12-22T18:50:00Z",
+      "content_id": "bs_cu_on_pa_sfc",
+      "title": "Cu-On-Pa SFC",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T1850-bs_kaizou_chounin_shubibinman_zero",
+      "start": "2026-12-22T18:50:00Z",
+      "end": "2026-12-22T19:20:00Z",
+      "content_id": "bs_kaizou_chounin_shubibinman_zero",
+      "title": "Kaizou Chounin Shubibinman Zero",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T1920-bs_dragon_slayer_eiyuu_densetsu",
+      "start": "2026-12-22T19:20:00Z",
+      "end": "2026-12-22T19:50:00Z",
+      "content_id": "bs_dragon_slayer_eiyuu_densetsu",
+      "title": "Dragon Slayer - Eiyuu Densetsu",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T1950-bs_super_bomber_man",
+      "start": "2026-12-22T19:50:00Z",
+      "end": "2026-12-22T20:20:00Z",
+      "content_id": "bs_super_bomber_man",
+      "title": "Super Bomber Man",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T2020-bs_digital_magazine_busters_bs_5_24_gou",
+      "start": "2026-12-22T20:20:00Z",
+      "end": "2026-12-22T20:40:00Z",
+      "content_id": "bs_digital_magazine_busters_bs_5_24_gou",
+      "title": "Digital Magazine Busters BS - 5-24 Gou",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T2040-bs_freud_no_chousenjou_dai_3_gou",
+      "start": "2026-12-22T20:40:00Z",
+      "end": "2026-12-22T21:10:00Z",
+      "content_id": "bs_freud_no_chousenjou_dai_3_gou",
+      "title": "Freud no Chousenjou - Dai-3-gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T2110-bs_kodomo_chousadan_mighty_pockets_chousa_2_hanzai_toshi_big",
+      "start": "2026-12-22T21:10:00Z",
+      "end": "2026-12-22T21:40:00Z",
+      "content_id": "bs_kodomo_chousadan_mighty_pockets_chousa_2_hanzai_toshi_big",
+      "title": "Kodomo Chousadan Mighty Pockets - Chousa 2 - Hanzai Toshi Big Apple",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T2140-bs_kid_klown_no_crazy_chase",
+      "start": "2026-12-22T21:40:00Z",
+      "end": "2026-12-22T22:10:00Z",
+      "content_id": "bs_kid_klown_no_crazy_chase",
+      "title": "Kid Klown no Crazy Chase",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T2210-bs_chrono_trigger_character_zukan",
+      "start": "2026-12-22T22:10:00Z",
+      "end": "2026-12-22T22:40:00Z",
+      "content_id": "bs_chrono_trigger_character_zukan",
+      "title": "Chrono Trigger - Character Zukan",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T2240-bs_satella_walker_2_dai_1_wa_mokumoku_kemuri_panic",
+      "start": "2026-12-22T22:40:00Z",
+      "end": "2026-12-22T23:10:00Z",
+      "content_id": "bs_satella_walker_2_dai_1_wa_mokumoku_kemuri_panic",
+      "title": "Satella Walker 2 - Dai-1-wa - Mokumoku Kemuri Panic",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T2310-bs_table_game_daisyugo_shougi_mahjong_hanafuda",
+      "start": "2026-12-22T23:10:00Z",
+      "end": "2026-12-22T23:40:00Z",
+      "content_id": "bs_table_game_daisyugo_shougi_mahjong_hanafuda",
+      "title": "Table Game Daisyugo!! Shougi Mahjong Hanafuda",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261222T2340-bs_bokujou_monogatari_dai_2_wa",
+      "start": "2026-12-22T23:40:00Z",
+      "end": "2026-12-23T00:10:00Z",
+      "content_id": "bs_bokujou_monogatari_dai_2_wa",
+      "title": "Bokujou Monogatari - Dai-2-wa",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T0010-bs_mario_paint_yuushou_naizou_ban",
+      "start": "2026-12-23T00:10:00Z",
+      "end": "2026-12-23T00:40:00Z",
+      "content_id": "bs_mario_paint_yuushou_naizou_ban",
+      "title": "Mario Paint - Yuushou Naizou Ban",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T0040-bs_cock_a_doodle_do",
+      "start": "2026-12-23T00:40:00Z",
+      "end": "2026-12-23T01:10:00Z",
+      "content_id": "bs_cock_a_doodle_do",
+      "title": "Cock-A-Doodle-Do",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T0110-bs_freud_no_chousenjou_dai_6_gou",
+      "start": "2026-12-23T01:10:00Z",
+      "end": "2026-12-23T01:40:00Z",
+      "content_id": "bs_freud_no_chousenjou_dai_6_gou",
+      "title": "Freud no Chousenjou - Dai-6-gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T0140-bs_ikari_no_yousai",
+      "start": "2026-12-23T01:40:00Z",
+      "end": "2026-12-23T02:10:00Z",
+      "content_id": "bs_ikari_no_yousai",
+      "title": "Ikari no Yousai",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T0210-bs_freud_no_chousenjou_dai_1_gou",
+      "start": "2026-12-23T02:10:00Z",
+      "end": "2026-12-23T02:40:00Z",
+      "content_id": "bs_freud_no_chousenjou_dai_1_gou",
+      "title": "Freud no Chousenjou - Dai-1-gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T0240-bs_do_re_mi_de_faa_volume_6_5_4_gou",
+      "start": "2026-12-23T02:40:00Z",
+      "end": "2026-12-23T03:10:00Z",
+      "content_id": "bs_do_re_mi_de_faa_volume_6_5_4_gou",
+      "title": "Do-Re-Mi de Faa Volume 6 - 5-4 Gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T0310-bs_super_ninja_kun",
+      "start": "2026-12-23T03:10:00Z",
+      "end": "2026-12-23T03:40:00Z",
+      "content_id": "bs_super_ninja_kun",
+      "title": "Super Ninja-kun",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T0340-bs_maria_part_1",
+      "start": "2026-12-23T03:40:00Z",
+      "end": "2026-12-23T04:10:00Z",
+      "content_id": "bs_maria_part_1",
+      "title": "MARIA - Part 1",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T0410-bs_freud_no_chousenjou_dai_2_gou",
+      "start": "2026-12-23T04:10:00Z",
+      "end": "2026-12-23T04:40:00Z",
+      "content_id": "bs_freud_no_chousenjou_dai_2_gou",
+      "title": "Freud no Chousenjou - Dai-2-gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T0440-bs_bs_marvelous_camp_arnold_course_dai_2_shuu",
+      "start": "2026-12-23T04:40:00Z",
+      "end": "2026-12-23T05:10:00Z",
+      "content_id": "bs_bs_marvelous_camp_arnold_course_dai_2_shuu",
+      "title": "BS Marvelous - Camp Arnold Course - Dai-2-shuu",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T0510-bs_gekkan_coin_toss_deck_1",
+      "start": "2026-12-23T05:10:00Z",
+      "end": "2026-12-23T05:40:00Z",
+      "content_id": "bs_gekkan_coin_toss_deck_1",
+      "title": "Gekkan Coin Toss - Deck 1",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T0540-bs_super_puyo_puyo_tsuu_remix",
+      "start": "2026-12-23T05:40:00Z",
+      "end": "2026-12-23T06:10:00Z",
+      "content_id": "bs_super_puyo_puyo_tsuu_remix",
+      "title": "Super Puyo Puyo Tsuu Remix",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T0610-bs_koi_wa_balance_tatoeba_k_kun_no_tabou_na_ichinichi_hen",
+      "start": "2026-12-23T06:10:00Z",
+      "end": "2026-12-23T06:40:00Z",
+      "content_id": "bs_koi_wa_balance_tatoeba_k_kun_no_tabou_na_ichinichi_hen",
+      "title": "Koi wa Balance - Tatoeba K-kun no Tabou na Ichinichi Hen",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T0640-bs_super_aleste",
+      "start": "2026-12-23T06:40:00Z",
+      "end": "2026-12-23T07:10:00Z",
+      "content_id": "bs_super_aleste",
+      "title": "Super Aleste",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T0710-bs_kirby_no_omochabako_baseball",
+      "start": "2026-12-23T07:10:00Z",
+      "end": "2026-12-23T07:40:00Z",
+      "content_id": "bs_kirby_no_omochabako_baseball",
+      "title": "Kirby no Omochabako - Baseball",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T0740-bs_bs_shin_onigashima_dai_1_wa_kataribe_no_koya",
+      "start": "2026-12-23T07:40:00Z",
+      "end": "2026-12-23T08:10:00Z",
+      "content_id": "bs_bs_shin_onigashima_dai_1_wa_kataribe_no_koya",
+      "title": "BS Shin Onigashima - Dai-1-wa - Kataribe no Koya",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T0810-bs_bs_super_mario_usa_power_challenge_dai_1_kai",
+      "start": "2026-12-23T08:10:00Z",
+      "end": "2026-12-23T08:40:00Z",
+      "content_id": "bs_bs_super_mario_usa_power_challenge_dai_1_kai",
+      "title": "BS Super Mario USA - Power Challenge - Dai-1-kai",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T0840-bs_game_tora_no_taikoban_5_31_gou",
+      "start": "2026-12-23T08:40:00Z",
+      "end": "2026-12-23T09:10:00Z",
+      "content_id": "bs_game_tora_no_taikoban_5_31_gou",
+      "title": "Game Tora no Taikoban - 5-31 Gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T0910-bs_pokekame_magazine",
+      "start": "2026-12-23T09:10:00Z",
+      "end": "2026-12-23T09:30:00Z",
+      "content_id": "bs_pokekame_magazine",
+      "title": "Pokekame Magazine",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T0930-bs_goodspress_3_gatsugou",
+      "start": "2026-12-23T09:30:00Z",
+      "end": "2026-12-23T09:50:00Z",
+      "content_id": "bs_goodspress_3_gatsugou",
+      "title": "GoodsPress - 3 Gatsugou",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T0950-bs_tora_maga_daisakusen_12_21_1997",
+      "start": "2026-12-23T09:50:00Z",
+      "end": "2026-12-23T10:20:00Z",
+      "content_id": "bs_tora_maga_daisakusen_12_21_1997",
+      "title": "Tora Maga Daisakusen (12-21-1997)",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T1020-bs_columbus_no_tamagoyaki_dai_3_kai",
+      "start": "2026-12-23T10:20:00Z",
+      "end": "2026-12-23T10:50:00Z",
+      "content_id": "bs_columbus_no_tamagoyaki_dai_3_kai",
+      "title": "Columbus no Tamagoyaki - Dai-3-kai",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T1050-bs_bs_nintendo_hp_5_31_gou",
+      "start": "2026-12-23T10:50:00Z",
+      "end": "2026-12-23T11:20:00Z",
+      "content_id": "bs_bs_nintendo_hp_5_31_gou",
+      "title": "BS Nintendo HP - 5-31 Gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T1120-bs_let_s_pachinko_nante_gindama_3",
+      "start": "2026-12-23T11:20:00Z",
+      "end": "2026-12-23T11:50:00Z",
+      "content_id": "bs_let_s_pachinko_nante_gindama_3",
+      "title": "Let's Pachinko Nante Gindama 3",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T1150-bs_chrono_trigger_jet_bike_special",
+      "start": "2026-12-23T11:50:00Z",
+      "end": "2026-12-23T12:20:00Z",
+      "content_id": "bs_chrono_trigger_jet_bike_special",
+      "title": "Chrono Trigger - Jet Bike Special",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T1220-bs_zootto_mahjong_preview_ban",
+      "start": "2026-12-23T12:20:00Z",
+      "end": "2026-12-23T12:50:00Z",
+      "content_id": "bs_zootto_mahjong_preview_ban",
+      "title": "Zootto Mahjong! - Preview Ban",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T1250-bs_freud_no_chousenjou_dai_5_gou",
+      "start": "2026-12-23T12:50:00Z",
+      "end": "2026-12-23T13:20:00Z",
+      "content_id": "bs_freud_no_chousenjou_dai_5_gou",
+      "title": "Freud no Chousenjou - Dai-5-gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T1320-bs_bs_f_zero_grand_prix_2_practice",
+      "start": "2026-12-23T13:20:00Z",
+      "end": "2026-12-23T13:50:00Z",
+      "content_id": "bs_bs_f_zero_grand_prix_2_practice",
+      "title": "BS F-Zero Grand Prix 2 - Practice",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T1350-bs_do_re_mi_de_faa_2_5_25_gou",
+      "start": "2026-12-23T13:50:00Z",
+      "end": "2026-12-23T14:20:00Z",
+      "content_id": "bs_do_re_mi_de_faa_2_5_25_gou",
+      "title": "Do-Re-Mi de Faa 2~! - 5-25 Gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T1420-bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_3_wa",
+      "start": "2026-12-23T14:20:00Z",
+      "end": "2026-12-23T14:50:00Z",
+      "content_id": "bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_3_wa",
+      "title": "BS Zelda no Densetsu - Inishie no Sekiban - Dai-3-wa",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T1450-bs_daibakushou_jinsei_gekijou",
+      "start": "2026-12-23T14:50:00Z",
+      "end": "2026-12-23T15:20:00Z",
+      "content_id": "bs_daibakushou_jinsei_gekijou",
+      "title": "Daibakushou Jinsei Gekijou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T1520-bs_firemen_the",
+      "start": "2026-12-23T15:20:00Z",
+      "end": "2026-12-23T15:50:00Z",
+      "content_id": "bs_firemen_the",
+      "title": "Firemen, The",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T1550-bs_bs_parlor_parlor_dai_2_shuu",
+      "start": "2026-12-23T15:50:00Z",
+      "end": "2026-12-23T16:20:00Z",
+      "content_id": "bs_bs_parlor_parlor_dai_2_shuu",
+      "title": "BS Parlor! Parlor! - Dai-2-shuu",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T1620-bs_shanghai_banri_no_choujou",
+      "start": "2026-12-23T16:20:00Z",
+      "end": "2026-12-23T16:50:00Z",
+      "content_id": "bs_shanghai_banri_no_choujou",
+      "title": "Shanghai - Banri no Choujou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T1650-bs_bs_nintendo_hp_5_17_gou",
+      "start": "2026-12-23T16:50:00Z",
+      "end": "2026-12-23T17:20:00Z",
+      "content_id": "bs_bs_nintendo_hp_5_17_gou",
+      "title": "BS Nintendo HP - 5-17 Gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T1720-bs_let_s_pachinko_nante_gindama_2",
+      "start": "2026-12-23T17:20:00Z",
+      "end": "2026-12-23T17:50:00Z",
+      "content_id": "bs_let_s_pachinko_nante_gindama_2",
+      "title": "Let's Pachinko Nante Gindama 2",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T1750-bs_waiwai_check_3_21_saihousou_yuki_no_waiwai_kids_3_16_ban",
+      "start": "2026-12-23T17:50:00Z",
+      "end": "2026-12-23T18:20:00Z",
+      "content_id": "bs_waiwai_check_3_21_saihousou_yuki_no_waiwai_kids_3_16_ban",
+      "title": "Waiwai Check 3-21 Saihousou + Yuki no Waiwai Kids 3-16 Ban",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T1820-bs_super_puyo_puyo",
+      "start": "2026-12-23T18:20:00Z",
+      "end": "2026-12-23T18:50:00Z",
+      "content_id": "bs_super_puyo_puyo",
+      "title": "Super Puyo Puyo",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T1850-bs_bs_super_mario_usa_power_challenge_dai_2_kai",
+      "start": "2026-12-23T18:50:00Z",
+      "end": "2026-12-23T19:20:00Z",
+      "content_id": "bs_bs_super_mario_usa_power_challenge_dai_2_kai",
+      "title": "BS Super Mario USA - Power Challenge - Dai-2-kai",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T1920-bs_bs_nichibutsu_mahjong_renshuu_mahjong_nimantou",
+      "start": "2026-12-23T19:20:00Z",
+      "end": "2026-12-23T19:50:00Z",
+      "content_id": "bs_bs_nichibutsu_mahjong_renshuu_mahjong_nimantou",
+      "title": "BS Nichibutsu Mahjong - Renshuu Mahjong - Nimantou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T1950-bs_wario_no_mori_futatabi",
+      "start": "2026-12-23T19:50:00Z",
+      "end": "2026-12-23T20:20:00Z",
+      "content_id": "bs_wario_no_mori_futatabi",
+      "title": "Wario no Mori - Futatabi",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T2020-bs_nintendo_power_magazine_107",
+      "start": "2026-12-23T20:20:00Z",
+      "end": "2026-12-23T20:40:00Z",
+      "content_id": "bs_nintendo_power_magazine_107",
+      "title": "Nintendo Power Magazine 107",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T2040-bs_spriggan_powered_bs_prelude",
+      "start": "2026-12-23T20:40:00Z",
+      "end": "2026-12-23T21:10:00Z",
+      "content_id": "bs_spriggan_powered_bs_prelude",
+      "title": "Spriggan Powered BS - Prelude",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T2110-bs_bs_tantei_club_yuki_ni_kieta_kako_zenpen",
+      "start": "2026-12-23T21:10:00Z",
+      "end": "2026-12-23T21:40:00Z",
+      "content_id": "bs_bs_tantei_club_yuki_ni_kieta_kako_zenpen",
+      "title": "BS Tantei Club - Yuki ni Kieta Kako - Zenpen",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T2140-bs_digital_magazine_busters_bs_8_23_gou",
+      "start": "2026-12-23T21:40:00Z",
+      "end": "2026-12-23T22:00:00Z",
+      "content_id": "bs_digital_magazine_busters_bs_8_23_gou",
+      "title": "Digital Magazine Busters BS - 8-23 Gou",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T2200-bs_3_ji_no_wide_shou_6_gatsugou",
+      "start": "2026-12-23T22:00:00Z",
+      "end": "2026-12-23T22:30:00Z",
+      "content_id": "bs_3_ji_no_wide_shou_6_gatsugou",
+      "title": "3-ji no Wide Shou - 6 Gatsugou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T2230-bs_chrono_trigger_music_library",
+      "start": "2026-12-23T22:30:00Z",
+      "end": "2026-12-23T23:00:00Z",
+      "content_id": "bs_chrono_trigger_music_library",
+      "title": "Chrono Trigger - Music Library",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T2300-bs_chrono_trigger_character_zukan",
+      "start": "2026-12-23T23:00:00Z",
+      "end": "2026-12-23T23:30:00Z",
+      "content_id": "bs_chrono_trigger_character_zukan",
+      "title": "Chrono Trigger - Character Zukan",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T2330-bs_goodspress_6_gatsugou",
+      "start": "2026-12-23T23:30:00Z",
+      "end": "2026-12-23T23:50:00Z",
+      "content_id": "bs_goodspress_6_gatsugou",
+      "title": "GoodsPress - 6 Gatsugou",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261223T2350-bs_arkanoid_doh_it_again",
+      "start": "2026-12-23T23:50:00Z",
+      "end": "2026-12-24T00:20:00Z",
+      "content_id": "bs_arkanoid_doh_it_again",
+      "title": "Arkanoid - Doh It Again",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T0020-bs_bs_nichibutsu_mahjong_mahjong_taikai",
+      "start": "2026-12-24T00:20:00Z",
+      "end": "2026-12-24T00:50:00Z",
+      "content_id": "bs_bs_nichibutsu_mahjong_mahjong_taikai",
+      "title": "BS Nichibutsu Mahjong - Mahjong Taikai",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T0050-bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_1_wa",
+      "start": "2026-12-24T00:50:00Z",
+      "end": "2026-12-24T01:20:00Z",
+      "content_id": "bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_1_wa",
+      "title": "BS Zelda no Densetsu - Inishie no Sekiban - Dai-1-wa",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T0120-bs_super_puyo_puyo_tsuu_bs_ban",
+      "start": "2026-12-24T01:20:00Z",
+      "end": "2026-12-24T01:50:00Z",
+      "content_id": "bs_super_puyo_puyo_tsuu_bs_ban",
+      "title": "Super Puyo Puyo Tsuu BS Ban",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T0150-bs_digital_magazine_busters_bs_5_10_gou",
+      "start": "2026-12-24T01:50:00Z",
+      "end": "2026-12-24T02:10:00Z",
+      "content_id": "bs_digital_magazine_busters_bs_5_10_gou",
+      "title": "Digital Magazine Busters BS - 5-10 Gou",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T0210-bs_same_game_chara_data_shuu_bsrom",
+      "start": "2026-12-24T02:10:00Z",
+      "end": "2026-12-24T02:40:00Z",
+      "content_id": "bs_same_game_chara_data_shuu_bsrom",
+      "title": "Same Game - Chara Data Shuu (BSROM)",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T0240-bs_panel_de_pon_event_98",
+      "start": "2026-12-24T02:40:00Z",
+      "end": "2026-12-24T03:10:00Z",
+      "content_id": "bs_panel_de_pon_event_98",
+      "title": "Panel de Pon - Event '98",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T0310-bs_mario_paint_yuushou_naizou_ban",
+      "start": "2026-12-24T03:10:00Z",
+      "end": "2026-12-24T03:40:00Z",
+      "content_id": "bs_mario_paint_yuushou_naizou_ban",
+      "title": "Mario Paint - Yuushou Naizou Ban",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T0340-bs_new_3d_golf_simulation_waialae_no_kiseki",
+      "start": "2026-12-24T03:40:00Z",
+      "end": "2026-12-24T04:10:00Z",
+      "content_id": "bs_new_3d_golf_simulation_waialae_no_kiseki",
+      "title": "New 3D Golf Simulation - Waialae no Kiseki",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T0410-bs_goodspress_7_gatsugou",
+      "start": "2026-12-24T04:10:00Z",
+      "end": "2026-12-24T04:30:00Z",
+      "content_id": "bs_goodspress_7_gatsugou",
+      "title": "GoodsPress - 7 Gatsugou",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T0430-bs_bs_st_giga_pg_10_gatsugou",
+      "start": "2026-12-24T04:30:00Z",
+      "end": "2026-12-24T05:00:00Z",
+      "content_id": "bs_bs_st_giga_pg_10_gatsugou",
+      "title": "BS St. Giga PG - 10 Gatsugou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T0500-bs_bs_super_mario_usa_power_challenge_dai_3_kai",
+      "start": "2026-12-24T05:00:00Z",
+      "end": "2026-12-24T05:30:00Z",
+      "content_id": "bs_bs_super_mario_usa_power_challenge_dai_3_kai",
+      "title": "BS Super Mario USA - Power Challenge - Dai-3-kai",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T0530-bs_konae_chan_no_dokidoki_penguin_kazoku",
+      "start": "2026-12-24T05:30:00Z",
+      "end": "2026-12-24T06:00:00Z",
+      "content_id": "bs_konae_chan_no_dokidoki_penguin_kazoku",
+      "title": "Konae-chan no Dokidoki Penguin Kazoku",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T0600-bs_super_ninja_kun",
+      "start": "2026-12-24T06:00:00Z",
+      "end": "2026-12-24T06:30:00Z",
+      "content_id": "bs_super_ninja_kun",
+      "title": "Super Ninja-kun",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T0630-bs_albert_odyssey",
+      "start": "2026-12-24T06:30:00Z",
+      "end": "2026-12-24T07:00:00Z",
+      "content_id": "bs_albert_odyssey",
+      "title": "Albert Odyssey",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T0700-bs_satespo_hachi_gatsu_itsuka_gou",
+      "start": "2026-12-24T07:00:00Z",
+      "end": "2026-12-24T07:30:00Z",
+      "content_id": "bs_satespo_hachi_gatsu_itsuka_gou",
+      "title": "Satespo Hachi-gatsu Itsuka Gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T0730-bs_super_volley_ii",
+      "start": "2026-12-24T07:30:00Z",
+      "end": "2026-12-24T08:00:00Z",
+      "content_id": "bs_super_volley_ii",
+      "title": "Super Volley II",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T0800-bs_kirby_no_omochabako_hoshi_kuzushi",
+      "start": "2026-12-24T08:00:00Z",
+      "end": "2026-12-24T08:30:00Z",
+      "content_id": "bs_kirby_no_omochabako_hoshi_kuzushi",
+      "title": "Kirby no Omochabako - Hoshi Kuzushi",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T0830-bs_dragon_slayer_eiyuu_densetsu",
+      "start": "2026-12-24T08:30:00Z",
+      "end": "2026-12-24T09:00:00Z",
+      "content_id": "bs_dragon_slayer_eiyuu_densetsu",
+      "title": "Dragon Slayer - Eiyuu Densetsu",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T0900-bs_super_nazo_puyo_tsuu_rulue_no_tetsuwan_hanjouki",
+      "start": "2026-12-24T09:00:00Z",
+      "end": "2026-12-24T09:30:00Z",
+      "content_id": "bs_super_nazo_puyo_tsuu_rulue_no_tetsuwan_hanjouki",
+      "title": "Super Nazo Puyo Tsuu - Rulue no Tetsuwan Hanjouki",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T0930-bs_sousa_sentai_wappers_soushuuhen",
+      "start": "2026-12-24T09:30:00Z",
+      "end": "2026-12-24T10:00:00Z",
+      "content_id": "bs_sousa_sentai_wappers_soushuuhen",
+      "title": "Sousa Sentai Wappers - Soushuuhen",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T1000-bs_ryouma_de_yuku_data_pack",
+      "start": "2026-12-24T10:00:00Z",
+      "end": "2026-12-24T10:30:00Z",
+      "content_id": "bs_ryouma_de_yuku_data_pack",
+      "title": "Ryouma de Yuku (Data Pack)",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T1030-bs_cock_a_doodle_do",
+      "start": "2026-12-24T10:30:00Z",
+      "end": "2026-12-24T11:00:00Z",
+      "content_id": "bs_cock_a_doodle_do",
+      "title": "Cock-A-Doodle-Do",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T1100-bs_zelda_no_densetsu_kamigami_no_triforce",
+      "start": "2026-12-24T11:00:00Z",
+      "end": "2026-12-24T11:30:00Z",
+      "content_id": "bs_zelda_no_densetsu_kamigami_no_triforce",
+      "title": "Zelda no Densetsu - Kamigami no Triforce",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T1130-bs_digital_magazine_busters_bs_4_12_gou",
+      "start": "2026-12-24T11:30:00Z",
+      "end": "2026-12-24T11:50:00Z",
+      "content_id": "bs_digital_magazine_busters_bs_4_12_gou",
+      "title": "Digital Magazine Busters BS - 4-12 Gou",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T1150-bs_game_tora_no_taikoban_5_17_gou",
+      "start": "2026-12-24T11:50:00Z",
+      "end": "2026-12-24T12:20:00Z",
+      "content_id": "bs_game_tora_no_taikoban_5_17_gou",
+      "title": "Game Tora no Taikoban - 5-17 Gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T1220-bs_same_game_chara_cassette_bsrom",
+      "start": "2026-12-24T12:20:00Z",
+      "end": "2026-12-24T12:50:00Z",
+      "content_id": "bs_same_game_chara_cassette_bsrom",
+      "title": "Same Game - Chara Cassette (BSROM)",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T1250-bs_sutte_hakkun_98_fuyu_event_version",
+      "start": "2026-12-24T12:50:00Z",
+      "end": "2026-12-24T13:20:00Z",
+      "content_id": "bs_sutte_hakkun_98_fuyu_event_version",
+      "title": "Sutte Hakkun - 98 Fuyu Event Version",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T1320-bs_b_dash_2_gatsugou",
+      "start": "2026-12-24T13:20:00Z",
+      "end": "2026-12-24T13:50:00Z",
+      "content_id": "bs_b_dash_2_gatsugou",
+      "title": "B Dash - 2 Gatsugou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T1350-bs_tamori_no_picross_6_13",
+      "start": "2026-12-24T13:50:00Z",
+      "end": "2026-12-24T14:20:00Z",
+      "content_id": "bs_tamori_no_picross_6_13",
+      "title": "Tamori no Picross (6-13)",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T1420-bs_lord_monarch",
+      "start": "2026-12-24T14:20:00Z",
+      "end": "2026-12-24T14:50:00Z",
+      "content_id": "bs_lord_monarch",
+      "title": "Lord Monarch",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T1450-bs_yung_hakase_no_shinsatsushitsu_dai_2_gou",
+      "start": "2026-12-24T14:50:00Z",
+      "end": "2026-12-24T15:20:00Z",
+      "content_id": "bs_yung_hakase_no_shinsatsushitsu_dai_2_gou",
+      "title": "Yung Hakase no Shinsatsushitsu - Dai-2-gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T1520-bs_yung_hakase_no_shinsatsushitsu_dai_1_gou",
+      "start": "2026-12-24T15:20:00Z",
+      "end": "2026-12-24T15:50:00Z",
+      "content_id": "bs_yung_hakase_no_shinsatsushitsu_dai_1_gou",
+      "title": "Yung Hakase no Shinsatsushitsu - Dai-1-gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T1550-bs_bs_zelda_no_densetsu_dai_3_wa",
+      "start": "2026-12-24T15:50:00Z",
+      "end": "2026-12-24T16:20:00Z",
+      "content_id": "bs_bs_zelda_no_densetsu_dai_3_wa",
+      "title": "BS Zelda no Densetsu - Dai-3-wa",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T1620-bs_do_re_mi_de_faa_2_5_10_gou",
+      "start": "2026-12-24T16:20:00Z",
+      "end": "2026-12-24T16:50:00Z",
+      "content_id": "bs_do_re_mi_de_faa_2_5_10_gou",
+      "title": "Do-Re-Mi de Faa 2~! - 5-10 Gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T1650-bs_gekkan_coin_toss_deck_1",
+      "start": "2026-12-24T16:50:00Z",
+      "end": "2026-12-24T17:20:00Z",
+      "content_id": "bs_gekkan_coin_toss_deck_1",
+      "title": "Gekkan Coin Toss - Deck 1",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T1720-bs_super_nazo_puyo_rulue_no_roux",
+      "start": "2026-12-24T17:20:00Z",
+      "end": "2026-12-24T17:50:00Z",
+      "content_id": "bs_super_nazo_puyo_rulue_no_roux",
+      "title": "Super Nazo Puyo - Rulue no Roux",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T1750-station_interlude",
+      "start": "2026-12-24T17:50:00Z",
+      "end": "2026-12-24T18:00:00Z",
+      "content_id": "station_interlude",
+      "title": "Station Interlude",
+      "category": "interlude",
+      "source": "filler",
+      "truncated": true
+    },
+    {
+      "id": "20261224T1800-bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_1_wa",
+      "start": "2026-12-24T18:00:00Z",
+      "end": "2026-12-24T18:30:00Z",
+      "content_id": "bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_1_wa",
+      "title": "BS Zelda no Densetsu - Inishie no Sekiban - Dai-1-wa",
+      "category": "satellaview_original",
+      "source": "event",
+      "event_id": "christmas_special",
+      "event_title": "Christmas Special - Zelda no Densetsu Marathon",
+      "announcement": true
+    },
+    {
+      "id": "20261224T1830-bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_2_wa",
+      "start": "2026-12-24T18:30:00Z",
+      "end": "2026-12-24T19:00:00Z",
+      "content_id": "bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_2_wa",
+      "title": "BS Zelda no Densetsu - Inishie no Sekiban - Dai-2-wa",
+      "category": "satellaview_original",
+      "source": "event",
+      "event_id": "christmas_special",
+      "event_title": "Christmas Special - Zelda no Densetsu Marathon"
+    },
+    {
+      "id": "20261224T1900-bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_3_wa",
+      "start": "2026-12-24T19:00:00Z",
+      "end": "2026-12-24T19:30:00Z",
+      "content_id": "bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_3_wa",
+      "title": "BS Zelda no Densetsu - Inishie no Sekiban - Dai-3-wa",
+      "category": "satellaview_original",
+      "source": "event",
+      "event_id": "christmas_special",
+      "event_title": "Christmas Special - Zelda no Densetsu Marathon"
+    },
+    {
+      "id": "20261224T1930-bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_4_wa",
+      "start": "2026-12-24T19:30:00Z",
+      "end": "2026-12-24T20:00:00Z",
+      "content_id": "bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_4_wa",
+      "title": "BS Zelda no Densetsu - Inishie no Sekiban - Dai-4-wa",
+      "category": "satellaview_original",
+      "source": "event",
+      "event_id": "christmas_special",
+      "event_title": "Christmas Special - Zelda no Densetsu Marathon"
+    },
+    {
+      "id": "20261224T2000-bs_let_s_pachinko_nante_gindama_1",
+      "start": "2026-12-24T20:00:00Z",
+      "end": "2026-12-24T20:30:00Z",
+      "content_id": "bs_let_s_pachinko_nante_gindama_1",
+      "title": "Let's Pachinko Nante Gindama 1",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T2030-bs_maria_part_1",
+      "start": "2026-12-24T20:30:00Z",
+      "end": "2026-12-24T21:00:00Z",
+      "content_id": "bs_maria_part_1",
+      "title": "MARIA - Part 1",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T2100-bs_kodomo_chousadan_mighty_pockets_chousa_1_junk_ya_black_no",
+      "start": "2026-12-24T21:00:00Z",
+      "end": "2026-12-24T21:30:00Z",
+      "content_id": "bs_kodomo_chousadan_mighty_pockets_chousa_1_junk_ya_black_no",
+      "title": "Kodomo Chousadan Mighty Pockets - Chousa 1 - Junk-ya Black no Ie",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T2130-bs_wario_no_mori_futatabi",
+      "start": "2026-12-24T21:30:00Z",
+      "end": "2026-12-24T22:00:00Z",
+      "content_id": "bs_wario_no_mori_futatabi",
+      "title": "Wario no Mori - Futatabi",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T2200-bs_goodspress_3_gatsugou",
+      "start": "2026-12-24T22:00:00Z",
+      "end": "2026-12-24T22:20:00Z",
+      "content_id": "bs_goodspress_3_gatsugou",
+      "title": "GoodsPress - 3 Gatsugou",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T2220-bs_dezaemon_bsx_version_bs_x_shooting",
+      "start": "2026-12-24T22:20:00Z",
+      "end": "2026-12-24T22:50:00Z",
+      "content_id": "bs_dezaemon_bsx_version_bs_x_shooting",
+      "title": "Dezaemon BSX Version - BS-X Shooting",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T2250-bs_dandan_belt_conveyor_gyuunyuu_no_maki",
+      "start": "2026-12-24T22:50:00Z",
+      "end": "2026-12-24T23:20:00Z",
+      "content_id": "bs_dandan_belt_conveyor_gyuunyuu_no_maki",
+      "title": "Dandan Belt Conveyor - Gyuunyuu no Maki",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T2320-bs_kaizou_chounin_shubibinman_zero",
+      "start": "2026-12-24T23:20:00Z",
+      "end": "2026-12-24T23:50:00Z",
+      "content_id": "bs_kaizou_chounin_shubibinman_zero",
+      "title": "Kaizou Chounin Shubibinman Zero",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261224T2350-bs_dynami_tracer",
+      "start": "2026-12-24T23:50:00Z",
+      "end": "2026-12-25T00:20:00Z",
+      "content_id": "bs_dynami_tracer",
+      "title": "Dynami Tracer",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T0020-bs_chrono_trigger_character_zukan",
+      "start": "2026-12-25T00:20:00Z",
+      "end": "2026-12-25T00:50:00Z",
+      "content_id": "bs_chrono_trigger_character_zukan",
+      "title": "Chrono Trigger - Character Zukan",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T0050-bs_columbus_no_tamagoyaki_dai_3_kai",
+      "start": "2026-12-25T00:50:00Z",
+      "end": "2026-12-25T01:20:00Z",
+      "content_id": "bs_columbus_no_tamagoyaki_dai_3_kai",
+      "title": "Columbus no Tamagoyaki - Dai-3-kai",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T0120-bs_monopoly_2_bs_red_cup",
+      "start": "2026-12-25T01:20:00Z",
+      "end": "2026-12-25T01:50:00Z",
+      "content_id": "bs_monopoly_2_bs_red_cup",
+      "title": "Monopoly 2 BS - Red Cup",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T0150-station_interlude",
+      "start": "2026-12-25T01:50:00Z",
+      "end": "2026-12-25T02:00:00Z",
+      "content_id": "station_interlude",
+      "title": "Station Interlude",
+      "category": "interlude",
+      "source": "filler",
+      "truncated": true
+    },
+    {
+      "id": "20261225T0200-bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_1_wa",
+      "start": "2026-12-25T02:00:00Z",
+      "end": "2026-12-25T02:30:00Z",
+      "content_id": "bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_1_wa",
+      "title": "BS Zelda no Densetsu - Inishie no Sekiban - Dai-1-wa",
+      "category": "satellaview_original",
+      "source": "replay",
+      "event_id": "christmas_special",
+      "event_title": "Christmas Special - Zelda no Densetsu Marathon",
+      "replay_of": "christmas_special"
+    },
+    {
+      "id": "20261225T0230-bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_2_wa",
+      "start": "2026-12-25T02:30:00Z",
+      "end": "2026-12-25T03:00:00Z",
+      "content_id": "bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_2_wa",
+      "title": "BS Zelda no Densetsu - Inishie no Sekiban - Dai-2-wa",
+      "category": "satellaview_original",
+      "source": "replay",
+      "event_id": "christmas_special",
+      "event_title": "Christmas Special - Zelda no Densetsu Marathon",
+      "replay_of": "christmas_special"
+    },
+    {
+      "id": "20261225T0300-bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_3_wa",
+      "start": "2026-12-25T03:00:00Z",
+      "end": "2026-12-25T03:30:00Z",
+      "content_id": "bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_3_wa",
+      "title": "BS Zelda no Densetsu - Inishie no Sekiban - Dai-3-wa",
+      "category": "satellaview_original",
+      "source": "replay",
+      "event_id": "christmas_special",
+      "event_title": "Christmas Special - Zelda no Densetsu Marathon",
+      "replay_of": "christmas_special"
+    },
+    {
+      "id": "20261225T0330-bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_4_wa",
+      "start": "2026-12-25T03:30:00Z",
+      "end": "2026-12-25T04:00:00Z",
+      "content_id": "bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_4_wa",
+      "title": "BS Zelda no Densetsu - Inishie no Sekiban - Dai-4-wa",
+      "category": "satellaview_original",
+      "source": "replay",
+      "event_id": "christmas_special",
+      "event_title": "Christmas Special - Zelda no Densetsu Marathon",
+      "replay_of": "christmas_special"
+    },
+    {
+      "id": "20261225T0400-bs_logos_panic_goaisatsu_bs_ban",
+      "start": "2026-12-25T04:00:00Z",
+      "end": "2026-12-25T04:30:00Z",
+      "content_id": "bs_logos_panic_goaisatsu_bs_ban",
+      "title": "Logos Panic Goaisatsu BS Ban",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T0430-bs_kirby_no_omochabako_guruguru_ball",
+      "start": "2026-12-25T04:30:00Z",
+      "end": "2026-12-25T05:00:00Z",
+      "content_id": "bs_kirby_no_omochabako_guruguru_ball",
+      "title": "Kirby no Omochabako - Guruguru Ball",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T0500-bs_famitsu_magazine_karara_ban_4_27",
+      "start": "2026-12-25T05:00:00Z",
+      "end": "2026-12-25T05:20:00Z",
+      "content_id": "bs_famitsu_magazine_karara_ban_4_27",
+      "title": "Famitsu Magazine Karara Ban (4-27)",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T0520-bs_super_bomber_man",
+      "start": "2026-12-25T05:20:00Z",
+      "end": "2026-12-25T05:50:00Z",
+      "content_id": "bs_super_bomber_man",
+      "title": "Super Bomber Man",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T0550-bs_jewel_of_live",
+      "start": "2026-12-25T05:50:00Z",
+      "end": "2026-12-25T06:20:00Z",
+      "content_id": "bs_jewel_of_live",
+      "title": "Jewel of Live",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T0620-bs_kodomo_chousadan_mighty_pockets_chousa_2_hanzai_toshi_big",
+      "start": "2026-12-25T06:20:00Z",
+      "end": "2026-12-25T06:50:00Z",
+      "content_id": "bs_kodomo_chousadan_mighty_pockets_chousa_2_hanzai_toshi_big",
+      "title": "Kodomo Chousadan Mighty Pockets - Chousa 2 - Hanzai Toshi Big Apple",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T0650-bs_bs_super_mario_usa_power_challenge_dai_1_kai",
+      "start": "2026-12-25T06:50:00Z",
+      "end": "2026-12-25T07:20:00Z",
+      "content_id": "bs_bs_super_mario_usa_power_challenge_dai_1_kai",
+      "title": "BS Super Mario USA - Power Challenge - Dai-1-kai",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T0720-bs_kessen_dokapon_oukoku_iv_densetsu_no_yuusha_tachi",
+      "start": "2026-12-25T07:20:00Z",
+      "end": "2026-12-25T07:50:00Z",
+      "content_id": "bs_kessen_dokapon_oukoku_iv_densetsu_no_yuusha_tachi",
+      "title": "Kessen! Dokapon Oukoku IV - Densetsu no Yuusha-tachi",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T0750-bs_bs_marvelous_time_athletic_course_dai_1_shuu",
+      "start": "2026-12-25T07:50:00Z",
+      "end": "2026-12-25T08:20:00Z",
+      "content_id": "bs_bs_marvelous_time_athletic_course_dai_1_shuu",
+      "title": "BS Marvelous - Time Athletic Course - Dai-1-shuu",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T0820-bs_satespo_hachi_gatsu_itsuka_gou",
+      "start": "2026-12-25T08:20:00Z",
+      "end": "2026-12-25T08:50:00Z",
+      "content_id": "bs_satespo_hachi_gatsu_itsuka_gou",
+      "title": "Satespo Hachi-gatsu Itsuka Gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T0850-bs_bs_f_zero_grand_prix_2_practice",
+      "start": "2026-12-25T08:50:00Z",
+      "end": "2026-12-25T09:20:00Z",
+      "content_id": "bs_bs_f_zero_grand_prix_2_practice",
+      "title": "BS F-Zero Grand Prix 2 - Practice",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T0920-bs_bs_shin_onigashima_dai_4_wa_kataribe_no_koya",
+      "start": "2026-12-25T09:20:00Z",
+      "end": "2026-12-25T09:50:00Z",
+      "content_id": "bs_bs_shin_onigashima_dai_4_wa_kataribe_no_koya",
+      "title": "BS Shin Onigashima - Dai-4-wa - Kataribe no Koya",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T0950-station_interlude",
+      "start": "2026-12-25T09:50:00Z",
+      "end": "2026-12-25T10:00:00Z",
+      "content_id": "station_interlude",
+      "title": "Station Interlude",
+      "category": "interlude",
+      "source": "filler",
+      "truncated": true
+    },
+    {
+      "id": "20261225T1000-bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_1_wa",
+      "start": "2026-12-25T10:00:00Z",
+      "end": "2026-12-25T10:30:00Z",
+      "content_id": "bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_1_wa",
+      "title": "BS Zelda no Densetsu - Inishie no Sekiban - Dai-1-wa",
+      "category": "satellaview_original",
+      "source": "replay",
+      "event_id": "christmas_special",
+      "event_title": "Christmas Special - Zelda no Densetsu Marathon",
+      "replay_of": "christmas_special"
+    },
+    {
+      "id": "20261225T1030-bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_2_wa",
+      "start": "2026-12-25T10:30:00Z",
+      "end": "2026-12-25T11:00:00Z",
+      "content_id": "bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_2_wa",
+      "title": "BS Zelda no Densetsu - Inishie no Sekiban - Dai-2-wa",
+      "category": "satellaview_original",
+      "source": "replay",
+      "event_id": "christmas_special",
+      "event_title": "Christmas Special - Zelda no Densetsu Marathon",
+      "replay_of": "christmas_special"
+    },
+    {
+      "id": "20261225T1100-bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_3_wa",
+      "start": "2026-12-25T11:00:00Z",
+      "end": "2026-12-25T11:30:00Z",
+      "content_id": "bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_3_wa",
+      "title": "BS Zelda no Densetsu - Inishie no Sekiban - Dai-3-wa",
+      "category": "satellaview_original",
+      "source": "replay",
+      "event_id": "christmas_special",
+      "event_title": "Christmas Special - Zelda no Densetsu Marathon",
+      "replay_of": "christmas_special"
+    },
+    {
+      "id": "20261225T1130-bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_4_wa",
+      "start": "2026-12-25T11:30:00Z",
+      "end": "2026-12-25T12:00:00Z",
+      "content_id": "bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_4_wa",
+      "title": "BS Zelda no Densetsu - Inishie no Sekiban - Dai-4-wa",
+      "category": "satellaview_original",
+      "source": "replay",
+      "event_id": "christmas_special",
+      "event_title": "Christmas Special - Zelda no Densetsu Marathon",
+      "replay_of": "christmas_special"
+    },
+    {
+      "id": "20261225T1200-bs_digital_magazine_busters_bs_5_24_gou",
+      "start": "2026-12-25T12:00:00Z",
+      "end": "2026-12-25T12:20:00Z",
+      "content_id": "bs_digital_magazine_busters_bs_5_24_gou",
+      "title": "Digital Magazine Busters BS - 5-24 Gou",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T1220-bs_chrono_trigger_music_library",
+      "start": "2026-12-25T12:20:00Z",
+      "end": "2026-12-25T12:50:00Z",
+      "content_id": "bs_chrono_trigger_music_library",
+      "title": "Chrono Trigger - Music Library",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T1250-bs_actraiser",
+      "start": "2026-12-25T12:50:00Z",
+      "end": "2026-12-25T13:20:00Z",
+      "content_id": "bs_actraiser",
+      "title": "Actraiser",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T1320-bs_digital_magazine_busters_bs_8_23_gou",
+      "start": "2026-12-25T13:20:00Z",
+      "end": "2026-12-25T13:40:00Z",
+      "content_id": "bs_digital_magazine_busters_bs_8_23_gou",
+      "title": "Digital Magazine Busters BS - 8-23 Gou",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T1340-bs_sonic_blast_man",
+      "start": "2026-12-25T13:40:00Z",
+      "end": "2026-12-25T14:10:00Z",
+      "content_id": "bs_sonic_blast_man",
+      "title": "Sonic Blast Man",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T1410-bs_monopoly_2_bs_yellow_cup",
+      "start": "2026-12-25T14:10:00Z",
+      "end": "2026-12-25T14:40:00Z",
+      "content_id": "bs_monopoly_2_bs_yellow_cup",
+      "title": "Monopoly 2 BS - Yellow Cup",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T1440-bs_game_tora_no_taikoban_5_17_gou",
+      "start": "2026-12-25T14:40:00Z",
+      "end": "2026-12-25T15:10:00Z",
+      "content_id": "bs_game_tora_no_taikoban_5_17_gou",
+      "title": "Game Tora no Taikoban - 5-17 Gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T1510-bs_lemmings",
+      "start": "2026-12-25T15:10:00Z",
+      "end": "2026-12-25T15:40:00Z",
+      "content_id": "bs_lemmings",
+      "title": "Lemmings",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T1540-bs_kirby_no_omochabako_pinball",
+      "start": "2026-12-25T15:40:00Z",
+      "end": "2026-12-25T16:10:00Z",
+      "content_id": "bs_kirby_no_omochabako_pinball",
+      "title": "Kirby no Omochabako - Pinball",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T1610-bs_super_fire_pro_wrestling",
+      "start": "2026-12-25T16:10:00Z",
+      "end": "2026-12-25T16:40:00Z",
+      "content_id": "bs_super_fire_pro_wrestling",
+      "title": "Super Fire Pro Wrestling",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T1640-bs_heisei_gunjin_shougi",
+      "start": "2026-12-25T16:40:00Z",
+      "end": "2026-12-25T17:10:00Z",
+      "content_id": "bs_heisei_gunjin_shougi",
+      "title": "Heisei Gunjin Shougi",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T1710-bs_table_game_daisyugo_shougi_mahjong_hanafuda",
+      "start": "2026-12-25T17:10:00Z",
+      "end": "2026-12-25T17:40:00Z",
+      "content_id": "bs_table_game_daisyugo_shougi_mahjong_hanafuda",
+      "title": "Table Game Daisyugo!! Shougi Mahjong Hanafuda",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T1740-bs_tamori_no_picross_6_13",
+      "start": "2026-12-25T17:40:00Z",
+      "end": "2026-12-25T18:10:00Z",
+      "content_id": "bs_tamori_no_picross_6_13",
+      "title": "Tamori no Picross (6-13)",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T1810-bs_pokekame_magazine",
+      "start": "2026-12-25T18:10:00Z",
+      "end": "2026-12-25T18:30:00Z",
+      "content_id": "bs_pokekame_magazine",
+      "title": "Pokekame Magazine",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T1830-bs_waiwai_check_3_7_gou",
+      "start": "2026-12-25T18:30:00Z",
+      "end": "2026-12-25T19:00:00Z",
+      "content_id": "bs_waiwai_check_3_7_gou",
+      "title": "Waiwai Check - 3-7 Gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T1900-bs_kodomo_chousadan_mighty_pockets_chousa_3_kyakusen_queen_p",
+      "start": "2026-12-25T19:00:00Z",
+      "end": "2026-12-25T19:30:00Z",
+      "content_id": "bs_kodomo_chousadan_mighty_pockets_chousa_3_kyakusen_queen_p",
+      "title": "Kodomo Chousadan Mighty Pockets - Chousa 3 - Kyakusen Queen Patra no Nazo",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T1930-bs_digital_magazine_busters_bs_5_10_gou",
+      "start": "2026-12-25T19:30:00Z",
+      "end": "2026-12-25T19:50:00Z",
+      "content_id": "bs_digital_magazine_busters_bs_5_10_gou",
+      "title": "Digital Magazine Busters BS - 5-10 Gou",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T1950-bs_casino_bar_mokuyoubi",
+      "start": "2026-12-25T19:50:00Z",
+      "end": "2026-12-25T20:20:00Z",
+      "content_id": "bs_casino_bar_mokuyoubi",
+      "title": "Casino Bar Mokuyoubi",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T2020-bs_kirby_no_omochabako_hoshi_kuzushi",
+      "start": "2026-12-25T20:20:00Z",
+      "end": "2026-12-25T20:50:00Z",
+      "content_id": "bs_kirby_no_omochabako_hoshi_kuzushi",
+      "title": "Kirby no Omochabako - Hoshi Kuzushi",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T2050-bs_bs_st_giga_pg_10_gatsugou",
+      "start": "2026-12-25T20:50:00Z",
+      "end": "2026-12-25T21:20:00Z",
+      "content_id": "bs_bs_st_giga_pg_10_gatsugou",
+      "title": "BS St. Giga PG - 10 Gatsugou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T2120-bs_panel_de_pon_event_98",
+      "start": "2026-12-25T21:20:00Z",
+      "end": "2026-12-25T21:50:00Z",
+      "content_id": "bs_panel_de_pon_event_98",
+      "title": "Panel de Pon - Event '98",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T2150-bs_super_puyo_puyo_tsuu_bs_ban",
+      "start": "2026-12-25T21:50:00Z",
+      "end": "2026-12-25T22:20:00Z",
+      "content_id": "bs_super_puyo_puyo_tsuu_bs_ban",
+      "title": "Super Puyo Puyo Tsuu BS Ban",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T2220-bs_goodspress_3_gatsugou",
+      "start": "2026-12-25T22:20:00Z",
+      "end": "2026-12-25T22:40:00Z",
+      "content_id": "bs_goodspress_3_gatsugou",
+      "title": "GoodsPress - 3 Gatsugou",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T2240-bs_goodspress_6_gatsugou",
+      "start": "2026-12-25T22:40:00Z",
+      "end": "2026-12-25T23:00:00Z",
+      "content_id": "bs_goodspress_6_gatsugou",
+      "title": "GoodsPress - 6 Gatsugou",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T2300-bs_digital_magazine_busters_bs_4_12_gou",
+      "start": "2026-12-25T23:00:00Z",
+      "end": "2026-12-25T23:20:00Z",
+      "content_id": "bs_digital_magazine_busters_bs_4_12_gou",
+      "title": "Digital Magazine Busters BS - 4-12 Gou",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T2320-bs_freud_no_chousenjou_dai_3_gou",
+      "start": "2026-12-25T23:20:00Z",
+      "end": "2026-12-25T23:50:00Z",
+      "content_id": "bs_freud_no_chousenjou_dai_3_gou",
+      "title": "Freud no Chousenjou - Dai-3-gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261225T2350-bs_b_dash_2_gatsugou",
+      "start": "2026-12-25T23:50:00Z",
+      "end": "2026-12-26T00:20:00Z",
+      "content_id": "bs_b_dash_2_gatsugou",
+      "title": "B Dash - 2 Gatsugou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T0020-bs_super_bomber_man_2",
+      "start": "2026-12-26T00:20:00Z",
+      "end": "2026-12-26T00:50:00Z",
+      "content_id": "bs_super_bomber_man_2",
+      "title": "Super Bomber Man 2",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T0050-bs_maria_part_1",
+      "start": "2026-12-26T00:50:00Z",
+      "end": "2026-12-26T01:20:00Z",
+      "content_id": "bs_maria_part_1",
+      "title": "MARIA - Part 1",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T0120-bs_super_famicom_wars_bs_ban_tsukinowa_jima",
+      "start": "2026-12-26T01:20:00Z",
+      "end": "2026-12-26T01:50:00Z",
+      "content_id": "bs_super_famicom_wars_bs_ban_tsukinowa_jima",
+      "title": "Super Famicom Wars - BS Ban - Tsukinowa-jima",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T0150-bs_konae_chan_no_dokidoki_penguin_kazoku",
+      "start": "2026-12-26T01:50:00Z",
+      "end": "2026-12-26T02:20:00Z",
+      "content_id": "bs_konae_chan_no_dokidoki_penguin_kazoku",
+      "title": "Konae-chan no Dokidoki Penguin Kazoku",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T0220-bs_sutte_hakkun_bs_version_2_xxxx_10_08",
+      "start": "2026-12-26T02:20:00Z",
+      "end": "2026-12-26T02:50:00Z",
+      "content_id": "bs_sutte_hakkun_bs_version_2_xxxx_10_08",
+      "title": "Sutte Hakkun - BS Version 2 (xxxx-10-08)",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T0250-bs_wizardry_v_saika_no_chuushin",
+      "start": "2026-12-26T02:50:00Z",
+      "end": "2026-12-26T03:20:00Z",
+      "content_id": "bs_wizardry_v_saika_no_chuushin",
+      "title": "Wizardry V - Saika no Chuushin",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T0320-bs_dokapon_gaiden_honoo_no_audition",
+      "start": "2026-12-26T03:20:00Z",
+      "end": "2026-12-26T03:50:00Z",
+      "content_id": "bs_dokapon_gaiden_honoo_no_audition",
+      "title": "Dokapon Gaiden - Honoo no Audition",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T0350-bs_columbus_no_tamagoyaki_dai_2_kai",
+      "start": "2026-12-26T03:50:00Z",
+      "end": "2026-12-26T04:20:00Z",
+      "content_id": "bs_columbus_no_tamagoyaki_dai_2_kai",
+      "title": "Columbus no Tamagoyaki - Dai-2-kai",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T0420-bs_darius_force",
+      "start": "2026-12-26T04:20:00Z",
+      "end": "2026-12-26T04:50:00Z",
+      "content_id": "bs_darius_force",
+      "title": "Darius Force",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T0450-bs_sousa_sentai_wappers_mission_01",
+      "start": "2026-12-26T04:50:00Z",
+      "end": "2026-12-26T05:20:00Z",
+      "content_id": "bs_sousa_sentai_wappers_mission_01",
+      "title": "Sousa Sentai Wappers - Mission 01",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T0520-bs_do_re_mi_de_faa_volume_6_5_4_gou",
+      "start": "2026-12-26T05:20:00Z",
+      "end": "2026-12-26T05:50:00Z",
+      "content_id": "bs_do_re_mi_de_faa_volume_6_5_4_gou",
+      "title": "Do-Re-Mi de Faa Volume 6 - 5-4 Gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T0550-bs_kirby_no_omochabako_baseball",
+      "start": "2026-12-26T05:50:00Z",
+      "end": "2026-12-26T06:20:00Z",
+      "content_id": "bs_kirby_no_omochabako_baseball",
+      "title": "Kirby no Omochabako - Baseball",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T0620-bs_daibakushou_jinsei_gekijou",
+      "start": "2026-12-26T06:20:00Z",
+      "end": "2026-12-26T06:50:00Z",
+      "content_id": "bs_daibakushou_jinsei_gekijou",
+      "title": "Daibakushou Jinsei Gekijou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T0650-bs_freud_no_chousenjou_dai_2_gou",
+      "start": "2026-12-26T06:50:00Z",
+      "end": "2026-12-26T07:20:00Z",
+      "content_id": "bs_freud_no_chousenjou_dai_2_gou",
+      "title": "Freud no Chousenjou - Dai-2-gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T0720-bs_excitebike_bunbun_mario_battle_stadium_1",
+      "start": "2026-12-26T07:20:00Z",
+      "end": "2026-12-26T07:50:00Z",
+      "content_id": "bs_excitebike_bunbun_mario_battle_stadium_1",
+      "title": "Excitebike - Bunbun Mario Battle - Stadium 1",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T0750-bs_monopoly_2_bs_red_cup",
+      "start": "2026-12-26T07:50:00Z",
+      "end": "2026-12-26T08:20:00Z",
+      "content_id": "bs_monopoly_2_bs_red_cup",
+      "title": "Monopoly 2 BS - Red Cup",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T0820-bs_satespo_dx_dai_4_gou",
+      "start": "2026-12-26T08:20:00Z",
+      "end": "2026-12-26T08:50:00Z",
+      "content_id": "bs_satespo_dx_dai_4_gou",
+      "title": "Satespo DX - Dai-4-gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T0850-bs_let_s_pachinko_nante_gindama_1",
+      "start": "2026-12-26T08:50:00Z",
+      "end": "2026-12-26T09:20:00Z",
+      "content_id": "bs_let_s_pachinko_nante_gindama_1",
+      "title": "Let's Pachinko Nante Gindama 1",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T0920-bs_firemen_the",
+      "start": "2026-12-26T09:20:00Z",
+      "end": "2026-12-26T09:50:00Z",
+      "content_id": "bs_firemen_the",
+      "title": "Firemen, The",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T0950-bs_ryouma_de_yuku_data_pack",
+      "start": "2026-12-26T09:50:00Z",
+      "end": "2026-12-26T10:20:00Z",
+      "content_id": "bs_ryouma_de_yuku_data_pack",
+      "title": "Ryouma de Yuku (Data Pack)",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T1020-bs_freud_no_chousenjou_dai_5_gou",
+      "start": "2026-12-26T10:20:00Z",
+      "end": "2026-12-26T10:50:00Z",
+      "content_id": "bs_freud_no_chousenjou_dai_5_gou",
+      "title": "Freud no Chousenjou - Dai-5-gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T1050-bs_chrono_trigger_jet_bike_special",
+      "start": "2026-12-26T10:50:00Z",
+      "end": "2026-12-26T11:20:00Z",
+      "content_id": "bs_chrono_trigger_jet_bike_special",
+      "title": "Chrono Trigger - Jet Bike Special",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T1120-bs_gal_kan_bazooka_dai_5_kan",
+      "start": "2026-12-26T11:20:00Z",
+      "end": "2026-12-26T11:50:00Z",
+      "content_id": "bs_gal_kan_bazooka_dai_5_kan",
+      "title": "Gal Kan Bazooka - Dai-5-kan",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T1150-bs_nintama_rantarou_2",
+      "start": "2026-12-26T11:50:00Z",
+      "end": "2026-12-26T12:20:00Z",
+      "content_id": "bs_nintama_rantarou_2",
+      "title": "Nintama Rantarou 2",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T1220-bs_columbus_no_tamagoyaki_dai_3_kai",
+      "start": "2026-12-26T12:20:00Z",
+      "end": "2026-12-26T12:50:00Z",
+      "content_id": "bs_columbus_no_tamagoyaki_dai_3_kai",
+      "title": "Columbus no Tamagoyaki - Dai-3-kai",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T1250-bs_chrono_trigger_character_zukan",
+      "start": "2026-12-26T12:50:00Z",
+      "end": "2026-12-26T13:20:00Z",
+      "content_id": "bs_chrono_trigger_character_zukan",
+      "title": "Chrono Trigger - Character Zukan",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T1320-bs_bs_nichibutsu_mahjong_mahjong_taikai",
+      "start": "2026-12-26T13:20:00Z",
+      "end": "2026-12-26T13:50:00Z",
+      "content_id": "bs_bs_nichibutsu_mahjong_mahjong_taikai",
+      "title": "BS Nichibutsu Mahjong - Mahjong Taikai",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T1350-bs_super_volley_ii",
+      "start": "2026-12-26T13:50:00Z",
+      "end": "2026-12-26T14:20:00Z",
+      "content_id": "bs_super_volley_ii",
+      "title": "Super Volley II",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T1420-bs_nintendo_power_magazine_107",
+      "start": "2026-12-26T14:20:00Z",
+      "end": "2026-12-26T14:40:00Z",
+      "content_id": "bs_nintendo_power_magazine_107",
+      "title": "Nintendo Power Magazine 107",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T1440-bs_dragon_slayer_eiyuu_densetsu",
+      "start": "2026-12-26T14:40:00Z",
+      "end": "2026-12-26T15:10:00Z",
+      "content_id": "bs_dragon_slayer_eiyuu_densetsu",
+      "title": "Dragon Slayer - Eiyuu Densetsu",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T1510-bs_sutte_hakkun_98_fuyu_event_version",
+      "start": "2026-12-26T15:10:00Z",
+      "end": "2026-12-26T15:40:00Z",
+      "content_id": "bs_sutte_hakkun_98_fuyu_event_version",
+      "title": "Sutte Hakkun - 98 Fuyu Event Version",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T1540-bs_zootto_mahjong_preview_ban",
+      "start": "2026-12-26T15:40:00Z",
+      "end": "2026-12-26T16:10:00Z",
+      "content_id": "bs_zootto_mahjong_preview_ban",
+      "title": "Zootto Mahjong! - Preview Ban",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T1610-bs_game_tora_no_taikoban_5_17_gou",
+      "start": "2026-12-26T16:10:00Z",
+      "end": "2026-12-26T16:40:00Z",
+      "content_id": "bs_game_tora_no_taikoban_5_17_gou",
+      "title": "Game Tora no Taikoban - 5-17 Gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T1640-bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_1_wa",
+      "start": "2026-12-26T16:40:00Z",
+      "end": "2026-12-26T17:10:00Z",
+      "content_id": "bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_1_wa",
+      "title": "BS Zelda no Densetsu - Inishie no Sekiban - Dai-1-wa",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T1710-bs_goodspress_7_gatsugou",
+      "start": "2026-12-26T17:10:00Z",
+      "end": "2026-12-26T17:30:00Z",
+      "content_id": "bs_goodspress_7_gatsugou",
+      "title": "GoodsPress - 7 Gatsugou",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T1730-bs_let_s_pachinko_nante_gindama_4",
+      "start": "2026-12-26T17:30:00Z",
+      "end": "2026-12-26T18:00:00Z",
+      "content_id": "bs_let_s_pachinko_nante_gindama_4",
+      "title": "Let's Pachinko Nante Gindama 4",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T1800-bs_famitsu_magazine_karara_ban_4_27",
+      "start": "2026-12-26T18:00:00Z",
+      "end": "2026-12-26T18:20:00Z",
+      "content_id": "bs_famitsu_magazine_karara_ban_4_27",
+      "title": "Famitsu Magazine Karara Ban (4-27)",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T1820-bs_super_e_d_f",
+      "start": "2026-12-26T18:20:00Z",
+      "end": "2026-12-26T18:50:00Z",
+      "content_id": "bs_super_e_d_f",
+      "title": "Super E.D.F.",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T1850-bs_digital_magazine_busters_bs_8_23_gou",
+      "start": "2026-12-26T18:50:00Z",
+      "end": "2026-12-26T19:10:00Z",
+      "content_id": "bs_digital_magazine_busters_bs_8_23_gou",
+      "title": "Digital Magazine Busters BS - 8-23 Gou",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T1910-bs_sound_journal_for_lovers_valentine_special_vol_1",
+      "start": "2026-12-26T19:10:00Z",
+      "end": "2026-12-26T19:40:00Z",
+      "content_id": "bs_sound_journal_for_lovers_valentine_special_vol_1",
+      "title": "Sound Journal for Lovers - Valentine Special Vol. 1",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T1940-bs_bakushow_mondai_no_silicon_chounaikai_2_8",
+      "start": "2026-12-26T19:40:00Z",
+      "end": "2026-12-26T20:10:00Z",
+      "content_id": "bs_bakushow_mondai_no_silicon_chounaikai_2_8",
+      "title": "Bakushow Mondai no Silicon Chounaikai (2-8)",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T2010-bs_fenek_6_gatsugou",
+      "start": "2026-12-26T20:10:00Z",
+      "end": "2026-12-26T20:40:00Z",
+      "content_id": "bs_fenek_6_gatsugou",
+      "title": "Fenek - 6 Gatsugou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T2040-bs_bs_shin_onigashima_dai_3_wa_kataribe_no_koya",
+      "start": "2026-12-26T20:40:00Z",
+      "end": "2026-12-26T21:10:00Z",
+      "content_id": "bs_bs_shin_onigashima_dai_3_wa_kataribe_no_koya",
+      "title": "BS Shin Onigashima - Dai-3-wa - Kataribe no Koya",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T2110-bs_bs_marvelous_time_athletic_course_dai_2_shuu",
+      "start": "2026-12-26T21:10:00Z",
+      "end": "2026-12-26T21:40:00Z",
+      "content_id": "bs_bs_marvelous_time_athletic_course_dai_2_shuu",
+      "title": "BS Marvelous - Time Athletic Course - Dai-2-shuu",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T2140-bs_tora_maga_daisakusen_12_21_1997",
+      "start": "2026-12-26T21:40:00Z",
+      "end": "2026-12-26T22:10:00Z",
+      "content_id": "bs_tora_maga_daisakusen_12_21_1997",
+      "title": "Tora Maga Daisakusen (12-21-1997)",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T2210-bs_bs_nichibutsu_mahjong_renshuu_mahjong_ichimantou",
+      "start": "2026-12-26T22:10:00Z",
+      "end": "2026-12-26T22:40:00Z",
+      "content_id": "bs_bs_nichibutsu_mahjong_renshuu_mahjong_ichimantou",
+      "title": "BS Nichibutsu Mahjong - Renshuu Mahjong - Ichimantou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T2240-bs_yoshi_no_panepon_bs_ban_en_ja",
+      "start": "2026-12-26T22:40:00Z",
+      "end": "2026-12-26T23:10:00Z",
+      "content_id": "bs_yoshi_no_panepon_bs_ban_en_ja",
+      "title": "Yoshi no Panepon - BS Ban (En,Ja)",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T2310-bs_bs_fuurai_no_shiren_surara_o_sukue_dai_2_shuu",
+      "start": "2026-12-26T23:10:00Z",
+      "end": "2026-12-26T23:40:00Z",
+      "content_id": "bs_bs_fuurai_no_shiren_surara_o_sukue_dai_2_shuu",
+      "title": "BS Fuurai no Shiren - Surara o Sukue - Dai-2-shuu",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261226T2340-bs_excitebike_bunbun_mario_battle_stadium_3_xxxx_02_08",
+      "start": "2026-12-26T23:40:00Z",
+      "end": "2026-12-27T00:10:00Z",
+      "content_id": "bs_excitebike_bunbun_mario_battle_stadium_3_xxxx_02_08",
+      "title": "Excitebike - Bunbun Mario Battle - Stadium 3 (xxxx-02-08)",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T0010-bs_super_nazo_puyo_rulue_no_roux",
+      "start": "2026-12-27T00:10:00Z",
+      "end": "2026-12-27T00:40:00Z",
+      "content_id": "bs_super_nazo_puyo_rulue_no_roux",
+      "title": "Super Nazo Puyo - Rulue no Roux",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T0040-bs_chrono_trigger_music_library",
+      "start": "2026-12-27T00:40:00Z",
+      "end": "2026-12-27T01:10:00Z",
+      "content_id": "bs_chrono_trigger_music_library",
+      "title": "Chrono Trigger - Music Library",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T0110-bs_spriggan_powered_bs_prelude",
+      "start": "2026-12-27T01:10:00Z",
+      "end": "2026-12-27T01:40:00Z",
+      "content_id": "bs_spriggan_powered_bs_prelude",
+      "title": "Spriggan Powered BS - Prelude",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T0140-bs_same_game_chara_data_shuu_bsrom",
+      "start": "2026-12-27T01:40:00Z",
+      "end": "2026-12-27T02:10:00Z",
+      "content_id": "bs_same_game_chara_data_shuu_bsrom",
+      "title": "Same Game - Chara Data Shuu (BSROM)",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T0210-bs_dandan_belt_conveyor_gyuunyuu_no_maki",
+      "start": "2026-12-27T02:10:00Z",
+      "end": "2026-12-27T02:40:00Z",
+      "content_id": "bs_dandan_belt_conveyor_gyuunyuu_no_maki",
+      "title": "Dandan Belt Conveyor - Gyuunyuu no Maki",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T0240-bs_bs_f_zero_grand_prix_dai_1_shuu_knight_league",
+      "start": "2026-12-27T02:40:00Z",
+      "end": "2026-12-27T03:10:00Z",
+      "content_id": "bs_bs_f_zero_grand_prix_dai_1_shuu_knight_league",
+      "title": "BS F-Zero Grand Prix - Dai-1-shuu - Knight League",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T0310-bs_super_aleste",
+      "start": "2026-12-27T03:10:00Z",
+      "end": "2026-12-27T03:40:00Z",
+      "content_id": "bs_super_aleste",
+      "title": "Super Aleste",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T0340-bs_jewel_of_live",
+      "start": "2026-12-27T03:40:00Z",
+      "end": "2026-12-27T04:10:00Z",
+      "content_id": "bs_jewel_of_live",
+      "title": "Jewel of Live",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T0410-bs_wizardry_v_saika_no_chuushin",
+      "start": "2026-12-27T04:10:00Z",
+      "end": "2026-12-27T04:40:00Z",
+      "content_id": "bs_wizardry_v_saika_no_chuushin",
+      "title": "Wizardry V - Saika no Chuushin",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T0440-bs_kid_klown_no_crazy_chase",
+      "start": "2026-12-27T04:40:00Z",
+      "end": "2026-12-27T05:10:00Z",
+      "content_id": "bs_kid_klown_no_crazy_chase",
+      "title": "Kid Klown no Crazy Chase",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T0510-bs_digital_magazine_busters_bs_5_10_gou",
+      "start": "2026-12-27T05:10:00Z",
+      "end": "2026-12-27T05:30:00Z",
+      "content_id": "bs_digital_magazine_busters_bs_5_10_gou",
+      "title": "Digital Magazine Busters BS - 5-10 Gou",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T0530-bs_columbus_no_tamagoyaki_dai_2_kai",
+      "start": "2026-12-27T05:30:00Z",
+      "end": "2026-12-27T06:00:00Z",
+      "content_id": "bs_columbus_no_tamagoyaki_dai_2_kai",
+      "title": "Columbus no Tamagoyaki - Dai-2-kai",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T0600-bs_konae_chan_no_dokidoki_penguin_kazoku",
+      "start": "2026-12-27T06:00:00Z",
+      "end": "2026-12-27T06:30:00Z",
+      "content_id": "bs_konae_chan_no_dokidoki_penguin_kazoku",
+      "title": "Konae-chan no Dokidoki Penguin Kazoku",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T0630-bs_sd_gundam_g_next_unit_map_collection_bsrom",
+      "start": "2026-12-27T06:30:00Z",
+      "end": "2026-12-27T07:00:00Z",
+      "content_id": "bs_sd_gundam_g_next_unit_map_collection_bsrom",
+      "title": "SD Gundam G Next - Unit & Map Collection (BSROM)",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T0700-bs_panel_de_pon_event_98",
+      "start": "2026-12-27T07:00:00Z",
+      "end": "2026-12-27T07:30:00Z",
+      "content_id": "bs_panel_de_pon_event_98",
+      "title": "Panel de Pon - Event '98",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T0730-bs_bs_fire_emblem_akaneia_senki_hen_dai_2_wa_akai_ryuu_kishi",
+      "start": "2026-12-27T07:30:00Z",
+      "end": "2026-12-27T08:00:00Z",
+      "content_id": "bs_bs_fire_emblem_akaneia_senki_hen_dai_2_wa_akai_ryuu_kishi",
+      "title": "BS Fire Emblem - Akaneia Senki Hen - Dai-2-wa - Akai Ryuu Kishi",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T0800-bs_bs_marvelous_time_athletic_course_dai_3_shuu",
+      "start": "2026-12-27T08:00:00Z",
+      "end": "2026-12-27T08:30:00Z",
+      "content_id": "bs_bs_marvelous_time_athletic_course_dai_3_shuu",
+      "title": "BS Marvelous - Time Athletic Course - Dai-3-shuu",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T0830-bs_daibakushou_jinsei_gekijou",
+      "start": "2026-12-27T08:30:00Z",
+      "end": "2026-12-27T09:00:00Z",
+      "content_id": "bs_daibakushou_jinsei_gekijou",
+      "title": "Daibakushou Jinsei Gekijou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T0900-bs_sutte_hakkun_event_version",
+      "start": "2026-12-27T09:00:00Z",
+      "end": "2026-12-27T09:30:00Z",
+      "content_id": "bs_sutte_hakkun_event_version",
+      "title": "Sutte Hakkun - Event Version",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T0930-bs_satespo_hachi_gatsu_itsuka_gou",
+      "start": "2026-12-27T09:30:00Z",
+      "end": "2026-12-27T10:00:00Z",
+      "content_id": "bs_satespo_hachi_gatsu_itsuka_gou",
+      "title": "Satespo Hachi-gatsu Itsuka Gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T1000-bs_lemmings",
+      "start": "2026-12-27T10:00:00Z",
+      "end": "2026-12-27T10:30:00Z",
+      "content_id": "bs_lemmings",
+      "title": "Lemmings",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T1030-bs_arkanoid_doh_it_again",
+      "start": "2026-12-27T10:30:00Z",
+      "end": "2026-12-27T11:00:00Z",
+      "content_id": "bs_arkanoid_doh_it_again",
+      "title": "Arkanoid - Doh It Again",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T1100-bs_special_tee_shot",
+      "start": "2026-12-27T11:00:00Z",
+      "end": "2026-12-27T11:30:00Z",
+      "content_id": "bs_special_tee_shot",
+      "title": "Special Tee Shot",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T1130-bs_yung_hakase_no_shinsatsushitsu_dai_2_gou",
+      "start": "2026-12-27T11:30:00Z",
+      "end": "2026-12-27T12:00:00Z",
+      "content_id": "bs_yung_hakase_no_shinsatsushitsu_dai_2_gou",
+      "title": "Yung Hakase no Shinsatsushitsu - Dai-2-gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T1200-bs_bs_super_mario_collection_dai_3_shuu",
+      "start": "2026-12-27T12:00:00Z",
+      "end": "2026-12-27T12:30:00Z",
+      "content_id": "bs_bs_super_mario_collection_dai_3_shuu",
+      "title": "BS Super Mario Collection - Dai-3-shuu",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T1230-bs_bs_tantei_club_yuki_ni_kieta_kako_kouhen",
+      "start": "2026-12-27T12:30:00Z",
+      "end": "2026-12-27T13:00:00Z",
+      "content_id": "bs_bs_tantei_club_yuki_ni_kieta_kako_kouhen",
+      "title": "BS Tantei Club - Yuki ni Kieta Kako - Kouhen",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T1300-bs_let_s_pachinko_nante_gindama_1",
+      "start": "2026-12-27T13:00:00Z",
+      "end": "2026-12-27T13:30:00Z",
+      "content_id": "bs_let_s_pachinko_nante_gindama_1",
+      "title": "Let's Pachinko Nante Gindama 1",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T1330-bs_kessen_dokapon_oukoku_iv_densetsu_no_yuusha_tachi",
+      "start": "2026-12-27T13:30:00Z",
+      "end": "2026-12-27T14:00:00Z",
+      "content_id": "bs_kessen_dokapon_oukoku_iv_densetsu_no_yuusha_tachi",
+      "title": "Kessen! Dokapon Oukoku IV - Densetsu no Yuusha-tachi",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T1400-bs_sonic_blast_man",
+      "start": "2026-12-27T14:00:00Z",
+      "end": "2026-12-27T14:30:00Z",
+      "content_id": "bs_sonic_blast_man",
+      "title": "Sonic Blast Man",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T1430-bs_ikari_no_yousai",
+      "start": "2026-12-27T14:30:00Z",
+      "end": "2026-12-27T15:00:00Z",
+      "content_id": "bs_ikari_no_yousai",
+      "title": "Ikari no Yousai",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T1500-bs_bs_super_mario_usa_power_challenge_dai_4_kai",
+      "start": "2026-12-27T15:00:00Z",
+      "end": "2026-12-27T15:30:00Z",
+      "content_id": "bs_bs_super_mario_usa_power_challenge_dai_4_kai",
+      "title": "BS Super Mario USA - Power Challenge - Dai-4-kai",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T1530-bs_waiwai_check_3_21_saihousou_yuki_no_waiwai_kids_3_16_ban",
+      "start": "2026-12-27T15:30:00Z",
+      "end": "2026-12-27T16:00:00Z",
+      "content_id": "bs_waiwai_check_3_21_saihousou_yuki_no_waiwai_kids_3_16_ban",
+      "title": "Waiwai Check 3-21 Saihousou + Yuki no Waiwai Kids 3-16 Ban",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T1600-bs_goodspress_3_gatsugou",
+      "start": "2026-12-27T16:00:00Z",
+      "end": "2026-12-27T16:20:00Z",
+      "content_id": "bs_goodspress_3_gatsugou",
+      "title": "GoodsPress - 3 Gatsugou",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T1620-bs_bs_parlor_parlor_dai_2_shuu",
+      "start": "2026-12-27T16:20:00Z",
+      "end": "2026-12-27T16:50:00Z",
+      "content_id": "bs_bs_parlor_parlor_dai_2_shuu",
+      "title": "BS Parlor! Parlor! - Dai-2-shuu",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T1650-bs_goodspress_6_gatsugou",
+      "start": "2026-12-27T16:50:00Z",
+      "end": "2026-12-27T17:10:00Z",
+      "content_id": "bs_goodspress_6_gatsugou",
+      "title": "GoodsPress - 6 Gatsugou",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T1710-bs_chrono_trigger_character_zukan",
+      "start": "2026-12-27T17:10:00Z",
+      "end": "2026-12-27T17:40:00Z",
+      "content_id": "bs_chrono_trigger_character_zukan",
+      "title": "Chrono Trigger - Character Zukan",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T1740-bs_freud_no_chousenjou_dai_4_gou",
+      "start": "2026-12-27T17:40:00Z",
+      "end": "2026-12-27T18:10:00Z",
+      "content_id": "bs_freud_no_chousenjou_dai_4_gou",
+      "title": "Freud no Chousenjou - Dai-4-gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T1810-bs_tamori_no_picross_6_13",
+      "start": "2026-12-27T18:10:00Z",
+      "end": "2026-12-27T18:40:00Z",
+      "content_id": "bs_tamori_no_picross_6_13",
+      "title": "Tamori no Picross (6-13)",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T1840-bs_bs_nintendo_hp_5_31_gou",
+      "start": "2026-12-27T18:40:00Z",
+      "end": "2026-12-27T19:10:00Z",
+      "content_id": "bs_bs_nintendo_hp_5_31_gou",
+      "title": "BS Nintendo HP - 5-31 Gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T1910-bs_darius_force",
+      "start": "2026-12-27T19:10:00Z",
+      "end": "2026-12-27T19:40:00Z",
+      "content_id": "bs_darius_force",
+      "title": "Darius Force",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T1940-bs_nintendo_power_magazine_107",
+      "start": "2026-12-27T19:40:00Z",
+      "end": "2026-12-27T20:00:00Z",
+      "content_id": "bs_nintendo_power_magazine_107",
+      "title": "Nintendo Power Magazine 107",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T2000-bs_super_bomber_man",
+      "start": "2026-12-27T20:00:00Z",
+      "end": "2026-12-27T20:30:00Z",
+      "content_id": "bs_super_bomber_man",
+      "title": "Super Bomber Man",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T2030-bs_dragon_slayer_eiyuu_densetsu",
+      "start": "2026-12-27T20:30:00Z",
+      "end": "2026-12-27T21:00:00Z",
+      "content_id": "bs_dragon_slayer_eiyuu_densetsu",
+      "title": "Dragon Slayer - Eiyuu Densetsu",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T2100-bs_digital_magazine_busters_bs_8_23_gou",
+      "start": "2026-12-27T21:00:00Z",
+      "end": "2026-12-27T21:20:00Z",
+      "content_id": "bs_digital_magazine_busters_bs_8_23_gou",
+      "title": "Digital Magazine Busters BS - 8-23 Gou",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T2120-bs_bakushow_mondai_no_silicon_chounaikai",
+      "start": "2026-12-27T21:20:00Z",
+      "end": "2026-12-27T21:50:00Z",
+      "content_id": "bs_bakushow_mondai_no_silicon_chounaikai",
+      "title": "Bakushow Mondai no Silicon Chounaikai",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T2150-bs_mario_paint_bs_ban",
+      "start": "2026-12-27T21:50:00Z",
+      "end": "2026-12-27T22:20:00Z",
+      "content_id": "bs_mario_paint_bs_ban",
+      "title": "Mario Paint - BS Ban",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T2220-bs_goodspress_7_gatsugou",
+      "start": "2026-12-27T22:20:00Z",
+      "end": "2026-12-27T22:40:00Z",
+      "content_id": "bs_goodspress_7_gatsugou",
+      "title": "GoodsPress - 7 Gatsugou",
+      "category": "magazine",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T2240-bs_media_strawberry_volume_12",
+      "start": "2026-12-27T22:40:00Z",
+      "end": "2026-12-27T23:10:00Z",
+      "content_id": "bs_media_strawberry_volume_12",
+      "title": "Media Strawberry Volume 12",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T2310-bs_satespo_dx_dai_4_gou",
+      "start": "2026-12-27T23:10:00Z",
+      "end": "2026-12-27T23:40:00Z",
+      "content_id": "bs_satespo_dx_dai_4_gou",
+      "title": "Satespo DX - Dai-4-gou",
+      "category": "satellaview_original",
+      "source": "auto"
+    },
+    {
+      "id": "20261227T2340-bs_digital_magazine_busters_bs_4_12_gou",
+      "start": "2026-12-27T23:40:00Z",
+      "end": "2026-12-28T00:00:00Z",
+      "content_id": "bs_digital_magazine_busters_bs_4_12_gou",
+      "title": "Digital Magazine Busters BS - 4-12 Gou",
+      "category": "magazine",
+      "source": "auto"
+    }
+  ],
+  "week": "2026-W52"
+}

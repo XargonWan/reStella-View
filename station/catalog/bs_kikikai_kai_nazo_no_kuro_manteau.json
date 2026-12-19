@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_kikikai_kai_nazo_no_kuro_manteau",
+  "title": "Kikikai-kai - Nazo no Kuro Manteau",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Kikikai-kai - Nazo no Kuro Manteau (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "012b06bde8feb0b704517c3d4f996e20714b2273d5615aa00f21ab00e3a44ad8",
+      "sha1": "0953cd1bc40bf0cdbcbd8963786b869354e894e4",
+      "crc32": "83e1f844",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

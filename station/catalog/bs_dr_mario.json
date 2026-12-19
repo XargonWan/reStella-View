@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_dr_mario",
+  "title": "Dr. Mario",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Dr. Mario (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "d300d3ee9c23c8abe304b02675c0764a86147ab34ff71abd1b9a4eba180966da",
+      "sha1": "b622a55e36cc07c1fcf6ebb0833d62648ed53fcf",
+      "crc32": "ef158e29",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

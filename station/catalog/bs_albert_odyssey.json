@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_albert_odyssey",
+  "title": "Albert Odyssey",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Albert Odyssey (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "0630875957b22898120ce51a5c7f5212e4ac68f81a52e952ecd40a5c732a5968",
+      "sha1": "1b1439f9f7eaeb9d1e8ee815889844e711ddf0c9",
+      "crc32": "0e89fa41",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

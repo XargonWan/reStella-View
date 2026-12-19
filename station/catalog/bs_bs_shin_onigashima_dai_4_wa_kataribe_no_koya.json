@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_bs_shin_onigashima_dai_4_wa_kataribe_no_koya",
+  "title": "BS Shin Onigashima - Dai-4-wa - Kataribe no Koya",
+  "description": "Satellaview broadcast content. Originally accompanied by SoundLink audio, which is not part of the ROM.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "BS Shin Onigashima - Dai-4-wa - Kataribe no Koya (Japan) (BS SoundLink).sfc",
+      "size": 1048576,
+      "sha256": "196452a995fa16a90471beb5d3d85218cd9fec5b8cafdaebd7d08b8074f0240b",
+      "sha1": "20ed8f6e671b63b022919aa9cb56a116c2078e45",
+      "crc32": "8fdc1257",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 0.5,
+    "min_repeat_hours": 24,
+    "fallback_eligible": false
+  }
+}

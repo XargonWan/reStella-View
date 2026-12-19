@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_kid_klown_no_crazy_chase",
+  "title": "Kid Klown no Crazy Chase",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Kid Klown no Crazy Chase (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "fa4e1f405091f48019d677c15ed5377ffd1edceffc7375900b44b018282c1755",
+      "sha1": "0d717219510b2960e7488bade44416e73e166bc6",
+      "crc32": "1f9c5b54",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

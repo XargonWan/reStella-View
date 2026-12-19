@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_dandan_belt_conveyor_gyuunyuu_no_maki",
+  "title": "Dandan Belt Conveyor - Gyuunyuu no Maki",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Dandan Belt Conveyor - Gyuunyuu no Maki (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "ac96936c3bce2c47ac9b4ee8b6c64906d80aa0faa8a42371e4f40a06c9900f25",
+      "sha1": "65bfb22db870a290673276ac1324242868d64a8b",
+      "crc32": "e009dbf8",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_bakushow_mondai_no_silicon_chounaikai_2_8",
+  "title": "Bakushow Mondai no Silicon Chounaikai (2-8)",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Bakushow Mondai no Silicon Chounaikai (2-8) (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "ee488c79d1be4dfd8acc85f59ac7a219deef5f75caad1d1ea21d52e2cb30ae6e",
+      "sha1": "5856333783cc1ed500c641695f1cbf2428aab910",
+      "crc32": "d4f77bd2",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

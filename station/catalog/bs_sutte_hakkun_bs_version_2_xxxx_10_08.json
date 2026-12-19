@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_sutte_hakkun_bs_version_2_xxxx_10_08",
+  "title": "Sutte Hakkun - BS Version 2 (xxxx-10-08)",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Sutte Hakkun - BS Version 2 (Japan) (xxxx-10-08) (BS).sfc",
+      "size": 1048576,
+      "sha256": "76f7aedeccdea4a142e86119ec6c4dde9ec2833d9981029464d2d93b0b483dea",
+      "sha1": "a04e1fb9a98fa32147700a1d870c50394ee28d53",
+      "crc32": "da3c8618",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

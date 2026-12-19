@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_gambler_jiko_chuushinha_2_dorapon_quest",
+  "title": "Gambler Jiko Chuushinha 2 - Dorapon Quest",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Gambler Jiko Chuushinha 2 - Dorapon Quest (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "078ddbc2e5eca3b1228966542561fb57ce5583506ff6bcf758b5139e5d6a6105",
+      "sha1": "10ed890794c969654fccc8b15e92d4cef5d13382",
+      "crc32": "11b8e93a",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

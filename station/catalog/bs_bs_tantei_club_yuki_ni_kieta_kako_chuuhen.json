@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_bs_tantei_club_yuki_ni_kieta_kako_chuuhen",
+  "title": "BS Tantei Club - Yuki ni Kieta Kako - Chuuhen",
+  "description": "Satellaview broadcast content. Originally accompanied by SoundLink audio, which is not part of the ROM.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "BS Tantei Club - Yuki ni Kieta Kako - Chuuhen (Japan) (BS SoundLink).sfc",
+      "size": 1048576,
+      "sha256": "0779a32b31809c32dec351884f2fab7d55e70512635f9d167bce01ad5e459e69",
+      "sha1": "e88c6f7c140c57d6388c18a4c2e9d241779800d1",
+      "crc32": "67568b74",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 0.5,
+    "min_repeat_hours": 24,
+    "fallback_eligible": false
+  }
+}

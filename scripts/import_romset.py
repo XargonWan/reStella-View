@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Generate catalog manifests from a LOCAL romset directory of .zip files.
+
+Only hashes and metadata are written to the repository. The ROM files are
+only read, never copied. Usage:
+
+    scripts/import_romset.py "/path/to/Nintendo - Satellaview" [--out station/catalog]
+
+Naming follows No-Intro style: `Title (Region) (flags) [b].zip`. Entries tagged
+[b] (bad dump) are skipped and reported. SNES copier headers (size % 1024 == 512)
+are stripped before hashing so hashes are header independent.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+import unicodedata
+import zipfile
+import zlib
+from pathlib import Path
+
+SLOT_MIN = 30
+MAGAZINE_MIN = 20
+
+
+def slug(s: str) -> str:
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "_", s).strip("_")
+
+
+def parse_name(stem: str) -> dict:
+    tags = re.findall(r"\(([^)]*)\)|\[([^\]]*)\]", stem)
+    flat = [a or b for a, b in tags]
+    title = re.split(r" \(|\[", stem, maxsplit=1)[0].strip()
+    bad = any(b == "b" for _, b in tags)
+    extra = [t for t in flat if t not in ("Japan", "En", "BS", "BS SoundLink", "b")]
+    return {"title": title, "bad": bad, "soundlink": "BS SoundLink" in flat,
+            "english": "En" in flat, "extra": extra}
+
+
+def hash_rom(data: bytes) -> tuple[bytes, dict]:
+    stripped = len(data) % 1024 == 512
+    if stripped:
+        data = data[512:]
+    return data, {"size": len(data), "sha256": hashlib.sha256(data).hexdigest(),
+                  "sha1": hashlib.sha1(data).hexdigest(), "crc32": f"{zlib.crc32(data) & 0xffffffff:08x}"}
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("src"); ap.add_argument("--out", default="station/catalog")
+    a = ap.parse_args()
+    out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    ids: dict[str, str] = {}
+    skipped, written, seen_hash = [], 0, {}
+    for z in sorted(Path(a.src).glob("*.zip")):
+        info = parse_name(z.stem)
+        if info["bad"]:
+            skipped.append(z.stem); continue
+        with zipfile.ZipFile(z) as zf:
+            roms = [n for n in zf.namelist() if n.lower().endswith((".sfc", ".smc", ".bs", ".bsx"))]
+            if len(roms) != 1:
+                print(f"skip {z.name}: expected 1 ROM, found {roms}", file=sys.stderr); continue
+            data, h = hash_rom(zf.read(roms[0]))
+        if h["sha256"] in seen_hash:
+            print(f"duplicate content: {z.stem} == {seen_hash[h['sha256']]}", file=sys.stderr); continue
+        seen_hash[h["sha256"]] = z.stem
+        idsrc = re.sub(r"\((Japan|BS|BS SoundLink|En)\)", "", z.stem)
+        base = ("bs_" + slug(idsrc))[:60].rstrip("_")
+        cid, n = base, 2
+        while cid in ids:
+            cid = f"{base[:56]}_{n}"; n += 1
+        ids[cid] = z.stem
+        magazine = bool(re.search(r"magazine|goodspress|nintendo power", info["title"], re.I))
+        sc = {"weight": 0.5 if info["soundlink"] else 1.0, "min_repeat_hours": 24, "fallback_eligible": not info["soundlink"]}
+        m = {
+            "protocol_version": 1, "id": cid, "title": info["title"] + (f" ({', '.join(info['extra'])})" if info["extra"] else ""),
+            "description": "Satellaview broadcast content." + (" Originally accompanied by SoundLink audio, which is not part of the ROM." if info["soundlink"] else ""),
+            "category": "magazine" if magazine else "satellaview_original",
+            "genres": ["satellaview"], "duration_minutes": MAGAZINE_MIN if magazine else SLOT_MIN,
+            "region": "NTSC-J", "revision": "1", "availability": "user_provided",
+            "files": [{"role": "rom", "name": Path(roms[0]).name, **h, "source": "user_provided"}],
+            "bios_required": {"name": "BS-X.bin", "region": "NTSC-J"},
+            "core": {"id": "snes9x"}, "load_mode": "bsx_rom", "license": "user-owned",
+            "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+            "scheduling": sc,
+        }
+        (out / f"{cid}.json").write_text(json.dumps(m, indent=2, ensure_ascii=False) + "\n")
+        written += 1
+    print(f"wrote {written} manifests; skipped {len(skipped)} bad dumps:")
+    for s in skipped:
+        print("  -", s)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

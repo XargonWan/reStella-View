@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_special_tee_shot",
+  "title": "Special Tee Shot",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Special Tee Shot (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "6de66471398b91ac2dc4dae3d656f9913346d317ebd8bf3fc8778ed8035412ad",
+      "sha1": "793ed0b1c9f72535749501d7b0de396a10e67a44",
+      "crc32": "841c8eb9",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_bs_parlor_parlor_dai_2_shuu",
+  "title": "BS Parlor! Parlor! - Dai-2-shuu",
+  "description": "Satellaview broadcast content. Originally accompanied by SoundLink audio, which is not part of the ROM.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "BS Parlor! Parlor! - Dai-2-shuu (Japan) (BS SoundLink).sfc",
+      "size": 1048576,
+      "sha256": "183a9fac70c9a335e0b21d449c581b84400ce89ae35be1455cafa478b7e11fb0",
+      "sha1": "12acd209c5bd7875b2e01ad25253f96695c3f1b8",
+      "crc32": "c0f38b87",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 0.5,
+    "min_repeat_hours": 24,
+    "fallback_eligible": false
+  }
+}

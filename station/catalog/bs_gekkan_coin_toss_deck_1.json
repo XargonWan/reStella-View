@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_gekkan_coin_toss_deck_1",
+  "title": "Gekkan Coin Toss - Deck 1",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Gekkan Coin Toss - Deck 1 (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "182fde677fa0c036d308737c4b80d7a9fe5d9ad81fa646038d34f9321ca7be87",
+      "sha1": "3f0b1a4cbe68aa13a452dac8cec532545e25b617",
+      "crc32": "5ca412bc",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

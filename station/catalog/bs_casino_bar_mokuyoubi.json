@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_casino_bar_mokuyoubi",
+  "title": "Casino Bar Mokuyoubi",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Casino Bar Mokuyoubi (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "43875b976598416337f234797f5ffc733734119fcdae34b9e2a06be94682bd13",
+      "sha1": "c7917f56c98486b5a3db6cfd73c949e4867bdc85",
+      "crc32": "7663fc73",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

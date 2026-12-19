@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_bs_nintendo_hp_5_17_gou",
+  "title": "BS Nintendo HP - 5-17 Gou",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "BS Nintendo HP - 5-17 Gou (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "646e67406ca85c8d9f6a12a3071a04866b6b0ca85046e8520ba692de5c1abe33",
+      "sha1": "0b9c13066a6745d5c5ed2b452df1f288b4663a7a",
+      "crc32": "9ca4ab1a",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

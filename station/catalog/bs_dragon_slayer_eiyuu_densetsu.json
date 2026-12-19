@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_dragon_slayer_eiyuu_densetsu",
+  "title": "Dragon Slayer - Eiyuu Densetsu",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Dragon Slayer - Eiyuu Densetsu (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "9241f117d74cb3ba9cfb4c803bb040a7067f4265afa833a67a5d7534a4ed30da",
+      "sha1": "a0f2e265375c17981f601cb3c9ff8ea16cfbc6e1",
+      "crc32": "cacbeb09",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

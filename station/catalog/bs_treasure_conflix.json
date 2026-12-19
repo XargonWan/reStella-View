@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_treasure_conflix",
+  "title": "Treasure Conflix",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Treasure Conflix (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "e13da225fb5b72f3b694d68a478a58a9f6e594a2ecb52e9c8cefdee0b60fd567",
+      "sha1": "dff1d22d662fed96f45ac3e722c79c93469ca421",
+      "crc32": "f50fb0b7",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

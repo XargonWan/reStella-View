@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_chrono_trigger_character_zukan",
+  "title": "Chrono Trigger - Character Zukan",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Chrono Trigger - Character Zukan (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "9243a6b614667cad38dfab976c8b55e358a7b869b1b93619a495139ae7fd82eb",
+      "sha1": "dcb1cf6ebcae6e018cf6741416008ad37ebb34b7",
+      "crc32": "d584ae5b",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

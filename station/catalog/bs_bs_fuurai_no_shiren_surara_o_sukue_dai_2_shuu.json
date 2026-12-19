@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_bs_fuurai_no_shiren_surara_o_sukue_dai_2_shuu",
+  "title": "BS Fuurai no Shiren - Surara o Sukue - Dai-2-shuu",
+  "description": "Satellaview broadcast content. Originally accompanied by SoundLink audio, which is not part of the ROM.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "BS Fuurai no Shiren - Surara o Sukue - Dai-2-shuu (Japan) (BS SoundLink).sfc",
+      "size": 1048576,
+      "sha256": "f39a1852a9f481d6ea0676bf78bfaf6748d5fbbfb5e3e02c627e855beec1dd86",
+      "sha1": "dfdd964e323e677fcc3e3807fff8c98ee3aca4b4",
+      "crc32": "882bf819",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 0.5,
+    "min_repeat_hours": 24,
+    "fallback_eligible": false
+  }
+}

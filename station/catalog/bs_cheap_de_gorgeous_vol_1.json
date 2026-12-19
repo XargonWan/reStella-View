@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_cheap_de_gorgeous_vol_1",
+  "title": "Cheap de Gorgeous Vol. 1",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Cheap de Gorgeous Vol. 1 (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "3c85221c616adac09f1ab02c87219557d9b16559f0f0fdb60ae037c3934a8f52",
+      "sha1": "3c45b3629df775a5ba6b8889f2dfcd77c5e58c16",
+      "crc32": "9c270687",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

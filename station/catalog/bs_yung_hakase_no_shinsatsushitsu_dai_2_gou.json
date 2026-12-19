@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_yung_hakase_no_shinsatsushitsu_dai_2_gou",
+  "title": "Yung Hakase no Shinsatsushitsu - Dai-2-gou",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Yung Hakase no Shinsatsushitsu - Dai-2-gou (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "3bbad78651da30202e8d5a278c1567b3a97d65d7c55031b7f35fea760009f799",
+      "sha1": "5ef36b507fbdf8295507b9549f3432eb1514fc7e",
+      "crc32": "1b897bc7",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_f_zero",
+  "title": "F-Zero",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "F-Zero (Japan) (BS).sfc",
+      "size": 524288,
+      "sha256": "7bd7ec23d7f3f7cab32249697e1dc7e890edccfe1ff9d20e487dcff7c9c1836f",
+      "sha1": "c438c2fc89fb869d4f738500f5125bdfb071b218",
+      "crc32": "689130b5",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

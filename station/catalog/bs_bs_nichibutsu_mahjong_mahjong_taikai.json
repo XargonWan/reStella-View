@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_bs_nichibutsu_mahjong_mahjong_taikai",
+  "title": "BS Nichibutsu Mahjong - Mahjong Taikai",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "BS Nichibutsu Mahjong - Mahjong Taikai (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "97ce5645781dfb33835295ed3c6bd052d7ec73015339a51df7731c3a96bc9fa0",
+      "sha1": "62e0a317efe57b7cd613a216c097a9cb7d12fe6e",
+      "crc32": "3b12af9a",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

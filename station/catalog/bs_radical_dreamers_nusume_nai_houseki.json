@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_radical_dreamers_nusume_nai_houseki",
+  "title": "Radical Dreamers - Nusume Nai Houseki",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Radical Dreamers - Nusume Nai Houseki (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "3b3b8ea66eba1b3c29ee420835c6f6776421e7e5c724ac93ecebc7b109dd08aa",
+      "sha1": "a4ff257e0ca71a60a7d76ea49b0dbab770268a5f",
+      "crc32": "660b8cc4",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

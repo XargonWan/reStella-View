@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_cu_on_pa_sfc",
+  "title": "Cu-On-Pa SFC",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Cu-On-Pa SFC (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "d854ade5bfd63ce9fe1ba3e8beb298ecaad8c56d8cc668afed711ef113391974",
+      "sha1": "bb39fc3316e9bf9f73fca7ef7fe2f2d2f0f5d9a1",
+      "crc32": "56b93366",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

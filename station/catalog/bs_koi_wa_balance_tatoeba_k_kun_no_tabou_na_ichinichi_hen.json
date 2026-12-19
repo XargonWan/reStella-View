@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_koi_wa_balance_tatoeba_k_kun_no_tabou_na_ichinichi_hen",
+  "title": "Koi wa Balance - Tatoeba K-kun no Tabou na Ichinichi Hen",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Koi wa Balance - Tatoeba K-kun no Tabou na Ichinichi Hen (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "5e9e4eb7d9e11c74e132312cd250c5ec6f22adeb0e4332fd5158d873c90e9705",
+      "sha1": "6d687f7b6c7c82c479e52459b7c8e1c8955fc9f5",
+      "crc32": "60293e16",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

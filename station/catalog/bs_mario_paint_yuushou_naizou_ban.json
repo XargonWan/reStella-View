@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_mario_paint_yuushou_naizou_ban",
+  "title": "Mario Paint - Yuushou Naizou Ban",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Mario Paint - Yuushou Naizou Ban (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "59cbe4cfd6482434c596c61f2bfd8f7b5d6551aabd32c6118ad4186ba3d2372f",
+      "sha1": "9007790195990a0495a68bc9bcecf5f5bcae50f8",
+      "crc32": "d521d521",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

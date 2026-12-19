@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_wizardry_v_saika_no_chuushin",
+  "title": "Wizardry V - Saika no Chuushin",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Wizardry V - Saika no Chuushin (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "105ad027fabc604dde6a415c822e01ad912d54632e2cffd6731c4ddafdad8429",
+      "sha1": "ae5064743d4dba2c4618ba51fbcce1d25b4e5b41",
+      "crc32": "a04f1544",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

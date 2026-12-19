@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_media_strawberry_volume_12",
+  "title": "Media Strawberry Volume 12",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Media Strawberry Volume 12 (Japan) (BS).sfc",
+      "size": 524288,
+      "sha256": "f25d1e8ac076b2a1c0e7fe8c7833541f403f58263cdd57f55bb07b4279ccb02e",
+      "sha1": "a9c248668d9d51633a6da8a4846aea3e25c2d1a3",
+      "crc32": "0836869e",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_zelda_no_densetsu_kamigami_no_triforce",
+  "title": "Zelda no Densetsu - Kamigami no Triforce",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Zelda no Densetsu - Kamigami no Triforce (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "3a1fbc6d3da5fdb5569956bd0929151558eced220e9d0a8ee0cf7beb6dd84e0e",
+      "sha1": "9aab9d62150dfd91f37f683277449681d14f4358",
+      "crc32": "45507ec3",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

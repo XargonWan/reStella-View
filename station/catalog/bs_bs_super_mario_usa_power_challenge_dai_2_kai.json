@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_bs_super_mario_usa_power_challenge_dai_2_kai",
+  "title": "BS Super Mario USA - Power Challenge - Dai-2-kai",
+  "description": "Satellaview broadcast content. Originally accompanied by SoundLink audio, which is not part of the ROM.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "BS Super Mario USA - Power Challenge - Dai-2-kai (Japan) (BS SoundLink).sfc",
+      "size": 1048576,
+      "sha256": "2acf62fefebbd8557794c5c779b4081a4bf9479c8f70888037cf17907d692daf",
+      "sha1": "3a64fefc0a2a0c9a666917d0b685474c2073947c",
+      "crc32": "dedb049d",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 0.5,
+    "min_repeat_hours": 24,
+    "fallback_eligible": false
+  }
+}

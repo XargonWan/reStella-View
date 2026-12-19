@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_sd_gundam_g_next_unit_map_collection_bsrom",
+  "title": "SD Gundam G Next - Unit & Map Collection (BSROM)",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "SD Gundam G Next - Unit & Map Collection (Japan) (BSROM).sfc",
+      "size": 524288,
+      "sha256": "c92a15fdd9b0133f9ea69105d0230a3acd1cdeef98567462eca86ea02a959e4e",
+      "sha1": "81a75b1a19907e831b3b80d2067108a61c4bae40",
+      "crc32": "60b1b7e0",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

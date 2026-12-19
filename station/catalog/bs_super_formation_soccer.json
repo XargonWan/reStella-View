@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_super_formation_soccer",
+  "title": "Super Formation Soccer",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Super Formation Soccer (Japan) (BS).sfc",
+      "size": 524288,
+      "sha256": "a8aad99e7d804c682f0fb8960288d6cc1cf85d5372d525a5d59edc99468cbfc9",
+      "sha1": "c78b2f0212da88eb7cc8c7ce8d182e0d634cb711",
+      "crc32": "e8190c48",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

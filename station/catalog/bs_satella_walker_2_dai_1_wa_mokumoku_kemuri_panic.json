@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_satella_walker_2_dai_1_wa_mokumoku_kemuri_panic",
+  "title": "Satella Walker 2 - Dai-1-wa - Mokumoku Kemuri Panic",
+  "description": "Satellaview broadcast content. Originally accompanied by SoundLink audio, which is not part of the ROM.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Satella Walker 2 - Dai-1-wa - Mokumoku Kemuri Panic (Japan) (BS SoundLink).sfc",
+      "size": 1048576,
+      "sha256": "7ec6c2f0f425a1a823169d9301ca760aa53888c0e0f3fbb33d2ddfe7fb7b382c",
+      "sha1": "3a46898cdbbb414bc6462effd4419a2a471be807",
+      "crc32": "5ea2b6bb",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 0.5,
+    "min_repeat_hours": 24,
+    "fallback_eligible": false
+  }
+}

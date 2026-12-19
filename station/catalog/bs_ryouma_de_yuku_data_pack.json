@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_ryouma_de_yuku_data_pack",
+  "title": "Ryouma de Yuku (Data Pack)",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Ryouma de Yuku (Japan) (Data Pack) (BS).sfc",
+      "size": 1048576,
+      "sha256": "a4ee4a0394ac577d9761ae24e7eb4ef81b7eacd142d9aee9b3c5f9efdc20a630",
+      "sha1": "d06c8a51bdae739bf9891cf54f3c540531210ed0",
+      "crc32": "f962e49b",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

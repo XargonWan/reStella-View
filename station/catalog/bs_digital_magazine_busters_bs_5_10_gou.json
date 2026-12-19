@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_digital_magazine_busters_bs_5_10_gou",
+  "title": "Digital Magazine Busters BS - 5-10 Gou",
+  "description": "Satellaview broadcast content.",
+  "category": "magazine",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 20,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Digital Magazine Busters BS - 5-10 Gou (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "42bbda364c12b78776d697d5979d0dd747bc9cb83736f5a2a1f1e2cefdc7d865",
+      "sha1": "69c501a457eb7931a5c47c04badaad88d806b4f7",
+      "crc32": "d514bde6",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

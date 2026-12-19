@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_fenek_6_gatsugou",
+  "title": "Fenek - 6 Gatsugou",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Fenek - 6 Gatsugou (Japan) (BS).sfc",
+      "size": 524288,
+      "sha256": "15547ffcb6395d00da07df4cea6aff47bb56a26cdde4964ed9c538624fb8d214",
+      "sha1": "7955e03cd44ae4560c6adf4eabb51bbad237709d",
+      "crc32": "55045fe6",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

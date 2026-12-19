@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_daibakushou_jinsei_gekijou",
+  "title": "Daibakushou Jinsei Gekijou",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Daibakushou Jinsei Gekijou (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "b3c1704071554beb769e593711e73360aa4926f3eebdf708a8d0b3b9b950ea28",
+      "sha1": "c6dc571a70553701d2d9758544ce2d55bb4ed820",
+      "crc32": "5eb7a3e5",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

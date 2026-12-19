@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_game_tora_no_taikoban_5_31_gou",
+  "title": "Game Tora no Taikoban - 5-31 Gou",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Game Tora no Taikoban - 5-31 Gou (Japan) (BS).sfc",
+      "size": 524288,
+      "sha256": "9fbc50f48b66b0db345614c93500487f4ddf6a96f46fa0c0262d6ec5783850bb",
+      "sha1": "902fa1cc99b8d904e7e0de4bf31eed07c9770f91",
+      "crc32": "70b30ead",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

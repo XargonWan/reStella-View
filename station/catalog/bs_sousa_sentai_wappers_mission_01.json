@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_sousa_sentai_wappers_mission_01",
+  "title": "Sousa Sentai Wappers - Mission 01",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Sousa Sentai Wappers - Mission 01 (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "442cfee00af8aa7e37fe5785b57ae72c28b016ba6b65352c97091995d3526acd",
+      "sha1": "6e99b74109a78ee9ce2b53832552004667bcfe8c",
+      "crc32": "b8060f58",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_waiwai_check_3_7_gou",
+  "title": "Waiwai Check - 3-7 Gou",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Waiwai Check - 3-7 Gou (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "3bd9892d356c3ebb95612e7020bb362f12efadd71505a1615abb44a17f4b93f6",
+      "sha1": "c8bed9de5c4d09275438d55abd953e18ddbaac5a",
+      "crc32": "0d8cb824",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

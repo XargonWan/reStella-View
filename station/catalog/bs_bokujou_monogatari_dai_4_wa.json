@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_bokujou_monogatari_dai_4_wa",
+  "title": "Bokujou Monogatari - Dai-4-wa",
+  "description": "Satellaview broadcast content. Originally accompanied by SoundLink audio, which is not part of the ROM.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Bokujou Monogatari - Dai-4-wa (Japan) (BS SoundLink).sfc",
+      "size": 1048576,
+      "sha256": "4027cbdcd55ddf753dd7e15db949d535d0856061c2cc8ab5d60203a8b9031979",
+      "sha1": "6011df3c53de919fcf2e6fd104d5ea1b7a0cb3d6",
+      "crc32": "f384b235",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 0.5,
+    "min_repeat_hours": 24,
+    "fallback_eligible": false
+  }
+}

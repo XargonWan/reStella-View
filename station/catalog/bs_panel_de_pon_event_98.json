@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_panel_de_pon_event_98",
+  "title": "Panel de Pon - Event '98",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Panel de Pon - Event '98 (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "8ce818a62953d32a7b8e2e99d0ea0a6b644c54e3beab3a5b588a01032cb611a2",
+      "sha1": "cfbefc41406679c8bc906da6ed9db16f46c6beff",
+      "crc32": "720a850c",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

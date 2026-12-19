@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_dezaemon_bsx_version_bs_x_shooting",
+  "title": "Dezaemon BSX Version - BS-X Shooting",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Dezaemon BSX Version - BS-X Shooting (Japan) (En) (BS).sfc",
+      "size": 1048576,
+      "sha256": "e492e80c7f8457046430eb8920c6f8fa9b96c7d418db1670d6cc4a9f4f3a272e",
+      "sha1": "e52d59e800c17c678711a681d3308f0804c238e0",
+      "crc32": "5a9be5a8",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_kirby_no_omochabako_baseball",
+  "title": "Kirby no Omochabako - Baseball",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Kirby no Omochabako - Baseball (Japan) (BS).sfc",
+      "size": 524288,
+      "sha256": "5653628818c1c4d1657c9caffe05f5ab81eb1d318f2001d5ad28124e9060f1c4",
+      "sha1": "728e0bf73e825b2555c6211d35b9041f37f0ae48",
+      "crc32": "21cb8fd4",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

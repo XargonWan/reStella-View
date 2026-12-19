@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_tamori_no_picross_6_13",
+  "title": "Tamori no Picross (6-13)",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Tamori no Picross (Japan) (6-13) (BS).sfc",
+      "size": 1048576,
+      "sha256": "7372d2eba9a1d826e458688adb8cfc382e68617da1f5f9a8a85a8365aac2bdca",
+      "sha1": "9573a7e1a2151b05302a9ea2e5b7f1ab1f195593",
+      "crc32": "bf6cab42",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

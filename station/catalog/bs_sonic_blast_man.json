@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_sonic_blast_man",
+  "title": "Sonic Blast Man",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Sonic Blast Man (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "f165905fc7ef762a3f0bb2cc294dc194a631aaaba9d28e584d7b3065f0784759",
+      "sha1": "b556830d8668acf89a73b4daf257440c8455441f",
+      "crc32": "544da35f",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

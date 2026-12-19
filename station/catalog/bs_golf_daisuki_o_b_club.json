@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_golf_daisuki_o_b_club",
+  "title": "Golf Daisuki! O.B. Club",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Golf Daisuki! O.B. Club (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "5ff4f8f590e69855c9de4348c8ba44fde03a6a241b992783324afb41d873f03e",
+      "sha1": "b7fba94a3bc5b7b46cf005e7f8116c4221005ee3",
+      "crc32": "fb1a2e4d",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

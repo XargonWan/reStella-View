@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_super_nazo_puyo_tsuu_rulue_no_tetsuwan_hanjouki",
+  "title": "Super Nazo Puyo Tsuu - Rulue no Tetsuwan Hanjouki",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Super Nazo Puyo Tsuu - Rulue no Tetsuwan Hanjouki (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "f9e1f44c24593273175fdd5fd8b554d722a6e2bca5c401ce4f7103889f4dd16b",
+      "sha1": "116262e008ce5416d48a6a9ffe6d353d3659e608",
+      "crc32": "295e6a5f",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

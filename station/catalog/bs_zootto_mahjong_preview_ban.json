@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_zootto_mahjong_preview_ban",
+  "title": "Zootto Mahjong! - Preview Ban",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Zootto Mahjong! - Preview Ban (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "3443f33e4610465e59d94da7756c12c1b78c9ad2c35f66cacadc63f5eaed0ecc",
+      "sha1": "08b057baefeb73d60bed7cc2201dae1aad80d044",
+      "crc32": "5439aa16",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

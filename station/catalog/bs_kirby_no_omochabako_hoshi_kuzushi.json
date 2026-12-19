@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_kirby_no_omochabako_hoshi_kuzushi",
+  "title": "Kirby no Omochabako - Hoshi Kuzushi",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Kirby no Omochabako - Hoshi Kuzushi (Japan) (BS).sfc",
+      "size": 524288,
+      "sha256": "874a80b5f6eed8d160cbb3be5e7bc89508473dc3a1fc5a38fff9c8db967ae322",
+      "sha1": "b6cda98a2a6a7a6aa9a64aec7f346039a608b093",
+      "crc32": "3dbbd86a",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

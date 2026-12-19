@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_nintama_rantarou_2",
+  "title": "Nintama Rantarou 2",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Nintama Rantarou 2 (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "d37ee54b368c6adbd47842085b69ba0e6146926ae0b7a3c064a138f8fec7cf12",
+      "sha1": "ad0a6c4e1b731a6917f0f4bcb9aca2ddd631d153",
+      "crc32": "280e9777",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

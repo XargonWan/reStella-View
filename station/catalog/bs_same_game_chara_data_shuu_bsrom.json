@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_same_game_chara_data_shuu_bsrom",
+  "title": "Same Game - Chara Data Shuu (BSROM)",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Same Game - Chara Data Shuu (Japan) (BSROM).sfc",
+      "size": 524288,
+      "sha256": "859c7f7b4771d920a5bdb11f1d247ab6b43fb026594d1062f6f72d32cd340a0a",
+      "sha1": "ff3e6b558aaa9c36a35460ba61821e09aef50a9e",
+      "crc32": "12a80829",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_sound_journal_for_lovers_valentine_special_vol_1",
+  "title": "Sound Journal for Lovers - Valentine Special Vol. 1",
+  "description": "Satellaview broadcast content. Originally accompanied by SoundLink audio, which is not part of the ROM.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Sound Journal for Lovers - Valentine Special Vol. 1 (Japan) (BS SoundLink).sfc",
+      "size": 1048576,
+      "sha256": "51bd3d7a9ada42cdf956f8fd3c935d8e7803b1106c236f2c91f975035305c1be",
+      "sha1": "ca1020f1b2a5339669e36037a8ac3fa25701fd82",
+      "crc32": "0bb960c9",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 0.5,
+    "min_repeat_hours": 24,
+    "fallback_eligible": false
+  }
+}

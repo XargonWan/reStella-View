@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_gal_kan_bazooka_dai_5_kan",
+  "title": "Gal Kan Bazooka - Dai-5-kan",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Gal Kan Bazooka - Dai-5-kan (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "854be9ac3f81963fd27e0d57868d85c649837ef3e1362cdc2ebda15fdf7e7970",
+      "sha1": "382154ea2304618a2f61f57b022ec6c65617348d",
+      "crc32": "38762b6b",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

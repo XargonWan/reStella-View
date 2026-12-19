@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_bs_f_zero_grand_prix_2_practice",
+  "title": "BS F-Zero Grand Prix 2 - Practice",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "BS F-Zero Grand Prix 2 - Practice (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "9dfcf1ea852d44f32a073e9754bf58eb632bf6e1a067687b245ecb9893a454cb",
+      "sha1": "cd7a87f884f436494b5c910581eed6086d041336",
+      "crc32": "57b1c3ed",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

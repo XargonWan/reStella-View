@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_jewel_of_live",
+  "title": "Jewel of Live",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Jewel of Live (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "03d43b973fb4bcbd32696fd6e1fb316b0e9e1c681aa77e0ea504de6c29b64de9",
+      "sha1": "18b18757c79b48d1472dba53e475edae73e867ae",
+      "crc32": "ce6a4d7f",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

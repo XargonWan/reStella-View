@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_kirby_no_omochabako_pinball",
+  "title": "Kirby no Omochabako - Pinball",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Kirby no Omochabako - Pinball (Japan) (BS).sfc",
+      "size": 524288,
+      "sha256": "f2fd097cf21d9210f7bb53710008f7b30765faa874a34f19b5e5cc941f2be2c0",
+      "sha1": "53faf45fd03937f663dd2e8047badb162922f896",
+      "crc32": "9d9bbd09",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

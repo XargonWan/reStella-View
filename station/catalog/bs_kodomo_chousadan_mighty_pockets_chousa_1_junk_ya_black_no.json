@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_kodomo_chousadan_mighty_pockets_chousa_1_junk_ya_black_no",
+  "title": "Kodomo Chousadan Mighty Pockets - Chousa 1 - Junk-ya Black no Ie",
+  "description": "Satellaview broadcast content. Originally accompanied by SoundLink audio, which is not part of the ROM.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Kodomo Chousadan Mighty Pockets - Chousa 1 - Junk-ya Black no Ie (Japan) (BS SoundLink).sfc",
+      "size": 1048576,
+      "sha256": "f12ce2d6cbd48972629d5269fcdf5e594bfc7c70c39edc4933309166807b337b",
+      "sha1": "cc81070dd4c7b6a527eab5ecc65a1c1433eebe5f",
+      "crc32": "85ebb7cc",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 0.5,
+    "min_repeat_hours": 24,
+    "fallback_eligible": false
+  }
+}

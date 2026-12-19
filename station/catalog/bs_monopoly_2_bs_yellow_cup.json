@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_monopoly_2_bs_yellow_cup",
+  "title": "Monopoly 2 BS - Yellow Cup",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Monopoly 2 BS - Yellow Cup (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "f6a61eb0b5ebbd18e02412900f82d62cbf0a8585e8732f2ac8833562866c2b1f",
+      "sha1": "11616e85ec1d7b3c31272f2076e56dfc97e4f3e4",
+      "crc32": "ed1108b5",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

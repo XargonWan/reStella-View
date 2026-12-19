@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_pokekame_magazine",
+  "title": "Pokekame Magazine",
+  "description": "Satellaview broadcast content.",
+  "category": "magazine",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 20,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Pokekame Magazine (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "3aaf531274efbfa133cccb9dd63378536526090e5ba0125562f67ccc65a5d5bb",
+      "sha1": "e905b0bff21c485f26dec943d635b1b4be0da090",
+      "crc32": "f2690947",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

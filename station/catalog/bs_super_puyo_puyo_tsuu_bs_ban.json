@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_super_puyo_puyo_tsuu_bs_ban",
+  "title": "Super Puyo Puyo Tsuu BS Ban",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Super Puyo Puyo Tsuu BS Ban (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "13b664d2f8bedc5d212f865dc69074f94d8afe9408a5e1e4d000f54558d99fe0",
+      "sha1": "2fa77c709294da3a0ae5a918a574b49302a0bf17",
+      "crc32": "e63ee3b1",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

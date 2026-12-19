@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_spriggan_powered_bs_prelude",
+  "title": "Spriggan Powered BS - Prelude",
+  "description": "Satellaview broadcast content. Originally accompanied by SoundLink audio, which is not part of the ROM.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Spriggan Powered BS - Prelude (Japan) (BS SoundLink).sfc",
+      "size": 1048576,
+      "sha256": "c7828a108698b5c5dcd1d2390d85ce8ec1807ae8c42b109f8e5d4afe885d51e4",
+      "sha1": "1f2e0b09116c401b6f63bb3f04729636792a71b7",
+      "crc32": "65b4280a",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 0.5,
+    "min_repeat_hours": 24,
+    "fallback_eligible": false
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_super_e_d_f",
+  "title": "Super E.D.F.",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Super E.D.F. (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "f0222e946d8de4123f3922d2a44a6bcdba87b1e1ac99bb261532c4a9b6944780",
+      "sha1": "5301ae75b3707df9c60e4c7b1a2e6b90bece1e6e",
+      "crc32": "2dd53ba4",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

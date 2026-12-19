@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_bs_marvelous_time_athletic_course_dai_1_shuu",
+  "title": "BS Marvelous - Time Athletic Course - Dai-1-shuu",
+  "description": "Satellaview broadcast content. Originally accompanied by SoundLink audio, which is not part of the ROM.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "BS Marvelous - Time Athletic Course - Dai-1-shuu (Japan) (BS SoundLink).sfc",
+      "size": 1048576,
+      "sha256": "6a5a0bd0d79b1a67ad787ab49c54b2424f1e89542e4a6e2d42b33a661447cef6",
+      "sha1": "4d63a2457303bb55b5f647614c321881155dedaa",
+      "crc32": "1639db9d",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 0.5,
+    "min_repeat_hours": 24,
+    "fallback_eligible": false
+  }
+}

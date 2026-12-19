@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_freud_no_chousenjou_dai_3_gou",
+  "title": "Freud no Chousenjou - Dai-3-gou",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Freud no Chousenjou - Dai-3-gou (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "0a0619139d14be036cba6a5d4cfc3f4d35b78e6842802d785b55a96c7f0a69a3",
+      "sha1": "466c5341b6e227388882ff532f137e09715b74dc",
+      "crc32": "99d24fb9",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

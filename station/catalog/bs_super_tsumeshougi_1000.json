@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_super_tsumeshougi_1000",
+  "title": "Super Tsumeshougi 1000",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Super Tsumeshougi 1000 (Japan) (BS).sfc",
+      "size": 524288,
+      "sha256": "5776a45dbc5db5ccab290314eaa59cdde97792b20d2c66de1ef1b4a0200ef370",
+      "sha1": "76a5428a5a59849004c0b0f8bec1d6027e097e4a",
+      "crc32": "af7aaf89",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

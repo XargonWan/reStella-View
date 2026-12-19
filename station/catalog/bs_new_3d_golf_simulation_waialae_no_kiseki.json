@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_new_3d_golf_simulation_waialae_no_kiseki",
+  "title": "New 3D Golf Simulation - Waialae no Kiseki",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "New 3D Golf Simulation - Waialae no Kiseki (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "10509e3d463d8c21fe627fe9445aa6468024607c092e2ef05227b90d22750db7",
+      "sha1": "484f393a8455334861ecaf02b64fa99f0c9b6038",
+      "crc32": "87c888b8",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

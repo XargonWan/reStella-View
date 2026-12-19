@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_sousa_sentai_wappers_soushuuhen",
+  "title": "Sousa Sentai Wappers - Soushuuhen",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Sousa Sentai Wappers - Soushuuhen (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "6eef6ac4bacb5d69824d2f8744a4e85d3ddb8e183d27109294194e9352660a6a",
+      "sha1": "15ce8b3aa3ada7baf9576c7585b60ea5cfa536c5",
+      "crc32": "53b843f3",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

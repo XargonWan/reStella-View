@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_super_ninja_kun",
+  "title": "Super Ninja-kun",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Super Ninja-kun (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "950bf90ae7942fed6fbdb8dd402156256e7d934d7967377e6c86437e9adbfb5e",
+      "sha1": "4db1c6d6822ea88bbbf8da80d5b27ac4e10659ed",
+      "crc32": "52a63ea3",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

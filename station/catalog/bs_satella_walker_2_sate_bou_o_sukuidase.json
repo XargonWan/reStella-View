@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_satella_walker_2_sate_bou_o_sukuidase",
+  "title": "Satella Walker 2 - Sate Bou o Sukuidase!",
+  "description": "Satellaview broadcast content. Originally accompanied by SoundLink audio, which is not part of the ROM.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Satella Walker 2 - Sate Bou o Sukuidase! (Japan) (BS SoundLink).sfc",
+      "size": 1048576,
+      "sha256": "eb0f182756c7529d7e90d0e613a42351bc7ec3d823847b834f191b5927407fec",
+      "sha1": "6f5caf8c4203c30661cd71112dd851c7e2cccb63",
+      "crc32": "e8dd9102",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 0.5,
+    "min_repeat_hours": 24,
+    "fallback_eligible": false
+  }
+}

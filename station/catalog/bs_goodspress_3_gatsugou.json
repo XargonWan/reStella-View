@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_goodspress_3_gatsugou",
+  "title": "GoodsPress - 3 Gatsugou",
+  "description": "Satellaview broadcast content.",
+  "category": "magazine",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 20,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "GoodsPress - 3 Gatsugou (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "389298f6ddaea9c87313ed7e6992ef4e79093f84d4afe1f826d16d93294e0f99",
+      "sha1": "8298d67662d95d016caa4a84a94bcbaa69856621",
+      "crc32": "28cb7863",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

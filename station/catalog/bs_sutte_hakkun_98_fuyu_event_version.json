@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_sutte_hakkun_98_fuyu_event_version",
+  "title": "Sutte Hakkun - 98 Fuyu Event Version",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Sutte Hakkun - 98 Fuyu Event Version (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "4962207471cb47fff26db270760e42fb7ac3e266d74f8230c89b05f9c90911d3",
+      "sha1": "981cf670ce034e604fcec5977f7f8f1356e28602",
+      "crc32": "5841c08e",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

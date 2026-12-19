@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_kessen_dokapon_oukoku_iv_densetsu_no_yuusha_tachi",
+  "title": "Kessen! Dokapon Oukoku IV - Densetsu no Yuusha-tachi",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Kessen! Dokapon Oukoku IV - Densetsu no Yuusha-tachi (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "396c65057edd1a18fefe89c420e3a7b3a402e80345e7e72e60e159a40fbbedc5",
+      "sha1": "a40d9dedeff858fca2a549fadb2cbe7f0a84fc44",
+      "crc32": "e6a2e0d8",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

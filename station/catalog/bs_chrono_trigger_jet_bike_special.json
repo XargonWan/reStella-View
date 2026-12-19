@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_chrono_trigger_jet_bike_special",
+  "title": "Chrono Trigger - Jet Bike Special",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Chrono Trigger - Jet Bike Special (Japan) (BS).sfc",
+      "size": 262144,
+      "sha256": "000f57f822567fcac5547025ca5fb883b01b2858adc80fd66fd21b60064c5cbc",
+      "sha1": "c9110bf2c6660c934f6540d800751171573c5788",
+      "crc32": "8e150196",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

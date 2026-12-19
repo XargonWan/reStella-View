@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_dynami_tracer",
+  "title": "Dynami Tracer",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Dynami Tracer (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "5a12f060edf4f43fb97fe8571f39a1c4aca2e828e53824ac845b638773810998",
+      "sha1": "092083f41848093134c87cfa757a26bc3d1d297b",
+      "crc32": "f8c2024a",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

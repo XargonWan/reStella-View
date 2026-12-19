@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_3_ji_no_wide_shou_6_gatsugou",
+  "title": "3-ji no Wide Shou - 6 Gatsugou",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "3-ji no Wide Shou - 6 Gatsugou (Japan) (BS).sfc",
+      "size": 524288,
+      "sha256": "853289e88681b53d3900aa5352e1a6da12f218c62d91748acc25240785951d4e",
+      "sha1": "f64768fa10c69a99531e9d17c74134e540244064",
+      "crc32": "926acd7e",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

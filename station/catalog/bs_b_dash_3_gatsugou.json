@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_b_dash_3_gatsugou",
+  "title": "B Dash - 3 Gatsugou",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "B Dash - 3 Gatsugou (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "5efaf6980085186d2aea22d399199c632a13222e6fe204537c5692405f807a61",
+      "sha1": "aa64e0479d246d7763a0820749f06c88f0f3b4df",
+      "crc32": "3494e10f",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

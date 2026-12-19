@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_let_s_pachinko_nante_gindama_3",
+  "title": "Let's Pachinko Nante Gindama 3",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Let's Pachinko Nante Gindama 3 (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "efd8e117a99b0c92c339e2d3d640f5cd51883f33d97addaaec97fa22c1cab5bf",
+      "sha1": "e2d6fc213d49ce33fd7c3269dd348b2a72cd7537",
+      "crc32": "b7ea45df",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

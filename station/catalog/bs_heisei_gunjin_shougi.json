@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_heisei_gunjin_shougi",
+  "title": "Heisei Gunjin Shougi",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Heisei Gunjin Shougi (Japan) (BS).sfc",
+      "size": 524288,
+      "sha256": "9ef79ccbc53a01753b2ac35a843738a0141633dbdf120b23cf775c0263237ae3",
+      "sha1": "b9a5bd489a8abc38a6d178f5552d4ede3e0dd9e4",
+      "crc32": "b8b4e75a",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_satespo_hachi_gatsu_itsuka_gou",
+  "title": "Satespo Hachi-gatsu Itsuka Gou",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Satespo Hachi-gatsu Itsuka Gou (Japan) (BS).sfc",
+      "size": 262144,
+      "sha256": "fd72d3753154360b6623aa01db68f6d9d4d0c9cd33a5979d2b54de684c5a5cbb",
+      "sha1": "efd40a3f2f84fc726b31a50736e8b9baef3a4581",
+      "crc32": "38652375",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

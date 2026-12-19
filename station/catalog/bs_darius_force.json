@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_darius_force",
+  "title": "Darius Force",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Darius Force (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "8691a05921ddc9b40c9b7efeeabf5060883c540dcd29b73f45c550b2bca0904a",
+      "sha1": "5585e8e9093afe7e10c8df27ba029f8906a2f049",
+      "crc32": "29c2c0ae",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}

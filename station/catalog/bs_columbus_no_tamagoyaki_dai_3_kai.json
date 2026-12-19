@@ -1,0 +1,40 @@
+{
+  "protocol_version": 1,
+  "id": "bs_columbus_no_tamagoyaki_dai_3_kai",
+  "title": "Columbus no Tamagoyaki - Dai-3-kai",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 30,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Columbus no Tamagoyaki - Dai-3-kai (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "285216c901e57fcd9a825412bddcff4c5046df831ed196a755b593b9ae6be057",
+      "sha1": "481923f4b483446efb128d5b70f9414e16fbc816",
+      "crc32": "e45a26c1",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": true
+  }
+}
