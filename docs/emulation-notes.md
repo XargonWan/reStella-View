@@ -18,6 +18,9 @@ Only facts verified from source are listed; everything else is explicitly unveri
 * Exact subsystem info exposed to frontends and Memory Pack save behaviour - to be tested with real hardware-dumped
   files supplied locally by the maintainer.
 
+## Scope
+No new emulator core is built. The existing Libretro core is used as-is; the service only prepares files and launches them.
+
 ## Plan for level 1
 Prepare content in a cache dir (never touching the user's originals), start the core with the BS-X BIOS from the
 user's system dir, keep persistent Memory Pack/saves separate from the temporary cache.
