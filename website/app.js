@@ -33,7 +33,7 @@ function render(){
   $("lang").value=lang;
   renderLive();
   $("status").textContent=loadError?t("unavailable"):fallback?t("fallback"):"";
-  renderEvents();renderDays();const filter=$("slot-filter");const selected=filter.value;filter.replaceChildren(new Option(lang==="it"?"Tutti gli edifici":lang==="ja"?"すべての建物":"All buildings",""));for(const slot of [...new Set(entries.map(e=>e.slot).filter(Boolean))])filter.add(new Option(slot.replace(/_/g," "),slot));filter.value=selected;renderSchedule();tick();
+  renderEvents();renderDays();const filter=$("slot-filter");const selected=filter.value;filter.replaceChildren(new Option(lang==="it"?"Tutti gli edifici":lang==="ja"?"すべての建物":"All buildings",""));for(const slot of [...new Set(entries.filter(isProgramme).map(e=>e.slot).filter(Boolean))])filter.add(new Option(slot.replace(/_/g," "),slot));filter.value=selected;renderSchedule();tick();
 }
 function renderEvents(){
   const box=$("events"),panel=$("special-broadcasts");box.replaceChildren();
@@ -53,12 +53,13 @@ function renderDays(){
   for(let i=0;i<7;i++){const d=dayFromOffset(i),button=document.createElement("button");button.type="button";button.className="day-button";button.setAttribute("aria-pressed",i===dayOffset?"true":"false");const day=document.createElement("span");day.textContent=i===0?t("dayToday"):weekday(d);const number=document.createElement("strong");number.textContent=d.getDate();button.append(day,number);button.addEventListener("click",()=>{dayOffset=i;renderDays();renderSchedule();});wrap.append(button);}
 }
 let epgScale=1800,epgFollow=true,epgDayKey="",epgScrollTarget=0;
+function isProgramme(e){return e.source!=="filler"&&e.content_id!=="station_interlude";}
 function gameUrl(e){return "games/"+encodeURIComponent(e.content_id)+"/";}
 function renderSchedule(){
   const begin=dayFromOffset(dayOffset),end=dayFromOffset(dayOffset+1),list=$("schedule-list"),lo=+begin,hi=+end,span=hi-lo,previous=list.scrollLeft;
   list.replaceChildren();$("day-heading").textContent=dateLabel(begin);
-  const slot=$("slot-filter").value,items=entries.filter(e=>(!slot||e.slot===slot)&&Date.parse(e.end)>lo&&Date.parse(e.start)<hi);
-  if(!items.length){const p=document.createElement("p");p.className="empty";p.textContent=t("noDay");list.append(p);return;}
+  const slot=$("slot-filter").value,items=entries.filter(e=>isProgramme(e)&&(!slot||e.slot===slot)&&Date.parse(e.end)>lo&&Date.parse(e.start)<hi);
+  if(!items.length){epgDayKey=begin.toDateString();return;}
   const grid=document.createElement("div");grid.className="epg-grid";grid.style.setProperty("--timeline-width",span/3600000*epgScale+"px");grid.style.setProperty("--grid-step",epgScale/6+"px");
   const ruler=document.createElement("div");ruler.className="epg-ruler";
   for(let ms=lo;ms<hi;ms+=600000){const mark=document.createElement("span");mark.style.left=(ms-lo)/span*100+"%";mark.textContent=time(new Date(ms));ruler.append(mark);}
@@ -77,12 +78,12 @@ function renderSchedule(){
   if(list.dataset.day!==String(dayOffset)){list.scrollLeft=0;list.dataset.day=String(dayOffset);epgFollow=dayOffset===0;}epgDayKey=begin.toDateString();updateTimeline();
 }
 function renderLive(){
- const root=$("live-buildings");root.replaceChildren();const slots=new Map(stationSlots.map(s=>[s.id,s.name||s.id]));for(const e of entries){const id=e.slot||"broadcast_station";if(!slots.has(id))slots.set(id,id.replace(/_/g," "));}
+ const root=$("live-buildings");root.replaceChildren();const slots=new Map(stationSlots.map(s=>[s.id,s.name||s.id]));for(const e of entries.filter(isProgramme)){const id=e.slot||"broadcast_station";if(!slots.has(id))slots.set(id,id.replace(/_/g," "));}
  for(const [id,name] of slots){const row=document.createElement("article");row.className="live-building";row.dataset.slot=id;const label=document.createElement("strong");label.className="building-name";label.textContent=name;const current=document.createElement("div");current.className="building-current";const sub=document.createElement("div");sub.className="building-sub";const track=document.createElement("div");track.className="progress-track";const fill=document.createElement("div");fill.className="progress-fill";track.append(fill);const next=document.createElement("div");next.className="building-next";row.append(label,current,sub,track,next);root.append(row);}
  updateLive();
 }
 function updateLive(){
- const now=Date.now();for(const row of $("live-buildings").children){const items=entries.filter(e=>(e.slot||"broadcast_station")===row.dataset.slot),cur=items.find(e=>Date.parse(e.start)<=now&&now<Date.parse(e.end)),next=items.find(e=>Date.parse(e.start)>now);const current=row.querySelector(".building-current");if(cur){if(current.dataset.content!==cur.content_id){const link=document.createElement("a");link.href=gameUrl(cur);link.textContent=cur.title;current.replaceChildren(link);current.dataset.content=cur.content_id;}}else{current.textContent=t("noBroadcast");delete current.dataset.content;}row.querySelector(".building-sub").textContent=cur?time(new Date(cur.start))+" – "+time(new Date(cur.end)):"";row.querySelector(".progress-fill").style.width=cur?Math.max(0,Math.min(100,(now-Date.parse(cur.start))/(Date.parse(cur.end)-Date.parse(cur.start))*100))+"%":"0%";row.querySelector(".building-next").textContent=next?t("next")+": "+time(new Date(next.start))+" · "+next.title:"";}
+ const now=Date.now();for(const row of $("live-buildings").children){const items=entries.filter(e=>isProgramme(e)&&(e.slot||"broadcast_station")===row.dataset.slot),cur=items.find(e=>Date.parse(e.start)<=now&&now<Date.parse(e.end)),next=items.find(e=>Date.parse(e.start)>now);row.hidden=!cur;const current=row.querySelector(".building-current");if(cur){if(current.dataset.content!==cur.content_id){const link=document.createElement("a");link.href=gameUrl(cur);link.textContent=cur.title;current.replaceChildren(link);current.dataset.content=cur.content_id;}}else{current.textContent="";delete current.dataset.content;}row.querySelector(".building-sub").textContent=cur?time(new Date(cur.start))+" – "+time(new Date(cur.end)):"";row.querySelector(".progress-fill").style.width=cur?Math.max(0,Math.min(100,(now-Date.parse(cur.start))/(Date.parse(cur.end)-Date.parse(cur.start))*100))+"%":"0%";row.querySelector(".building-next").textContent=next?t("next")+": "+time(new Date(next.start))+" · "+next.title:"";}
 }
 function positionClipLabels(){
  const list=$("schedule-list"),grid=list.querySelector(".epg-grid");if(!grid)return;
