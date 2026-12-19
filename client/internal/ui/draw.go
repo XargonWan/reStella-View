@@ -556,7 +556,7 @@ func (g *Game) drawSetup(dst *ebiten.Image, x0, w, y, btnW float64) float64 {
 		row(false, "Snes9x core not found: set core_path in config.json to a core you already have.", "", nil)
 	}
 	row(biosOK, "BS-X BIOS (your own BS-X.bin) in: "+sys, "Choose folder", func() {
-		g.openBrowser("Folder containing BS-X.bin", sys, func(p string) {
+		g.openBrowser("Folder containing BS-X.bin", "", func(p string) {
 			g.cfg.SystemDir = p
 			_ = g.cfg.Save()
 			g.say("BIOS folder set")
