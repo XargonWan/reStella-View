@@ -17,8 +17,12 @@ def main():
         for label, value in [("Category", m.get("category")), ("Region", m.get("region")), ("Revision", m.get("revision")), ("Broadcast duration", str(m["duration_minutes"])+" min" if "duration_minutes" in m else None), ("Building", m.get("scheduling", {}).get("slot")), ("Availability", m.get("availability"))]:
             if value:
                 rows.append(f"<dt>{label}</dt><dd>{escape(str(value).replace('_',' '))}</dd>")
-        files = "".join("<li>"+escape(f.get("name",""))+"</li>" for f in m.get("files",[]) if f.get("name"))
-        requirements = f"<h2>Required files</h2><ul>{files}</ul>" if files else ""
+        files = []
+        for f in m.get("files", []):
+            hashes = "".join(f"<dt>{algorithm.upper()}</dt><dd><code>{escape(str(f[algorithm]))}</code></dd>" for algorithm in ("sha256", "sha1", "crc32", "md5") if f.get(algorithm))
+            if hashes:
+                files.append(f"<section><h3>{escape(str(f.get('role', 'file')).upper())}</h3><dl>{hashes}</dl></section>")
+        requirements = "<h2>File identification hashes</h2><p>Files are identified by their contents, regardless of filename.</p>" + "".join(files) if files else ""
         provenance = escape(m.get("provenance",""))
         wiki = "../../satellastory/?q="+quote(m["title"])
         dest = out / "games" / ident
