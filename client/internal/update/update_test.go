@@ -8,6 +8,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 )
@@ -49,7 +50,7 @@ func TestReplaceFileKeepsModeAndOld(t *testing.T) {
 	if b, _ := os.ReadFile(target + ".old"); string(b) != "old" {
 		t.Fatal("old copy missing")
 	}
-	if st, _ := os.Stat(target); st.Mode().Perm()&0o100 == 0 {
+	if st, _ := os.Stat(target); runtime.GOOS != "windows" && st.Mode().Perm()&0o100 == 0 {
 		t.Fatal("must stay executable")
 	}
 	if err := ReplaceFile(filepath.Join(d, "missing"), nf); err == nil {
