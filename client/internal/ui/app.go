@@ -416,6 +416,9 @@ func (g *Game) pollGameInput() {
 	for _, id := range ebiten.AppendTouchIDs(nil) {
 		x, y := ebiten.TouchPosition(id)
 		g.touch = true
+		if !g.touchPadVisible() {
+			continue
+		}
 		for _, tb := range touchButtons() {
 			if tb.r.contains(x, y) {
 				st[tb.id] = true

@@ -61,7 +61,7 @@ func (g *Game) Draw(dst *ebiten.Image) {
 	g.drawRightBezel(dst, d)
 	g.drawTop(dst, d)
 	g.drawBottom(dst, d)
-	if g.mode == modeRunning && g.touch {
+	if g.touchPadVisible() {
 		for _, tb := range touchButtons() {
 			fillRect(dst, tb.r.x, tb.r.y, tb.r.w, tb.r.h, color.RGBA{0x2a, 0x36, 0x7a, 0xff})
 			strokeRect(dst, tb.r.x, tb.r.y, tb.r.w, tb.r.h, colLine)
@@ -249,7 +249,7 @@ func clamp(v float64) float64 {
 
 // drawSpeech shows the host character and the dialogue line of the entry the user is looking at.
 func (g *Game) drawSpeech(dst *ebiten.Image, d *station.Data, y float64) {
-	if g.touch && g.mode == modeRunning {
+	if g.touchPadVisible() {
 		return // the on-screen pad lives here
 	}
 	slot := d.SlotIDs[g.sel%len(d.SlotIDs)]
@@ -423,4 +423,13 @@ func openFn(g *Game) func() {
 		return nil
 	}
 	return g.openDataFolder
+}
+
+// touchPadVisible: the on-screen pad is shown while a game runs on a touch device (always on Android)
+// and no gamepad is connected; it disappears as soon as a controller is detected.
+func (g *Game) touchPadVisible() bool {
+	if g.mode != modeRunning || !(g.touch || runtime.GOOS == "android") {
+		return false
+	}
+	return len(ebiten.AppendGamepadIDs(nil)) == 0
 }
