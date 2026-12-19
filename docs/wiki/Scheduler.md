@@ -1,0 +1,38 @@
+# Scheduler
+
+`scheduler/` (Python 3.11+, `uv`) turns the station data into static JSON. Commands (`uv run restella <cmd>`):
+
+| Command | Does |
+|---|---|
+| `validate` | checks station config, manifests (schema + references + duplicate hashes + series continuity), events, seasonal rules and every published schedule (no overlap inside a slot, known content ids) |
+| `generate [--week ID]` | generates the current week and the upcoming ones that are due; **never rewrites a published week** |
+| `apply-overrides [--week ID]` | splices explicit `override: true` events into published weeks and bumps their `revision` |
+| `build --out DIR` | writes the website and the API under `DIR/api/v1/` (refuses to wipe a directory that is not a previous build) |
+
+## Determinism
+`seed = sha256(week | catalog_version | config_hash)`; each slot derives its own RNG from the seed. The same inputs always produce the same schedule, so a regenerated week is byte-identical.
+`catalog_version` and `config_hash` are hashes of the catalog and station config and are written into every schedule.
+
+## Publishing late, every week
+The workflow `schedule.yml` runs on Saturday and Sunday (03:17 UTC). A week is generated only when it starts within `publish_lead_days` (3) days. Nobody can see the programme more than a few days ahead.
+Published weeks are immutable. The only way to change one is an event with `override: true`, which leaves the other entries untouched except where it must cut into them.
+
+## How a slot is filled (in this order)
+1. **Events** (`station/events/`, seasonal rules expanded): highest `priority` wins on conflict.
+2. **Premieres** (new catalog items), then **replays** of earlier programmes at `replay_offsets_hours`.
+3. **Series blocks**: parts of a multi-part series (`scheduling.series`) always air in order and back to back as one block; a series runs `ceil(N/2)` parts per week for two weeks, then rests, so the story continues the next week.
+4. **Weighted filler**: candidates for the slot, honouring `weight`, `min_repeat_hours` (default 2 h; data broadcasts were a carousel), same-category penalty, seasons and anniversaries, and the daypart.
+5. The station interlude (`filler_content`) when nothing fits; filler may be `truncated` to end exactly at a boundary.
+
+## Slots and dayparts
+* A **slot** is a BS-X building (`building_id` and `mugshot` follow SatellaWave's lists). Slots run in parallel; entries never overlap inside one slot.
+* **Dayparts** are UTC windows modelled on the original layout (see [history](https://github.com/XargonWan/reStella-View/blob/main/docs/history.md)):
+  a radio hour, two SoundLink encore windows (`rebroadcast: true`, same `group`) and the live SoundLink hour (`soundlink`, 09:00-10:00 UTC = 18-19 JST).
+  `exclusive: true` windows air only content bound to them plus interludes; SoundLink content never airs outside its windows.
+* Pacing: games and data are 20-minute units, magazines 10 minutes (the 1995 "20 + 10" half-hour).
+
+## Fallback
+`fallback.json` is a looping 7-day schedule built from items marked `fallback_eligible`, so clients keep working if the pipeline ever fails.
+
+## Tests
+`uv run pytest -q` uses fixed fixtures in `scheduler/tests/fixtures/station` (not the real catalog) so tests do not depend on the content.

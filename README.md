@@ -17,15 +17,18 @@ See [docs/copyright.md](docs/copyright.md).
 
 | Component | State |
 |---|---|
-| Station data (catalog, events, config) | **working** (demo placeholder catalog) |
-| Scheduler (`scheduler/`) | **working**, tested, deterministic |
+| Station data (catalog, events, config) | **working** (190 manifests of Satellaview content, hashes only) |
+| Scheduler (`scheduler/`) | **working**, tested, deterministic, published weekly by GitHub Actions |
 | Protocol v1 JSON Schemas (`protocol/`) | **working** |
-| GitHub Actions (CI, weekly publish, Pages, Discord) | written, **not yet run on GitHub** |
-| Website (`website/`) | working static MVP (en/it/ja) |
-| Launcher CLI (`launcher/`) | **working** (schedule, hash matching, JSON `prepare`, RetroArch command), Linux tested |
+| GitHub Actions (CI, weekly publish, Pages, automatic releases) | **working** |
+| Website (`website/`) | working (en/it/ja), download section |
+| Launcher CLI (`launcher/`) | **working** (schedule, hash matching, JSON `prepare`, BS-X town export), Linux tested |
+| Standalone client (`client/`, Go) | **working** on Linux (tested), Windows (built and unit-tested in CI), Android (built in CI, not tried on a device); in-app updates |
 | libreStella (C API) | draft header only - [libreStella/](libreStella/) |
-| Client (Libretro frontend) | not started - [client/](client/) |
+| BS-X town via SatellaWave format | partially working, see the [wiki](https://github.com/XargonWan/reStella-View/wiki) page "SatellaWave" |
 | Satellaview hardware emulation (level 2) | not started, see [docs/emulation-notes.md](docs/emulation-notes.md) |
+
+**Technical documentation:** the [project wiki](https://github.com/XargonWan/reStella-View/wiki) (protocol, data formats, scheduler, SatellaWave, building your own client, releases). Its source is `docs/wiki/`.
 
 ## Quick start
 
@@ -75,8 +78,8 @@ protocol/     public spec + JSON Schemas (v1)
 website/      static site (GitHub Pages)
 launcher/     restella-launcher: schedule screen, local matching, starts the frontend
 libreStella/  C/C++ core library (planned; draft C API header)
-client/       standalone Libretro client (planned)
-docs/         architecture, ADRs, copyright policy, emulation notes
+client/       standalone Go client (Windows, Linux, Android)
+docs/         architecture, ADRs, copyright policy, emulation notes, wiki source (docs/wiki), examples (docs/examples)
 scripts/      Discord notifier, repository compliance check
 ```
 
