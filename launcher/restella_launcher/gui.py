@@ -79,7 +79,7 @@ class App:
     # ----- UI -----
     def _build(self) -> None:
         r = self.root
-        r.title("reStella View Launcher"); r.configure(bg=BG); r.geometry("980x720"); r.minsize(760, 560)
+        r.title("reStella View Launcher"); r.configure(bg=BG); r.geometry("980x820"); r.minsize(760, 700)
         import tkinter.font as tkfont
         fams = set(tkfont.families(r))
         fam = next((f for f in ("Segoe UI", "SF Pro Text", "Helvetica Neue", "Noto Sans", "DejaVu Sans", "Liberation Sans", "Arial") if f in fams), None)
@@ -127,7 +127,7 @@ class App:
 
         mid = ttk.Frame(r); mid.pack(fill="both", expand=True, padx=14, pady=4)
         cols = ("time", "slot", "show", "status")
-        self.tree = ttk.Treeview(mid, columns=cols, show="headings", selectmode="browse")
+        self.tree = ttk.Treeview(mid, columns=cols, show="headings", selectmode="browse", height=8)
         for c, t, w in (("time", "Time (local)", 130), ("slot", "Building", 120), ("show", "Program", 450), ("status", "Status", 130)):
             self.tree.heading(c, text=t); self.tree.column(c, width=w, anchor="w")
         for k, col in STATUS_COLOR.items():
@@ -138,7 +138,7 @@ class App:
         self.tree.bind("<<TreeviewSelect>>", lambda e: self._show_detail())
 
         det = ttk.Frame(r, style="Panel.TFrame", padding=8); det.pack(fill="x", padx=14, pady=4)
-        self.detail = tk.Text(det, height=7, bg=PANEL, fg=FG, relief="flat", wrap="word", font=("TkFixedFont", 9), highlightthickness=0, padx=4)
+        self.detail = tk.Text(det, height=6, bg=PANEL, fg=FG, relief="flat", wrap="word", font=("TkFixedFont", 9), highlightthickness=0, padx=4)
         self.detail.pack(fill="x", side="left", expand=True); self.detail.configure(state="disabled")
         ttk.Button(det, text="Copy hashes", command=self.copy_hashes).pack(side="right", padx=(8, 0), anchor="n")
 
