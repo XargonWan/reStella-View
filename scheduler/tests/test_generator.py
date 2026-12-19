@@ -208,3 +208,113 @@ def test_slot_override_only_touches_its_slot(data):
     new, applied = g.splice_overrides(doc, c, e + [ov])
     assert applied == ["beta_emergency"] and g.check_schedule(new, c) == []
     assert [x for x in new["entries"] if x["slot"] == "alpha"] == [x for x in doc["entries"] if x["slot"] == "alpha"]
+
+
+# ---------- series, seasonal events, late publishing ----------
+def _with_series(catalog, sid="series_demo", n=4, slot=None):
+    c = copy.deepcopy(catalog)
+    for i in range(1, n + 1):
+        m = copy.deepcopy(c["demo_starlight_dash"])
+        m["id"] = f"{sid}_p{i}"; m["title"] = f"Demo Saga {i}"
+        m["scheduling"] = {"series": {"id": sid, "part": i}, "weight": 1}
+        if slot:
+            m["scheduling"]["slot"] = slot
+        c[m["id"]] = m
+    return c
+
+
+def _series_entries(doc, sid="series_demo"):
+    return [x for x in doc["entries"] if x.get("series", {}).get("id") == sid]
+
+
+def test_series_parts_are_consecutive_in_order(data):
+    s, c, e = data
+    c = _with_series(c)
+    seen_parts = []
+    for wk in ("2026-W40", "2026-W41", "2026-W42", "2026-W43"):
+        doc, _ = g.generate_week(s, c, e, wk)
+        assert g.check_schedule(doc, c) == []
+        L.validate(doc, "schedule", wk)
+        ser = _series_entries(doc)
+        if not ser:
+            seen_parts.append(None); continue
+        parts = [x["series"]["part"] for x in ser]
+        assert parts == sorted(parts) and len(set(parts)) == len(parts)
+        for a, b in zip(ser, ser[1:]):                  # back to back, no gap
+            assert a["end"] == b["start"]
+        seen_parts.append(parts)
+    active = [p for p in seen_parts if p]
+    assert len(active) == 2 and active[0] == [1, 2] and active[1] == [3, 4]      # progression across weeks
+    # arc: two weeks on, two weeks off, consecutive weeks
+    idx = [i for i, p in enumerate(seen_parts) if p]
+    assert idx[1] - idx[0] == 1
+
+
+def test_series_parts_never_air_outside_their_block(data):
+    s, c, e = data
+    c = _with_series(c)
+    doc, _ = g.generate_week(s, c, e, "2026-W40")
+    outside = [x for x in doc["entries"] if x["content_id"].startswith("series_demo") and x["source"] != "series"]
+    assert outside == []
+
+
+def test_series_validation_requires_contiguous_parts(data):
+    s, c, e = data
+    c = _with_series(c)
+    del c["series_demo_p2"]
+    with pytest.raises(L.DataError):
+        L.check_references(s, c, e)
+
+
+RULES = [
+    {"id": "xmas", "title": "Xmas", "month_day": "12-24", "time": "18:00", "series": "series_demo", "priority": 100, "replay": True},
+    {"id": "nye", "title": "NYE", "month_day": "12-31", "time": "22:00", "content": ["demo_orbit_racer"]},
+    {"id": "anniv", "title": "Anniversary", "month_day": "04-23", "time": "18:00",
+     "pool": ["demo_starlight_dash", "demo_orbit_racer", "demo_nebula_puzzle", "demo_comet_quest"], "count": 2},
+]
+
+
+def test_seasonal_events_expand_per_year_and_week(data):
+    s, c, e = data
+    c = _with_series(c)
+    lo, hi = g.week_bounds("2026-W52")
+    ev = g.seasonal_events(RULES, c, lo, hi)
+    assert [x["id"] for x in ev] == ["xmas_2026"]
+    assert ev[0]["start"] == "2026-12-24T18:00:00Z" and ev[0]["duration_minutes"] == 120 and len(ev[0]["content"]) == 4
+    assert ev[0]["content"] == [f"series_demo_p{i}" for i in range(1, 5)]
+    lo, hi = g.week_bounds("2026-W53")
+    assert [x["id"] for x in g.seasonal_events(RULES, c, lo, hi)] == ["nye_2026"]
+    lo, hi = g.week_bounds("2026-W30")
+    assert g.seasonal_events(RULES, c, lo, hi) == []
+    # same rule next year, and the pool pick changes between years but is stable per year
+    a26 = g.seasonal_events(RULES, c, *g.week_bounds("2026-W17"))[0]["content"]
+    a27 = g.seasonal_events(RULES, c, *g.week_bounds("2027-W16"))[0]["content"]
+    assert len(a26) == len(a27) == 2
+    assert a26 == g.seasonal_events(RULES, c, *g.week_bounds("2026-W17"))[0]["content"]
+
+
+def test_seasonal_event_lands_in_schedule(data):
+    s, c, e = data
+    c = _with_series(c)
+    lo, hi = g.week_bounds("2026-W52")
+    doc, _ = g.generate_week(s, c, [] + g.seasonal_events(RULES, c, lo, hi), "2026-W52")
+    ev = [x for x in doc["entries"] if x["source"] == "event"]
+    assert [x["content_id"] for x in ev] == [f"series_demo_p{i}" for i in range(1, 5)]
+    assert g.check_schedule(doc, c) == []
+
+
+def test_unknown_seasonal_content_is_an_error(data):
+    s, c, e = data
+    with pytest.raises(g.ScheduleError):
+        g.seasonal_events([{"id": "x1", "title": "x", "month_day": "12-24", "time": "18:00", "content": ["nope"]}], c, *g.week_bounds("2026-W52"))
+
+
+def test_weeks_to_publish_respects_lead_days():
+    from datetime import datetime, timezone
+    from restella_scheduler.cli import weeks_to_publish
+    sat = datetime(2026, 12, 19, 3, 17, tzinfo=timezone.utc)          # Monday 21st is 1d20h away
+    assert weeks_to_publish(sat, 3) == ["2026-W51", "2026-W52"]
+    assert weeks_to_publish(sat, 1) == ["2026-W51"]
+    wed = datetime(2026, 12, 16, 12, 0, tzinfo=timezone.utc)
+    assert weeks_to_publish(wed, 3) == ["2026-W51"]
+    assert weeks_to_publish(sat, 3, ahead=2) == ["2026-W51", "2026-W52", "2026-W53"]

@@ -26,7 +26,7 @@ every entry has `slot`, `host` (character) and `say` (template key). Entries of 
 Clients render `dialogue[say][lang]` (fallback `en`), replacing `{title}` and `{event_title}`.
 
 ## Schedule entry sources
-`auto`, `event`, `replay` (with `replay_of`), `premiere`, `filler` (may be `truncated`).
+`auto`, `event`, `replay` (with `replay_of`), `premiere`, `series` (with `series: {id, part, parts}`; parts of one block are back to back and in order), `filler` (may be `truncated`).
 
 ## Manifest example (user-provided commercial game; hashes are placeholders)
 ```json

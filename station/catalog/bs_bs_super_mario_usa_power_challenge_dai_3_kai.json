@@ -36,6 +36,10 @@
     "slot": "broadcast_station",
     "weight": 0.5,
     "min_repeat_hours": 24,
-    "fallback_eligible": false
+    "fallback_eligible": false,
+    "series": {
+      "id": "series_bs_super_mario_usa_power_challenge",
+      "part": 3
+    }
   }
 }

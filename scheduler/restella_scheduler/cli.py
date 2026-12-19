@@ -33,6 +33,9 @@ def _sched_dir(root: Path) -> Path:
 
 def cmd_validate(root: Path, _a) -> int:
     station, catalog, events = _load_all(root)
+    seasonal = L.load_seasonal(root)
+    y = datetime.now(timezone.utc).year
+    g.seasonal_events(seasonal, catalog, datetime(y, 1, 1, tzinfo=timezone.utc), datetime(y + 1, 12, 31, tzinfo=timezone.utc))
     bad = 0
     for p in sorted(_sched_dir(root).glob("*.json")):
         if p.name == "index.json":
@@ -44,31 +47,43 @@ def cmd_validate(root: Path, _a) -> int:
             print(f"ERROR {exc}"); bad += 1; continue
         for prob in g.check_schedule(doc, catalog):
             print(f"ERROR {p.name}: {prob}"); bad += 1
-    print(f"validated: {len(catalog)} catalog items, {len(events)} events, "
+    print(f"validated: {len(catalog)} catalog items, {len(events)} manual events, {len(seasonal)} seasonal rules, "
           f"{len(list(_sched_dir(root).glob('*.json')))} schedule files, {bad} problem(s)")
     return 1 if bad else 0
 
 
-def _weeks(args) -> list[str]:
+def weeks_to_publish(now: datetime, lead_days: int, ahead: int | None = None) -> list[str]:
+    """The current week plus any week starting within `lead_days` (so schedules are never published far in advance)."""
+    if ahead is not None:
+        return [g.week_id_of(now + timedelta(weeks=i)) for i in range(ahead + 1)]
+    out = [g.week_id_of(now)]
+    for i in (1, 2):
+        nxt = now + timedelta(weeks=i)
+        start, _ = g.week_bounds(g.week_id_of(nxt))
+        if start - now <= timedelta(days=lead_days):
+            out.append(g.week_id_of(nxt))
+    return out
+
+
+def _weeks(args, station: dict, now: datetime | None = None) -> list[str]:
     if args.week:
         return [args.week]
-    now = datetime.now(timezone.utc)
-    return [g.week_id_of(now + timedelta(weeks=i)) for i in range(args.ahead + 1)]
+    return weeks_to_publish(now or datetime.now(timezone.utc), station.get("publish_lead_days", 3), args.ahead)
 
 
 def cmd_generate(root: Path, args) -> int:
     station, catalog, events = _load_all(root)
-    ahead = args.ahead if args.ahead is not None else station.get("weeks_ahead", 2)
-    args.ahead = ahead
+    seasonal = L.load_seasonal(root)
     sd = _sched_dir(root)
     fb = sd / "fallback.json"
     if args.refresh_fallback or not fb.exists():
         _dump(fb, g.generate_fallback(station, catalog)); print("wrote fallback.json")
-    for wk in _weeks(args):
+    for wk in _weeks(args, station):
         path = sd / f"{wk}.json"
         if path.exists():
             print(f"{wk}: already published, left untouched"); continue
-        doc, warns = g.generate_week(station, catalog, events, wk)
+        lo, hi = g.week_bounds(wk)
+        doc, warns = g.generate_week(station, catalog, events + g.seasonal_events(seasonal, catalog, lo, hi), wk)
         probs = g.check_schedule(doc, catalog)
         L.validate(doc, "schedule", wk)
         if probs:

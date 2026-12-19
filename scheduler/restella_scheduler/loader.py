@@ -111,8 +111,38 @@ def check_station(station: dict, catalog: dict[str, dict]) -> None:
             raise DataError(f"{m['id']}: unknown slot {sl!r}")
 
 
+def load_seasonal(root: Path) -> list[dict]:
+    p = root / "station" / "seasonal.yml"
+    if not p.exists():
+        return []
+    rules = _read(p) or []
+    validate(rules, "seasonal", "seasonal.yml")
+    ids = [r["id"] for r in rules]
+    if len(set(ids)) != len(ids):
+        raise DataError("duplicate seasonal rule ids")
+    return rules
+
+
+def series_parts(catalog: dict[str, dict]) -> dict[str, list[dict]]:
+    """series id -> manifests ordered by part (must be contiguous 1..N)."""
+    groups: dict[str, dict[int, dict]] = {}
+    for m in catalog.values():
+        sr = m.get("scheduling", {}).get("series")
+        if sr:
+            if sr["part"] in groups.setdefault(sr["id"], {}):
+                raise DataError(f"series {sr['id']!r}: part {sr['part']} defined twice")
+            groups[sr["id"]][sr["part"]] = m
+    out = {}
+    for sid, parts in groups.items():
+        if sorted(parts) != list(range(1, len(parts) + 1)) or len(parts) < 2:
+            raise DataError(f"series {sid!r} needs contiguous parts 1..N (N>=2), got {sorted(parts)}")
+        out[sid] = [parts[i] for i in sorted(parts)]
+    return out
+
+
 def check_references(station: dict, catalog: dict[str, dict], events: list[dict]) -> None:
     check_station(station, catalog)
+    series_parts(catalog)
     for e in events:
         if e.get("slot") and station.get("slots") and e["slot"] not in [s["id"] for s in station["slots"]]:
             raise DataError(f"event {e['id']}: unknown slot {e['slot']!r}")

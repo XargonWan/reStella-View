@@ -371,6 +371,25 @@
           "type": "string",
           "pattern": "^[a-z0-9][a-z0-9_]{0,31}$",
           "description": "Slot (building) this content airs in; defaults to the first station slot."
+        },
+        "series": {
+          "type": "object",
+          "required": [
+            "id",
+            "part"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9_]{1,63}$"
+            },
+            "part": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "description": "Multi-part series. Parts 1..N are aired in order, consecutively, so viewers progress through the story."
         }
       }
     }

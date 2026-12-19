@@ -9,10 +9,11 @@ Entries never overlap inside a slot; different slots run at the same time.
 from __future__ import annotations
 
 import hashlib
+import math
 import random
 from datetime import datetime, timedelta, timezone
 
-from .loader import canonical_hash, catalog_version, fmt_utc, parse_utc
+from .loader import canonical_hash, catalog_version, fmt_utc, parse_utc, series_parts
 
 REFERENCE_MONDAY = datetime(2001, 1, 1, tzinfo=timezone.utc)  # fallback loop anchor
 MIN = timedelta(minutes=1)
@@ -34,6 +35,42 @@ def week_bounds(week_id: str) -> tuple[datetime, datetime]:
     except Exception as exc:  # noqa: BLE001
         raise ScheduleError(f"invalid week id {week_id!r} (expected YYYY-Www)") from exc
     return start, start + timedelta(days=7)
+
+
+def seasonal_events(rules: list[dict], catalog: dict, lo: datetime, hi: datetime) -> list[dict]:
+    """Expand recurring rules (Christmas, New Year, ...) into concrete events for the week [lo, hi)."""
+    sp = series_parts(catalog)
+    out = []
+    for r in rules:
+        for year in sorted({lo.year, (hi - MIN).year}):
+            mm, dd = (int(x) for x in r["month_day"].split("-"))
+            hh, mi = (int(x) for x in r["time"].split(":"))
+            try:
+                start = datetime(year, mm, dd, hh, mi, tzinfo=timezone.utc)
+            except ValueError:
+                continue
+            if "content" in r:
+                content = list(r["content"])
+            elif "series" in r:
+                if r["series"] not in sp:
+                    raise ScheduleError(f"seasonal {r['id']}: unknown series {r['series']!r}")
+                content = [m["id"] for m in sp[r["series"]]]
+            else:   # deterministic pick from a pool, different each year
+                rng = random.Random(int(hashlib.sha256(f"{r['id']}|{year}".encode()).hexdigest(), 16))
+                content = rng.sample(sorted(r["pool"]), min(r["count"], len(r["pool"])))
+            for cid in content:
+                if cid not in catalog:
+                    raise ScheduleError(f"seasonal {r['id']}: unknown content {cid!r}")
+            dur = r.get("duration_minutes") or sum(catalog[c]["duration_minutes"] for c in content)
+            end = start + dur * MIN
+            if start < hi and end > lo:
+                ev = {"id": f"{r['id']}_{year}", "title": r["title"], "start": fmt_utc(start), "duration_minutes": dur,
+                      "priority": r.get("priority", 80), "content": content, "announcement": r.get("announcement", True),
+                      "replay": r.get("replay", False), "override": False}
+                if "slot" in r:
+                    ev["slot"] = r["slot"]
+                out.append(ev)
+    return out
 
 
 def week_id_of(d: datetime) -> str:
@@ -162,6 +199,8 @@ class _Filler:
                 continue
             if not _autoschedulable(m) or sc.get("weight", 1) <= 0:
                 continue
+            if "series" in sc and not self.fallback_only:
+                continue                      # series parts only air in their consecutive blocks
             if self.fallback_only and not sc.get("fallback_eligible"):
                 continue
             if m["duration_minutes"] * MIN > remaining:
@@ -202,6 +241,49 @@ class _Filler:
         return None
 
 
+def _series_blocks(catalog: dict, slot: str, default: str, week_start: datetime, lo: datetime, hi: datetime,
+                   seed: str, free) -> list[dict]:
+    """One block per active series per week: its next parts back-to-back, continuing last week's block.
+
+    A series with N parts airs `run = ceil(N/2)` parts per week for two weeks, then rests for two weeks
+    (offset per series), so viewers always get the story in order and rotation changes every week.
+    """
+    out: list[dict] = []
+    ordinal = (week_start - REFERENCE_MONDAY).days // 7
+    for sid, parts in sorted(series_parts(catalog).items()):
+        if item_slot(parts[0], default) != slot or not _autoschedulable(parts[0]):
+            continue
+        n = len(parts)
+        run = math.ceil(n / 2)
+        arc = math.ceil(n / run)
+        period = arc * 2
+        off = int(hashlib.sha256(sid.encode()).hexdigest()[:8], 16) % period
+        pos = (ordinal - off) % period
+        if pos >= arc:
+            continue
+        block = parts[pos * run:(pos + 1) * run]
+        total = sum(m["duration_minutes"] for m in block) * MIN
+        rng = random.Random(int(hashlib.sha256(f"{seed}|{slot}|{sid}".encode()).hexdigest(), 16))
+        cands, t = [], lo
+        while t + total <= hi:
+            if free(t, t + total):
+                cands.append(t)
+            t += 30 * MIN
+        if not cands:
+            continue
+        cur = rng.choice(cands)
+        placed = []
+        for m in block:
+            end = cur + m["duration_minutes"] * MIN
+            placed.append(_entry(m, cur, end, "series", slot,
+                                 series={"id": sid, "part": m["scheduling"]["series"]["part"], "parts": n}))
+            cur = end
+        out += placed
+        # reserve immediately so later series do not collide
+        free.taken.append((parse_utc(placed[0]["start"]), parse_utc(placed[-1]["end"])))
+    return out
+
+
 def _fill(fl: _Filler, filler_item: dict, a: datetime, b: datetime) -> list[dict]:
     out, cur = [], a
     while cur < b:
@@ -229,6 +311,8 @@ def decorate(entries: list[dict], station: dict) -> list[dict]:
             say = "replay"
         elif e["source"] == "filler":
             say = "interlude"
+        elif e["source"] == "series":
+            say = "series_part"
         elif e.get("announcement"):
             say = "event_start"
         else:
@@ -276,8 +360,14 @@ def generate_week(station: dict, catalog: dict, events: list[dict], week_id: str
             fixed += event_entries(ev, catalog, slot)
         taken = [(parse_utc(e["start"]), parse_utc(e["end"])) for e in fixed]
 
-        def free(s, t):
-            return all(not _overlaps(s, t, a, b) for a, b in taken) and lo <= s and t <= hi
+        class _Free:
+            def __init__(self):
+                self.taken = taken
+
+            def __call__(self, s, t):
+                return all(not _overlaps(s, t, a, b) for a, b in self.taken) and lo <= s and t <= hi
+
+        free = _Free()
 
         # Premieres: reserved exactly at premiere_at when the slot is free.
         for cid in sorted(catalog):
@@ -302,6 +392,7 @@ def generate_week(station: dict, catalog: dict, events: list[dict], week_id: str
                 else:
                     warnings.append(f"[{slot}] replay of {ev['id']!r} at +{off}h skipped: slot not free")
 
+        fixed += _series_blocks(catalog, slot, default, lo, lo, hi, seed, free)
         fixed.sort(key=lambda e: e["start"])
         fl = _Filler(station, catalog, rng, lo, slot, default)
         cur = lo

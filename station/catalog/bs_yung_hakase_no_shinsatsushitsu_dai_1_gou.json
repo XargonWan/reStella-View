@@ -36,6 +36,10 @@
     "slot": "broadcast_station",
     "weight": 1.0,
     "min_repeat_hours": 24,
-    "fallback_eligible": true
+    "fallback_eligible": true,
+    "series": {
+      "id": "series_yung_hakase_no_shinsatsushitsu",
+      "part": 1
+    }
   }
 }

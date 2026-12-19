@@ -6,6 +6,8 @@ def render(station: dict, key: str, entry: dict | None = None, lang: str = "en",
     tpl = station.get("dialogue", {}).get(key, {})
     text = tpl.get(lang) or tpl.get("en") or ""
     vals = {"title": (entry or {}).get("title", ""), "event_title": (entry or {}).get("event_title", (entry or {}).get("title", ""))}
+    sr = (entry or {}).get("series") or {}
+    vals.update({"part": sr.get("part", ""), "parts": sr.get("parts", "")})
     vals.update(extra)
     for k, v in vals.items():                 # plain replace: titles may contain braces
         text = text.replace("{" + k + "}", str(v))

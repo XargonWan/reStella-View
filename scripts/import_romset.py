@@ -41,6 +41,25 @@ def parse_name(stem: str) -> dict:
             "english": "En" in flat, "extra": extra}
 
 
+PART_WORDS = {"zenpen": 1, "chuuhen": 2, "kouhen": 3}
+PART_RE = re.compile(r"Dai-(\d+)-(?:wa|shuu|kai|gou|kan)|Chousa (\d+)|Mission (\d+)|Stadium (\d+)|Gindama (\d+)|\b(Zenpen|Chuuhen|Kouhen)\b", re.I)
+
+
+def series_key(title: str) -> tuple[str, int] | None:
+    """(series name, part number) when the title names a numbered part, else None."""
+    m = PART_RE.search(title)
+    if not m:
+        return None
+    num = next((g for g in m.groups() if g and g.isdigit()), None)
+    part = int(num) if num else PART_WORDS.get((m.group(6) or "").lower())
+    if not part:
+        return None
+    key = title[:m.start()].rstrip(" -")
+    if not key:
+        return None
+    return key, part
+
+
 def hash_rom(data: bytes) -> tuple[bytes, dict]:
     stripped = len(data) % 1024 == 512
     if stripped:
@@ -55,7 +74,7 @@ def main() -> int:
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
     ids: dict[str, str] = {}
-    skipped, written, seen_hash = [], 0, {}
+    skipped, written, seen_hash, manifests = [], 0, {}, []
     for z in sorted(Path(a.src).glob("*.zip")):
         info = parse_name(z.stem)
         if info["bad"]:
@@ -88,8 +107,26 @@ def main() -> int:
             "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
             "scheduling": sc,
         }
+        manifests.append((cid, m, info["title"]))
+    # multi-part series: only when parts are exactly 1..N (N >= 2) so they can be aired in order
+    groups: dict[str, dict[int, str]] = {}
+    for cid, m, title in manifests:
+        sk = series_key(title)
+        if sk:
+            groups.setdefault(sk[0], {}).setdefault(sk[1], cid)
+    nseries = 0
+    for name, parts in groups.items():
+        if len(parts) >= 2 and sorted(parts) == list(range(1, len(parts) + 1)):
+            sid = ("series_" + slug(name))[:60].rstrip("_")
+            for cid, m, title in manifests:
+                sk = series_key(title)
+                if sk and sk[0] == name and parts.get(sk[1]) == cid:
+                    m["scheduling"]["series"] = {"id": sid, "part": sk[1]}
+            nseries += 1
+    for cid, m, _ in manifests:
         (out / f"{cid}.json").write_text(json.dumps(m, indent=2, ensure_ascii=False) + "\n")
         written += 1
+    print(f"{nseries} multi-part series detected")
     print(f"wrote {written} manifests; skipped {len(skipped)} bad dumps:")
     for s in skipped:
         print("  -", s)

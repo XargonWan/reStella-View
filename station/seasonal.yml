@@ -1,0 +1,52 @@
+# Recurring seasonal events: expanded into concrete events for the matching week, every year.
+# Times are UTC. `series` airs all parts of a multi-part series back to back; `pool`+`count` picks
+# deterministically (different every year); `content` is an explicit ordered list.
+- id: new_year_day
+  title: New Year's Day - Super Mario USA Power Challenge
+  month_day: "01-01"
+  time: "12:00"
+  priority: 90
+  series: series_bs_super_mario_usa_power_challenge
+  replay: true
+- id: valentine
+  title: Valentine Special
+  month_day: "02-14"
+  time: "18:00"
+  priority: 80
+  content: [bs_sound_journal_for_lovers_valentine_special_vol_1]
+  replay: true
+- id: anniversary
+  title: Satellaview Anniversary (first broadcast 23 April 1995)
+  month_day: "04-23"
+  time: "18:00"
+  priority: 85
+  pool:
+    - bs_radical_dreamers_nusume_nai_houseki
+    - bs_zelda_no_densetsu_kamigami_no_triforce
+    - bs_f_zero
+    - bs_bs_super_mario_collection_dai_3_shuu
+    - bs_wario_no_mori_futatabi
+    - bs_dr_mario
+  count: 4
+  replay: true
+- id: summer_stadium
+  title: Summer Stadium - Excitebike Bunbun Mario Battle
+  month_day: "07-25"
+  time: "18:00"
+  priority: 80
+  series: series_excitebike_bunbun_mario_battle
+  replay: true
+- id: christmas_eve
+  title: Christmas Special - Zelda no Densetsu Marathon
+  month_day: "12-24"
+  time: "18:00"
+  priority: 100
+  series: series_bs_zelda_no_densetsu_inishie_no_sekiban
+  replay: true
+- id: new_year_eve
+  title: New Year Grand Prix - BS F-Zero
+  month_day: "12-31"
+  time: "22:00"
+  priority: 90
+  series: series_bs_f_zero_grand_prix
+  replay: true

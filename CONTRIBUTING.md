@@ -9,6 +9,10 @@
 Open a PR adding `station/events/<id>.yml` (see `station/events/christmas_special.yml`). Quote the
 UTC `start`. Content ids must exist in `station/catalog/`. Equal-priority overlaps are rejected by CI.
 
+## Recurring events
+
+Add a rule to `station/seasonal.yml` (month_day, time in UTC, and `series`, `content` or `pool`+`count`). `restella validate` expands it for the whole year and rejects unknown content.
+
 ## Proposing content
 
 Add `station/catalog/<id>.json` conforming to `protocol/schemas/manifest.schema.json`.

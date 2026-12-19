@@ -36,6 +36,10 @@
     "slot": "broadcast_station",
     "weight": 0.5,
     "min_repeat_hours": 24,
-    "fallback_eligible": false
+    "fallback_eligible": false,
+    "series": {
+      "id": "series_excitebike_bunbun_mario_battle",
+      "part": 3
+    }
   }
 }

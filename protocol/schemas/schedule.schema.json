@@ -113,7 +113,8 @@
               "event",
               "replay",
               "premiere",
-              "filler"
+              "filler",
+              "series"
             ]
           },
           "event_id": {
@@ -147,6 +148,26 @@
           "host": {
             "type": "string",
             "description": "Character id speaking the line."
+          },
+          "series": {
+            "type": "object",
+            "required": [
+              "id",
+              "part",
+              "parts"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "part": {
+                "type": "integer"
+              },
+              "parts": {
+                "type": "integer"
+              }
+            }
           }
         }
       }

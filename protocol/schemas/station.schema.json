@@ -146,6 +146,12 @@
           "pattern": "^[a-z]{2}$"
         }
       }
+    },
+    "publish_lead_days": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 14,
+      "description": "A week is published only when it starts within this many days."
     }
   }
 }

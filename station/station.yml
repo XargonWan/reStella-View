@@ -7,7 +7,9 @@ default_min_repeat_hours: 6
 same_category_penalty: 0.5
 # Replays are aired this many hours after the original start (UTC based).
 replay_offsets_hours: [8, 16]
-weeks_ahead: 2
+# Schedules are published late on purpose: a week appears only when it starts within this many days
+# (the weekly pipeline runs on the weekend), so every week is a surprise.
+publish_lead_days: 3
 
 # Characters speak the dialogue lines of the schedule. `mugshot` is the BS-X mugshot index
 # (SatellaWave list, 0-16); 16 = BS-X logo until Stella has her own graphics.
@@ -68,6 +70,10 @@ dialogue:
     en: "You're tuned to reStella View. See you at the next broadcast!"
     it: "Sei sintonizzato su reStella View. Alla prossima trasmissione!"
     ja: "reStella Viewをごらんです。つぎの放送でまたね！"
+  series_part:
+    en: "Part {part} of {parts}: {title}. The story continues!"
+    it: "Parte {part} di {parts}: {title}. La storia continua!"
+    ja: "第{part}回／全{parts}回：{title}。おはなしのつづき！"
   missing_files:
     en: "Oh no! You're missing some required files."
     it: "Oh no! Mancano dei file necessari."

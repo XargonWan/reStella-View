@@ -82,13 +82,20 @@ scripts/      Discord notifier, repository compliance check
 
 ## How the schedule works
 
-* Weekly schedule per ISO week, UTC. Seed = `sha256(week | catalog_version | config_hash)`, so the
-  same inputs always produce the same file.
-* Order: manual events (priority wins) -> premieres -> replays at `replay_offsets_hours` -> weighted
-  filler honouring seasons, anniversaries, episodic order, and minimum repeat intervals.
-* Published weeks are immutable; only events flagged `override: true` can be spliced in afterwards,
-  touching only the overlapped slots.
-* `fallback.json` is a looping 7-day schedule from `fallback_eligible` items for when the pipeline fails.
+* **Published late, every week.** The pipeline runs on Saturday and Sunday (GitHub Actions). A week is generated only when it starts
+  within `publish_lead_days` (3), so nobody can see the programme more than a few days ahead: each week is a surprise. Published weeks are
+  immutable; only explicit `override: true` events can be spliced in afterwards.
+* Weekly schedule per ISO week, UTC, deterministic: seed = `sha256(week | catalog_version | config_hash)`.
+* **Seasonal events** (`station/seasonal.yml`) recur every year: Christmas Eve, New Year's Eve and Day, Valentine, the Satellaview anniversary,
+  a summer special. They can air a whole series back to back, an ordered list, or a pool pick that changes every year. Community events
+  still go in `station/events/` by pull request.
+* **Series progression.** Multi-part programs (`scheduling.series`, e.g. *Zelda no Densetsu - Inishie no Sekiban* parts 1-4) always air in
+  order, back to back as one block; a series runs `ceil(N/2)` parts per week for two weeks (so the story continues next week), then rests.
+* **Slots** are the BS-X buildings (Broadcast Station, News Wall): parallel timelines, each with its own programme. Entries carry a host
+  character and a dialogue template ([docs/satellawave.md](docs/satellawave.md)).
+* Order inside a slot: events (priority wins) -> premieres -> replays -> series blocks -> weighted filler honouring seasons, anniversaries,
+  and minimum repeat intervals.
+* `fallback.json` is a looping 7-day schedule for when the pipeline fails.
 
 ## License
 
