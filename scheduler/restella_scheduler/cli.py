@@ -102,6 +102,8 @@ def cmd_build(root: Path, args) -> int:
     station, catalog, _ = _load_all(root)
     out = Path(args.out)
     if out.exists():
+        if any(out.iterdir()) and not (out / ".nojekyll").exists():
+            raise L.DataError(f"{out} exists and is not a previous site build; refusing to delete it")
         shutil.rmtree(out)
     api = out / "api" / "v1"
     web = root / "website"

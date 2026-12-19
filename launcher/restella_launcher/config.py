@@ -48,6 +48,9 @@ class Config:
             cfg.rom_dirs = os.environ["RESTELLA_ROM_DIRS"].split(os.pathsep)
         cfg.system_dir = os.environ.get("RESTELLA_SYSTEM_DIR", cfg.system_dir)
         cfg.core_path = os.environ.get("RESTELLA_CORE", cfg.core_path)
+        if os.environ.get("RESTELLA_FRONTEND"):
+            import shlex
+            cfg.frontend_command = shlex.split(os.environ["RESTELLA_FRONTEND"])
         return cfg
 
     def save(self) -> Path:

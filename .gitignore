@@ -22,5 +22,6 @@ Nintendo*Satellaview*
 __pycache__/
 .pytest_cache/
 dist/
+build/
 *.egg-info/
 .env

@@ -35,8 +35,8 @@ uv run pytest -q
 uv run restella validate                  # schemas, references, schedule integrity
 uv run restella generate                  # current week + weeks_ahead; never rewrites a published week
 uv run restella apply-overrides           # splice explicit `override: true` events into published weeks
-uv run restella build --out dist          # static site + JSON API under dist/api/v1/
-python3 -m http.server -d dist 8000
+uv run restella build --out build/site     # static site + JSON API under build/site/api/v1/
+python3 -m http.server -d build/site 8000
 ```
 
 ## User guide: tuning in with RetroArch
