@@ -1,0 +1,106 @@
+"""Load and validate station data from the repository."""
+from __future__ import annotations
+
+import hashlib
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+import yaml
+from jsonschema import Draft202012Validator
+
+SCHEMA_DIR = Path(__file__).resolve().parents[2] / "protocol" / "schemas"
+
+
+class DataError(Exception):
+    """Invalid station data."""
+
+
+def _schema(name: str) -> Draft202012Validator:
+    # Schemas live in /protocol; fall back to cwd-relative lookup (installed use).
+    path = SCHEMA_DIR / f"{name}.schema.json"
+    if not path.exists():
+        path = Path("protocol/schemas") / f"{name}.schema.json"
+    return Draft202012Validator(json.loads(path.read_text()))
+
+
+def validate(instance: Any, schema_name: str, where: str) -> None:
+    errors = sorted(_schema(schema_name).iter_errors(instance), key=lambda e: list(e.path))
+    if errors:
+        msg = "; ".join(f"{'/'.join(map(str, e.path)) or '<root>'}: {e.message}" for e in errors)
+        raise DataError(f"{where}: {msg}")
+
+
+def parse_utc(s: str) -> datetime:
+    return datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+
+
+def fmt_utc(d: datetime) -> str:
+    return d.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def canonical_hash(obj: Any) -> str:
+    raw = json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return hashlib.sha256(raw.encode()).hexdigest()[:16]
+
+
+def _read(path: Path) -> Any:
+    text = path.read_text(encoding="utf-8")
+    if path.suffix == ".json":
+        return json.loads(text)
+    # YAML 1.1 turns unquoted ISO timestamps into datetimes; schemas require strings,
+    # so events must quote them (as the docs show).
+    return yaml.safe_load(text)
+
+
+def load_station(root: Path) -> dict:
+    data = _read(root / "station" / "station.yml")
+    validate(data, "station", "station.yml")
+    return data
+
+
+def load_catalog(root: Path) -> dict[str, dict]:
+    items: dict[str, dict] = {}
+    for p in sorted((root / "station" / "catalog").rglob("*.json")):
+        m = _read(p)
+        validate(m, "manifest", str(p.relative_to(root)))
+        if m["id"] in items:
+            raise DataError(f"duplicate content id {m['id']!r} ({p})")
+        items[m["id"]] = m
+    return items
+
+
+def load_events(root: Path) -> list[dict]:
+    events: list[dict] = []
+    seen: set[str] = set()
+    d = root / "station" / "events"
+    for p in sorted(x for x in d.glob("*") if x.suffix in (".yml", ".yaml", ".json")):
+        e = _read(p)
+        validate(e, "event", str(p.relative_to(root)))
+        if e["id"] in seen:
+            raise DataError(f"duplicate event id {e['id']!r}")
+        seen.add(e["id"])
+        events.append(e)
+    return events
+
+
+def check_references(station: dict, catalog: dict[str, dict], events: list[dict]) -> None:
+    if station["filler_content"] not in catalog:
+        raise DataError(f"filler_content {station['filler_content']!r} not in catalog")
+    for e in events:
+        for cid in e["content"]:
+            if cid not in catalog:
+                raise DataError(f"event {e['id']}: unknown content {cid!r}")
+    series: dict[str, list[int]] = {}
+    for m in catalog.values():
+        ep = m.get("scheduling", {}).get("episodic")
+        if ep:
+            series.setdefault(ep["series"], []).append(ep["episode"])
+    for name, eps in series.items():
+        if sorted(eps) != list(range(1, len(eps) + 1)):
+            raise DataError(f"episodic series {name!r} must have contiguous episodes 1..N, got {sorted(eps)}")
+
+
+def catalog_version(catalog: dict[str, dict]) -> str:
+    return canonical_hash([catalog[k] for k in sorted(catalog)])
