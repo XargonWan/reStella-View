@@ -12,7 +12,7 @@
 <body>
 <header class="site-header">
   <a class="brand" href="./" aria-label="reStella View"><img class="logo" src="logo.png" alt="reStella View Broadcast Service" width="450" height="150"></a>
-  <nav class="main-nav" aria-label="Site"><a href="#program">Broadcast</a><a href="satellastory/">SatellaStory</a><a href="satellastory/community/preservation-updates/">Preservation</a></nav><div class="header-right">
+  <nav class="main-nav" aria-label="Site"><a href="#program" aria-current="page">Broadcast</a><a href="satellastory/">SatellaStory</a><a href="satellastory/community/preservation-updates/">Preservation</a></nav><div class="header-right">
     <span class="station-label"><span class="signal-dot"></span><span data-i18n="oneStation">ONE GLOBAL STATION</span></span>
     <select id="lang" aria-label="Language"><option value="en">English</option><option value="it">Italiano</option><option value="ja">日本語</option></select>
   </div>
@@ -33,7 +33,7 @@
 <section class="panel schedule-panel" id="program">
   <div class="section-top schedule-heading"><div><p class="eyebrow" data-i18n="scheduleLabel">THE PROGRAMME</p><h2 data-i18n="comingDays">Coming days</h2><p class="muted" data-i18n="localtime">All times shown in your local time zone.</p></div><div class="schedule-tools"><button type="button" class="button secondary small" id="today" data-i18n="today">Today</button><button type="button" class="button secondary small" id="next-day" data-i18n="nextDay">Next day</button></div></div>
   <div id="day-selector" class="day-selector" role="group" aria-label="Choose a day"></div>
-  <label class="slot-filter">BS-X <select id="slot-filter"><option value="">All buildings</option></select></label><div id="day-heading" class="day-heading"></div><div id="schedule-list" class="schedule-list" aria-live="polite"></div><p id="status" class="note" role="status"></p>
+  <label class="slot-filter">BS-X <select id="slot-filter"><option value="">All buildings</option></select></label><div id="day-heading" class="day-heading"></div><div id="schedule-list" class="schedule-list" tabindex="0" aria-label="Scrollable broadcast timeline"></div><p id="epg-detail" class="note" aria-live="polite"></p><p id="status" class="note" role="status"></p>
 </section>
 <section class="archive-preview panel"><div><p class="eyebrow">THE ARCHIVE</p><h2>SatellaStory</h2><p class="muted">Explore the history of the Satellaview, BS-X Town, games, SoundLink broadcasts, hardware, people and preservation research.</p><a class="button secondary" href="satellastory/">Explore SatellaStory</a></div><div><h2>Preservation watch</h2><p class="muted">Memory Pack discoveries, restoration work, research gaps and community projects, with links to original sources.</p><a class="button secondary" href="satellastory/community/preservation-updates/">Explore preservation</a></div></section><section class="panel download-panel" id="download">
   <div><p class="eyebrow" data-i18n="dlLabel">GET THE CLIENT</p><h2 data-i18n="dlTitle">Download reStella View</h2><p class="muted" data-i18n="dlText">The standalone client shows the schedule around the emulator. Bring your own BIOS and ROMs: none are included.</p></div>
