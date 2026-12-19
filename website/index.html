@@ -3,43 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>reStella View</title>
+<meta name="theme-color" content="#0b1030">
+<meta name="description" content="reStella View Broadcast Service. One station, one sky, one community. Explore the next broadcasts and special events.">
+<title>reStella View | Broadcast Service</title>
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <img class="logo" src="logo.png" alt="reStella View Broadcast Service" width="450" height="150">
-  <p id="slogan" data-i18n="slogan"></p>
-  <nav><select id="lang" aria-label="Language"><option value="en">English</option><option value="it">Italiano</option><option value="ja">日本語</option></select></nav>
+<header class="site-header">
+  <a class="brand" href="./" aria-label="reStella View"><img class="logo" src="logo.png" alt="reStella View Broadcast Service" width="450" height="150"></a>
+  <div class="header-right">
+    <span class="station-label"><span class="signal-dot"></span><span data-i18n="oneStation">ONE GLOBAL STATION</span></span>
+    <select id="lang" aria-label="Language"><option value="en">English</option><option value="it">Italiano</option><option value="ja">日本語</option></select>
+  </div>
 </header>
 <main>
-  <section class="panel" id="now-panel">
-    <h2 data-i18n="onair"></h2>
-    <p class="big" id="now">…</p>
-    <p id="now-sub"></p>
-    <h3 data-i18n="next"></h3>
-    <p id="next">…</p>
-    <p id="countdown" class="mono"></p>
-    <p id="status" class="note"></p>
-  </section>
-  <section class="panel">
-    <h2 data-i18n="week"></h2>
-    <p class="note" data-i18n="localtime"></p>
-    <div class="tablewrap"><table id="schedule"><thead><tr><th data-i18n="time"></th><th data-i18n="program"></th><th data-i18n="type"></th></tr></thead><tbody></tbody></table></div>
-  </section>
-  <section class="panel">
-    <h2 data-i18n="about"></h2>
-    <p data-i18n="aboutText"></p>
-    <p class="note" data-i18n="copyright"></p>
-    <ul>
-      <li><a href="api/v1/schedules/index.json">API: schedules</a></li>
-      <li><a href="api/v1/catalog.json">API: catalog</a></li>
-      <li><a href="api/v1/schemas/manifest.schema.json">Protocol schemas</a></li>
-    </ul>
-  </section>
-</main>
-<footer><span data-i18n="footer"></span></footer>
+<section class="hero">
+  <div class="hero-copy"><p class="eyebrow" data-i18n="broadcastService">THE BROADCAST SERVICE</p><h1 data-i18n="slogan">One station. One sky. One community.</h1><p data-i18n="heroText">A shared Satellaview-inspired broadcast experience, brought back to life by the community.</p><div class="hero-actions"><a class="button" href="#program" data-i18n="viewSchedule">View the schedule</a><a class="button secondary" href="https://github.com/XargonWan/reStella-View" data-i18n="github">Explore on GitHub</a></div></div>
+  <div class="orbit-art" aria-hidden="true"><div class="planet">★</div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="spark a">✦</span><span class="spark b">✧</span></div>
+</section>
+<section class="broadcast-grid">
+  <div class="panel live-card">
+    <div class="section-top"><h2><span class="signal-dot"></span> <span data-i18n="onair">On air now</span></h2><span class="small-tag" data-i18n="simulated">SCHEDULE SIMULATION</span></div>
+    <p class="big" id="now">…</p><p id="now-sub" class="muted"></p><div class="progress-track"><div id="progress" class="progress-fill"></div></div>
+    <div class="next-info"><span data-i18n="next">Up next</span><strong id="next">…</strong><span id="countdown" class="mono"></span></div>
+  </div>
+  <div class="panel upcoming-card"><h2 data-i18n="specialEvents">Special broadcasts</h2><div id="events" class="event-stack"><p class="muted">…</p></div></div>
+</section>
+<section class="panel schedule-panel" id="program">
+  <div class="section-top schedule-heading"><div><p class="eyebrow" data-i18n="scheduleLabel">THE PROGRAMME</p><h2 data-i18n="comingDays">Coming days</h2><p class="muted" data-i18n="localtime">All times shown in your local time zone.</p></div><div class="schedule-tools"><button type="button" class="button secondary small" id="today" data-i18n="today">Today</button><button type="button" class="button secondary small" id="next-day" data-i18n="nextDay">Next day</button></div></div>
+  <div id="day-selector" class="day-selector" role="group" aria-label="Choose a day"></div>
+  <div id="day-heading" class="day-heading"></div><div id="schedule-list" class="schedule-list" aria-live="polite"></div><p id="status" class="note" role="status"></p>
+</section>
+<section class="panel info-panel"><div><p class="eyebrow" data-i18n="aboutLabel">ABOUT THE PROJECT</p><h2 data-i18n="about">Bringing the stars back on air.</h2><p data-i18n="aboutText">reStella View is an open source community revival. One shared schedule worldwide, created automatically every week with special events scheduled by the community.</p><p class="note" data-i18n="copyright">This is an independent project. Commercial ROMs and proprietary BIOS files are never distributed.</p></div><div class="api-links"><a href="api/v1/schedules/index.json" data-i18n="scheduleApi">Schedule API</a><a href="api/v1/catalog.json" data-i18n="catalogApi">Content catalogue</a><a href="https://github.com/XargonWan/reStella-View" data-i18n="contribute">Contribute on GitHub</a></div></section>
+</main><footer><span data-i18n="footer">Bringing the stars back on air.</span><span>reStella View · レステラビュー</span></footer>
 <script src="app.js"></script>
-</body>
-</html>
+</body></html>
