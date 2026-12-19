@@ -1,0 +1,262 @@
+"""Writes BS-X satellite stream files (BSXxxxx-n.bin) like SatellaWave's "Export BS-X".
+
+Port of the relevant subset of LuigiBlood/sat_wave (MIT, SatellaWave/Program.cs ExportBSX / SaveChannelFile):
+welcome message, town status, directory (folders + download files) and the channel map.
+NOT ported: shop items, include files, Event Plaza/script expansions, patches.
+Snes9x reads these files from the directory of the loaded content (see docs/satellawave.md).
+"""
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+from pathlib import Path
+
+TYPE_NONE, TYPE_MESSAGE, TYPE_TOWN, TYPE_DIRECTORY, TYPE_PATCH, TYPE_FILE, TYPE_DATA = range(7)
+
+
+def sjis(text: str) -> bytes:
+    """UTF-8 text -> Shift-JIS bytes, newlines as CR (what BS-X expects)."""
+    return text.replace("\r\n", "\r").replace("\n", "\r").encode("cp932", errors="replace")
+
+
+def sjis_nonl(text: str) -> bytes:
+    return text.replace("\r\n", " ").replace("\n", " ").replace("\r", " ").encode("cp932", errors="replace")
+
+
+@dataclass
+class Channel:
+    service: int
+    program: int
+    name: str
+    lci: int
+    timeout: int = 10
+    type: int = TYPE_NONE
+
+    def number(self) -> str:
+        return f"{self.service >> 8}.{self.service & 0xFF}.{self.program >> 8}.{self.program & 0xFF}"
+
+
+@dataclass
+class Message(Channel):
+    text: str = ""
+
+    def __post_init__(self):
+        self.type = TYPE_MESSAGE
+
+
+@dataclass
+class Town(Channel):
+    apu: int = 3
+    radio: int = 0
+    npc: list = field(default_factory=lambda: [False] * 64)
+    fountain: int = 0
+    season: int = 0
+
+    def __post_init__(self):
+        self.type = TYPE_TOWN
+
+
+@dataclass
+class File(Channel):
+    file_id: int = 0
+    desc: str = ""
+    path: str = ""
+    autostart: int = 1          # 0 no, 1 optional, 2 yes
+    dest: int = 1               # 0 WRAM, 1 PSRAM, 2 FLASH (all), 3 FLASH (free space)
+    month: int = 1
+    day: int = 1
+    start: tuple = (0, 0)
+    end: tuple = (23, 59)
+    at_home: bool = False
+    streamed: bool = False
+
+    def __post_init__(self):
+        self.type = TYPE_FILE
+
+
+@dataclass
+class Folder:
+    name: str
+    message: str
+    type: int = 0               # 0 building, 1 NPC
+    id: int = 0
+    mugshot: int = 16
+    purpose: int = 0            # 0 files, 1 shop (not exported here)
+    files: list = field(default_factory=list)
+
+
+@dataclass
+class Directory(Channel):
+    folders: list = field(default_factory=list)
+
+    def __post_init__(self):
+        self.type = TYPE_DIRECTORY
+
+
+class ExportError(Exception):
+    pass
+
+
+def next_lci(used: set[int]) -> int:
+    """SatellaWave's Program.GetNextLCI()."""
+    n = 0x0120
+    while n in used:
+        n = (n & 0x1F) | (n >> 3)
+        n += 1
+        n = (n | ((n & 0x3E0) << 3) | 0x0020) & 0xFFFF
+    return n
+
+
+def bit_count(i: int) -> int:
+    return bin(i & 0xFFFFFFFF).count("1")
+
+
+def find_bs_header(data: bytes) -> int:
+    for i in range(len(data) // 0x20000):
+        for base in (0x7FB0, 0xFFB0):
+            off = base + i * 0x20000
+            h = data[off:off + 48]
+            if len(h) < 48:
+                continue
+            if (h[0x2C] ^ h[0x2E]) == 0xFF and (h[0x2D] ^ h[0x2F]) == 0xFF and h[0x2A] in (0x33, 0xFF):
+                return off
+    return -1
+
+
+def save_channel_file(data: bytes, lci: int, folder: Path) -> list[Path]:
+    n = math.ceil(len(data) / 32768) or 1
+    out = []
+    for i in range(n):
+        chunk = data[i * 32768:(i + 1) * 32768]
+        size = len(chunk) + 5
+        b = bytearray([0, i & 0xFF, (size >> 16) & 0xFF, (size >> 8) & 0xFF, size & 0xFF, 1, n & 0xFF,
+                       ((i * 32768) >> 16) & 0xFF, ((i * 32768) >> 8) & 0xFF, (i * 32768) & 0xFF])
+        b += chunk
+        p = folder / f"BSX{lci:04X}-{i}.bin"
+        p.write_bytes(bytes(b))
+        out.append(p)
+    return out
+
+
+def _fixed(b: bytes, n: int) -> bytes:
+    return (b[:n] + b"\x00" * n)[:n]
+
+
+def _file_entry(f: File, data_size: int) -> bytearray:
+    c = bytearray([f.file_id, 0])
+    c += _fixed(sjis(f.name), 20) + b"\x00"
+    d = sjis(f.desc)[:254]
+    c.append(len(d) + 1); c += d; c.append(0)
+    c += bytes([f.service >> 8, f.service & 0xFF, f.program >> 8, f.program & 0xFF])
+    c += bytes([(data_size >> 16) & 0xFF, (data_size >> 8) & 0xFF, data_size & 0xFF, 0, 0, 0])
+    c.append(((0 if f.at_home else 1) << 2) | ((1 if f.streamed else 0) << 3))
+    c.append(0)
+    c.append((f.autostart | (f.dest << 2)) & 0xFF)
+    c += bytes([0, 0])
+    c.append((f.month << 4) & 0xFF); c.append((f.day << 3) & 0xFF)
+    (sh, sm), (eh, em) = f.start, f.end
+    c.append(((sh << 3) | (sm >> 3)) & 0xFF)
+    c.append(((sm << 5) | eh) & 0xFF)
+    c.append((em << 2) & 0xFF)
+    c += bytes([0, 0, 0, 0, 0, 0])     # no include files
+    return c
+
+
+def export(channels: list[Channel], out_dir: Path, export_id: int = 0) -> list[Path]:
+    """Write all BSX files for `channels` into out_dir; returns the written paths."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    written: list[Path] = []
+    files: list[File] = []
+    file_ids: list[int] = []
+    for ch in channels:
+        if isinstance(ch, Directory):
+            for fo in ch.folders:
+                files += fo.files
+    for ch in channels:
+        if isinstance(ch, Directory):
+            c = bytearray([export_id, len(ch.folders) & 0xFF, 0, 0, 0])
+            for fo in ch.folders:
+                if len(fo.files) >= 256:
+                    raise ExportError(f"folder {fo.name!r} has more than 255 files")
+                c += bytes([0, len(fo.files)])
+                c += _fixed(sjis(fo.name), 20) + b"\x00"
+                msg = sjis(fo.message)[:254]
+                c.append(len(msg) + 1); c += msg; c.append(0)
+                c.append((fo.purpose | (fo.type << 1)) & 0xFF); c.append(fo.id & 0xFF)
+                c += bytes([0, 0, fo.mugshot & 0xFF, 0, 0, 0])
+                for f in fo.files:
+                    raw = Path(f.path).read_bytes()
+                    off = find_bs_header(raw)
+                    size = len(raw)
+                    check = 2
+                    if off != -1:
+                        h = raw[off:off + 48]
+                        check = 0 if (off & 0xFFFF) == 0x7FB0 else 1
+                        if h[0x20] != 0 and h[0x21] == 0 and h[0x22] == 0 and h[0x23] == 0:
+                            size = 0x20000 * bit_count(h[0x20])
+                    limits = {1: 0x80000, 2: 0x100000, 3: 0x80000}
+                    if f.dest in limits and size > limits[f.dest]:
+                        raise ExportError(f"file {f.name!r} ({size:#x} bytes) does not fit destination {f.dest}")
+                    start = off & 0xFF0000 if off != -1 else 0
+                    arr = bytearray(raw[start:start + size])
+                    arr += b"\x00" * (size - len(arr))
+                    if check < 2 and f.dest >= 1:             # FLASH/PSRAM friendly header
+                        o = 0x7FD0 | (0x8000 * check)
+                        arr[o:o + 4] = b"\xff\xff\xff\xff"
+                        if arr[o + 5] == 0x80 and arr[o + 4] == 0:
+                            arr[o + 4] = 0x01
+                        arr[o + 6] = 0xFF; arr[o + 7] = 0xFF; arr[o + 0x0A] = 0xFF
+                    written += save_channel_file(bytes(arr), f.lci, out_dir)
+                    file_ids.append(f.file_id)
+                    c += _file_entry(f, size)
+            c.append(0)                                        # no expansion entries
+            if len(c) > 0x4000:
+                raise ExportError("directory too big (max 16 KiB); reduce files or text")
+            written += save_channel_file(bytes(c), ch.lci, out_dir)
+    for ch in channels:
+        if isinstance(ch, Message):
+            written += save_channel_file(sjis(ch.text) + b"\x00", ch.lci, out_dir)
+        elif isinstance(ch, Town):
+            c = bytearray([0, export_id, export_id, 0, 0, 0, 0, ((ch.radio << 6) | (ch.apu << 4)) & 0xFF, 0])
+            for x in range(8):
+                flag = 0
+                for y in range(8):
+                    if ch.npc[x * 8 + y]:
+                        flag |= 1 << y
+                c.append(flag)
+            fountain = (1 << (ch.fountain - 1)) & 0xFFFF if ch.fountain > 0 else 0
+            season = ((1 << (ch.season - 1)) << 12) & 0xFFFF if ch.season > 0 else 0
+            setup = fountain | season
+            c += bytes([setup & 0xFF, (setup >> 8) & 0xFF, 0, 0, 0, 0, len(file_ids) & 0xFF]) + bytes(file_ids)
+            if len(c) > 256:
+                raise ExportError("town status > 256 bytes (too many files)")
+            written += save_channel_file(bytes(c), ch.lci, out_dir)
+    # channel map (BSX0124-0.bin)
+    ordered: list[Channel] = []
+    for ch in channels:
+        if isinstance(ch, Directory):
+            for fo in ch.folders:
+                ordered += fo.files
+        ordered.append(ch)
+    services: list[int] = []
+    for ch in ordered:
+        if ch.service not in services:
+            services.append(ch.service)
+    m = bytearray(b"SF\x00\x00\x00\x00") + bytes([len(services)])
+    m.append(sum(m) & 0xFF)
+    for svc in services:
+        m += bytes([svc >> 8, svc & 0xFF])
+        m.append(sum(1 for ch in ordered if ch.service == svc) & 0xFF)
+        for ch in ordered:
+            if ch.service == svc:
+                m += bytes([ch.type, ch.program >> 8, ch.program & 0xFF, 0, 0, 0, 0, 0, ch.timeout >> 8, ch.timeout & 0xFF])
+                m.append(((ch.autostart | (ch.dest << 2)) & 0xFF) if isinstance(ch, File) else 0)
+                m += bytes([ch.lci & 0xFF, ch.lci >> 8])
+    if len(m) > 1485:
+        raise ExportError("channel map too big")
+    size = len(m)
+    full = bytes([0, 0, (size >> 16) & 0xFF, (size >> 8) & 0xFF, size & 0xFF]) + bytes(m)
+    p = out_dir / "BSX0124-0.bin"
+    p.write_bytes(full)
+    written.append(p)
+    return written

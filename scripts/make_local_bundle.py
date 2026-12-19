@@ -43,7 +43,7 @@ README = """reStella View - local portable bundle (private, not for redistributi
   ./run.sh                 graphical launcher (falls back to the text screen without Tk)\n  ./run.sh watch --launch  text screen that auto-starts shows whose files you have (Ctrl-C to quit)
   ./run.sh schedule        what is on now / next
   ./run.sh status next     what is missing, if anything
-  ./run.sh launch now      start RetroArch with the current show
+  ./run.sh launch now      start RetroArch with the current show\n  ./run.sh town --launch   enter the BS-X town; the buildings list what is on air (needs your BS-X.bin)
   ./run.sh prepare now --json    resolved paths for another frontend
 
 roms/    your own ROM archives (matched by hash, names do not matter)

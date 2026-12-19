@@ -166,3 +166,116 @@ def test_gui_requirement_text_has_hashes_only(env):
         {"kind": "rom", "title": "T", "region": "NTSC-J", "revision": "1", "sha256": "a" * 64, "sha1": "b" * 40, "crc32": "c" * 8}]}}
     t = requirement_text(row)
     assert "a" * 64 in t and "http" not in t
+
+
+# ---------- BS-X export / SatellaWave ----------
+import re
+from restella_launcher import bsx_export as bx, satellawave, dialogue, town
+
+BROADCAST_RE = re.compile(r"^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$")
+
+
+def _bs_rom(size=0x100000):
+    """Synthetic 'BS content' image with a valid-looking header at 0x7FB0 (LoROM)."""
+    b = bytearray(size)
+    h = 0x7FB0
+    b[h + 0x2A] = 0x33
+    b[h + 0x2C], b[h + 0x2E] = 0x12, 0xED
+    b[h + 0x2D], b[h + 0x2F] = 0x34, 0xCB
+    b[h + 0x20] = 0x0F            # size bit field -> 4 * 128 KiB = 0x80000
+    return bytes(b)
+
+
+def test_next_lci_matches_satellawave_sequence_and_avoids_map_lci():
+    used = set(); seq = []
+    for _ in range(40):
+        v = bx.next_lci(used); used.add(v); seq.append(v)
+    assert seq[:3] == [0x0120, 0x0125, 0x0126] and 0x0124 not in seq and len(set(seq)) == 40
+
+
+def test_save_channel_file_layout(tmp_path):
+    data = bytes(range(256)) * 200            # 51200 bytes -> 2 fragments
+    files = bx.save_channel_file(data, 0x0127, tmp_path)
+    assert [f.name for f in files] == ["BSX0127-0.bin", "BSX0127-1.bin"]
+    f0, f1 = (f.read_bytes() for f in files)
+    assert f0[:10] == bytes([0, 0, 0x00, 0x80, 0x05, 1, 2, 0, 0, 0]) and len(f0) == 10 + 32768
+    n = len(data) - 32768
+    assert f1[:10] == bytes([0, 1, (n + 5) >> 16, ((n + 5) >> 8) & 0xFF, (n + 5) & 0xFF, 1, 2, 0, 0x80, 0]) and f1[10:] == data[32768:]
+
+
+def test_export_writes_map_message_town_directory(tmp_path):
+    rom = tmp_path / "p.sfc"; rom.write_bytes(_bs_rom())
+    used = set()
+    lci = lambda: (lambda v: (used.add(v), v)[1])(bx.next_lci(used))  # noqa: E731
+    f = bx.File(0x0103, 0x0000, "Prog", lci(), file_id=0, desc="Now on air: Prog!", path=str(rom), month=12, day=19, start=(10, 30), end=(11, 0))
+    d = bx.Directory(0x0101, 0x0006, "Directory", lci(), folders=[bx.Folder("Broadcast Station", "Hi!", id=2, files=[f])])
+    chans = [bx.Message(0x0101, 0x0004, "Welcome", lci(), text="Welcome!"), bx.Town(0x0101, 0x0005, "Town", lci()), d,
+             bx.Channel(0x0101, 0x0008, "Time", 0), bx.Channel(0x0102, 0x0030, "TimeG", 0)]
+    out = tmp_path / "sat"
+    paths = bx.export(chans, out)
+    names = {p.name for p in paths}
+    assert "BSX0124-0.bin" in names and f"BSX{chans[0].lci:04X}-0.bin" in names and f"BSX{d.lci:04X}-0.bin" in names
+    # message: header(10) + "Welcome!\0"
+    assert (out / f"BSX{chans[0].lci:04X}-0.bin").read_bytes()[10:] == b"Welcome!\x00"
+    # data file is size-limited by the BS header (0x80000) and its header made flash friendly
+    data = b"".join((out / f"BSX{f.lci:04X}-{i}.bin").read_bytes()[10:] for i in range(16))
+    assert len(data) == 0x80000 and data[0x7FD0:0x7FD4] == b"\xff\xff\xff\xff"
+    # directory: id, 1 folder, ...
+    dirfile = (out / f"BSX{d.lci:04X}-0.bin").read_bytes()[10:]
+    assert dirfile[:5] == bytes([0, 1, 0, 0, 0]) and dirfile[5:7] == bytes([0, 1]) and dirfile[7:24] == b"Broadcast Station"
+    # channel map: size prefix, 'SF', service count 3 (0101, 0103, 0102)
+    m = (out / "BSX0124-0.bin").read_bytes()
+    assert m[5:7] == b"SF" and m[11] == 3 and ((m[2] << 16) | (m[3] << 8) | m[4]) == len(m) - 5
+    assert sum(m[5:12]) & 0xFF == m[12]
+
+
+def test_export_rejects_oversized_destination(tmp_path):
+    rom = tmp_path / "big.sfc"; rom.write_bytes(bytes(0x180000))
+    f = bx.File(0x0103, 0, "Big", 0x0127, path=str(rom), dest=1)
+    d = bx.Directory(0x0101, 0x0006, "D", 0x0126, folders=[bx.Folder("F", "m", files=[f])])
+    with pytest.raises(bx.ExportError):
+        bx.export([d], tmp_path / "o")
+
+
+def test_satellawave_xml_matches_loader_rules(tmp_path):
+    import xml.etree.ElementTree as ET
+    rom = tmp_path / "p.sfc"; rom.write_bytes(_bs_rom(0x40000))
+    f = bx.File(0x0103, 0x0100, "A & B <x>", 0x0127, file_id=3, desc='say "hi" & <wave>', path=str(rom), month=12, day=19, start=(9, 5), end=(9, 35))
+    chans = [bx.Message(0x0101, 0x0004, "Welcome", 0x0120, text="Hi & bye"), bx.Town(0x0101, 0x0005, "Town", 0x0125),
+             bx.Directory(0x0101, 0x0006, "Directory", 0x0126, folders=[bx.Folder("Broadcast Station", "msg", id=2, mugshot=8, files=[f])])]
+    root = ET.fromstring(satellawave.to_xml(chans))         # also proves it is well formed
+    assert root.tag == "bsx" and root.get("version") == "0.1"
+    for ch in root.iter("channel"):
+        assert BROADCAST_RE.match(ch.get("broadcast")) and re.match(r"^[0-9A-F]{4}$", ch.get("lci")) and ch.get("timeout").isdigit()
+    town_el = root.find(".//town")
+    assert re.match(r"^[0-1]{64}$", town_el.get("npc")) and re.match(r"^[0-3]$", town_el.get("apu"))
+    fo = root.find(".//folder")
+    assert fo.get("purpose") in "01" and fo.get("type") in "01" and fo.get("id").isdigit() and fo.get("mugshot").isdigit()
+    fe = root.find(".//file")
+    assert fe.get("broadcast") == "1.3.1.0" and re.match(r"^[0-9]{12}$", fe.get("price")) and fe.get("oneuse") in ("true", "false")
+    assert re.match(r"^(2[0-3]|[0-1][0-9]):[0-5][0-9]$", fe.get("starttime")) and fe.get("starttime") == "09:05"
+    assert fe.get("name") == "A & B <x>" and fe.get("description") == 'say "hi" & <wave>'
+
+
+def test_dialogue_templates_and_custom_line():
+    st = {"dialogue": {"program_start": {"en": "Now: {title}!", "it": "Ora: {title}!"}, "event_start": {"en": "Special: {event_title}"}}}
+    e = {"title": "A {braces} show", "event_title": "Big Event", "say": "program_start", "host": "stella"}
+    assert dialogue.render(st, "program_start", e, "it") == "Ora: A {braces} show!"
+    assert dialogue.render(st, "program_start", e, "ja") == "Now: A {braces} show!"          # falls back to English
+    assert dialogue.render(st, "event_start", e) == "Special: Big Event"
+    assert dialogue.entry_line(st, e, {"dialogue": {"character": "x", "text": {"en": "custom"}}}, "en") == {"character": "x", "text": "custom"}
+
+
+def test_town_build_limits_and_ready_only(env, capsys):
+    (env["system"] / "BS-X.bin").write_bytes(b"bios"); (env["roms"] / "a.sfc").write_bytes(env["rom"])
+    from restella_launcher.config import Config
+    from restella_launcher.data import Station
+    cfg = Config.load()
+    st = Station(cfg, NOW, refresh=True)
+    rows = cli._rows(type("A", (), dict(no_scan=False, system_dir=None))(), cfg, st, 40)
+    chans = town.build({"slots": [{"id": "main", "name": "A very long building name that exceeds 20", "building_id": 2, "mugshot": 16}],
+                        "dialogue": {"welcome": {"en": "W" * 200}, "program_start": {"en": "Now: {title}"}}}, st.catalog, rows, "en", tz=timezone.utc)
+    welcome, _, directory, *_ = chans
+    assert len(bx.sjis(welcome.text)) <= 99
+    folder = directory.folders[0]
+    assert len(bx.sjis(folder.name)) <= 20 and len(folder.files) == 1 and folder.files[0].desc == "Now: Show A"   # interlude not ready -> skipped

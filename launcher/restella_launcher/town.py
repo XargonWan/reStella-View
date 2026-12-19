@@ -1,0 +1,67 @@
+"""Builds the BS-X "town" broadcast (welcome message, town status, directory with one folder per slot)
+from the current schedule, using only files the user owns. Output: Channel objects for bsx_export
+and for the SatellaWave repository XML.
+"""
+from __future__ import annotations
+
+from datetime import datetime
+
+from . import bsx_export as bx
+from .data import parse_utc
+from .dialogue import entry_line, render
+from .resolve import READY, materialize
+
+MAX_FILES_PER_FOLDER = 10        # SatellaWave: "Reached the file limit for this folder"
+
+
+def _cut(text: str, nbytes: int) -> str:
+    out = ""
+    for ch in text:
+        if len(bx.sjis(out + ch)) > nbytes:
+            break
+        out += ch
+    return out
+
+
+def _tm(iso: str, tz) -> datetime:
+    return parse_utc(iso).astimezone(tz)
+
+
+def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=None) -> list[bx.Channel]:
+    """`rows` come from cli._rows (entries + requirements). Only READY entries become downloadable files."""
+    used: set[int] = set()
+
+    def lci() -> int:
+        v = bx.next_lci(used); used.add(v); return v
+
+    welcome = bx.Message(0x0101, 0x0004, "Welcome Message", lci(), text=_cut(render(station, "welcome", None, lang), 99))
+    town = bx.Town(0x0101, 0x0005, "Town Status", lci())
+    directory = bx.Directory(0x0101, 0x0006, "Directory", lci())
+    time_bsx = bx.Channel(0x0101, 0x0008, "Time Channel [BS-X]", 0x0000)
+    time_game = bx.Channel(0x0102, 0x0030, "Time Channel [Game]", 0x0000)
+
+    next_program, next_id = 0, 0
+    slots = station.get("slots") or [{"id": "main", "name": "Main", "building_id": 2, "mugshot": 16}]
+    default_slot = slots[0]["id"]
+    for sl in slots:
+        greeting = (sl.get("greeting") or {})
+        folder = bx.Folder(name=_cut(sl["name"], 20), message=_cut(greeting.get(lang) or greeting.get("en", ""), 254),
+                           type=0 if sl.get("kind", "building") == "building" else 1,
+                           id=sl.get("building_id", 2), mugshot=sl.get("mugshot", 16))
+        for r in rows:
+            if (r.get("slot") or default_slot) != sl["id"] or r["requirements"]["status"] != READY:
+                continue
+            if len(folder.files) >= MAX_FILES_PER_FOLDER:
+                break
+            m = catalog.get(r["content_id"])
+            path = str(materialize(r["requirements"]["files"][0]))
+            s, e = _tm(r["start"], tz), _tm(r["end"], tz)
+            end = (e.hour, e.minute) if e.date() == s.date() else (23, 59)     # no cross-midnight windows
+            size = len(open(path, "rb").read())
+            line = entry_line(station, r, m, lang)["text"]
+            folder.files.append(bx.File(
+                0x0103, next_program << 8, _cut(r["title"], 20), lci(), file_id=next_id, desc=_cut(line, 254), path=path,
+                autostart=1, dest=1 if size <= 0x80000 else 2, month=s.month, day=s.day, start=(s.hour, s.minute), end=end))
+            next_program += 1; next_id += 1
+        directory.folders.append(folder)
+    return [welcome, town, directory, time_bsx, time_game]

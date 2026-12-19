@@ -80,6 +80,12 @@ class Station:
         self.cfg, self.now = cfg, now
         cat, c1 = get_json(cfg, "catalog.json", refresh)
         self.catalog = {m["id"]: m for m in cat["items"]}
+        try:
+            self.station, _ = get_json(cfg, "station.json", refresh)
+        except DataUnavailable:
+            self.station = {}
+        slots = self.station.get("slots") or [{"id": "main"}]
+        self.slot_order = [x["id"] for x in slots]
         self.offline = c1
         self.entries: list[dict] = []
         self.fallback = False
@@ -109,17 +115,28 @@ class Station:
                                      "id": f"{s.strftime('%Y%m%dT%H%M')}-{e['content_id']}"})
         self.fallback = True
 
-    def current(self) -> dict | None:
-        return next((e for e in self.entries if parse_utc(e["start"]) <= self.now < parse_utc(e["end"])), None)
+    def slot_of(self, e: dict) -> str:
+        return e.get("slot") or self.slot_order[0]
 
-    def upcoming(self, limit: int = 10, until: datetime | None = None) -> list[dict]:
-        out = [e for e in self.entries if parse_utc(e["start"]) > self.now and (until is None or parse_utc(e["start"]) < until)]
+    def currents(self) -> list[dict]:
+        """Everything on air right now, one entry per slot, in slot order."""
+        cur = [e for e in self.entries if parse_utc(e["start"]) <= self.now < parse_utc(e["end"])]
+        key = lambda e: self.slot_order.index(self.slot_of(e)) if self.slot_of(e) in self.slot_order else 99  # noqa: E731
+        return sorted(cur, key=key)
+
+    def current(self, slot: str | None = None) -> dict | None:
+        c = [e for e in self.currents() if slot is None or self.slot_of(e) == slot]
+        return c[0] if c else None
+
+    def upcoming(self, limit: int = 10, until: datetime | None = None, slot: str | None = None) -> list[dict]:
+        out = [e for e in self.entries if parse_utc(e["start"]) > self.now and (until is None or parse_utc(e["start"]) < until)
+               and (slot is None or self.slot_of(e) == slot)]
         return out[:limit]
 
-    def find(self, ref: str) -> dict | None:
+    def find(self, ref: str, slot: str | None = None) -> dict | None:
         if ref == "now":
-            return self.current()
+            return self.current(slot)
         if ref == "next":
-            u = self.upcoming(1)
+            u = self.upcoming(1, slot=slot)
             return u[0] if u else None
         return next((e for e in self.entries if e["id"] == ref or e["content_id"] == ref), None)

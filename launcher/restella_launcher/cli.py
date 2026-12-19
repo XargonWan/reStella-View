@@ -96,10 +96,10 @@ def _rows(a, cfg: Config, st: Station, count: int, until=None):
     local = _local(cfg, scan=not a.no_scan)
     sd = a.system_dir or cfg.system_dir
     rows = []
-    cur = st.current()
-    for e in ([cur] if cur else []) + st.upcoming(count, until):
+    curs = st.currents()
+    for e in curs + st.upcoming(count, until):
         r = _status(st, cfg, e, local, sd)
-        rows.append({**e, **seconds(e, st.now), "on_air": e is cur, "requirements": r})
+        rows.append({**e, "slot": st.slot_of(e), **seconds(e, st.now), "on_air": any(e is c for c in curs), "requirements": r})
     return rows
 
 
@@ -110,7 +110,7 @@ def cmd_schedule(a, cfg: Config) -> int:
         out = [("[offline cache] " if st.offline else "") + ("[fallback schedule]" if st.fallback else "")]
         for r in rows:
             mark = "ON AIR" if r["on_air"] else _local_time(r["start"])
-            out.append(f"{mark:<16} {r['title'][:52]:<52} {LABEL.get(r['requirements']['status'], '?')}")
+            out.append(f"{mark:<16} {r['slot'][:10]:<10} {r['title'][:44]:<44} {LABEL.get(r['requirements']['status'], '?')}")
         return "\n".join(out)
     _out(a, {"offline": st.offline, "fallback": st.fallback, "entries": rows}, text())
     return OK if rows else E_NOTHING
@@ -118,7 +118,7 @@ def cmd_schedule(a, cfg: Config) -> int:
 
 def cmd_status(a, cfg: Config) -> int:
     st = _station(a, cfg)
-    e = st.find(a.entry)
+    e = st.find(a.entry, getattr(a, "slot", None))
     if not e:
         print("no such entry", file=sys.stderr); return E_NOTHING
     r = _status(st, cfg, e, _local(cfg, not a.no_scan), a.system_dir or cfg.system_dir)
@@ -133,12 +133,12 @@ def cmd_status(a, cfg: Config) -> int:
 
 
 def _prepare(a, cfg: Config, st: Station) -> tuple[int, dict]:
-    e = st.find(a.entry)
+    e = st.find(a.entry, getattr(a, "slot", None))
     if not e:
         return E_NOTHING, {"error": "nothing on air" if a.entry == "now" else "no such entry"}
     sd = a.system_dir or cfg.system_dir
     r = _status(st, cfg, e, _local(cfg, not a.no_scan), sd)
-    info = {"entry_id": e["id"], "content_id": e["content_id"], "title": e["title"], "start": e["start"], "end": e["end"],
+    info = {"entry_id": e["id"], "slot": st.slot_of(e), "content_id": e["content_id"], "title": e["title"], "start": e["start"], "end": e["end"],
             **seconds(e, st.now), "status": r["status"], "missing": r["missing"]}
     if r["status"] != READY:
         return E_NOT_READY, info
@@ -197,19 +197,21 @@ def cmd_watch(a, cfg: Config) -> int:
         out = ["\x1b[2J\x1b[H" if not a.once else "", "\x1b[1;33m*  reStella View  -  One station. One sky. One community.\x1b[0m"]
         if st.offline or st.fallback:
             out.append("   " + ("(offline cache) " if st.offline else "") + ("[fallback schedule]" if st.fallback else ""))
-        cur = next((r for r in rows if r["on_air"]), None)
+        on_air = [r for r in rows if r["on_air"]]
+        cur = on_air[0] if on_air else None
         out.append("")
-        if cur:
-            out.append(f"ON AIR   {cur['title']}   ends in {max(cur['ends_in'], 0) // 60} min   [{LABEL.get(cur['requirements']['status'])}]")
-        else:
-            out.append("ON AIR   (nothing)")
+        for r in on_air or [None]:
+            if r:
+                out.append(f"ON AIR   [{r['slot']}] {r['title']}   ends in {max(r['ends_in'], 0) // 60} min   [{LABEL.get(r['requirements']['status'])}]")
+            else:
+                out.append("ON AIR   (nothing)")
         nxt = [r for r in rows if not r["on_air"]]
         if nxt:
             s = max(nxt[0]["starts_in"], 0)
             out.append(f"NEXT     {nxt[0]['title']}   in {s // 3600:02d}:{s % 3600 // 60:02d}:{s % 60:02d}")
         out.append("")
         for r in nxt:
-            out.append(f"  {_local_time(r['start']):<16} {r['title'][:50]:<50} {LABEL.get(r['requirements']['status'], '?')}")
+            out.append(f"  {_local_time(r['start']):<16} {r['slot'][:10]:<10} {r['title'][:40]:<40} {LABEL.get(r['requirements']['status'], '?')}")
         for r in rows:
             for m in r["requirements"]["missing"]:
                 if m["kind"] == "rom" and r["on_air"]:
@@ -225,6 +227,42 @@ def cmd_watch(a, cfg: Config) -> int:
             time.sleep(a.interval)
         except KeyboardInterrupt:
             return OK
+
+
+def cmd_town(a, cfg: Config) -> int:
+    """Export the BS-X broadcast (BSX*.bin) and prepare BS-X BIOS content so the town shows what is on air."""
+    import shutil
+    from datetime import datetime as _dt
+    from . import bsx_export, satellawave, town
+    st = _station(a, cfg)
+    sd = a.system_dir or cfg.system_dir
+    bios = os.path.join(sd, "BS-X.bin") if sd else ""
+    if not os.path.isfile(bios):
+        print("BS-X.bin not found in the system directory (use --system-dir / config).", file=sys.stderr); return E_NOT_READY
+    rows = _rows(a, cfg, st, 80)
+    channels = town.build(st.station, st.catalog, rows, a.lang, tz=_dt.now().astimezone().tzinfo)
+    out = os.path.abspath(a.out) if a.out else str(cache_dir() / "town")
+    shutil.rmtree(out, ignore_errors=True)
+    os.makedirs(out)
+    try:
+        written = bsx_export.export(channels, __import__("pathlib").Path(out))
+    except bsx_export.ExportError as exc:
+        print(f"export failed: {exc}", file=sys.stderr); return E_NOT_READY
+    content = os.path.join(out, "BS-X Town.sfc")
+    shutil.copyfile(bios, content)                      # BIOS as content: the core boots the BS-X town
+    if a.xml:
+        open(a.xml, "w", encoding="utf-8").write(satellawave.to_xml(channels))
+    folders = {f.name: [x.name for x in f.files] for ch in channels if hasattr(ch, "folders") for f in ch.folders}
+    info = {"content_path": content, "sat_dir": out, "system_dir": sd, "core_path": a.core or cfg.core_path or None,
+            "files_written": len(written), "folders": folders, "xml": a.xml}
+    if a.launch:
+        cmd = _command(a, cfg, info)
+        if a.dry_run:
+            _out(a, {**info, "command": cmd}, shlex.join(cmd)); return OK
+        print("Entering the BS-X town...")
+        return subprocess.call(cmd)
+    _out(a, info, json.dumps(info, indent=2, ensure_ascii=False))
+    return OK
 
 
 def cmd_gui(a, cfg: Config) -> int:
@@ -245,12 +283,15 @@ def main(argv: list[str] | None = None) -> int:
     common.add_argument("--offline", action="store_true", help="do not touch the network, use cached data")
     common.add_argument("--no-scan", action="store_true", help="reuse the last scan instead of rescanning")
     common.add_argument("--now", help=argparse.SUPPRESS)
-    common.add_argument("--system-dir"); common.add_argument("--core")
+    common.add_argument("--system-dir"); common.add_argument("--core"); common.add_argument("--slot", help="building/slot id for now/next")
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("config", parents=[common], help="show/set configuration")
     c.add_argument("--base-url"); c.add_argument("--rom-dir", action="append"); c.add_argument("--frontend", help='e.g. "flatpak run org.libretro.RetroArch"')
     c.set_defaults(fn=cmd_config)
     s = sub.add_parser("gui", parents=[common], help="graphical launcher (default when started without arguments)"); s.add_argument("--auto-close", type=int, help=argparse.SUPPRESS); s.set_defaults(fn=cmd_gui)
+    s = sub.add_parser("town", parents=[common], help="export the BS-X broadcast (BSX*.bin) and optionally enter the BS-X town")
+    s.add_argument("--out"); s.add_argument("--xml", help="also write a SatellaWave repository XML"); s.add_argument("--lang", default="en")
+    s.add_argument("--launch", action="store_true"); s.add_argument("--dry-run", action="store_true"); s.set_defaults(fn=cmd_town)
     sub.add_parser("update", parents=[common], help="download schedule and catalog").set_defaults(fn=cmd_update)
     s = sub.add_parser("scan", parents=[common], help="scan local folders (offline)"); s.add_argument("dirs", nargs="*"); s.set_defaults(fn=cmd_scan)
     s = sub.add_parser("schedule", parents=[common], help="what is on air and what is next"); s.add_argument("-n", "--count", type=int, default=12); s.set_defaults(fn=cmd_schedule)

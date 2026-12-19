@@ -123,11 +123,12 @@ class App:
         now.columnconfigure(0, weight=1)
         self.btn_launch = ttk.Button(btns, text="Tune in now", style="Accent.TButton", command=lambda: self.launch("now")); self.btn_launch.pack(fill="x", pady=2)
         self.btn_sel = ttk.Button(btns, text="Start selected", command=self.launch_selected); self.btn_sel.pack(fill="x", pady=2)
+        self.btn_town = ttk.Button(btns, text="Enter BS-X town", command=self.enter_town); self.btn_town.pack(fill="x", pady=2)
 
         mid = ttk.Frame(r); mid.pack(fill="both", expand=True, padx=14, pady=4)
-        cols = ("time", "show", "status")
+        cols = ("time", "slot", "show", "status")
         self.tree = ttk.Treeview(mid, columns=cols, show="headings", selectmode="browse")
-        for c, t, w in (("time", "Time (local)", 140), ("show", "Program", 560), ("status", "Status", 150)):
+        for c, t, w in (("time", "Time (local)", 130), ("slot", "Building", 120), ("show", "Program", 450), ("status", "Status", 130)):
             self.tree.heading(c, text=t); self.tree.column(c, width=w, anchor="w")
         for k, col in STATUS_COLOR.items():
             self.tree.tag_configure(k, foreground=col)
@@ -203,7 +204,7 @@ class App:
         for r in self.rows:
             tags = (r["requirements"]["status"],) + (("onair",) if r["on_air"] else ())
             when = "ON AIR" if r["on_air"] else cli._local_time(r["start"])
-            self.tree.insert("", "end", iid=r["id"], values=(when, r["title"], cli.LABEL.get(r["requirements"]["status"], "?")), tags=tags)
+            self.tree.insert("", "end", iid=r["id"], values=(when, r.get("slot", ""), r["title"], cli.LABEL.get(r["requirements"]["status"], "?")), tags=tags)
         if sel and self.tree.exists(sel):
             self.tree.selection_set(sel)
         elif self.rows:
@@ -228,12 +229,14 @@ class App:
 
     def _update_now(self) -> None:
         now = self._now()
-        cur = next((r for r in self.rows if parse_utc(r["start"]) <= now < parse_utc(r["end"])), None)
+        curs = [r for r in self.rows if parse_utc(r["start"]) <= now < parse_utc(r["end"])]
+        cur = next((r for r in curs if r["requirements"]["status"] == READY), curs[0] if curs else None)
         nxt = next((r for r in self.rows if parse_utc(r["start"]) > now), None)
         if cur:
             left = int((parse_utc(cur["end"]) - now).total_seconds())
             self.now_title.configure(text=cur["title"])
-            self.now_sub.configure(text=f"{cli.LABEL.get(cur['requirements']['status'])}   |   ends in {_fmt_countdown(left)}")
+            others = "".join(f"\n[{r['slot']}] {r['title']}  ({cli.LABEL.get(r['requirements']['status'])})" for r in curs if r is not cur)
+            self.now_sub.configure(text=f"[{cur['slot']}]  {cli.LABEL.get(cur['requirements']['status'])}   |   ends in {_fmt_countdown(left)}{others}")
         else:
             self.now_title.configure(text="Nothing on air"); self.now_sub.configure(text="")
         if nxt:
@@ -288,6 +291,23 @@ class App:
             self.q.put(("launch_done", rc))
         except (ValueError, OSError) as exc:
             self.q.put(("launch_fail", str(exc)))
+
+    def enter_town(self) -> None:
+        """Export the broadcast (BSX*.bin + directory/dialogue) and boot the BS-X town with it."""
+        if self.running:
+            return
+        self.running = True
+        self.status.configure(text="Preparing the BS-X town...")
+        threading.Thread(target=self._town_work, daemon=True).start()
+
+    def _town_work(self) -> None:
+        a = _args(self.cfg, now=self.now_override, no_scan=True, out=None, xml=None, lang="en", launch=True)
+        try:
+            self.q.put(("title", "BS-X town"))
+            rc = cli.cmd_town(a, self.cfg)
+            self.q.put(("launch_done", rc) if rc == cli.OK else ("launch_fail", "Could not prepare the BS-X town (see BIOS/core settings)."))
+        except Exception as exc:  # noqa: BLE001
+            self.q.put(("launch_fail", f"{type(exc).__name__}: {exc}"))
 
     def settings(self) -> None:
         d = tk.Toplevel(self.root); d.title("Settings"); d.configure(bg=BG); d.transient(self.root); d.grab_set()

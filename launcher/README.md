@@ -11,6 +11,8 @@ restella-launcher update            # fetch schedule + catalog (cached for offli
 restella-launcher schedule          # ON AIR / next shows, with Ready / Missing ROM / Missing BIOS
 restella-launcher watch             # live screen with countdown   (--launch = start ready shows automatically)
 restella-launcher status next       # what exactly is missing (title, region, revision, SHA-256/SHA-1/CRC32)
+restella-launcher town --launch     # export the BS-X broadcast (SatellaWave format) and enter the BS-X town
+restella-launcher town --xml repo.xml --lang ja   # also write a SatellaWave repository XML
 restella-launcher launch now        # start RetroArch with the core and the content (--dry-run prints the command)
 ```
 
@@ -51,3 +53,9 @@ instead of the config file.
 * Network: HTTPS only (plain HTTP only for localhost), timeouts and retries, cache fallback, then the looping fallback schedule.
 * RetroArch's `system_directory` is passed through `--appendconfig`; this and the `-L core content` invocation follow
   RetroArch's documented CLI but **have not been run against a real BS-X BIOS yet**.
+
+## Modes
+* **Graphical** (`restella-launcher` / `gui`): window with every building on air, the schedule, missing-file details, *Tune in now* and *Enter BS-X town*.
+* **Headless** (everything else, `--json`): for RetroXR, RetroDECK and scripts. `town --json` returns `content_path` (the BIOS copy to load as content),
+  `sat_dir` (where the `BSX*.bin` files are) and the folder listing; run the core on `content_path` and the town shows the broadcast.
+  `now`/`next` accept `--slot <building>`. See [docs/satellawave.md](../docs/satellawave.md).
