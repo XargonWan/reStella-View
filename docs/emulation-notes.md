@@ -18,6 +18,9 @@ Only facts verified from source are listed; everything else is explicitly unveri
 * Exact subsystem info exposed to frontends and Memory Pack save behaviour - to be tested with real hardware-dumped
   files supplied locally by the maintainer.
 
+## Level 2 (BS-X town) - partially working
+See [satellawave.md](satellawave.md): the libretro Snes9x core reads `BSX*-*.bin` broadcast files from the content directory; generated files make the BS-X town list the schedule (verified up to the building listing).
+
 ## Scope
 No new emulator core is built. The existing Libretro core is used as-is; the service only prepares files and launches them.
 

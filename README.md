@@ -57,7 +57,7 @@ uv run restella-launcher launch now       # starts RetroArch with the current sh
 ```
 
 `Missing ROM` tells you the exact title, region, revision and hashes required; `Missing BIOS` means `BS-X.bin` is not in the system directory.
-Details, JSON mode and integration with other frontends: [launcher/README.md](launcher/README.md).
+`town --launch` enters the BS-X town with the generated broadcast (Broadcast Station / News Wall buildings, host dialogue; see [docs/satellawave.md](docs/satellawave.md)). Details, JSON mode and integration with other frontends: [launcher/README.md](launcher/README.md).
 
 **By hand**: look at the schedule on the website (your local time), then in RetroArch load the Snes9x core and *Load Content* with the
 matching file. The core loads `BS-X.bin` from the system directory for BS-X ROMs (checked in the core source, see
