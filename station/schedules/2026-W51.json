@@ -1,0 +1,2553 @@
+{
+  "protocol_version": 1,
+  "station_id": "restella",
+  "kind": "weekly",
+  "start": "2026-12-14T00:00:00Z",
+  "end": "2026-12-21T00:00:00Z",
+  "seed": "5ced3c73e2660c9c4327f517a1d15e14122f03f3bdc3a9dfe95354b8512760c7",
+  "catalog_version": "e41b76f1c4c556a3",
+  "config_hash": "c31a6002ebe7a4f5",
+  "revision": 1,
+  "entries": [
+    {
+      "id": "20261214T0000-christmas_homebrew",
+      "start": "2026-12-14T00:00:00Z",
+      "end": "2026-12-14T01:00:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T0100-demo_gazette_ep2",
+      "start": "2026-12-14T01:00:00Z",
+      "end": "2026-12-14T01:15:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T0115-demo_orbit_racer",
+      "start": "2026-12-14T01:15:00Z",
+      "end": "2026-12-14T01:35:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T0135-demo_starlight_dash",
+      "start": "2026-12-14T01:35:00Z",
+      "end": "2026-12-14T02:05:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T0205-demo_nebula_puzzle",
+      "start": "2026-12-14T02:05:00Z",
+      "end": "2026-12-14T02:50:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T0250-demo_comet_quest",
+      "start": "2026-12-14T02:50:00Z",
+      "end": "2026-12-14T03:50:00Z",
+      "content_id": "demo_comet_quest",
+      "title": "Comet Quest (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T0350-demo_anniversary",
+      "start": "2026-12-14T03:50:00Z",
+      "end": "2026-12-14T04:20:00Z",
+      "content_id": "demo_anniversary",
+      "title": "Broadcast Anniversary (demo)",
+      "category": "special_event",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T0420-demo_gazette_ep2",
+      "start": "2026-12-14T04:20:00Z",
+      "end": "2026-12-14T04:35:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T0435-christmas_homebrew",
+      "start": "2026-12-14T04:35:00Z",
+      "end": "2026-12-14T05:35:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T0535-demo_starlight_dash",
+      "start": "2026-12-14T05:35:00Z",
+      "end": "2026-12-14T06:05:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T0605-demo_nebula_puzzle",
+      "start": "2026-12-14T06:05:00Z",
+      "end": "2026-12-14T06:50:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T0650-demo_orbit_racer",
+      "start": "2026-12-14T06:50:00Z",
+      "end": "2026-12-14T07:10:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T0710-demo_gazette_ep2",
+      "start": "2026-12-14T07:10:00Z",
+      "end": "2026-12-14T07:25:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T0725-christmas_homebrew",
+      "start": "2026-12-14T07:25:00Z",
+      "end": "2026-12-14T08:25:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T0825-demo_starlight_dash",
+      "start": "2026-12-14T08:25:00Z",
+      "end": "2026-12-14T08:55:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T0855-demo_nebula_puzzle",
+      "start": "2026-12-14T08:55:00Z",
+      "end": "2026-12-14T09:40:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T0940-demo_orbit_racer",
+      "start": "2026-12-14T09:40:00Z",
+      "end": "2026-12-14T10:00:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T1000-demo_gazette_ep2",
+      "start": "2026-12-14T10:00:00Z",
+      "end": "2026-12-14T10:15:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T1015-christmas_homebrew",
+      "start": "2026-12-14T10:15:00Z",
+      "end": "2026-12-14T11:15:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T1115-demo_anniversary",
+      "start": "2026-12-14T11:15:00Z",
+      "end": "2026-12-14T11:45:00Z",
+      "content_id": "demo_anniversary",
+      "title": "Broadcast Anniversary (demo)",
+      "category": "special_event",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T1145-demo_starlight_dash",
+      "start": "2026-12-14T11:45:00Z",
+      "end": "2026-12-14T12:15:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T1215-demo_orbit_racer",
+      "start": "2026-12-14T12:15:00Z",
+      "end": "2026-12-14T12:35:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T1235-demo_nebula_puzzle",
+      "start": "2026-12-14T12:35:00Z",
+      "end": "2026-12-14T13:20:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T1320-christmas_homebrew",
+      "start": "2026-12-14T13:20:00Z",
+      "end": "2026-12-14T14:20:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T1420-demo_gazette_ep2",
+      "start": "2026-12-14T14:20:00Z",
+      "end": "2026-12-14T14:35:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T1435-demo_comet_quest",
+      "start": "2026-12-14T14:35:00Z",
+      "end": "2026-12-14T15:35:00Z",
+      "content_id": "demo_comet_quest",
+      "title": "Comet Quest (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T1535-demo_orbit_racer",
+      "start": "2026-12-14T15:35:00Z",
+      "end": "2026-12-14T15:55:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T1555-demo_starlight_dash",
+      "start": "2026-12-14T15:55:00Z",
+      "end": "2026-12-14T16:25:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T1625-christmas_homebrew",
+      "start": "2026-12-14T16:25:00Z",
+      "end": "2026-12-14T17:25:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T1725-demo_gazette_ep2",
+      "start": "2026-12-14T17:25:00Z",
+      "end": "2026-12-14T17:40:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T1740-demo_nebula_puzzle",
+      "start": "2026-12-14T17:40:00Z",
+      "end": "2026-12-14T18:25:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T1825-demo_anniversary",
+      "start": "2026-12-14T18:25:00Z",
+      "end": "2026-12-14T18:55:00Z",
+      "content_id": "demo_anniversary",
+      "title": "Broadcast Anniversary (demo)",
+      "category": "special_event",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T1855-demo_starlight_dash",
+      "start": "2026-12-14T18:55:00Z",
+      "end": "2026-12-14T19:25:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T1925-demo_orbit_racer",
+      "start": "2026-12-14T19:25:00Z",
+      "end": "2026-12-14T19:45:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T1945-demo_gazette_ep2",
+      "start": "2026-12-14T19:45:00Z",
+      "end": "2026-12-14T20:00:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T2000-demo_nebula_puzzle",
+      "start": "2026-12-14T20:00:00Z",
+      "end": "2026-12-14T20:45:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T2045-christmas_homebrew",
+      "start": "2026-12-14T20:45:00Z",
+      "end": "2026-12-14T21:45:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T2145-demo_comet_quest",
+      "start": "2026-12-14T21:45:00Z",
+      "end": "2026-12-14T22:45:00Z",
+      "content_id": "demo_comet_quest",
+      "title": "Comet Quest (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T2245-demo_orbit_racer",
+      "start": "2026-12-14T22:45:00Z",
+      "end": "2026-12-14T23:05:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T2305-demo_gazette_ep2",
+      "start": "2026-12-14T23:05:00Z",
+      "end": "2026-12-14T23:20:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T2320-demo_starlight_dash",
+      "start": "2026-12-14T23:20:00Z",
+      "end": "2026-12-14T23:50:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261214T2350-christmas_homebrew",
+      "start": "2026-12-14T23:50:00Z",
+      "end": "2026-12-15T00:50:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T0050-demo_nebula_puzzle",
+      "start": "2026-12-15T00:50:00Z",
+      "end": "2026-12-15T01:35:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T0135-demo_anniversary",
+      "start": "2026-12-15T01:35:00Z",
+      "end": "2026-12-15T02:05:00Z",
+      "content_id": "demo_anniversary",
+      "title": "Broadcast Anniversary (demo)",
+      "category": "special_event",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T0205-demo_gazette_ep2",
+      "start": "2026-12-15T02:05:00Z",
+      "end": "2026-12-15T02:20:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T0220-demo_comet_quest",
+      "start": "2026-12-15T02:20:00Z",
+      "end": "2026-12-15T03:20:00Z",
+      "content_id": "demo_comet_quest",
+      "title": "Comet Quest (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T0320-christmas_homebrew",
+      "start": "2026-12-15T03:20:00Z",
+      "end": "2026-12-15T04:20:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T0420-demo_orbit_racer",
+      "start": "2026-12-15T04:20:00Z",
+      "end": "2026-12-15T04:40:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T0440-demo_starlight_dash",
+      "start": "2026-12-15T04:40:00Z",
+      "end": "2026-12-15T05:10:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T0510-demo_nebula_puzzle",
+      "start": "2026-12-15T05:10:00Z",
+      "end": "2026-12-15T05:55:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T0555-demo_gazette_ep2",
+      "start": "2026-12-15T05:55:00Z",
+      "end": "2026-12-15T06:10:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T0610-christmas_homebrew",
+      "start": "2026-12-15T06:10:00Z",
+      "end": "2026-12-15T07:10:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T0710-demo_orbit_racer",
+      "start": "2026-12-15T07:10:00Z",
+      "end": "2026-12-15T07:30:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T0730-demo_starlight_dash",
+      "start": "2026-12-15T07:30:00Z",
+      "end": "2026-12-15T08:00:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T0800-demo_nebula_puzzle",
+      "start": "2026-12-15T08:00:00Z",
+      "end": "2026-12-15T08:45:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T0845-demo_anniversary",
+      "start": "2026-12-15T08:45:00Z",
+      "end": "2026-12-15T09:15:00Z",
+      "content_id": "demo_anniversary",
+      "title": "Broadcast Anniversary (demo)",
+      "category": "special_event",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T0915-demo_gazette_ep2",
+      "start": "2026-12-15T09:15:00Z",
+      "end": "2026-12-15T09:30:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T0930-christmas_homebrew",
+      "start": "2026-12-15T09:30:00Z",
+      "end": "2026-12-15T10:30:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T1030-demo_starlight_dash",
+      "start": "2026-12-15T10:30:00Z",
+      "end": "2026-12-15T11:00:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T1100-demo_nebula_puzzle",
+      "start": "2026-12-15T11:00:00Z",
+      "end": "2026-12-15T11:45:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T1145-demo_orbit_racer",
+      "start": "2026-12-15T11:45:00Z",
+      "end": "2026-12-15T12:05:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T1205-demo_gazette_ep2",
+      "start": "2026-12-15T12:05:00Z",
+      "end": "2026-12-15T12:20:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T1220-christmas_homebrew",
+      "start": "2026-12-15T12:20:00Z",
+      "end": "2026-12-15T13:20:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T1320-demo_anniversary",
+      "start": "2026-12-15T13:20:00Z",
+      "end": "2026-12-15T13:50:00Z",
+      "content_id": "demo_anniversary",
+      "title": "Broadcast Anniversary (demo)",
+      "category": "special_event",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T1350-demo_starlight_dash",
+      "start": "2026-12-15T13:50:00Z",
+      "end": "2026-12-15T14:20:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T1420-demo_orbit_racer",
+      "start": "2026-12-15T14:20:00Z",
+      "end": "2026-12-15T14:40:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T1440-demo_comet_quest",
+      "start": "2026-12-15T14:40:00Z",
+      "end": "2026-12-15T15:40:00Z",
+      "content_id": "demo_comet_quest",
+      "title": "Comet Quest (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T1540-demo_nebula_puzzle",
+      "start": "2026-12-15T15:40:00Z",
+      "end": "2026-12-15T16:25:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T1625-christmas_homebrew",
+      "start": "2026-12-15T16:25:00Z",
+      "end": "2026-12-15T17:25:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T1725-demo_gazette_ep2",
+      "start": "2026-12-15T17:25:00Z",
+      "end": "2026-12-15T17:40:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T1740-demo_starlight_dash",
+      "start": "2026-12-15T17:40:00Z",
+      "end": "2026-12-15T18:10:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T1810-demo_comet_quest",
+      "start": "2026-12-15T18:10:00Z",
+      "end": "2026-12-15T19:10:00Z",
+      "content_id": "demo_comet_quest",
+      "title": "Comet Quest (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T1910-demo_orbit_racer",
+      "start": "2026-12-15T19:10:00Z",
+      "end": "2026-12-15T19:30:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T1930-christmas_homebrew",
+      "start": "2026-12-15T19:30:00Z",
+      "end": "2026-12-15T20:30:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T2030-demo_anniversary",
+      "start": "2026-12-15T20:30:00Z",
+      "end": "2026-12-15T21:00:00Z",
+      "content_id": "demo_anniversary",
+      "title": "Broadcast Anniversary (demo)",
+      "category": "special_event",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T2100-demo_starlight_dash",
+      "start": "2026-12-15T21:00:00Z",
+      "end": "2026-12-15T21:30:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T2130-demo_gazette_ep2",
+      "start": "2026-12-15T21:30:00Z",
+      "end": "2026-12-15T21:45:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T2145-demo_nebula_puzzle",
+      "start": "2026-12-15T21:45:00Z",
+      "end": "2026-12-15T22:30:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T2230-christmas_homebrew",
+      "start": "2026-12-15T22:30:00Z",
+      "end": "2026-12-15T23:30:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T2330-demo_orbit_racer",
+      "start": "2026-12-15T23:30:00Z",
+      "end": "2026-12-15T23:50:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261215T2350-demo_comet_quest",
+      "start": "2026-12-15T23:50:00Z",
+      "end": "2026-12-16T00:50:00Z",
+      "content_id": "demo_comet_quest",
+      "title": "Comet Quest (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T0050-demo_gazette_ep2",
+      "start": "2026-12-16T00:50:00Z",
+      "end": "2026-12-16T01:05:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T0105-demo_nebula_puzzle",
+      "start": "2026-12-16T01:05:00Z",
+      "end": "2026-12-16T01:50:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T0150-demo_starlight_dash",
+      "start": "2026-12-16T01:50:00Z",
+      "end": "2026-12-16T02:20:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T0220-demo_anniversary",
+      "start": "2026-12-16T02:20:00Z",
+      "end": "2026-12-16T02:50:00Z",
+      "content_id": "demo_anniversary",
+      "title": "Broadcast Anniversary (demo)",
+      "category": "special_event",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T0250-christmas_homebrew",
+      "start": "2026-12-16T02:50:00Z",
+      "end": "2026-12-16T03:50:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T0350-demo_gazette_ep2",
+      "start": "2026-12-16T03:50:00Z",
+      "end": "2026-12-16T04:05:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T0405-demo_orbit_racer",
+      "start": "2026-12-16T04:05:00Z",
+      "end": "2026-12-16T04:25:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T0425-demo_starlight_dash",
+      "start": "2026-12-16T04:25:00Z",
+      "end": "2026-12-16T04:55:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T0455-demo_nebula_puzzle",
+      "start": "2026-12-16T04:55:00Z",
+      "end": "2026-12-16T05:40:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T0540-christmas_homebrew",
+      "start": "2026-12-16T05:40:00Z",
+      "end": "2026-12-16T06:40:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T0640-demo_gazette_ep2",
+      "start": "2026-12-16T06:40:00Z",
+      "end": "2026-12-16T06:55:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T0655-demo_orbit_racer",
+      "start": "2026-12-16T06:55:00Z",
+      "end": "2026-12-16T07:15:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T0715-demo_starlight_dash",
+      "start": "2026-12-16T07:15:00Z",
+      "end": "2026-12-16T07:45:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T0745-demo_nebula_puzzle",
+      "start": "2026-12-16T07:45:00Z",
+      "end": "2026-12-16T08:30:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T0830-christmas_homebrew",
+      "start": "2026-12-16T08:30:00Z",
+      "end": "2026-12-16T09:30:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T0930-demo_anniversary",
+      "start": "2026-12-16T09:30:00Z",
+      "end": "2026-12-16T10:00:00Z",
+      "content_id": "demo_anniversary",
+      "title": "Broadcast Anniversary (demo)",
+      "category": "special_event",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T1000-demo_gazette_ep2",
+      "start": "2026-12-16T10:00:00Z",
+      "end": "2026-12-16T10:15:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T1015-demo_starlight_dash",
+      "start": "2026-12-16T10:15:00Z",
+      "end": "2026-12-16T10:45:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T1045-demo_nebula_puzzle",
+      "start": "2026-12-16T10:45:00Z",
+      "end": "2026-12-16T11:30:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T1130-christmas_homebrew",
+      "start": "2026-12-16T11:30:00Z",
+      "end": "2026-12-16T12:30:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T1230-demo_orbit_racer",
+      "start": "2026-12-16T12:30:00Z",
+      "end": "2026-12-16T12:50:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T1250-demo_gazette_ep2",
+      "start": "2026-12-16T12:50:00Z",
+      "end": "2026-12-16T13:05:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T1305-demo_anniversary",
+      "start": "2026-12-16T13:05:00Z",
+      "end": "2026-12-16T13:35:00Z",
+      "content_id": "demo_anniversary",
+      "title": "Broadcast Anniversary (demo)",
+      "category": "special_event",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T1335-demo_comet_quest",
+      "start": "2026-12-16T13:35:00Z",
+      "end": "2026-12-16T14:35:00Z",
+      "content_id": "demo_comet_quest",
+      "title": "Comet Quest (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T1435-demo_starlight_dash",
+      "start": "2026-12-16T14:35:00Z",
+      "end": "2026-12-16T15:05:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T1505-demo_orbit_racer",
+      "start": "2026-12-16T15:05:00Z",
+      "end": "2026-12-16T15:25:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T1525-christmas_homebrew",
+      "start": "2026-12-16T15:25:00Z",
+      "end": "2026-12-16T16:25:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T1625-demo_gazette_ep2",
+      "start": "2026-12-16T16:25:00Z",
+      "end": "2026-12-16T16:40:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T1640-demo_anniversary",
+      "start": "2026-12-16T16:40:00Z",
+      "end": "2026-12-16T17:10:00Z",
+      "content_id": "demo_anniversary",
+      "title": "Broadcast Anniversary (demo)",
+      "category": "special_event",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T1710-demo_starlight_dash",
+      "start": "2026-12-16T17:10:00Z",
+      "end": "2026-12-16T17:40:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T1740-demo_nebula_puzzle",
+      "start": "2026-12-16T17:40:00Z",
+      "end": "2026-12-16T18:25:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T1825-demo_orbit_racer",
+      "start": "2026-12-16T18:25:00Z",
+      "end": "2026-12-16T18:45:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T1845-christmas_homebrew",
+      "start": "2026-12-16T18:45:00Z",
+      "end": "2026-12-16T19:45:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T1945-demo_gazette_ep2",
+      "start": "2026-12-16T19:45:00Z",
+      "end": "2026-12-16T20:00:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T2000-demo_starlight_dash",
+      "start": "2026-12-16T20:00:00Z",
+      "end": "2026-12-16T20:30:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T2030-demo_nebula_puzzle",
+      "start": "2026-12-16T20:30:00Z",
+      "end": "2026-12-16T21:15:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T2115-demo_orbit_racer",
+      "start": "2026-12-16T21:15:00Z",
+      "end": "2026-12-16T21:35:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T2135-christmas_homebrew",
+      "start": "2026-12-16T21:35:00Z",
+      "end": "2026-12-16T22:35:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T2235-demo_gazette_ep2",
+      "start": "2026-12-16T22:35:00Z",
+      "end": "2026-12-16T22:50:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T2250-demo_starlight_dash",
+      "start": "2026-12-16T22:50:00Z",
+      "end": "2026-12-16T23:20:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T2320-demo_anniversary",
+      "start": "2026-12-16T23:20:00Z",
+      "end": "2026-12-16T23:50:00Z",
+      "content_id": "demo_anniversary",
+      "title": "Broadcast Anniversary (demo)",
+      "category": "special_event",
+      "source": "auto"
+    },
+    {
+      "id": "20261216T2350-demo_orbit_racer",
+      "start": "2026-12-16T23:50:00Z",
+      "end": "2026-12-17T00:10:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T0010-demo_nebula_puzzle",
+      "start": "2026-12-17T00:10:00Z",
+      "end": "2026-12-17T00:55:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T0055-demo_gazette_ep2",
+      "start": "2026-12-17T00:55:00Z",
+      "end": "2026-12-17T01:10:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T0110-demo_starlight_dash",
+      "start": "2026-12-17T01:10:00Z",
+      "end": "2026-12-17T01:40:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T0140-demo_anniversary",
+      "start": "2026-12-17T01:40:00Z",
+      "end": "2026-12-17T02:10:00Z",
+      "content_id": "demo_anniversary",
+      "title": "Broadcast Anniversary (demo)",
+      "category": "special_event",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T0210-christmas_homebrew",
+      "start": "2026-12-17T02:10:00Z",
+      "end": "2026-12-17T03:10:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T0310-demo_nebula_puzzle",
+      "start": "2026-12-17T03:10:00Z",
+      "end": "2026-12-17T03:55:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T0355-demo_comet_quest",
+      "start": "2026-12-17T03:55:00Z",
+      "end": "2026-12-17T04:55:00Z",
+      "content_id": "demo_comet_quest",
+      "title": "Comet Quest (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T0455-demo_starlight_dash",
+      "start": "2026-12-17T04:55:00Z",
+      "end": "2026-12-17T05:25:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T0525-demo_gazette_ep2",
+      "start": "2026-12-17T05:25:00Z",
+      "end": "2026-12-17T05:40:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T0540-christmas_homebrew",
+      "start": "2026-12-17T05:40:00Z",
+      "end": "2026-12-17T06:40:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T0640-demo_orbit_racer",
+      "start": "2026-12-17T06:40:00Z",
+      "end": "2026-12-17T07:00:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T0700-demo_nebula_puzzle",
+      "start": "2026-12-17T07:00:00Z",
+      "end": "2026-12-17T07:45:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T0745-demo_comet_quest",
+      "start": "2026-12-17T07:45:00Z",
+      "end": "2026-12-17T08:45:00Z",
+      "content_id": "demo_comet_quest",
+      "title": "Comet Quest (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T0845-demo_anniversary",
+      "start": "2026-12-17T08:45:00Z",
+      "end": "2026-12-17T09:15:00Z",
+      "content_id": "demo_anniversary",
+      "title": "Broadcast Anniversary (demo)",
+      "category": "special_event",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T0915-demo_starlight_dash",
+      "start": "2026-12-17T09:15:00Z",
+      "end": "2026-12-17T09:45:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T0945-demo_orbit_racer",
+      "start": "2026-12-17T09:45:00Z",
+      "end": "2026-12-17T10:05:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T1005-christmas_homebrew",
+      "start": "2026-12-17T10:05:00Z",
+      "end": "2026-12-17T11:05:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T1105-demo_comet_quest",
+      "start": "2026-12-17T11:05:00Z",
+      "end": "2026-12-17T12:05:00Z",
+      "content_id": "demo_comet_quest",
+      "title": "Comet Quest (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T1205-demo_gazette_ep2",
+      "start": "2026-12-17T12:05:00Z",
+      "end": "2026-12-17T12:20:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T1220-demo_starlight_dash",
+      "start": "2026-12-17T12:20:00Z",
+      "end": "2026-12-17T12:50:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T1250-demo_orbit_racer",
+      "start": "2026-12-17T12:50:00Z",
+      "end": "2026-12-17T13:10:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T1310-demo_nebula_puzzle",
+      "start": "2026-12-17T13:10:00Z",
+      "end": "2026-12-17T13:55:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T1355-demo_comet_quest",
+      "start": "2026-12-17T13:55:00Z",
+      "end": "2026-12-17T14:55:00Z",
+      "content_id": "demo_comet_quest",
+      "title": "Comet Quest (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T1455-demo_gazette_ep2",
+      "start": "2026-12-17T14:55:00Z",
+      "end": "2026-12-17T15:10:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T1510-christmas_homebrew",
+      "start": "2026-12-17T15:10:00Z",
+      "end": "2026-12-17T16:10:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T1610-demo_anniversary",
+      "start": "2026-12-17T16:10:00Z",
+      "end": "2026-12-17T16:40:00Z",
+      "content_id": "demo_anniversary",
+      "title": "Broadcast Anniversary (demo)",
+      "category": "special_event",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T1640-demo_starlight_dash",
+      "start": "2026-12-17T16:40:00Z",
+      "end": "2026-12-17T17:10:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T1710-demo_nebula_puzzle",
+      "start": "2026-12-17T17:10:00Z",
+      "end": "2026-12-17T17:55:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T1755-demo_comet_quest",
+      "start": "2026-12-17T17:55:00Z",
+      "end": "2026-12-17T18:55:00Z",
+      "content_id": "demo_comet_quest",
+      "title": "Comet Quest (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T1855-demo_gazette_ep2",
+      "start": "2026-12-17T18:55:00Z",
+      "end": "2026-12-17T19:10:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T1910-demo_orbit_racer",
+      "start": "2026-12-17T19:10:00Z",
+      "end": "2026-12-17T19:30:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T1930-demo_starlight_dash",
+      "start": "2026-12-17T19:30:00Z",
+      "end": "2026-12-17T20:00:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T2000-christmas_homebrew",
+      "start": "2026-12-17T20:00:00Z",
+      "end": "2026-12-17T21:00:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T2100-demo_nebula_puzzle",
+      "start": "2026-12-17T21:00:00Z",
+      "end": "2026-12-17T21:45:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T2145-demo_gazette_ep2",
+      "start": "2026-12-17T21:45:00Z",
+      "end": "2026-12-17T22:00:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T2200-demo_orbit_racer",
+      "start": "2026-12-17T22:00:00Z",
+      "end": "2026-12-17T22:20:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T2220-demo_starlight_dash",
+      "start": "2026-12-17T22:20:00Z",
+      "end": "2026-12-17T22:50:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T2250-demo_anniversary",
+      "start": "2026-12-17T22:50:00Z",
+      "end": "2026-12-17T23:20:00Z",
+      "content_id": "demo_anniversary",
+      "title": "Broadcast Anniversary (demo)",
+      "category": "special_event",
+      "source": "auto"
+    },
+    {
+      "id": "20261217T2320-christmas_homebrew",
+      "start": "2026-12-17T23:20:00Z",
+      "end": "2026-12-18T00:20:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T0020-demo_nebula_puzzle",
+      "start": "2026-12-18T00:20:00Z",
+      "end": "2026-12-18T01:05:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T0105-demo_gazette_ep2",
+      "start": "2026-12-18T01:05:00Z",
+      "end": "2026-12-18T01:20:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T0120-demo_starlight_dash",
+      "start": "2026-12-18T01:20:00Z",
+      "end": "2026-12-18T01:50:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T0150-demo_orbit_racer",
+      "start": "2026-12-18T01:50:00Z",
+      "end": "2026-12-18T02:10:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T0210-christmas_homebrew",
+      "start": "2026-12-18T02:10:00Z",
+      "end": "2026-12-18T03:10:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T0310-demo_nebula_puzzle",
+      "start": "2026-12-18T03:10:00Z",
+      "end": "2026-12-18T03:55:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T0355-demo_gazette_ep2",
+      "start": "2026-12-18T03:55:00Z",
+      "end": "2026-12-18T04:10:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T0410-demo_comet_quest",
+      "start": "2026-12-18T04:10:00Z",
+      "end": "2026-12-18T05:10:00Z",
+      "content_id": "demo_comet_quest",
+      "title": "Comet Quest (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T0510-demo_starlight_dash",
+      "start": "2026-12-18T05:10:00Z",
+      "end": "2026-12-18T05:40:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T0540-demo_anniversary",
+      "start": "2026-12-18T05:40:00Z",
+      "end": "2026-12-18T06:10:00Z",
+      "content_id": "demo_anniversary",
+      "title": "Broadcast Anniversary (demo)",
+      "category": "special_event",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T0610-christmas_homebrew",
+      "start": "2026-12-18T06:10:00Z",
+      "end": "2026-12-18T07:10:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T0710-demo_gazette_ep2",
+      "start": "2026-12-18T07:10:00Z",
+      "end": "2026-12-18T07:25:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T0725-demo_nebula_puzzle",
+      "start": "2026-12-18T07:25:00Z",
+      "end": "2026-12-18T08:10:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T0810-demo_orbit_racer",
+      "start": "2026-12-18T08:10:00Z",
+      "end": "2026-12-18T08:30:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T0830-demo_comet_quest",
+      "start": "2026-12-18T08:30:00Z",
+      "end": "2026-12-18T09:30:00Z",
+      "content_id": "demo_comet_quest",
+      "title": "Comet Quest (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T0930-christmas_homebrew",
+      "start": "2026-12-18T09:30:00Z",
+      "end": "2026-12-18T10:30:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T1030-demo_gazette_ep2",
+      "start": "2026-12-18T10:30:00Z",
+      "end": "2026-12-18T10:45:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T1045-demo_nebula_puzzle",
+      "start": "2026-12-18T10:45:00Z",
+      "end": "2026-12-18T11:30:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T1130-demo_orbit_racer",
+      "start": "2026-12-18T11:30:00Z",
+      "end": "2026-12-18T11:50:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T1150-demo_starlight_dash",
+      "start": "2026-12-18T11:50:00Z",
+      "end": "2026-12-18T12:20:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T1220-demo_anniversary",
+      "start": "2026-12-18T12:20:00Z",
+      "end": "2026-12-18T12:50:00Z",
+      "content_id": "demo_anniversary",
+      "title": "Broadcast Anniversary (demo)",
+      "category": "special_event",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T1250-demo_gazette_ep2",
+      "start": "2026-12-18T12:50:00Z",
+      "end": "2026-12-18T13:05:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T1305-demo_nebula_puzzle",
+      "start": "2026-12-18T13:05:00Z",
+      "end": "2026-12-18T13:50:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T1350-christmas_homebrew",
+      "start": "2026-12-18T13:50:00Z",
+      "end": "2026-12-18T14:50:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T1450-demo_orbit_racer",
+      "start": "2026-12-18T14:50:00Z",
+      "end": "2026-12-18T15:10:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T1510-demo_starlight_dash",
+      "start": "2026-12-18T15:10:00Z",
+      "end": "2026-12-18T15:40:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T1540-demo_comet_quest",
+      "start": "2026-12-18T15:40:00Z",
+      "end": "2026-12-18T16:40:00Z",
+      "content_id": "demo_comet_quest",
+      "title": "Comet Quest (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T1640-demo_nebula_puzzle",
+      "start": "2026-12-18T16:40:00Z",
+      "end": "2026-12-18T17:25:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T1725-christmas_homebrew",
+      "start": "2026-12-18T17:25:00Z",
+      "end": "2026-12-18T18:25:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T1825-demo_gazette_ep2",
+      "start": "2026-12-18T18:25:00Z",
+      "end": "2026-12-18T18:40:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T1840-demo_starlight_dash",
+      "start": "2026-12-18T18:40:00Z",
+      "end": "2026-12-18T19:10:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T1910-demo_anniversary",
+      "start": "2026-12-18T19:10:00Z",
+      "end": "2026-12-18T19:40:00Z",
+      "content_id": "demo_anniversary",
+      "title": "Broadcast Anniversary (demo)",
+      "category": "special_event",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T1940-demo_nebula_puzzle",
+      "start": "2026-12-18T19:40:00Z",
+      "end": "2026-12-18T20:25:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T2025-demo_orbit_racer",
+      "start": "2026-12-18T20:25:00Z",
+      "end": "2026-12-18T20:45:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T2045-demo_gazette_ep2",
+      "start": "2026-12-18T20:45:00Z",
+      "end": "2026-12-18T21:00:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T2100-demo_starlight_dash",
+      "start": "2026-12-18T21:00:00Z",
+      "end": "2026-12-18T21:30:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T2130-christmas_homebrew",
+      "start": "2026-12-18T21:30:00Z",
+      "end": "2026-12-18T22:30:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T2230-demo_nebula_puzzle",
+      "start": "2026-12-18T22:30:00Z",
+      "end": "2026-12-18T23:15:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T2315-demo_orbit_racer",
+      "start": "2026-12-18T23:15:00Z",
+      "end": "2026-12-18T23:35:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T2335-demo_gazette_ep2",
+      "start": "2026-12-18T23:35:00Z",
+      "end": "2026-12-18T23:50:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261218T2350-demo_comet_quest",
+      "start": "2026-12-18T23:50:00Z",
+      "end": "2026-12-19T00:50:00Z",
+      "content_id": "demo_comet_quest",
+      "title": "Comet Quest (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T0050-christmas_homebrew",
+      "start": "2026-12-19T00:50:00Z",
+      "end": "2026-12-19T01:50:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T0150-demo_anniversary",
+      "start": "2026-12-19T01:50:00Z",
+      "end": "2026-12-19T02:20:00Z",
+      "content_id": "demo_anniversary",
+      "title": "Broadcast Anniversary (demo)",
+      "category": "special_event",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T0220-demo_starlight_dash",
+      "start": "2026-12-19T02:20:00Z",
+      "end": "2026-12-19T02:50:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T0250-demo_gazette_ep2",
+      "start": "2026-12-19T02:50:00Z",
+      "end": "2026-12-19T03:05:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T0305-demo_orbit_racer",
+      "start": "2026-12-19T03:05:00Z",
+      "end": "2026-12-19T03:25:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T0325-demo_nebula_puzzle",
+      "start": "2026-12-19T03:25:00Z",
+      "end": "2026-12-19T04:10:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T0410-demo_comet_quest",
+      "start": "2026-12-19T04:10:00Z",
+      "end": "2026-12-19T05:10:00Z",
+      "content_id": "demo_comet_quest",
+      "title": "Comet Quest (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T0510-christmas_homebrew",
+      "start": "2026-12-19T05:10:00Z",
+      "end": "2026-12-19T06:10:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T0610-demo_starlight_dash",
+      "start": "2026-12-19T06:10:00Z",
+      "end": "2026-12-19T06:40:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T0640-demo_gazette_ep2",
+      "start": "2026-12-19T06:40:00Z",
+      "end": "2026-12-19T06:55:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T0655-demo_anniversary",
+      "start": "2026-12-19T06:55:00Z",
+      "end": "2026-12-19T07:25:00Z",
+      "content_id": "demo_anniversary",
+      "title": "Broadcast Anniversary (demo)",
+      "category": "special_event",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T0725-demo_comet_quest",
+      "start": "2026-12-19T07:25:00Z",
+      "end": "2026-12-19T08:25:00Z",
+      "content_id": "demo_comet_quest",
+      "title": "Comet Quest (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T0825-demo_orbit_racer",
+      "start": "2026-12-19T08:25:00Z",
+      "end": "2026-12-19T08:45:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T0845-christmas_homebrew",
+      "start": "2026-12-19T08:45:00Z",
+      "end": "2026-12-19T09:45:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T0945-demo_gazette_ep2",
+      "start": "2026-12-19T09:45:00Z",
+      "end": "2026-12-19T10:00:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T1000-demo_nebula_puzzle",
+      "start": "2026-12-19T10:00:00Z",
+      "end": "2026-12-19T10:45:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T1045-demo_anniversary",
+      "start": "2026-12-19T10:45:00Z",
+      "end": "2026-12-19T11:15:00Z",
+      "content_id": "demo_anniversary",
+      "title": "Broadcast Anniversary (demo)",
+      "category": "special_event",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T1115-demo_starlight_dash",
+      "start": "2026-12-19T11:15:00Z",
+      "end": "2026-12-19T11:45:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T1145-demo_orbit_racer",
+      "start": "2026-12-19T11:45:00Z",
+      "end": "2026-12-19T12:05:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T1205-demo_comet_quest",
+      "start": "2026-12-19T12:05:00Z",
+      "end": "2026-12-19T13:05:00Z",
+      "content_id": "demo_comet_quest",
+      "title": "Comet Quest (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T1305-demo_gazette_ep2",
+      "start": "2026-12-19T13:05:00Z",
+      "end": "2026-12-19T13:20:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T1320-christmas_homebrew",
+      "start": "2026-12-19T13:20:00Z",
+      "end": "2026-12-19T14:20:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T1420-demo_nebula_puzzle",
+      "start": "2026-12-19T14:20:00Z",
+      "end": "2026-12-19T15:05:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T1505-demo_orbit_racer",
+      "start": "2026-12-19T15:05:00Z",
+      "end": "2026-12-19T15:25:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T1525-demo_comet_quest",
+      "start": "2026-12-19T15:25:00Z",
+      "end": "2026-12-19T16:25:00Z",
+      "content_id": "demo_comet_quest",
+      "title": "Comet Quest (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T1625-demo_starlight_dash",
+      "start": "2026-12-19T16:25:00Z",
+      "end": "2026-12-19T16:55:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T1655-christmas_homebrew",
+      "start": "2026-12-19T16:55:00Z",
+      "end": "2026-12-19T17:55:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T1755-demo_anniversary",
+      "start": "2026-12-19T17:55:00Z",
+      "end": "2026-12-19T18:25:00Z",
+      "content_id": "demo_anniversary",
+      "title": "Broadcast Anniversary (demo)",
+      "category": "special_event",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T1825-demo_gazette_ep2",
+      "start": "2026-12-19T18:25:00Z",
+      "end": "2026-12-19T18:40:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T1840-demo_comet_quest",
+      "start": "2026-12-19T18:40:00Z",
+      "end": "2026-12-19T19:40:00Z",
+      "content_id": "demo_comet_quest",
+      "title": "Comet Quest (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T1940-demo_nebula_puzzle",
+      "start": "2026-12-19T19:40:00Z",
+      "end": "2026-12-19T20:25:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T2025-demo_orbit_racer",
+      "start": "2026-12-19T20:25:00Z",
+      "end": "2026-12-19T20:45:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T2045-christmas_homebrew",
+      "start": "2026-12-19T20:45:00Z",
+      "end": "2026-12-19T21:45:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T2145-demo_starlight_dash",
+      "start": "2026-12-19T21:45:00Z",
+      "end": "2026-12-19T22:15:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T2215-demo_gazette_ep2",
+      "start": "2026-12-19T22:15:00Z",
+      "end": "2026-12-19T22:30:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T2230-demo_anniversary",
+      "start": "2026-12-19T22:30:00Z",
+      "end": "2026-12-19T23:00:00Z",
+      "content_id": "demo_anniversary",
+      "title": "Broadcast Anniversary (demo)",
+      "category": "special_event",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T2300-demo_nebula_puzzle",
+      "start": "2026-12-19T23:00:00Z",
+      "end": "2026-12-19T23:45:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261219T2345-christmas_homebrew",
+      "start": "2026-12-19T23:45:00Z",
+      "end": "2026-12-20T00:45:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T0045-demo_orbit_racer",
+      "start": "2026-12-20T00:45:00Z",
+      "end": "2026-12-20T01:05:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T0105-demo_starlight_dash",
+      "start": "2026-12-20T01:05:00Z",
+      "end": "2026-12-20T01:35:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T0135-demo_gazette_ep2",
+      "start": "2026-12-20T01:35:00Z",
+      "end": "2026-12-20T01:50:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T0150-demo_nebula_puzzle",
+      "start": "2026-12-20T01:50:00Z",
+      "end": "2026-12-20T02:35:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T0235-christmas_homebrew",
+      "start": "2026-12-20T02:35:00Z",
+      "end": "2026-12-20T03:35:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T0335-demo_orbit_racer",
+      "start": "2026-12-20T03:35:00Z",
+      "end": "2026-12-20T03:55:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T0355-demo_starlight_dash",
+      "start": "2026-12-20T03:55:00Z",
+      "end": "2026-12-20T04:25:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T0425-demo_gazette_ep2",
+      "start": "2026-12-20T04:25:00Z",
+      "end": "2026-12-20T04:40:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T0440-demo_comet_quest",
+      "start": "2026-12-20T04:40:00Z",
+      "end": "2026-12-20T05:40:00Z",
+      "content_id": "demo_comet_quest",
+      "title": "Comet Quest (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T0540-demo_anniversary",
+      "start": "2026-12-20T05:40:00Z",
+      "end": "2026-12-20T06:10:00Z",
+      "content_id": "demo_anniversary",
+      "title": "Broadcast Anniversary (demo)",
+      "category": "special_event",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T0610-christmas_homebrew",
+      "start": "2026-12-20T06:10:00Z",
+      "end": "2026-12-20T07:10:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T0710-demo_starlight_dash",
+      "start": "2026-12-20T07:10:00Z",
+      "end": "2026-12-20T07:40:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T0740-demo_gazette_ep2",
+      "start": "2026-12-20T07:40:00Z",
+      "end": "2026-12-20T07:55:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T0755-demo_nebula_puzzle",
+      "start": "2026-12-20T07:55:00Z",
+      "end": "2026-12-20T08:40:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T0840-demo_comet_quest",
+      "start": "2026-12-20T08:40:00Z",
+      "end": "2026-12-20T09:40:00Z",
+      "content_id": "demo_comet_quest",
+      "title": "Comet Quest (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T0940-christmas_homebrew",
+      "start": "2026-12-20T09:40:00Z",
+      "end": "2026-12-20T10:40:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T1040-demo_orbit_racer",
+      "start": "2026-12-20T10:40:00Z",
+      "end": "2026-12-20T11:00:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T1100-demo_gazette_ep2",
+      "start": "2026-12-20T11:00:00Z",
+      "end": "2026-12-20T11:15:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T1115-demo_starlight_dash",
+      "start": "2026-12-20T11:15:00Z",
+      "end": "2026-12-20T11:45:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T1145-demo_nebula_puzzle",
+      "start": "2026-12-20T11:45:00Z",
+      "end": "2026-12-20T12:30:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T1230-demo_anniversary",
+      "start": "2026-12-20T12:30:00Z",
+      "end": "2026-12-20T13:00:00Z",
+      "content_id": "demo_anniversary",
+      "title": "Broadcast Anniversary (demo)",
+      "category": "special_event",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T1300-demo_orbit_racer",
+      "start": "2026-12-20T13:00:00Z",
+      "end": "2026-12-20T13:20:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T1320-christmas_homebrew",
+      "start": "2026-12-20T13:20:00Z",
+      "end": "2026-12-20T14:20:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T1420-demo_comet_quest",
+      "start": "2026-12-20T14:20:00Z",
+      "end": "2026-12-20T15:20:00Z",
+      "content_id": "demo_comet_quest",
+      "title": "Comet Quest (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T1520-demo_gazette_ep2",
+      "start": "2026-12-20T15:20:00Z",
+      "end": "2026-12-20T15:35:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T1535-demo_nebula_puzzle",
+      "start": "2026-12-20T15:35:00Z",
+      "end": "2026-12-20T16:20:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T1620-demo_starlight_dash",
+      "start": "2026-12-20T16:20:00Z",
+      "end": "2026-12-20T16:50:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T1650-demo_orbit_racer",
+      "start": "2026-12-20T16:50:00Z",
+      "end": "2026-12-20T17:10:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T1710-demo_comet_quest",
+      "start": "2026-12-20T17:10:00Z",
+      "end": "2026-12-20T18:10:00Z",
+      "content_id": "demo_comet_quest",
+      "title": "Comet Quest (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T1810-demo_gazette_ep2",
+      "start": "2026-12-20T18:10:00Z",
+      "end": "2026-12-20T18:25:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T1825-christmas_homebrew",
+      "start": "2026-12-20T18:25:00Z",
+      "end": "2026-12-20T19:25:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T1925-demo_anniversary",
+      "start": "2026-12-20T19:25:00Z",
+      "end": "2026-12-20T19:55:00Z",
+      "content_id": "demo_anniversary",
+      "title": "Broadcast Anniversary (demo)",
+      "category": "special_event",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T1955-demo_orbit_racer",
+      "start": "2026-12-20T19:55:00Z",
+      "end": "2026-12-20T20:15:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T2015-demo_nebula_puzzle",
+      "start": "2026-12-20T20:15:00Z",
+      "end": "2026-12-20T21:00:00Z",
+      "content_id": "demo_nebula_puzzle",
+      "title": "Nebula Puzzle (demo)",
+      "category": "open_source_game",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T2100-demo_gazette_ep2",
+      "start": "2026-12-20T21:00:00Z",
+      "end": "2026-12-20T21:15:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T2115-demo_starlight_dash",
+      "start": "2026-12-20T21:15:00Z",
+      "end": "2026-12-20T21:45:00Z",
+      "content_id": "demo_starlight_dash",
+      "title": "Starlight Dash (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T2145-christmas_homebrew",
+      "start": "2026-12-20T21:45:00Z",
+      "end": "2026-12-20T22:45:00Z",
+      "content_id": "christmas_homebrew",
+      "title": "Christmas Homebrew (demo)",
+      "category": "homebrew",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T2245-demo_anniversary",
+      "start": "2026-12-20T22:45:00Z",
+      "end": "2026-12-20T23:15:00Z",
+      "content_id": "demo_anniversary",
+      "title": "Broadcast Anniversary (demo)",
+      "category": "special_event",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T2315-demo_orbit_racer",
+      "start": "2026-12-20T23:15:00Z",
+      "end": "2026-12-20T23:35:00Z",
+      "content_id": "demo_orbit_racer",
+      "title": "Orbit Racer (demo)",
+      "category": "demo",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T2335-demo_gazette_ep2",
+      "start": "2026-12-20T23:35:00Z",
+      "end": "2026-12-20T23:50:00Z",
+      "content_id": "demo_gazette_ep2",
+      "title": "Stella Gazette #2",
+      "category": "episodic",
+      "source": "auto"
+    },
+    {
+      "id": "20261220T2350-demo_station_id",
+      "start": "2026-12-20T23:50:00Z",
+      "end": "2026-12-21T00:00:00Z",
+      "content_id": "demo_station_id",
+      "title": "Station ID",
+      "category": "interlude",
+      "source": "filler",
+      "truncated": true
+    }
+  ],
+  "week": "2026-W51"
+}
