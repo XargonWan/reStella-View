@@ -7,6 +7,9 @@ It does not contain an emulator: it hosts the existing **Snes9x Libretro core** 
 (dlopen via purego, no cgo). The core is not bundled either: **Install core** downloads the official build from libretro's buildbot, or the client uses a core you already have
 (RetroArch, RetroDECK folders are searched; `RESTELLA_CORE` overrides).
 
+## Releases
+Every push to `main` that touches `client/` or `launcher/` publishes a release: the pipeline computes the version from the conventional commit messages since the last tag (`feat` bumps the minor, `type!:` or `BREAKING CHANGE` the major, anything else the patch), builds all platforms, creates the tag and the GitHub release. Nobody tags by hand.
+
 ## Downloads
 Latest release: `restella-view-windows-x64.exe`, `restella-view-linux-x86_64.AppImage`, `restella-view-android-arm64.apk` (all built by `.github/workflows/release.yml`).
 
