@@ -1,0 +1,66 @@
+package town
+
+import (
+	"crypto/sha256"
+	"encoding/hex"
+	"os"
+	"path/filepath"
+	"testing"
+	"time"
+
+	"github.com/XargonWan/reStella-View/client/internal/bsx"
+	"github.com/XargonWan/reStella-View/client/internal/scan"
+	"github.com/XargonWan/reStella-View/client/internal/station"
+)
+
+func TestBuildListsOnlyReadyContentPerBuilding(t *testing.T) {
+	t.Setenv("RESTELLA_DATA_DIR", t.TempDir())
+	dir, sys := t.TempDir(), t.TempDir()
+	rom := make([]byte, 0x40000)
+	rom[100] = 1
+	_ = os.WriteFile(filepath.Join(dir, "x.dat.sfc"), rom, 0o644)
+	_ = os.WriteFile(filepath.Join(sys, "BS-X.bin"), make([]byte, 1024), 0o644)
+	sum := sha256.Sum256(rom)
+	have := hex.EncodeToString(sum[:])
+	mk := func(id, sha string) station.Manifest {
+		m := station.Manifest{ID: id, Title: "T " + id, Region: "NTSC-J", Revision: "1", LoadMode: "bsx_rom",
+			Files: []station.File{{Role: "rom", Name: id + ".sfc", SHA256: sha, Source: "user_provided"}}}
+		m.Core.ID = "snes9x"
+		m.Bios = &struct {
+			Name string `json:"name"`
+		}{"BS-X.bin"}
+		return m
+	}
+	now := time.Date(2026, 12, 19, 10, 5, 0, 0, time.UTC)
+	ent := func(id, slot, cid string) station.Entry {
+		return station.Entry{ID: id, Slot: slot, ContentID: cid, Title: "T " + cid, Start: now.Add(-time.Minute), End: now.Add(time.Hour), Say: "program_start", Host: "stella"}
+	}
+	d := &station.Data{Now: now, SlotIDs: []string{"a", "b"},
+		Station: station.Station{
+			Slots:    []station.Slot{{ID: "a", Name: "A very long building name that is too long", BuildingID: 2, Mugshot: 16}, {ID: "b", Name: "B", BuildingID: 1}},
+			Dialogue: map[string]map[string]string{"welcome": {"en": "W"}, "program_start": {"en": "Now on air: {title}"}}},
+		Catalog: map[string]station.Manifest{"ok": mk("ok", have), "missing": mk("missing", "00"+have[2:])},
+		Entries: []station.Entry{ent("1", "a", "ok"), ent("2", "b", "missing")}}
+	ix := scan.NewIndex("")
+	ix.Scan([]string{dir})
+	b, err := Build(d, ix, sys, "en", time.UTC)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(b.Folders) != 2 || len(b.Folders[0].Files) != 1 || len(b.Folders[1].Files) != 0 {
+		t.Fatalf("folders: %d / %d / %d", len(b.Folders), len(b.Folders[0].Files), len(b.Folders[1].Files))
+	}
+	if len(bsx.SJIS(b.Folders[0].Name)) > 20 {
+		t.Fatal("building name must fit 20 bytes")
+	}
+	if f := b.Folders[0].Files[0]; f.Desc != "Now on air: T ok" || f.StartH != 10 {
+		t.Fatalf("file: %+v", f)
+	}
+	content, err := Prepare(d, ix, sys, "en")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(filepath.Join(filepath.Dir(content), "BSX0124-0.bin")); err != nil {
+		t.Fatal("channel map missing")
+	}
+}

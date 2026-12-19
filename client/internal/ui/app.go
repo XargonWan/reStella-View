@@ -1,0 +1,428 @@
+// Package ui is the standalone client: the emulator viewport in the middle, schedule and SoundLink
+// information on the bezels at both sides.
+package ui
+
+import (
+	"bytes"
+	"embed"
+	"fmt"
+	"image"
+	_ "image/png"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"runtime"
+	"sync"
+	"time"
+
+	"github.com/hajimehoshi/ebiten/v2"
+	"github.com/hajimehoshi/ebiten/v2/audio"
+	"github.com/hajimehoshi/ebiten/v2/inpututil"
+
+	"github.com/XargonWan/reStella-View/client/internal/config"
+	"github.com/XargonWan/reStella-View/client/internal/corefind"
+	"github.com/XargonWan/reStella-View/client/internal/libretro"
+	"github.com/XargonWan/reStella-View/client/internal/resolve"
+	"github.com/XargonWan/reStella-View/client/internal/scan"
+	"github.com/XargonWan/reStella-View/client/internal/station"
+	"github.com/XargonWan/reStella-View/client/internal/town"
+)
+
+//go:embed assets/*.png
+var assets embed.FS
+
+// Logical resolution: 16:9, scaled to the window. Bezels are 300 px wide, the 4:3 viewport 1000x750.
+const (
+	W, H        = 1600, 900
+	topH        = 56
+	botH        = 36
+	bezelW      = 300
+	vpX, vpY    = bezelW, topH
+	vpW, vpH    = W - 2*bezelW, H - topH - botH
+	rowH        = 118
+	maxUpcoming = 9
+)
+
+type mode int
+
+const (
+	modeMenu mode = iota
+	modeRunning
+)
+
+type button struct {
+	r      rect
+	action func()
+}
+
+// Game implements ebiten.Game.
+type Game struct {
+	cfg Config
+
+	mu       sync.Mutex // guards the fields below that background goroutines write
+	data     *station.Data
+	ix       *scan.Index
+	busy     string // what the background worker is doing ("" = idle)
+	message  string
+	messageT time.Time
+	coreSHA  string
+
+	mode    mode
+	sel     int // selected slot index
+	playing struct {
+		title, slot string
+		entry       station.Entry
+		hasEntry    bool
+	}
+
+	core     *libretro.Core
+	ring     *ring
+	player   *audio.Player
+	frameImg *ebiten.Image
+	frameSeq uint64
+	frameW   int
+	frameH   int
+
+	logo, stella *ebiten.Image
+	buttons      []button
+	touch        bool
+	lastRefresh  time.Time
+	autostart    string
+	started      time.Time
+	version      string
+}
+
+// Config is the part of the settings the UI needs.
+type Config = config.Config
+
+func loadImg(name string) *ebiten.Image {
+	b, err := assets.ReadFile("assets/" + name)
+	if err != nil {
+		return nil
+	}
+	im, _, err := image.Decode(bytes.NewReader(b))
+	if err != nil {
+		return nil
+	}
+	return ebiten.NewImageFromImage(im)
+}
+
+// NewGame creates the client. autostart can be "", "town" or "now".
+func NewGame(version, autostart string) *Game {
+	g := &Game{cfg: config.Load(), ring: &ring{}, autostart: autostart, version: version, started: time.Now()}
+	g.ix = scan.NewIndex(filepath.Join(config.Sub("cache"), "scan.json"))
+	g.logo, g.stella = loadImg("logo.png"), loadImg("stella.png")
+	g.touch = runtime.GOOS == "android" || runtime.GOOS == "ios"
+	g.refresh(true)
+	return g
+}
+
+func (g *Game) say(format string, a ...any) {
+	g.mu.Lock()
+	g.message, g.messageT = fmt.Sprintf(format, a...), time.Now()
+	g.mu.Unlock()
+}
+
+// refresh downloads the schedule (optionally) and rescans local files in the background.
+func (g *Game) refresh(network bool) {
+	g.mu.Lock()
+	if g.busy != "" {
+		g.mu.Unlock()
+		return
+	}
+	g.busy = "updating"
+	g.mu.Unlock()
+	go func() {
+		now := time.Now().UTC()
+		d, err := station.Load(g.cfg.BaseURL, now, network)
+		if err == nil {
+			g.ix.Scan(g.cfg.EffectiveRomDirs())
+		}
+		g.mu.Lock()
+		g.busy = ""
+		g.lastRefresh = time.Now()
+		if err != nil {
+			g.message, g.messageT = "Schedule unavailable: "+err.Error(), time.Now()
+		} else {
+			g.data = d
+		}
+		g.mu.Unlock()
+	}()
+}
+
+func (g *Game) snapshot() *station.Data {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	if g.data == nil {
+		return nil
+	}
+	d := *g.data
+	d.Now = time.Now().UTC()
+	return &d
+}
+
+func (g *Game) systemDir() string { return g.cfg.EffectiveSystemDir() }
+
+// ---- actions ----
+
+func (g *Game) tuneIn(slot string) {
+	d := g.snapshot()
+	if d == nil {
+		g.say("No schedule yet")
+		return
+	}
+	e := d.Current(slot, d.Now)
+	if e == nil {
+		g.say("Nothing on air in this building")
+		return
+	}
+	m, ok := d.Catalog[e.ContentID]
+	if !ok {
+		g.say("Unknown content")
+		return
+	}
+	r := resolve.Check(m, g.ix, g.systemDir())
+	if r.Status != resolve.Ready || len(r.Files) == 0 {
+		g.say("%s - see the details on the left", r.Status)
+		return
+	}
+	path, err := resolve.Materialize(r.Files[0])
+	if err != nil {
+		g.say("Cannot prepare content: %v", err)
+		return
+	}
+	g.startCore(path, e.Title, slot, e)
+}
+
+func (g *Game) enterTown() {
+	d := g.snapshot()
+	if d == nil {
+		g.say("No schedule yet")
+		return
+	}
+	path, err := town.Prepare(d, g.ix, g.systemDir(), g.cfg.Lang)
+	if err != nil {
+		g.say("%v", err)
+		return
+	}
+	g.startCore(path, "BS-X Town", "", nil)
+}
+
+func (g *Game) startCore(content, title, slot string, e *station.Entry) {
+	corePath := corefind.Find(g.cfg.CorePath)
+	if corePath == "" {
+		g.say("No Snes9x core found: use 'Install core' (see Setup)")
+		return
+	}
+	c, err := libretro.Open(corePath, g.systemDir(), config.Sub("saves"))
+	if err != nil {
+		g.say("%v", err)
+		return
+	}
+	g.ring.setRate(32040)
+	c.SetAudioSink(g.ring.push)
+	if err := c.Load(content); err != nil {
+		c.Close()
+		g.say("%v", err)
+		return
+	}
+	g.ring.setRate(c.AV.SampleRate)
+	if g.player == nil {
+		p, err := audioContext().NewPlayer(g.ring)
+		if err == nil {
+			p.SetBufferSize(60 * time.Millisecond)
+			g.player = p
+		}
+	}
+	if g.player != nil {
+		g.player.Play()
+	}
+	g.core = c
+	g.mode = modeRunning
+	g.playing.title, g.playing.slot, g.playing.hasEntry = title, slot, e != nil
+	if e != nil {
+		g.playing.entry = *e
+	}
+	g.frameSeq = 0
+	g.say("Running: %s", title)
+}
+
+func (g *Game) stopCore() {
+	if g.core != nil {
+		g.core.Close()
+		g.core = nil
+	}
+	if g.player != nil {
+		g.player.Pause()
+	}
+	g.mode = modeMenu
+}
+
+func (g *Game) installCore() {
+	g.mu.Lock()
+	if g.busy != "" {
+		g.mu.Unlock()
+		return
+	}
+	g.busy = "installing core"
+	g.mu.Unlock()
+	go func() {
+		path, sum, err := corefind.Install()
+		g.mu.Lock()
+		g.busy = ""
+		if err != nil {
+			g.message = "Core install failed: " + err.Error()
+		} else {
+			g.message = "Core installed: " + path
+			g.coreSHA = sum
+		}
+		g.messageT = time.Now()
+		g.mu.Unlock()
+	}()
+}
+
+func (g *Game) openDataFolder() {
+	dir := config.DataDir()
+	var cmd *exec.Cmd
+	switch runtime.GOOS {
+	case "windows":
+		cmd = exec.Command("explorer", dir)
+	case "darwin":
+		cmd = exec.Command("open", dir)
+	case "linux":
+		cmd = exec.Command("xdg-open", dir)
+	default:
+		g.say("Data folder: %s", dir)
+		return
+	}
+	_ = os.MkdirAll(dir, 0o755)
+	if err := cmd.Start(); err != nil {
+		g.say("Data folder: %s", dir)
+	}
+}
+
+// ---- ebiten ----
+
+func (g *Game) Layout(w, h int) (int, int) { return W, H }
+
+func (g *Game) Update() error {
+	if g.autostart != "" && time.Since(g.started) > 2*time.Second {
+		if d := g.snapshot(); d != nil {
+			a := g.autostart
+			g.autostart = ""
+			if a == "town" {
+				g.enterTown()
+			} else {
+				g.tuneIn(d.SlotIDs[g.sel%len(d.SlotIDs)])
+			}
+		}
+	}
+	if time.Since(g.lastRefresh) > 5*time.Minute && g.busy == "" && g.mode == modeMenu {
+		g.refresh(true)
+	}
+	if g.mode == modeRunning && g.core != nil {
+		g.pollGameInput()
+		g.core.Run()
+		if inpututil.IsKeyJustPressed(ebiten.KeyEscape) || g.clickedBack() {
+			g.stopCore()
+		}
+		return nil
+	}
+	g.updateMenu()
+	return nil
+}
+
+func (g *Game) pressed() (int, int, bool) {
+	if inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft) {
+		x, y := ebiten.CursorPosition()
+		return x, y, true
+	}
+	for _, id := range inpututil.AppendJustPressedTouchIDs(nil) {
+		x, y := ebiten.TouchPosition(id)
+		g.touch = true
+		return x, y, true
+	}
+	return 0, 0, false
+}
+
+func (g *Game) clickedBack() bool {
+	if x, y, ok := g.pressed(); ok {
+		return rect{W - 190, 8, 180, 40}.contains(x, y)
+	}
+	return false
+}
+
+func (g *Game) updateMenu() {
+	d := g.snapshot()
+	n := 1
+	if d != nil {
+		n = len(d.SlotIDs)
+	}
+	switch {
+	case inpututil.IsKeyJustPressed(ebiten.KeyArrowDown):
+		g.sel = (g.sel + 1) % n
+	case inpututil.IsKeyJustPressed(ebiten.KeyArrowUp):
+		g.sel = (g.sel + n - 1) % n
+	}
+	if d != nil && (inpututil.IsKeyJustPressed(ebiten.KeyEnter)) {
+		g.tuneIn(d.SlotIDs[g.sel%n])
+	}
+	if inpututil.IsKeyJustPressed(ebiten.KeyT) {
+		g.enterTown()
+	}
+	if inpututil.IsKeyJustPressed(ebiten.KeyU) {
+		g.refresh(true)
+	}
+	if x, y, ok := g.pressed(); ok {
+		for _, b := range g.buttons {
+			if b.r.contains(x, y) {
+				b.action()
+				break
+			}
+		}
+	}
+}
+
+func (g *Game) pollGameInput() {
+	keys := map[ebiten.Key]int{
+		ebiten.KeyArrowUp: libretro.BtnUp, ebiten.KeyArrowDown: libretro.BtnDown, ebiten.KeyArrowLeft: libretro.BtnLeft, ebiten.KeyArrowRight: libretro.BtnRight,
+		ebiten.KeyZ: libretro.BtnB, ebiten.KeyX: libretro.BtnA, ebiten.KeyA: libretro.BtnY, ebiten.KeyS: libretro.BtnX,
+		ebiten.KeyQ: libretro.BtnL, ebiten.KeyW: libretro.BtnR, ebiten.KeyEnter: libretro.BtnStart, ebiten.KeyShiftRight: libretro.BtnSelect, ebiten.KeyBackspace: libretro.BtnSelect,
+	}
+	var st [libretro.BtnCount]bool
+	for k, b := range keys {
+		if ebiten.IsKeyPressed(k) {
+			st[b] = true
+		}
+	}
+	pads := map[ebiten.StandardGamepadButton]int{
+		ebiten.StandardGamepadButtonRightBottom: libretro.BtnB, ebiten.StandardGamepadButtonRightRight: libretro.BtnA,
+		ebiten.StandardGamepadButtonRightLeft: libretro.BtnY, ebiten.StandardGamepadButtonRightTop: libretro.BtnX,
+		ebiten.StandardGamepadButtonFrontTopLeft: libretro.BtnL, ebiten.StandardGamepadButtonFrontTopRight: libretro.BtnR,
+		ebiten.StandardGamepadButtonCenterRight: libretro.BtnStart, ebiten.StandardGamepadButtonCenterLeft: libretro.BtnSelect,
+		ebiten.StandardGamepadButtonLeftTop: libretro.BtnUp, ebiten.StandardGamepadButtonLeftBottom: libretro.BtnDown,
+		ebiten.StandardGamepadButtonLeftLeft: libretro.BtnLeft, ebiten.StandardGamepadButtonLeftRight: libretro.BtnRight,
+	}
+	for _, id := range ebiten.AppendGamepadIDs(nil) {
+		if !ebiten.IsStandardGamepadLayoutAvailable(id) {
+			continue
+		}
+		for pb, b := range pads {
+			if ebiten.IsStandardGamepadButtonPressed(id, pb) {
+				st[b] = true
+			}
+		}
+	}
+	for _, id := range ebiten.AppendTouchIDs(nil) {
+		x, y := ebiten.TouchPosition(id)
+		g.touch = true
+		for _, tb := range touchButtons() {
+			if tb.r.contains(x, y) {
+				st[tb.id] = true
+			}
+		}
+	}
+	for b := 0; b < libretro.BtnCount; b++ {
+		g.core.SetButton(b, st[b])
+	}
+}

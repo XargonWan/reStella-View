@@ -1,0 +1,108 @@
+// Package town builds the BS-X town broadcast (one folder per slot/building) from the schedule,
+// using only files the user owns, and prepares the content to start in the core.
+package town
+
+import (
+	"errors"
+	"os"
+	"path/filepath"
+	"time"
+
+	"github.com/XargonWan/reStella-View/client/internal/bsx"
+	"github.com/XargonWan/reStella-View/client/internal/config"
+	"github.com/XargonWan/reStella-View/client/internal/resolve"
+	"github.com/XargonWan/reStella-View/client/internal/scan"
+	"github.com/XargonWan/reStella-View/client/internal/station"
+)
+
+const maxFilesPerFolder = 10 // SatellaWave: folder file limit
+
+// Build assembles the broadcast for the entries on air now and next, per building.
+func Build(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Location) (*bsx.Broadcast, error) {
+	used := map[uint16]bool{}
+	lci := func() uint16 { v := bsx.NextLCI(used); used[v] = true; return v }
+	b := &bsx.Broadcast{
+		Welcome: bsx.Channel{Service: 0x0101, Program: 0x0004, Name: "Welcome Message", LCI: lci(), Timeout: 10, Type: bsx.TypeMessage},
+		Town:    bsx.Channel{Service: 0x0101, Program: 0x0005, Name: "Town Status", LCI: lci(), Timeout: 10, Type: bsx.TypeTown},
+		Dir:     bsx.Channel{Service: 0x0101, Program: 0x0006, Name: "Directory", LCI: lci(), Timeout: 10, Type: bsx.TypeDirectory},
+		TownApu: 3,
+		Extra:   []bsx.Channel{{Service: 0x0101, Program: 0x0008, Name: "Time Channel [BS-X]", Timeout: 10}, {Service: 0x0102, Program: 0x0030, Name: "Time Channel [Game]", Timeout: 10}},
+	}
+	b.WelcomeTx = bsx.Cut(d.Render("welcome", nil, lang), 99)
+	slots := d.Station.Slots
+	if len(slots) == 0 {
+		slots = []station.Slot{{ID: d.SlotIDs[0], Name: "Main", BuildingID: 2, Mugshot: 16}}
+	}
+	var nextProg uint16
+	var nextID byte
+	for _, sl := range slots {
+		gr := sl.Greeting[lang]
+		if gr == "" {
+			gr = sl.Greeting["en"]
+		}
+		fo := &bsx.Folder{Name: bsx.Cut(sl.Name, 20), Message: bsx.Cut(gr, 254), ID: byte(sl.BuildingID), Mugshot: byte(sl.Mugshot)}
+		var rows []station.Entry
+		if c := d.Current(sl.ID, d.Now); c != nil {
+			rows = append(rows, *c)
+		}
+		rows = append(rows, d.Upcoming(d.Now, 40, sl.ID)...)
+		for _, e := range rows {
+			if len(fo.Files) >= maxFilesPerFolder {
+				break
+			}
+			m, ok := d.Catalog[e.ContentID]
+			if !ok {
+				continue
+			}
+			r := resolve.Check(m, ix, systemDir)
+			if r.Status != resolve.Ready || len(r.Files) == 0 {
+				continue
+			}
+			path, err := resolve.Materialize(r.Files[0])
+			if err != nil {
+				continue
+			}
+			st, en := e.Start.In(tz), e.End.In(tz)
+			eh, em := en.Hour(), en.Minute()
+			if en.YearDay() != st.YearDay() {
+				eh, em = 23, 59 // no cross-midnight windows
+			}
+			_, line := d.Line(&e, lang)
+			dest := byte(1)
+			if r.Files[0].Size > 0x80000 {
+				dest = 2
+			}
+			f := &bsx.File{
+				Channel: bsx.Channel{Service: 0x0103, Program: nextProg << 8, Name: bsx.Cut(e.Title, 20), LCI: lci(), Timeout: 10, Type: bsx.TypeFile},
+				ID:      nextID, Desc: bsx.Cut(line, 254), Path: path, Autostart: 1, Dest: dest,
+				Month: byte(st.Month()), Day: byte(st.Day()), StartH: byte(st.Hour()), StartM: byte(st.Minute()), EndH: byte(eh), EndM: byte(em),
+			}
+			fo.Files = append(fo.Files, f)
+			nextProg++
+			nextID++
+		}
+		b.Folders = append(b.Folders, fo)
+	}
+	return b, nil
+}
+
+// Prepare exports the broadcast to a cache folder and copies the BS-X BIOS next to it as the content to boot.
+// Returns the content path (BS-X Town.sfc).
+func Prepare(d *station.Data, ix *scan.Index, systemDir, lang string) (string, error) {
+	bios := filepath.Join(systemDir, "BS-X.bin")
+	data, err := os.ReadFile(bios)
+	if err != nil {
+		return "", errors.New("BS-X.bin not found in the system folder")
+	}
+	b, err := Build(d, ix, systemDir, lang, time.Local)
+	if err != nil {
+		return "", err
+	}
+	out := filepath.Join(config.Sub("cache"), "town")
+	_ = os.RemoveAll(out)
+	if _, err := bsx.Export(b, out); err != nil {
+		return "", err
+	}
+	content := filepath.Join(out, "BS-X Town.sfc")
+	return content, os.WriteFile(content, data, 0o644)
+}

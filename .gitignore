@@ -25,3 +25,14 @@ dist/
 build/
 *.egg-info/
 .env
+
+# Client build output
+/client/build/
+/client/dist/
+/client/android/app/libs/
+/client/android/.gradle/
+/client/android/app/build/
+/client/android/build/
+/client/android/local.properties
+/client/restella-client
+/client/*.exe

@@ -1,0 +1,336 @@
+// Package bsx writes BS-X satellite stream files (BSXxxxx-n.bin) the way SatellaWave's "Export BS-X" does,
+// so the BS-X town (running in an unmodified Libretro core) lists the schedule.
+//
+// Port of the relevant subset of LuigiBlood/sat_wave (MIT): welcome message, town status, directory
+// (folders + download files) and the channel map. Not ported: shop items, include files,
+// Event Plaza/script expansions, patches.
+package bsx
+
+import (
+	"errors"
+	"fmt"
+	"math/bits"
+	"os"
+	"path/filepath"
+	"strings"
+
+	"golang.org/x/text/encoding"
+	"golang.org/x/text/encoding/japanese"
+)
+
+const (
+	TypeNone = iota
+	TypeMessage
+	TypeTown
+	TypeDirectory
+	TypePatch
+	TypeFile
+	TypeData
+)
+
+var sjisEnc = encoding.ReplaceUnsupported(japanese.ShiftJIS.NewEncoder())
+
+// SJIS converts UTF-8 text to Shift-JIS bytes with CR newlines (what BS-X expects).
+func SJIS(s string) []byte {
+	s = strings.ReplaceAll(strings.ReplaceAll(s, "\r\n", "\r"), "\n", "\r")
+	b, err := sjisEnc.Bytes([]byte(s))
+	if err != nil {
+		return []byte(s)
+	}
+	return b
+}
+
+// Cut shortens s so that its Shift-JIS encoding is at most n bytes.
+func Cut(s string, n int) string {
+	out := ""
+	for _, r := range s {
+		if len(SJIS(out+string(r))) > n {
+			break
+		}
+		out += string(r)
+	}
+	return out
+}
+
+type Channel struct {
+	Service, Program uint16
+	Name             string
+	LCI              uint16
+	Timeout          uint16
+	Type             int
+}
+
+func (c Channel) Number() string {
+	return fmt.Sprintf("%d.%d.%d.%d", c.Service>>8, c.Service&0xff, c.Program>>8, c.Program&0xff)
+}
+
+type File struct {
+	Channel
+	ID               byte
+	Desc, Path       string
+	Autostart, Dest  byte
+	Month, Day       byte
+	StartH, StartM   byte
+	EndH, EndM       byte
+	AtHome, Streamed bool
+}
+
+type Folder struct {
+	Name, Message string
+	Type          byte // 0 building, 1 NPC
+	ID            byte
+	Mugshot       byte
+	Purpose       byte
+	Files         []*File
+}
+
+type Broadcast struct {
+	Welcome   Channel
+	WelcomeTx string
+	Town      Channel
+	TownApu   byte
+	TownRadio byte
+	Dir       Channel
+	Folders   []*Folder
+	Extra     []Channel // time channels
+}
+
+var ErrTooBig = errors.New("broadcast too big for the BS-X directory")
+
+// NextLCI is SatellaWave's Program.GetNextLCI().
+func NextLCI(used map[uint16]bool) uint16 {
+	n := uint32(0x0120)
+	for used[uint16(n)] {
+		n = (n & 0x1f) | (n >> 3)
+		n++
+		n = (n | ((n & 0x3e0) << 3) | 0x0020) & 0xffff
+	}
+	return uint16(n)
+}
+
+func findBSHeader(data []byte) int {
+	for i := 0; i < len(data)/0x20000; i++ {
+		for _, base := range []int{0x7fb0, 0xffb0} {
+			off := base + i*0x20000
+			if off+48 > len(data) {
+				continue
+			}
+			h := data[off : off+48]
+			if h[0x2c]^h[0x2e] == 0xff && h[0x2d]^h[0x2f] == 0xff && (h[0x2a] == 0x33 || h[0x2a] == 0xff) {
+				return off
+			}
+		}
+	}
+	return -1
+}
+
+// SaveChannelFile writes data split in 32 KiB fragments BSX<LCI>-<n>.bin.
+func SaveChannelFile(data []byte, lci uint16, dir string) ([]string, error) {
+	n := (len(data) + 32767) / 32768
+	if n == 0 {
+		n = 1
+	}
+	var out []string
+	for i := 0; i < n; i++ {
+		end := (i + 1) * 32768
+		if end > len(data) {
+			end = len(data)
+		}
+		chunk := data[i*32768 : end]
+		size := len(chunk) + 5
+		off := i * 32768
+		b := []byte{0, byte(i), byte(size >> 16), byte(size >> 8), byte(size), 1, byte(n), byte(off >> 16), byte(off >> 8), byte(off)}
+		b = append(b, chunk...)
+		p := filepath.Join(dir, fmt.Sprintf("BSX%04X-%d.bin", lci, i))
+		if err := os.WriteFile(p, b, 0o644); err != nil {
+			return out, err
+		}
+		out = append(out, p)
+	}
+	return out, nil
+}
+
+func fixed(b []byte, n int) []byte {
+	out := make([]byte, n)
+	copy(out, b)
+	return out
+}
+
+func fileEntry(f *File, size int) []byte {
+	c := []byte{f.ID, 0}
+	c = append(c, fixed(SJIS(f.Name), 20)...)
+	c = append(c, 0)
+	d := SJIS(f.Desc)
+	if len(d) > 254 {
+		d = d[:254]
+	}
+	c = append(c, byte(len(d)+1))
+	c = append(c, d...)
+	c = append(c, 0)
+	c = append(c, byte(f.Service>>8), byte(f.Service), byte(f.Program>>8), byte(f.Program))
+	c = append(c, byte(size>>16), byte(size>>8), byte(size), 0, 0, 0)
+	var fl byte
+	if !f.AtHome {
+		fl |= 1 << 2
+	}
+	if f.Streamed {
+		fl |= 1 << 3
+	}
+	c = append(c, fl, 0, f.Autostart|f.Dest<<2, 0, 0)
+	c = append(c, f.Month<<4, f.Day<<3)
+	c = append(c, f.StartH<<3|f.StartM>>3, f.StartM<<5|f.EndH, f.EndM<<2)
+	c = append(c, 0, 0, 0, 0, 0, 0) // no include files
+	return c
+}
+
+// Export writes the whole broadcast into dir and returns the number of files written.
+func Export(b *Broadcast, dir string) (int, error) {
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return 0, err
+	}
+	written := 0
+	count := func(p []string, err error) error { written += len(p); return err }
+	var fileIDs []byte
+	var allFiles []*File
+	for _, fo := range b.Folders {
+		allFiles = append(allFiles, fo.Files...)
+	}
+	// directory
+	d := []byte{0, byte(len(b.Folders)), 0, 0, 0}
+	for _, fo := range b.Folders {
+		if len(fo.Files) >= 256 {
+			return written, fmt.Errorf("folder %q has more than 255 files", fo.Name)
+		}
+		d = append(d, 0, byte(len(fo.Files)))
+		d = append(d, fixed(SJIS(fo.Name), 20)...)
+		d = append(d, 0)
+		msg := SJIS(fo.Message)
+		if len(msg) > 254 {
+			msg = msg[:254]
+		}
+		d = append(d, byte(len(msg)+1))
+		d = append(d, msg...)
+		d = append(d, 0, fo.Purpose|fo.Type<<1, fo.ID, 0, 0, fo.Mugshot, 0, 0, 0)
+		for _, f := range fo.Files {
+			raw, err := os.ReadFile(f.Path)
+			if err != nil {
+				return written, err
+			}
+			off := findBSHeader(raw)
+			size := len(raw)
+			check := 2
+			if off != -1 {
+				h := raw[off : off+48]
+				if off&0xffff == 0x7fb0 {
+					check = 0
+				} else {
+					check = 1
+				}
+				if h[0x20] != 0 && h[0x21] == 0 && h[0x22] == 0 && h[0x23] == 0 {
+					size = 0x20000 * bits.OnesCount8(h[0x20])
+				}
+			}
+			limits := map[byte]int{1: 0x80000, 2: 0x100000, 3: 0x80000}
+			if lim, ok := limits[f.Dest]; ok && size > lim {
+				return written, fmt.Errorf("file %q (%#x bytes) does not fit destination %d", f.Name, size, f.Dest)
+			}
+			start := 0
+			if off != -1 {
+				start = off & 0xff0000
+			}
+			arr := make([]byte, size)
+			if start < len(raw) {
+				copy(arr, raw[start:])
+			}
+			if check < 2 && f.Dest >= 1 { // flash/PSRAM friendly header
+				o := 0x7fd0 | 0x8000*check
+				if o+11 <= len(arr) {
+					copy(arr[o:o+4], []byte{0xff, 0xff, 0xff, 0xff})
+					if arr[o+5] == 0x80 && arr[o+4] == 0 {
+						arr[o+4] = 1
+					}
+					arr[o+6], arr[o+7], arr[o+10] = 0xff, 0xff, 0xff
+				}
+			}
+			if err := count(SaveChannelFile(arr, f.LCI, dir)); err != nil {
+				return written, err
+			}
+			fileIDs = append(fileIDs, f.ID)
+			d = append(d, fileEntry(f, size)...)
+		}
+	}
+	d = append(d, 0)
+	if len(d) > 0x4000 {
+		return written, ErrTooBig
+	}
+	if err := count(SaveChannelFile(d, b.Dir.LCI, dir)); err != nil {
+		return written, err
+	}
+	// welcome message
+	if err := count(SaveChannelFile(append(SJIS(b.WelcomeTx), 0), b.Welcome.LCI, dir)); err != nil {
+		return written, err
+	}
+	// town status (id 0, no NPC flags)
+	t := []byte{0, 0, 0, 0, 0, 0, 0, b.TownRadio<<6 | b.TownApu<<4, 0}
+	t = append(t, make([]byte, 8)...)
+	t = append(t, 0, 0, 0, 0, 0, 0, byte(len(fileIDs)))
+	t = append(t, fileIDs...)
+	if len(t) > 256 {
+		return written, errors.New("town status > 256 bytes (too many files)")
+	}
+	if err := count(SaveChannelFile(t, b.Town.LCI, dir)); err != nil {
+		return written, err
+	}
+	// channel map BSX0124-0.bin
+	var order []Channel
+	var autos []byte
+	add := func(c Channel, a byte) { order = append(order, c); autos = append(autos, a) }
+	add(b.Welcome, 0)
+	add(b.Town, 0)
+	for _, f := range allFiles {
+		add(f.Channel, f.Autostart|f.Dest<<2)
+	}
+	add(b.Dir, 0)
+	for _, c := range b.Extra {
+		add(c, 0)
+	}
+	var services []uint16
+	for _, c := range order {
+		seen := false
+		for _, s := range services {
+			seen = seen || s == c.Service
+		}
+		if !seen {
+			services = append(services, c.Service)
+		}
+	}
+	m := []byte{'S', 'F', 0, 0, 0, 0, byte(len(services))}
+	var sum byte
+	for _, x := range m {
+		sum += x
+	}
+	m = append(m, sum)
+	for _, svc := range services {
+		n := 0
+		for _, c := range order {
+			if c.Service == svc {
+				n++
+			}
+		}
+		m = append(m, byte(svc>>8), byte(svc), byte(n))
+		for i, c := range order {
+			if c.Service == svc {
+				m = append(m, byte(c.Type), byte(c.Program>>8), byte(c.Program), 0, 0, 0, 0, 0, byte(c.Timeout>>8), byte(c.Timeout), autos[i], byte(c.LCI), byte(c.LCI>>8))
+			}
+		}
+	}
+	if len(m) > 1485 {
+		return written, errors.New("channel map too big")
+	}
+	full := append([]byte{0, 0, byte(len(m) >> 16), byte(len(m) >> 8), byte(len(m))}, m...)
+	p := filepath.Join(dir, "BSX0124-0.bin")
+	if err := os.WriteFile(p, full, 0o644); err != nil {
+		return written, err
+	}
+	return written + 1, nil
+}

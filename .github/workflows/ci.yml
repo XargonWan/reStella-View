@@ -17,3 +17,15 @@ jobs:
         run: uv run restella validate
       - name: Reject commercial content in the repository
         run: python3 scripts/check_no_roms.py
+  client:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with: { go-version-file: client/go.mod, cache-dependency-path: client/go.sum }
+      - name: Go vet and tests
+        working-directory: client
+        env: { CGO_ENABLED: "0" }
+        run: |
+          test -z "$(gofmt -l .)"
+          go test ./...

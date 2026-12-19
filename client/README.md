@@ -1,4 +1,40 @@
-# reStella Client
+# reStella View client
 
-Standalone Libretro frontend built on libreStella. **Not started.** Graphics/UI dependencies will stay in this
-directory, never in libreStella. First core: Snes9x (see docs/emulation-notes.md and docs/decisions/0002).
+The standalone client: one app, one code base (Go + Ebitengine) for Windows, Linux and Android. The emulator viewport is in the middle;
+the left bezel shows what is on air in every BS-X building (with its readiness and Stella's dialogue), the right bezel shows the upcoming programmes and the SoundLink panel (locked **OFF** for now).
+
+It does not contain an emulator: it hosts the existing **Snes9x Libretro core** (no new core, see ADR 0002) through the libretro C ABI
+(dlopen via purego, no cgo). The core is not bundled either: **Install core** downloads the official build from libretro's buildbot, or the client uses a core you already have
+(RetroArch, RetroDECK folders are searched; `RESTELLA_CORE` overrides).
+
+## Downloads
+Latest release: `restella-view-windows-x64.exe`, `restella-view-linux-x86_64.AppImage`, `restella-view-android-arm64.apk` (all built by `.github/workflows/release.yml`).
+
+## What you provide
+* your own `BS-X.bin` BIOS in the `system/` folder
+* your own ROMs in `roms/` (names do not matter; ZIP is fine; matched by SHA-256; nothing leaves your machine)
+
+| System | Data folder |
+|---|---|
+| Linux | `~/.local/share/restella-view` |
+| Windows | `%APPDATA%\reStellaView` |
+| Android | ROMs and BIOS in `/sdcard/reStellaView/roms` and `/sdcard/reStellaView/system`; the core and caches stay private (see `docs/android.md`) |
+
+`RESTELLA_DATA_DIR`, `RESTELLA_BASE_URL`, `RESTELLA_ROM_DIRS`, `RESTELLA_SYSTEM_DIR`, `RESTELLA_CORE` override the defaults.
+
+## Controls
+Arrows, Z/X = B/A, A/S = Y/X, Q/W = L/R, Enter = Start, Backspace = Select, Esc = back to the menu. Gamepads (standard mapping) and the on-screen pad on touch devices.
+Menu: Up/Down building, Enter tune in, T enter the BS-X town (the original menu, with the schedule listed by building), U update.
+
+## Build
+```sh
+cd client
+CGO_ENABLED=0 go build -o restella-client .          # linux/windows (set GOOS=windows for the .exe)
+./packaging/build_appimage.sh dev dist               # AppImage
+CGO_ENABLED=0 go test ./...                          # unit tests
+RESTELLA_TEST_CORE=/path/snes9x_libretro.so go test ./internal/libretro   # core host against a real core
+```
+Android: `ebitenmobile bind -target android -javapkg org.restella.view -o android/app/libs/restella.aar ./mobile`, then build `android/` with Gradle (CI does this).
+
+## Layout
+`internal/libretro` core host · `internal/station` schedule, catalog, dialogue · `internal/scan` hash scanner · `internal/resolve` readiness · `internal/bsx` BS-X broadcast files (port of SatellaWave export, byte-checked against the Python exporter) · `internal/town` per-building directory · `internal/ui` window.

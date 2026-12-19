@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=reStella View
+Comment=One station. One sky. One community.
+Exec=restella-client
+Icon=restella-view
+Categories=Game;Emulator;
+Terminal=false
