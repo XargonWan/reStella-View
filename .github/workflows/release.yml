@@ -40,6 +40,7 @@ jobs:
         run: |
           APPIMAGE_EXTRACT_AND_RUN=1 ./dist/restella-view-linux-x86_64.AppImage -version
           file dist/restella-view-linux-x86_64.AppImage | grep -q "ELF 64-bit"
+          APPIMAGE_EXTRACT_AND_RUN=1 ./dist/restella-view-linux-x86_64.AppImage -check-update
       - uses: actions/upload-artifact@v4
         with: { name: linux, path: client/dist/restella-view-linux-x86_64.AppImage, if-no-files-found: error }
 
@@ -87,7 +88,19 @@ jobs:
           go install github.com/hajimehoshi/ebiten/v2/cmd/ebitenmobile@$(go list -m -f '{{.Version}}' github.com/hajimehoshi/ebiten/v2)
           go get golang.org/x/mobile/cmd/gobind golang.org/x/mobile/cmd/gomobile || true
           mkdir -p android/app/libs
-          ebitenmobile bind -target android -androidapi 24 -javapkg org.restella.view -ldflags "-s -w" -o android/app/libs/restella.aar ./mobile
+          ebitenmobile bind -target android -androidapi 24 -javapkg org.restella.view -ldflags "-s -w -X github.com/XargonWan/reStella-View/client/mobile.version=${GITHUB_REF_NAME}" -o android/app/libs/restella.aar ./mobile
+      - name: Signing key
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/restella.jks"
+            echo "ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/restella.jks" >> "$GITHUB_ENV"
+            echo "ANDROID_KEYSTORE_PASSWORD=$KS_PASS" >> "$GITHUB_ENV"
+          else
+            echo "::warning::ANDROID_KEYSTORE_B64 is not set: the APK is signed with the debug key and cannot update an install made with another key"
+          fi
       - name: Build the APK
         working-directory: client/android
         env:
@@ -95,14 +108,15 @@ jobs:
           VERSION_CODE: ${{ github.run_number }}
         run: |
           gradle --no-daemon wrapper --gradle-version 8.9
-          ./gradlew --no-daemon assembleDebug
+          ./gradlew --no-daemon assembleRelease
           mkdir -p ../dist
-          cp app/build/outputs/apk/debug/app-debug.apk ../dist/restella-view-android-arm64.apk
+          cp app/build/outputs/apk/release/app-release.apk ../dist/restella-view-android-arm64.apk
       - name: Verify the APK
         working-directory: client/dist
         run: |
           unzip -l restella-view-android-arm64.apk | grep -E "lib/arm64-v8a/.*\.so"
-          "$ANDROID_SDK_ROOT/build-tools/34.0.0/aapt2" dump badging restella-view-android-arm64.apk | grep -E "package:|targetSdkVersion|uses-permission: name='android.permission.INTERNET'"
+          "$ANDROID_SDK_ROOT/build-tools/34.0.0/apksigner" verify --print-certs restella-view-android-arm64.apk | grep -E "Verifies|SHA-256"
+          "$ANDROID_SDK_ROOT/build-tools/34.0.0/aapt2" dump badging restella-view-android-arm64.apk | grep -E "package:|targetSdkVersion|uses-permission: name='android.permission.(INTERNET|REQUEST_INSTALL_PACKAGES)'"
       - uses: actions/upload-artifact@v4
         with: { name: android, path: client/dist/restella-view-android-arm64.apk, if-no-files-found: error }
 
@@ -125,11 +139,11 @@ jobs:
         run: |
           gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 && gh release delete "$GITHUB_REF_NAME" --yes || true
           gh release create "$GITHUB_REF_NAME" artifacts/* --repo "$GITHUB_REPOSITORY" --title "reStella View $GITHUB_REF_NAME" --notes "$(cat <<'EOF'
-          Standalone client (emulator viewport in the middle, schedule and SoundLink on the bezels), one file per system:
+          Standalone client (emulator viewport in the middle, schedule and SoundLink on the bezels), one file per system. The client notifies you about new releases and installs them from inside the app:
 
           * Windows: `restella-view-windows-x64.exe`
           * Linux: `restella-view-linux-x86_64.AppImage` (chmod +x, then run)
-          * Android: `restella-view-android-arm64.apk` (debug-signed; enable "install unknown apps")
+          * Android: `restella-view-android-arm64.apk` (enable "install unknown apps")
           * Python launcher / headless CLI for RetroXR and RetroDECK: `restella-launcher.pyz`
 
           No ROMs, BIOS or emulator core are included. The client installs the Snes9x Libretro core from libretro's official buildbot on request and uses only files you provide. Checksums: `SHA256SUMS.txt`. Docs: https://github.com/XargonWan/reStella-View/tree/main/client#readme

@@ -10,6 +10,7 @@ import (
 	"github.com/hajimehoshi/ebiten/v2"
 
 	"github.com/XargonWan/reStella-View/client/internal/ui"
+	"github.com/XargonWan/reStella-View/client/internal/update"
 )
 
 var version = "dev"
@@ -18,7 +19,12 @@ func main() {
 	showVersion := flag.Bool("version", false, "print the version and exit")
 	autostart := flag.String("autostart", "", "start automatically: town | now")
 	fullscreen := flag.Bool("fullscreen", false, "start fullscreen")
+	check := flag.Bool("check-update", false, "check for a newer release, print the result and exit")
+	install := flag.Bool("install-update", false, "install the newer release (Windows exe / AppImage) and exit")
 	flag.Parse()
+	if *check || *install {
+		os.Exit(runUpdate(*install))
+	}
 	if *showVersion {
 		fmt.Println("reStella View client", version)
 		return
@@ -31,4 +37,39 @@ func main() {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
+}
+
+func runUpdate(install bool) int {
+	in, err := update.Check(version)
+	if err != nil {
+		fmt.Println("update check failed:", err)
+		return 2
+	}
+	if !in.Newer {
+		fmt.Printf("up to date (%s, latest release %s)\n", version, in.Tag)
+		return 0
+	}
+	fmt.Printf("update available: %s -> %s (%s)\n", version, in.Tag, in.PageURL)
+	if !install {
+		return 0
+	}
+	if !update.CanSelfInstall() {
+		fmt.Println("this install cannot update itself (not an AppImage / Windows exe): download the release manually")
+		return 3
+	}
+	path, err := update.Download(in, nil)
+	if err != nil {
+		fmt.Println("download failed:", err)
+		return 2
+	}
+	target, err := update.Target()
+	if err == nil {
+		err = update.ReplaceFile(target, path)
+	}
+	if err != nil {
+		fmt.Println("install failed:", err)
+		return 2
+	}
+	fmt.Println("installed", in.Tag, "into", target)
+	return 0
 }

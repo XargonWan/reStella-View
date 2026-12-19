@@ -50,11 +50,12 @@ func Sub(name string) string {
 
 // Config is persisted as config.json in DataDir.
 type Config struct {
-	BaseURL   string   `json:"base_url"`
-	RomDirs   []string `json:"rom_dirs"`
-	SystemDir string   `json:"system_dir"`
-	CorePath  string   `json:"core_path"`
-	Lang      string   `json:"lang"`
+	BaseURL       string   `json:"base_url"`
+	RomDirs       []string `json:"rom_dirs"`
+	SystemDir     string   `json:"system_dir"`
+	CorePath      string   `json:"core_path"`
+	Lang          string   `json:"lang"`
+	NoUpdateCheck bool     `json:"no_update_check"`
 }
 
 func Load() Config {
@@ -113,4 +114,26 @@ func (c Config) EffectiveSystemDir() string {
 		}
 	}
 	return Sub("system")
+}
+
+// AddRomDir adds a folder (deduplicated) to the configured ROM folders.
+func (c *Config) AddRomDir(p string) bool {
+	for _, d := range c.RomDirs {
+		if d == p {
+			return false
+		}
+	}
+	c.RomDirs = append(c.RomDirs, p)
+	return true
+}
+
+// RemoveRomDir removes a configured folder.
+func (c *Config) RemoveRomDir(p string) {
+	out := c.RomDirs[:0]
+	for _, d := range c.RomDirs {
+		if d != p {
+			out = append(out, d)
+		}
+	}
+	c.RomDirs = out
 }

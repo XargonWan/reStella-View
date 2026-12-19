@@ -22,6 +22,11 @@ Latest release: `restella-view-windows-x64.exe`, `restella-view-linux-x86_64.App
 
 `RESTELLA_DATA_DIR`, `RESTELLA_BASE_URL`, `RESTELLA_ROM_DIRS`, `RESTELLA_SYSTEM_DIR`, `RESTELLA_CORE` override the defaults.
 
+## Updates and folders
+* The client checks GitHub Releases at start (disable with `"no_update_check": true` in `config.json`) and shows an **Update vX available** button. Windows exe and AppImage replace themselves and restart; Android hands the verified APK to the system installer. Other installs (e.g. a plain binary) open the release page. Downloads are checked against `SHA256SUMS.txt` (detects corruption; it is not a signature).
+* CLI: `restella-client -check-update`, `restella-client -install-update`.
+* **Add folder** (ROM folders) and **Choose folder** (BIOS) open an in-app browser that works with mouse, touch and keyboard; on Android it lists internal memory and SD cards. Chosen folders are stored in `config.json`.
+
 ## Controls
 Arrows, Z/X = B/A, A/S = Y/X, Q/W = L/R, Enter = Start, Backspace = Select, Esc = back to the menu. Gamepads (standard mapping) and the on-screen pad on touch devices.
 Menu: Up/Down building, Enter tune in, T enter the BS-X town (the original menu, with the schedule listed by building), U update.

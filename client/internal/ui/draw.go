@@ -13,6 +13,7 @@ import (
 	"github.com/XargonWan/reStella-View/client/internal/libretro"
 	"github.com/XargonWan/reStella-View/client/internal/resolve"
 	"github.com/XargonWan/reStella-View/client/internal/station"
+	"github.com/XargonWan/reStella-View/client/internal/update"
 )
 
 type touchBtn struct {
@@ -52,9 +53,12 @@ func (g *Game) Draw(dst *ebiten.Image) {
 	dst.Fill(colBG)
 	g.buttons = g.buttons[:0]
 	d := g.snapshot()
-	if g.mode == modeRunning {
+	switch g.mode {
+	case modeRunning:
 		g.drawViewport(dst)
-	} else {
+	case modeBrowse:
+		g.drawBrowser(dst)
+	default:
 		g.drawMenuCenter(dst, d)
 	}
 	g.drawLeftBezel(dst, d)
@@ -131,6 +135,15 @@ func (g *Game) drawTop(dst *ebiten.Image, d *station.Data) {
 		strokeRect(dst, W-190, 8, 180, 40, colGold)
 		drawText(dst, "Menu (Esc)", W-190+90-textWidth("Menu (Esc)", 18, true)/2, 18, 18, colGold, true)
 	} else {
+		if g.updateAvailable() && g.mode == modeMenu {
+			label := "Update " + g.upd.Tag + " available - " + map[bool]string{true: "Install", false: "Open page"}[updCan()]
+			wd := textWidth(label, 16, true) + 28
+			r := rect{W - 320 - wd, 10, wd, 36}
+			fillRect(dst, r.x, r.y, r.w, r.h, color.RGBA{0x2c, 0x7a, 0x56, 0xff})
+			strokeRect(dst, r.x, r.y, r.w, r.h, colGold)
+			drawText(dst, label, r.x+14, r.y+9, 16, colFG, true)
+			g.buttons = append(g.buttons, button{r, g.installUpdate})
+		}
 		drawText(dst, now.Format("Mon 02 Jan  15:04:05"), W-300, 8, 20, colFG, true)
 		drawText(dst, "UTC "+now.UTC().Format("15:04"), W-300, 30, 15, colMuted, false)
 	}
@@ -143,6 +156,12 @@ func (g *Game) drawBottom(dst *ebiten.Image, d *station.Data) {
 	hint := "Up/Down: building    Enter: tune in    T: BS-X town    U: update"
 	if g.mode == modeRunning {
 		hint = "Arrows  Z/X: B/A  A/S: Y/X  Q/W: L/R  Enter: Start  Backspace: Select  Esc: menu"
+	}
+	if g.mode == modeBrowse {
+		hint = "Up/Down: select    Enter: open    Backspace: up    F: use this folder    Esc: cancel"
+		if g.touch {
+			hint = "Tap a folder to open it, drag to scroll"
+		}
 	}
 	if g.touch && g.mode == modeMenu {
 		hint = "Tap a building to select it, then 'Tune in'"
@@ -331,12 +350,12 @@ func (g *Game) drawMenuCenter(dst *ebiten.Image, d *station.Data) {
 	cx := float64(vpX + vpW/2)
 	if g.logo != nil {
 		op := &ebiten.DrawImageOptions{Filter: ebiten.FilterLinear}
-		sc := 560.0 / float64(g.logo.Bounds().Dx())
+		sc := 440.0 / float64(g.logo.Bounds().Dx())
 		op.GeoM.Scale(sc, sc)
-		op.GeoM.Translate(cx-280, float64(vpY)+30)
+		op.GeoM.Translate(cx-220, float64(vpY)+14)
 		dst.DrawImage(g.logo, op)
 	}
-	y := float64(vpY) + 220
+	y := float64(vpY) + 172
 	corePath := corefind.Find(g.cfg.CorePath)
 	sys := g.systemDir()
 	biosOK := fileExists(sys + string(osSep()) + "BS-X.bin")
@@ -373,57 +392,92 @@ func (g *Game) drawMenuCenter(dst *ebiten.Image, d *station.Data) {
 	// setup status
 	drawText(dst, "SETUP", cx-450, y, 16, colGold, true)
 	y += 26
-	line := func(ok bool, s string, act string, fn func()) {
+	row := func(ok bool, s string, act string, fn func()) {
 		c := colGreen
 		mark := "OK"
 		if !ok {
 			c, mark = colOrange, "!!"
 		}
 		drawText(dst, mark, cx-450, y, 15, c, true)
-		for i, ln := range wrap(s, 15, 700, false, 2) {
+		for i, ln := range wrap(s, 15, 690, false, 2) {
 			drawText(dst, ln, cx-410, y+float64(i)*18, 15, colFG, false)
 		}
 		if act != "" && fn != nil {
-			r := rect{cx + 300, y - 4, 150, 30}
+			r := rect{cx + 270, y - 4, 180, 30}
 			fillRect(dst, r.x, r.y, r.w, r.h, colPanel2)
 			strokeRect(dst, r.x, r.y, r.w, r.h, colGold)
 			drawText(dst, act, r.x+r.w/2-textWidth(act, 15, true)/2, r.y+5, 15, colGold, true)
 			g.buttons = append(g.buttons, button{r, fn})
 		}
-		y += 44
+		y += 40
 	}
 	if corePath != "" {
 		s := "Snes9x core: " + corePath
 		if g.coreSHA != "" {
 			s += "  (installed, SHA-256 " + g.coreSHA[:16] + "...)"
 		}
-		line(true, s, "", nil)
+		row(true, s, "", nil)
 	} else if corefind.DownloadURL() != "" {
-		line(false, "Snes9x core not found. It is not bundled (own license): install it from libretro's official buildbot.", "Install core", g.installCore)
+		row(false, "Snes9x core not found. It is not bundled (own license): install it from libretro's official buildbot.", "Install core", g.installCore)
 	} else {
-		line(false, "Snes9x core not found: set core_path in config.json to a core you already have.", "", nil)
+		row(false, "Snes9x core not found: set core_path in config.json to a core you already have.", "", nil)
 	}
-	line(biosOK, "BS-X BIOS (your own file BS-X.bin) in: "+sys, "", nil)
+	row(biosOK, "BS-X BIOS (your own BS-X.bin) in: "+sys, "Choose folder", func() {
+		g.openBrowser("Folder containing BS-X.bin", sys, func(p string) {
+			g.cfg.SystemDir = p
+			_ = g.cfg.Save()
+			g.say("BIOS folder set")
+		})
+	})
 	g.mu.Lock()
 	n := g.ix.Count()
 	g.mu.Unlock()
-	line(n > 0, fmt.Sprintf("%d known files found by hash in: %s (names do not matter, ZIP is fine; nothing is uploaded)", n, config.Sub("roms")), openLabel(), openFn(g))
-	line(true, "Data folder: "+config.DataDir(), "", nil)
+	row(n > 0, fmt.Sprintf("ROM folders: %d known files found by hash (names do not matter, ZIP is fine, nothing is uploaded)", n), "Add folder", func() {
+		g.openBrowser("Choose a ROM folder", "", func(p string) {
+			if g.cfg.AddRomDir(p) {
+				_ = g.cfg.Save()
+				g.refresh(false)
+				g.say("Scanning %s", p)
+			}
+		})
+	})
+	y -= 14
+	for _, dir := range g.cfg.EffectiveRomDirs() {
+		drawText(dst, wrapOne(dir, 760, 14), cx-390, y, 14, colMuted, false)
+		if !isDefaultRomDir(dir) {
+			d := dir
+			r := rect{cx + 270, y - 4, 180, 26}
+			fillRect(dst, r.x, r.y, r.w, r.h, colPanel2)
+			strokeRect(dst, r.x, r.y, r.w, r.h, colLine)
+			drawText(dst, "Remove", r.x+r.w/2-textWidth("Remove", 14, false)/2, r.y+4, 14, colMuted, false)
+			g.buttons = append(g.buttons, button{r, func() {
+				g.cfg.RemoveRomDir(d)
+				_ = g.cfg.Save()
+				g.refresh(false)
+			}})
+		}
+		y += 30
+	}
+	y += 10
+	g.mu.Lock()
+	up := g.upd
+	g.mu.Unlock()
+	switch {
+	case up != nil && up.Newer:
+		act := "Open release page"
+		if updCan() {
+			act = "Install " + up.Tag
+		}
+		row(false, "reStella View "+g.version+": update "+up.Tag+" is available", act, g.installUpdate)
+	case !update.Parseable(g.version):
+		row(true, "reStella View "+g.version+" (development build, updates are not checked automatically)", "Check for updates", g.startCheck)
+	default:
+		row(true, "reStella View "+g.version+": up to date", "Check for updates", g.startCheck)
+	}
+	drawText(dst, "Data folder: "+config.DataDir(), cx-410, y-8, 13, colMuted, false)
 }
 
-func openLabel() string {
-	if runtime.GOOS == "android" {
-		return ""
-	}
-	return "Open folder"
-}
-
-func openFn(g *Game) func() {
-	if runtime.GOOS == "android" {
-		return nil
-	}
-	return g.openDataFolder
-}
+func isDefaultRomDir(p string) bool { return p == config.Sub("roms") }
 
 // touchPadVisible: the on-screen pad is shown while a game runs on a touch device (always on Android)
 // and no gamepad is connected; it disappears as soon as a controller is detected.

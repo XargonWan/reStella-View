@@ -26,6 +26,7 @@ import (
 	"github.com/XargonWan/reStella-View/client/internal/scan"
 	"github.com/XargonWan/reStella-View/client/internal/station"
 	"github.com/XargonWan/reStella-View/client/internal/town"
+	"github.com/XargonWan/reStella-View/client/internal/update"
 )
 
 //go:embed assets/*.png
@@ -48,6 +49,7 @@ type mode int
 const (
 	modeMenu mode = iota
 	modeRunning
+	modeBrowse
 )
 
 type button struct {
@@ -67,9 +69,15 @@ type Game struct {
 	messageT time.Time
 	coreSHA  string
 
-	mode    mode
-	sel     int // selected slot index
-	playing struct {
+	mode     mode
+	prevMode mode
+	br       browser
+
+	upd        *update.Info // latest release (Newer tells whether it applies)
+	updChecked bool
+	restartNow bool
+	sel        int // selected slot index
+	playing    struct {
 		title, slot string
 		entry       station.Entry
 		hasEntry    bool
@@ -114,6 +122,12 @@ func NewGame(version, autostart string) *Game {
 	g.logo, g.stella = loadImg("logo.png"), loadImg("stella.png")
 	g.touch = runtime.GOOS == "android" || runtime.GOOS == "ios"
 	g.refresh(true)
+	update.CleanupOld()
+	if !g.cfg.NoUpdateCheck {
+		if update.Parseable(version) {
+			go g.checkUpdate(false)
+		}
+	}
 	return g
 }
 
@@ -306,6 +320,14 @@ func (g *Game) openDataFolder() {
 func (g *Game) Layout(w, h int) (int, int) { return W, H }
 
 func (g *Game) Update() error {
+	if g.restartNow {
+		g.stopCore()
+		relaunch()
+	}
+	if g.mode == modeBrowse {
+		g.updateBrowse()
+		return nil
+	}
 	if g.autostart != "" && time.Since(g.started) > 2*time.Second {
 		if d := g.snapshot(); d != nil {
 			a := g.autostart

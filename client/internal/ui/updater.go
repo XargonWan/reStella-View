@@ -1,0 +1,126 @@
+package ui
+
+import (
+	"fmt"
+	"os"
+	"os/exec"
+	"runtime"
+	"time"
+
+	"github.com/XargonWan/reStella-View/client/internal/platform"
+	"github.com/XargonWan/reStella-View/client/internal/update"
+)
+
+func updCan() bool { return update.CanSelfInstall() }
+
+// checkUpdate asks GitHub; manual checks report the result, automatic ones stay quiet unless an update exists.
+func (g *Game) checkUpdate(manual bool) {
+	in, err := update.Check(g.version)
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	g.updChecked = true
+	switch {
+	case err != nil:
+		if manual {
+			g.message, g.messageT = "Update check failed: "+err.Error(), time.Now()
+		}
+	case in.Newer:
+		g.upd = in
+		g.message, g.messageT = "Update "+in.Tag+" is available", time.Now()
+	default:
+		g.upd = in
+		if manual {
+			g.message, g.messageT = "You are up to date ("+g.version+")", time.Now()
+		}
+	}
+}
+
+func (g *Game) startCheck() {
+	go g.checkUpdate(true)
+}
+
+func (g *Game) updateAvailable() bool {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	return g.upd != nil && g.upd.Newer
+}
+
+// installUpdate downloads, verifies and installs (desktop: replace and restart; Android: system installer).
+func (g *Game) installUpdate() {
+	g.mu.Lock()
+	in := g.upd
+	if in == nil || !in.Newer || g.busy != "" {
+		g.mu.Unlock()
+		return
+	}
+	if !update.CanSelfInstall() {
+		g.mu.Unlock()
+		openURL(in.PageURL)
+		g.say("Opened the release page: download the new version there")
+		return
+	}
+	g.busy = "downloading " + in.Tag
+	g.mu.Unlock()
+	go func() {
+		last := time.Time{}
+		path, err := update.Download(in, func(done, total int64) {
+			if time.Since(last) < 200*time.Millisecond {
+				return
+			}
+			last = time.Now()
+			g.mu.Lock()
+			if total > 0 {
+				g.busy = fmt.Sprintf("downloading %s %d%%", in.Tag, done*100/total)
+			}
+			g.mu.Unlock()
+		})
+		if err == nil {
+			if runtime.GOOS == "android" {
+				if msg := platform.InstallAPK(path); msg != "" {
+					err = fmt.Errorf("%s", msg)
+				}
+			} else {
+				var target string
+				if target, err = update.Target(); err == nil {
+					err = update.ReplaceFile(target, path)
+				}
+			}
+		}
+		g.mu.Lock()
+		g.busy = ""
+		if err != nil {
+			g.message, g.messageT = "Update failed: "+err.Error(), time.Now()
+		} else if runtime.GOOS == "android" {
+			g.message, g.messageT = "Confirm the installation in the Android dialog", time.Now()
+		} else {
+			g.restartNow = true
+		}
+		g.mu.Unlock()
+	}()
+}
+
+// relaunch starts the freshly installed build and exits.
+func relaunch() {
+	t, err := update.Target()
+	if err != nil {
+		return
+	}
+	cmd := exec.Command(t, os.Args[1:]...)
+	cmd.Stdout, cmd.Stderr = os.Stdout, os.Stderr
+	if cmd.Start() == nil {
+		os.Exit(0)
+	}
+}
+
+func openURL(u string) {
+	var cmd *exec.Cmd
+	switch runtime.GOOS {
+	case "windows":
+		cmd = exec.Command("rundll32", "url.dll,FileProtocolHandler", u)
+	case "darwin":
+		cmd = exec.Command("open", u)
+	default:
+		cmd = exec.Command("xdg-open", u)
+	}
+	_ = cmd.Start()
+}
