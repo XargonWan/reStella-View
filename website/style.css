@@ -1,0 +1,16 @@
+:root{--bg:#0b1030;--fg:#e8ecff;--acc:#ffd400;--panel:#151b4a;--line:#2b3480}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,"Hiragino Sans","Noto Sans JP",sans-serif}
+a{color:var(--acc)}
+header{display:flex;gap:1rem;align-items:center;padding:1rem;border-bottom:2px solid var(--line);flex-wrap:wrap}
+header h1{margin:0;font-size:1.6rem;color:var(--acc)}.jp{font-size:1rem;color:var(--fg)}
+header p{margin:0}nav{margin-left:auto}
+select{background:var(--panel);color:var(--fg);border:1px solid var(--line);padding:.3rem}
+main{max-width:960px;margin:0 auto;padding:1rem}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:1rem;margin-bottom:1rem}
+.big{font-size:1.5rem;margin:.2rem 0}.mono{font-family:ui-monospace,monospace;font-size:1.3rem;color:var(--acc)}
+.note{opacity:.75;font-size:.9rem}
+.tablewrap{overflow-x:auto;max-height:420px;overflow-y:auto}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.25rem .5rem;border-bottom:1px solid var(--line);white-space:nowrap}
+tr.now td{background:#2b3480;font-weight:bold}tr.event td{color:var(--acc)}
+footer{text-align:center;padding:1rem;opacity:.7}

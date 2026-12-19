@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>reStella View</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <img src="stella-placeholder.svg" alt="Stella" width="72" height="72">
+  <div><h1>reStella View <span class="jp">レステラビュー</span></h1><p id="slogan" data-i18n="slogan"></p></div>
+  <nav><select id="lang" aria-label="Language"><option value="en">English</option><option value="it">Italiano</option><option value="ja">日本語</option></select></nav>
+</header>
+<main>
+  <section class="panel" id="now-panel">
+    <h2 data-i18n="onair"></h2>
+    <p class="big" id="now">…</p>
+    <p id="now-sub"></p>
+    <h3 data-i18n="next"></h3>
+    <p id="next">…</p>
+    <p id="countdown" class="mono"></p>
+    <p id="status" class="note"></p>
+  </section>
+  <section class="panel">
+    <h2 data-i18n="week"></h2>
+    <p class="note" data-i18n="localtime"></p>
+    <div class="tablewrap"><table id="schedule"><thead><tr><th data-i18n="time"></th><th data-i18n="program"></th><th data-i18n="type"></th></tr></thead><tbody></tbody></table></div>
+  </section>
+  <section class="panel">
+    <h2 data-i18n="about"></h2>
+    <p data-i18n="aboutText"></p>
+    <p class="note" data-i18n="copyright"></p>
+    <ul>
+      <li><a href="api/v1/schedules/index.json">API: schedules</a></li>
+      <li><a href="api/v1/catalog.json">API: catalog</a></li>
+      <li><a href="api/v1/schemas/manifest.schema.json">Protocol schemas</a></li>
+    </ul>
+  </section>
+</main>
+<footer><span data-i18n="footer"></span></footer>
+<script src="app.js"></script>
+</body>
+</html>
