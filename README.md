@@ -45,7 +45,7 @@ You need: [RetroArch](https://www.retroarch.com/) with the **Snes9x** core, your
 programs you want to watch (see [Accepted files](https://xargonwan.github.io/reStella-View/files.html) for the exact hashes;
 file names do not matter and ZIPs are fine). reStella View does not provide any of these.
 
-**With the launcher (recommended)**
+**With the launcher (recommended)**: [download `restella-launcher.pyz`](https://github.com/XargonWan/reStella-View/releases/latest/download/restella-launcher.pyz) (needs Python 3.11+, run `python3 restella-launcher.pyz --help`), or from a checkout:
 
 ```sh
 uv sync                                   # once, from a checkout of this repo
