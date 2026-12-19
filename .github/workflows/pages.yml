@@ -36,7 +36,7 @@ jobs:
           git push origin HEAD:main
       - name: Build integrated SatellaStory wiki
         run: |
-          uv run --with-requirements satellastory/docs/requirements.txt python scripts/build_satellastory.py satellastory "$PWD/dist/satellastory"
+          uv run --with beautifulsoup4 --with-requirements satellastory/docs/requirements.txt python scripts/build_satellastory.py satellastory "$PWD/dist/satellastory"
       - name: Build programme detail pages
         run: uv run python scripts/build_game_pages.py dist
       - uses: actions/configure-pages@v5
