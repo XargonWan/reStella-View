@@ -6,7 +6,7 @@ ja:{download:"ダウンロード",dlLabel:"クライアント入手",dlTitle:"re
 };
 const $=id=>document.getElementById(id);
 let lang=localStorage.getItem("restella-language")||(navigator.language||"en").slice(0,2);if(!I18N[lang])lang="en";
-let entries=[],events=[],fallback=false,dayOffset=0,loadError=false;
+let stationSlots=[],entries=[],events=[],fallback=false,dayOffset=0,loadError=false;
 const t=k=>I18N[lang][k]||I18N.en[k]||k;
 const fmt=(d,opts)=>new Intl.DateTimeFormat(lang==="ja"?"ja-JP":lang==="it"?"it-IT":"en-GB",opts).format(d);
 const weekday=d=>fmt(d,{weekday:"short"});
@@ -18,7 +18,7 @@ function weekId(d){const x=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),
 async function getJSON(url){const r=await fetch(url,{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status);return r.json();}
 function canonicalize(items){const seen=new Set();return items.filter(e=>{if(!e||!e.start||!e.end||!e.title||!Number.isFinite(Date.parse(e.start))||!Number.isFinite(Date.parse(e.end)))return false;const k=e.id||e.start+"|"+e.content_id;if(seen.has(k))return false;seen.add(k);return true;}).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));}
 async function load(){
-  const today=new Date(),weeks=new Set();for(let i=0;i<9;i++){weeks.add(weekId(dayFromOffset(i)));}
+  try{const station=await getJSON("api/v1/station.json");stationSlots=station.slots||[];}catch{} const today=new Date(),weeks=new Set();for(let i=0;i<9;i++){weeks.add(weekId(dayFromOffset(i)));}
   const fetched=await Promise.all([...weeks].map(async w=>{try{return (await getJSON("api/v1/schedules/"+w+".json")).entries||[]}catch{return []}}));
   entries=canonicalize(fetched.flat());fallback=false;loadError=false;
   if(!entries.length){
@@ -31,11 +31,7 @@ function render(){
   document.documentElement.lang=lang;
   document.querySelectorAll("[data-i18n]").forEach(el=>{el.textContent=t(el.dataset.i18n)});
   $("lang").value=lang;
-  const now=Date.now(),cur=entries.find(e=>Date.parse(e.start)<=now&&now<Date.parse(e.end)),next=entries.find(e=>Date.parse(e.start)>now);
-  $("now").textContent=cur?cur.title:t("noBroadcast");
-  $("now-sub").textContent=cur?t("endsAt")+" "+time(new Date(cur.end))+(cur.event_title?" · "+cur.event_title:""):"";
-  $("next").textContent=next?time(new Date(next.start))+" · "+next.title:t("noBroadcast");
-  $("progress").style.width=cur?Math.max(0,Math.min(100,(now-Date.parse(cur.start))/(Date.parse(cur.end)-Date.parse(cur.start))*100))+"%":"0%";
+  renderLive();
   $("status").textContent=loadError?t("unavailable"):fallback?t("fallback"):"";
   renderEvents();renderDays();const filter=$("slot-filter");const selected=filter.value;filter.replaceChildren(new Option(lang==="it"?"Tutti gli edifici":lang==="ja"?"すべての建物":"All buildings",""));for(const slot of [...new Set(entries.map(e=>e.slot).filter(Boolean))])filter.add(new Option(slot.replace(/_/g," "),slot));filter.value=selected;renderSchedule();tick();
 }
@@ -70,7 +66,15 @@ function renderSchedule(){
   list.append(grid);list.scrollLeft=previous;
   if(list.dataset.day!==String(dayOffset)){list.scrollLeft=dayOffset===0?Math.max(0,(Date.now()-lo)/3600000*150-150):0;list.dataset.day=String(dayOffset);}
 }
-function tick(){const now=Date.now(),next=entries.find(e=>Date.parse(e.start)>now),cur=entries.find(e=>Date.parse(e.start)<=now&&now<Date.parse(e.end));if(next){const s=Math.max(0,Math.floor((Date.parse(next.start)-now)/1000)),p=n=>String(n).padStart(2,"0");$("countdown").textContent=t("startsIn")+" "+p(Math.floor(s/3600))+":"+p(Math.floor(s%3600/60))+":"+p(s%60);}else $("countdown").textContent="";$("progress").style.width=cur?Math.max(0,Math.min(100,(now-Date.parse(cur.start))/(Date.parse(cur.end)-Date.parse(cur.start))*100))+"%":"0%";}
+function renderLive(){
+ const root=$("live-buildings");root.replaceChildren();const slots=new Map(stationSlots.map(s=>[s.id,s.name||s.id]));for(const e of entries){const id=e.slot||"broadcast_station";if(!slots.has(id))slots.set(id,id.replace(/_/g," "));}
+ for(const [id,name] of slots){const row=document.createElement("article");row.className="live-building";row.dataset.slot=id;const label=document.createElement("strong");label.className="building-name";label.textContent=name;const current=document.createElement("div");current.className="building-current";const sub=document.createElement("div");sub.className="building-sub";const track=document.createElement("div");track.className="progress-track";const fill=document.createElement("div");fill.className="progress-fill";track.append(fill);const next=document.createElement("div");next.className="building-next";row.append(label,current,sub,track,next);root.append(row);}
+ updateLive();
+}
+function updateLive(){
+ const now=Date.now();for(const row of $("live-buildings").children){const items=entries.filter(e=>(e.slot||"broadcast_station")===row.dataset.slot),cur=items.find(e=>Date.parse(e.start)<=now&&now<Date.parse(e.end)),next=items.find(e=>Date.parse(e.start)>now);row.querySelector(".building-current").textContent=cur?cur.title:t("noBroadcast");row.querySelector(".building-sub").textContent=cur?time(new Date(cur.start))+" – "+time(new Date(cur.end)):"";row.querySelector(".progress-fill").style.width=cur?Math.max(0,Math.min(100,(now-Date.parse(cur.start))/(Date.parse(cur.end)-Date.parse(cur.start))*100))+"%":"0%";row.querySelector(".building-next").textContent=next?t("next")+": "+time(new Date(next.start))+" · "+next.title:"";}
+}
+function tick(){updateLive();}
 $("lang").addEventListener("change",e=>{lang=e.target.value;localStorage.setItem("restella-language",lang);render();});
 $("slot-filter").addEventListener("change",renderSchedule);
 $("today").addEventListener("click",()=>{dayOffset=0;renderDays();renderSchedule();});
