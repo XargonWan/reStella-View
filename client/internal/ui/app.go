@@ -32,18 +32,6 @@ import (
 //go:embed assets/*.png
 var assets embed.FS
 
-// Logical resolution: 16:9, scaled to the window. Bezels are 300 px wide, the 4:3 viewport 1000x750.
-const (
-	W, H        = 1600, 900
-	topH        = 56
-	botH        = 36
-	bezelW      = 300
-	vpX, vpY    = bezelW, topH
-	vpW, vpH    = W - 2*bezelW, H - topH - botH
-	rowH        = 118
-	maxUpcoming = 9
-)
-
 type mode int
 
 const (
@@ -55,6 +43,7 @@ const (
 type button struct {
 	r      rect
 	action func()
+	clip   rect // when w > 0 the button only reacts to taps inside this area (scrolling content)
 }
 
 // Game implements ebiten.Game.
@@ -69,9 +58,12 @@ type Game struct {
 	messageT time.Time
 	coreSHA  string
 
-	mode     mode
-	prevMode mode
-	br       browser
+	mode                mode
+	menuPtr             pointer
+	menuScroll, menuMax float64
+	curClip             rect
+	prevMode            mode
+	br                  browser
 
 	upd        *update.Info // latest release (Newer tells whether it applies)
 	updChecked bool
@@ -120,7 +112,7 @@ func NewGame(version, autostart string) *Game {
 	g := &Game{cfg: config.Load(), ring: &ring{}, autostart: autostart, version: version, started: time.Now()}
 	g.ix = scan.NewIndex(filepath.Join(config.Sub("cache"), "scan.json"))
 	g.logo, g.stella = loadImg("logo.png"), loadImg("stella.png")
-	g.touch = runtime.GOOS == "android" || runtime.GOOS == "ios"
+	g.touch = runtime.GOOS == "android" || runtime.GOOS == "ios" || os.Getenv("RESTELLA_TOUCH") != ""
 	g.refresh(true)
 	update.CleanupOld()
 	if !g.cfg.NoUpdateCheck {
@@ -317,9 +309,8 @@ func (g *Game) openDataFolder() {
 
 // ---- ebiten ----
 
-func (g *Game) Layout(w, h int) (int, int) { return W, H }
-
 func (g *Game) Update() error {
+	g.arrange()
 	if g.restartNow {
 		g.stopCore()
 		relaunch()
@@ -369,7 +360,7 @@ func (g *Game) pressed() (int, int, bool) {
 
 func (g *Game) clickedBack() bool {
 	if x, y, ok := g.pressed(); ok {
-		return rect{W - 190, 8, 180, 40}.contains(x, y)
+		return g.menuBtn().contains(x, y)
 	}
 	return false
 }
@@ -395,14 +386,62 @@ func (g *Game) updateMenu() {
 	if inpututil.IsKeyJustPressed(ebiten.KeyU) {
 		g.refresh(true)
 	}
-	if x, y, ok := g.pressed(); ok {
+	var x, y int
+	var ok bool
+	if compact {
+		// scrolling column: taps are recognised on release so that dragging can scroll
+		x, y, ok = g.dragScroll(&g.menuPtr, vpY, vpY+vpH, &g.menuScroll)
+		g.clampMenuScroll()
+	} else {
+		x, y, ok = g.pressed()
+	}
+	if ok {
 		for _, b := range g.buttons {
-			if b.r.contains(x, y) {
+			if b.r.contains(x, y) && (b.clip.w == 0 || b.clip.contains(x, y)) {
 				b.action()
 				break
 			}
 		}
 	}
+}
+
+func (g *Game) clampMenuScroll() {
+	if max := g.menuMax - vpH; g.menuScroll > max {
+		g.menuScroll = max
+	}
+	if g.menuScroll < 0 {
+		g.menuScroll = 0
+	}
+}
+
+func (g *Game) addBtn(r rect, fn func()) {
+	g.buttons = append(g.buttons, button{r: r, action: fn, clip: g.curClip})
+}
+
+// dragScroll turns mouse/touch gestures that start inside [y0,y1) into scrolling and reports a tap on release.
+func (g *Game) dragScroll(p *pointer, y0, y1 float64, scroll *float64) (tx, ty int, tapped bool) {
+	if _, wy := ebiten.Wheel(); wy != 0 {
+		*scroll -= wy * 70
+	}
+	x, y, down := g.readPointer()
+	switch {
+	case down && !p.down:
+		*p = pointer{down: true, sx: x, sy: y, ly: y}
+	case down:
+		if abs(y-p.sy) > 12 {
+			p.moved = true
+		}
+		if p.moved && float64(p.sy) >= y0 && float64(p.sy) < y1 {
+			*scroll -= float64(y - p.ly)
+		}
+		p.ly = y
+	case p.down:
+		p.down = false
+		if !p.moved {
+			return p.sx, p.sy, true
+		}
+	}
+	return 0, 0, false
 }
 
 func (g *Game) pollGameInput() {

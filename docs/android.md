@@ -7,3 +7,4 @@
 * Folder picker: the in-app browser lists internal memory and every SD card / USB volume (`/storage/<id>`), so any ROM folder can be chosen. It needs the storage permission requested at start.
 * ROMs and BIOS are read from `/sdcard/reStellaView/{roms,system}` (storage permission requested at start); the core and caches live in the app's private folder.
 * Status: the build is produced by CI. It has **not** been run on a real device by the author yet; treat it as experimental.
+* Layout: on Android (and any window smaller than 1100x620) the client uses a compact layout sized in density-independent pixels. The menu is a single scrolling column (drag to scroll); while a game runs the 4:3 viewport is centred and the schedule and the on-screen pad sit on the bezels either side.

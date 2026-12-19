@@ -13,13 +13,7 @@ import (
 	"github.com/XargonWan/reStella-View/client/internal/platform"
 )
 
-const (
-	brRowH  = 38.0
-	brListY = vpY + 118.0
-	brListH = float64(vpH) - 118 - 84
-	brBtnY  = float64(vpY+vpH) - 66
-	brBtnH  = 46.0
-)
+const brRowH = 38.0
 
 type root struct{ Label, Path string }
 
@@ -201,12 +195,6 @@ func (b *browser) ensureVisible() {
 	b.clampScroll()
 }
 
-var (
-	brUp     = rect{vpX + 30, brBtnY, 200, brBtnH}
-	brUse    = rect{vpX + 250, brBtnY, 360, brBtnH}
-	brCancel = rect{vpX + vpW - 230, brBtnY, 200, brBtnH}
-)
-
 func (g *Game) closeBrowser() {
 	g.mode = g.prevMode
 	if g.mode == modeBrowse {
@@ -247,29 +235,11 @@ func (g *Game) updateBrowse() {
 		g.browsePick()
 		return
 	}
-	if _, wy := ebiten.Wheel(); wy != 0 {
-		b.scroll -= wy * brRowH * 2
-		b.clampScroll()
+	b.clampScroll()
+	if x, y, ok := g.dragScroll(&b.ptr, brListY, brListY+brListH, &b.scroll); ok {
+		g.browseClick(x, y)
 	}
-	x, y, down := g.readPointer()
-	switch {
-	case down && !b.ptr.down:
-		b.ptr = pointer{down: true, sx: x, sy: y, ly: y}
-	case down:
-		if abs(y-b.ptr.sy) > 12 {
-			b.ptr.moved = true
-		}
-		if b.ptr.moved && float64(b.ptr.sy) >= brListY && float64(b.ptr.sy) < brListY+brListH {
-			b.scroll -= float64(y - b.ptr.ly)
-			b.clampScroll()
-		}
-		b.ptr.ly = y
-	case b.ptr.down:
-		b.ptr.down = false
-		if !b.ptr.moved {
-			g.browseClick(b.ptr.sx, b.ptr.sy)
-		}
-	}
+	b.clampScroll()
 }
 
 func abs(a int) int {
@@ -300,7 +270,7 @@ func (g *Game) browseClick(x, y int) {
 		b.up()
 	case brUse.contains(x, y):
 		g.browsePick()
-	case float64(y) >= brListY && float64(y) < brListY+brListH && x >= vpX+30 && x < vpX+vpW-30:
+	case float64(y) >= brListY && float64(y) < brListY+brListH && float64(x) >= vpX+16 && float64(x) < vpX+vpW-16:
 		i := int((float64(y) - brListY + b.scroll) / brRowH)
 		if i >= 0 && i < b.rows() {
 			b.sel = i
