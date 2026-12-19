@@ -16,3 +16,6 @@
 
 /* Let special broadcasts use the full panel height. */
 .upcoming-card{display:flex;flex-direction:column;min-width:0}.upcoming-card .special-description{font-size:.82rem;line-height:1.45;color:var(--muted);margin:0 0 10px}.upcoming-card .event-stack{max-height:none;height:auto;overflow:visible;flex:1;align-content:start}.upcoming-card .event-stack>*{min-width:0;white-space:normal;overflow-wrap:anywhere;max-height:none;overflow:visible}
+
+/* Special events above the live guide, without an empty column. */
+.broadcast-grid{grid-template-columns:minmax(0,1fr)}.upcoming-card[hidden]{display:none!important}.upcoming-card .event-stack{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:6px}.live-buildings{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));column-gap:18px}.upcoming-card .event-item span:last-child{display:block;line-height:1.45}

@@ -24,7 +24,7 @@ async function load(){
   if(!entries.length){
     try{const fb=await getJSON("api/v1/schedules/fallback.json");const anchor=Date.parse(fb.start),period=7*864e5,base=anchor+Math.floor((Date.now()-anchor)/period)*period;entries=canonicalize([-1,0,1,2].flatMap(k=>fb.entries.map(e=>({...e,start:new Date(Date.parse(e.start)-anchor+base+k*period).toISOString(),end:new Date(Date.parse(e.end)-anchor+base+k*period).toISOString()}))));fallback=true;}catch{loadError=true;}
   }
-  events=entries.filter(e=>e.source==="event"||e.source==="premiere").filter(e=>Date.parse(e.end)>Date.now()).slice(0,6);
+  events=entries.filter(e=>e.source==="event"||e.source==="premiere");
   render();
 }
 function render(){
@@ -36,10 +36,18 @@ function render(){
   renderEvents();renderDays();const filter=$("slot-filter");const selected=filter.value;filter.replaceChildren(new Option(lang==="it"?"Tutti gli edifici":lang==="ja"?"すべての建物":"All buildings",""));for(const slot of [...new Set(entries.map(e=>e.slot).filter(Boolean))])filter.add(new Option(slot.replace(/_/g," "),slot));filter.value=selected;renderSchedule();tick();
 }
 function renderEvents(){
-  const box=$("events");box.replaceChildren();
-  if(!events.length){const p=document.createElement("p");p.className="muted";p.textContent=t("noEvents");box.append(p);return;}
-  for(const e of events){const item=document.createElement("div");item.className="event-item";const top=document.createElement("span");top.textContent=dateLabel(new Date(e.start))+" · "+time(new Date(e.start));const strong=document.createElement("strong");strong.textContent=e.event_title||e.title;const sub=document.createElement("span");sub.textContent=e.event_title?e.title:t(e.source==="premiere"?"premiere":"event");item.append(top,strong,sub);box.append(item);}
+  const box=$("events"),panel=$("special-broadcasts");box.replaceChildren();
+  const groups=[],last=new Map();
+  for(const e of [...events].sort((a,b)=>Date.parse(a.start)-Date.parse(b.start))){
+    const key=JSON.stringify([e.slot||"broadcast_station",e.source,e.event_id||e.event_title||e.content_id||e.title]);
+    const prev=last.get(key);
+    if(prev&&Date.parse(prev.end)===Date.parse(e.start)){prev.end=e.end;prev.parts.push(e);}
+    else{const group={start:e.start,end:e.end,parts:[e]};groups.push(group);last.set(key,group);}
+  }
+  const upcoming=groups.filter(g=>Date.parse(g.end)>Date.now()).slice(0,6);panel.hidden=!upcoming.length;
+  for(const g of upcoming){const e=g.parts[0],start=new Date(g.start),end=new Date(g.end),item=document.createElement("div");item.className="event-item";const top=document.createElement("span");top.textContent=dateLabel(start)+" · "+time(start)+" – "+(start.toDateString()===end.toDateString()?"":dateLabel(end)+" · ")+time(end);const strong=document.createElement("strong");strong.textContent=e.event_title||e.title;const sub=document.createElement("span");sub.textContent=[(e.slot||"broadcast_station").replace(/_/g," "),...new Set(g.parts.map(p=>p.title))].join(" · ");item.append(top,strong,sub);box.append(item);}
 }
+
 function renderDays(){
   const wrap=$("day-selector");wrap.replaceChildren();
   for(let i=0;i<7;i++){const d=dayFromOffset(i),button=document.createElement("button");button.type="button";button.className="day-button";button.setAttribute("aria-pressed",i===dayOffset?"true":"false");const day=document.createElement("span");day.textContent=i===0?t("dayToday"):weekday(d);const number=document.createElement("strong");number.textContent=d.getDate();button.append(day,number);button.addEventListener("click",()=>{dayOffset=i;renderDays();renderSchedule();});wrap.append(button);}
