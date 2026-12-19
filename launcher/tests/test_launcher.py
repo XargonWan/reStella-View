@@ -139,6 +139,7 @@ def _tk_or_skip():
 
 
 def test_gui_populates_and_launches(env, monkeypatch):
+    pytest.importorskip("tkinter")
     import time
     from restella_launcher import gui
     from restella_launcher.config import Config
@@ -161,6 +162,7 @@ def test_gui_populates_and_launches(env, monkeypatch):
 
 
 def test_gui_requirement_text_has_hashes_only(env):
+    pytest.importorskip("tkinter")
     from restella_launcher.gui import requirement_text
     row = {"title": "T", "requirements": {"status": "missing_rom", "files": [], "missing": [
         {"kind": "rom", "title": "T", "region": "NTSC-J", "revision": "1", "sha256": "a" * 64, "sha1": "b" * 40, "crc32": "c" * 8}]}}
