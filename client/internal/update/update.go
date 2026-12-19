@@ -118,6 +118,10 @@ func get(u string) (*http.Response, error) {
 	}
 	req.Header.Set("User-Agent", "reStella-View-client")
 	req.Header.Set("Accept", "application/vnd.github+json")
+	// optional token (CI, heavy users) to avoid the anonymous rate limit; only ever sent to the GitHub API host
+	if tok := os.Getenv("RESTELLA_GITHUB_TOKEN"); tok != "" && strings.HasPrefix(u, "https://api.github.com/") {
+		req.Header.Set("Authorization", "Bearer "+tok)
+	}
 	return client.Do(req)
 }
 
