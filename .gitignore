@@ -1,0 +1,26 @@
+# Never commit commercial content (ROMs, BIOS, archives, Memory Packs)
+*.rar
+*.7z
+*.zip
+*.sfc
+*.smc
+*.swc
+*.fig
+*.bs
+*.bsx
+*.st
+*.rom
+*.bin
+*.srm
+*.sav
+/local-content/
+/dev-content/
+Nintendo*Satellaview*
+
+# Build / tooling
+.venv/
+__pycache__/
+.pytest_cache/
+dist/
+*.egg-info/
+.env
