@@ -37,7 +37,7 @@ function render(){
   $("next").textContent=next?time(new Date(next.start))+" · "+next.title:t("noBroadcast");
   $("progress").style.width=cur?Math.max(0,Math.min(100,(now-Date.parse(cur.start))/(Date.parse(cur.end)-Date.parse(cur.start))*100))+"%":"0%";
   $("status").textContent=loadError?t("unavailable"):fallback?t("fallback"):"";
-  renderEvents();renderDays();renderSchedule();tick();
+  renderEvents();renderDays();const filter=$("slot-filter");const selected=filter.value;filter.replaceChildren(new Option(lang==="it"?"Tutti gli edifici":lang==="ja"?"すべての建物":"All buildings",""));for(const slot of [...new Set(entries.map(e=>e.slot).filter(Boolean))])filter.add(new Option(slot.replace(/_/g," "),slot));filter.value=selected;renderSchedule();tick();
 }
 function renderEvents(){
   const box=$("events");box.replaceChildren();
@@ -50,14 +50,15 @@ function renderDays(){
 }
 function renderSchedule(){
   const begin=dayFromOffset(dayOffset),end=dayFromOffset(dayOffset+1),list=$("schedule-list");list.replaceChildren();$("day-heading").textContent=dateLabel(begin);
-  const items=entries.filter(e=>Date.parse(e.end)>begin.getTime()&&Date.parse(e.start)<end.getTime());
+  const slot=$("slot-filter").value;const items=entries.filter(e=>(!slot||e.slot===slot)&&Date.parse(e.end)>begin.getTime()&&Date.parse(e.start)<end.getTime());
   if(!items.length){const p=document.createElement("p");p.className="empty";p.textContent=t("noDay");list.append(p);return;}
   const now=Date.now();
   for(const e of items){const isEvent=e.source==="event"||e.source==="premiere";const item=document.createElement("div");item.className="programme"+(isEvent?" event":"")+(Date.parse(e.start)<=now&&Date.parse(e.end)>now?" current":"");
-    const hh=document.createElement("div");hh.className="programme-time";hh.textContent=time(new Date(Math.max(Date.parse(e.start),begin.getTime())));const body=document.createElement("div");const title=document.createElement("div");title.className="programme-title";title.textContent=e.title;const meta=document.createElement("div");meta.className="programme-meta";meta.textContent=(e.slot?"["+String(e.slot).replace(/_/g," ")+"] ":"")+(e.event_title?e.event_title+" · ":"")+time(new Date(e.start))+" - "+time(new Date(e.end));body.append(title,meta);const tag=document.createElement("span");tag.className="programme-type";tag.textContent=isEvent?t(e.source==="premiere"?"premiere":"event"):e.category||t("automatic");item.append(hh,body,tag);list.append(item);}
+    const hh=document.createElement("div");hh.className="programme-time";hh.textContent=time(new Date(Math.max(Date.parse(e.start),begin.getTime())))+"–"+time(new Date(Math.min(Date.parse(e.end),end.getTime())));const body=document.createElement("div");const title=document.createElement("div");title.className="programme-title";title.textContent=e.title;const meta=document.createElement("div");meta.className="programme-meta";meta.textContent=(e.slot?"["+String(e.slot).replace(/_/g," ")+"] ":"")+(e.event_title?e.event_title+" · ":"")+"";body.append(title,meta);const tag=document.createElement("span");tag.className="programme-type";tag.textContent=isEvent?t(e.source==="premiere"?"premiere":"event"):e.category||t("automatic");item.append(hh,body,tag);list.append(item);}
 }
 function tick(){const now=Date.now(),next=entries.find(e=>Date.parse(e.start)>now),cur=entries.find(e=>Date.parse(e.start)<=now&&now<Date.parse(e.end));if(next){const s=Math.max(0,Math.floor((Date.parse(next.start)-now)/1000)),p=n=>String(n).padStart(2,"0");$("countdown").textContent=t("startsIn")+" "+p(Math.floor(s/3600))+":"+p(Math.floor(s%3600/60))+":"+p(s%60);}else $("countdown").textContent="";$("progress").style.width=cur?Math.max(0,Math.min(100,(now-Date.parse(cur.start))/(Date.parse(cur.end)-Date.parse(cur.start))*100))+"%":"0%";}
 $("lang").addEventListener("change",e=>{lang=e.target.value;localStorage.setItem("restella-language",lang);render();});
+$("slot-filter").addEventListener("change",renderSchedule);
 $("today").addEventListener("click",()=>{dayOffset=0;renderDays();renderSchedule();});
 $("next-day").addEventListener("click",()=>{dayOffset=(dayOffset+1)%7;renderDays();renderSchedule();});
 setInterval(tick,1000);setInterval(render,60000);setInterval(load,15*60000);
