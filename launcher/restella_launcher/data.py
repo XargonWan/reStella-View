@@ -91,11 +91,13 @@ class Station:
         self.offline = c1
         self.entries: list[dict] = []
         self.fallback = False
+        self.town = []
         for k in (0, 1):
             wk = week_id(now + timedelta(weeks=k))
             try:
                 doc, cached = get_json(cfg, f"{self._prefix}{wk}.json", refresh)
                 self.entries += doc["entries"]
+                self.town += doc.get("town", [])
                 self.offline = self.offline or cached
             except DataUnavailable:
                 if k == 0:
@@ -127,13 +129,25 @@ class Station:
         anchor = parse_utc(fb["start"]); loop = timedelta(days=7)
         base = anchor + ((self.now - anchor) // loop) * loop
         self.entries = []
+        self.town = []
         for k in (0, 1):
+            for state in fb.get("town", []):
+                a = parse_utc(state["start"]) - anchor + base + k * loop
+                z = parse_utc(state["end"]) - anchor + base + k * loop
+                self.town.append({**state, "start": a.strftime(FMT), "end": z.strftime(FMT), "fountain": a.month, "season": 1 + a.month % 12 // 3})
             for e in fb["entries"]:
                 s = parse_utc(e["start"]) - anchor + base + k * loop
                 t = parse_utc(e["end"]) - anchor + base + k * loop
                 self.entries.append({**e, "start": s.strftime(FMT), "end": t.strftime(FMT),
                                      "id": f"{s.strftime('%Y%m%dT%H%M')}-{e['content_id']}"})
         self.fallback = True
+
+    def current_town(self):
+        for state in self.town:
+            if parse_utc(state["start"]) <= self.now < parse_utc(state["end"]):
+                return state
+        m = self.now.astimezone(timezone.utc).month
+        return {"fountain": m, "season": 1 + m % 12 // 3, "npcs": [1, 6]}
 
     def slot_of(self, e: dict) -> str:
         return e.get("slot") or self.slot_order[0]
