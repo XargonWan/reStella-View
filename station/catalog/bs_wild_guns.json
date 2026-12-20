@@ -1,0 +1,44 @@
+{
+  "protocol_version": 1,
+  "id": "bs_wild_guns",
+  "title": "Wild Guns",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 20,
+  "languages": [
+    "ja"
+  ],
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Wild Guns (Japan).bs",
+      "size": 1048576,
+      "sha256": "bf8829c9eaddca3102737cdd653e81a25a301414d6e437e595f25c6da6273c7f",
+      "sha1": "246b0d967a2fb397984c4f78fefc02a22d2379e1",
+      "crc32": "5ce5fe02",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "slot": "game_museum",
+    "weight": 1.0,
+    "min_repeat_hours": 3,
+    "fallback_eligible": true
+  }
+}

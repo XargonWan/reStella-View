@@ -1,0 +1,44 @@
+{
+  "protocol_version": 1,
+  "id": "bs_pico_pico_pirates",
+  "title": "Pico Pico Pirates",
+  "description": "Satellaview broadcast content.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 20,
+  "languages": [
+    "ja"
+  ],
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Pico Pico Pirates (Japan).bs",
+      "size": 524288,
+      "sha256": "a490c28ed16bf524116d3f7298b0dfdd8fa5f56106a33055a8c19f4985643762",
+      "sha1": "5744ea2e121436d51e3f1a7f76930b76162e0ce9",
+      "crc32": "380440dc",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "slot": "broadcast_station",
+    "weight": 1.0,
+    "min_repeat_hours": 3,
+    "fallback_eligible": true
+  }
+}
