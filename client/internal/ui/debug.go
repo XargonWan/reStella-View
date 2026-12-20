@@ -20,13 +20,24 @@ func envScale() float64 {
 	return 0
 }
 
+// RESTELLA_TAB=settings|library starts on that tab.
+func debugTab() tab {
+	switch os.Getenv("RESTELLA_TAB") {
+	case "settings":
+		return tabSettings
+	case "library":
+		return tabLibrary
+	}
+	return tabHome
+}
+
 func (g *Game) debugShot(dst *ebiten.Image) {
 	path := os.Getenv("RESTELLA_SCREENSHOT")
 	if path == "" {
 		return
 	}
 	g.shotFrames++
-	if g.shotFrames < 120 {
+	if g.shotFrames < envInt("RESTELLA_SHOT_FRAMES", 120) {
 		return
 	}
 	b := dst.Bounds()
@@ -38,4 +49,11 @@ func (g *Game) debugShot(dst *ebiten.Image) {
 		_ = f.Close()
 	}
 	g.shotDone = true
+}
+
+func envInt(k string, def int) int {
+	if v, err := strconv.Atoi(os.Getenv(k)); err == nil && v > 0 {
+		return v
+	}
+	return def
 }

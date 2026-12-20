@@ -56,6 +56,8 @@ type Config struct {
 	CorePath      string   `json:"core_path"`
 	Lang          string   `json:"lang"`
 	NoUpdateCheck bool     `json:"no_update_check"`
+	// ScheduleVariant: "auto" (Japan if the language or the BS-X BIOS is Japanese, else World), "world" or "jp".
+	ScheduleVariant string `json:"schedule_variant"`
 }
 
 func Load() Config {
@@ -80,6 +82,12 @@ func Load() Config {
 	}
 	if c.Lang == "" {
 		c.Lang = "en"
+	}
+	if v := os.Getenv("RESTELLA_VARIANT"); v != "" {
+		c.ScheduleVariant = v
+	}
+	if c.ScheduleVariant != "world" && c.ScheduleVariant != "jp" {
+		c.ScheduleVariant = "auto"
 	}
 	return c
 }

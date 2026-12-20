@@ -38,6 +38,7 @@ type Station struct {
 	Slogan     string                       `json:"slogan"`
 	Slots      []Slot                       `json:"slots"`
 	Dialogue   map[string]map[string]string `json:"dialogue"`
+	Bios       []BiosInfo                   `json:"bios"`
 }
 
 type File struct {
@@ -105,6 +106,11 @@ type Data struct {
 	Fallback bool // using the looping fallback schedule
 	Now      time.Time
 	SlotIDs  []string
+
+	Variant       string    // "world" | "jp"; "" for a station without variants
+	VariantReason string    // forced | language | bios | default | legacy
+	Variants      []string  // what the station offers
+	Bios          *BiosInfo // the known BIOS found in the system folder (nil = none or unknown hash)
 }
 
 var httpClient = &http.Client{Timeout: 12 * time.Second}
@@ -185,6 +191,16 @@ func parseEntries(es []Entry) []Entry {
 // Load builds a snapshot: catalog, station config and the schedules of the current and next ISO week
 // (or the fallback loop when neither exists).
 func Load(base string, now time.Time, refresh bool) (*Data, error) {
+	return LoadWith(base, now, refresh, Options{})
+}
+
+type scheduleIndex struct {
+	Default  string                     `json:"default"`
+	Variants map[string]json.RawMessage `json:"variants"`
+}
+
+// LoadWith is Load with the schedule variant chosen by opt (see ChooseVariant).
+func LoadWith(base string, now time.Time, refresh bool, opt Options) (*Data, error) {
 	d := &Data{Now: now}
 	var cat struct {
 		Items []Manifest `json:"items"`
@@ -199,6 +215,35 @@ func Load(base string, now time.Time, refresh bool) (*Data, error) {
 		d.Catalog[m.ID] = m
 	}
 	_, _ = getJSON(base, "station.json", &d.Station, refresh)
+	d.Bios = DetectBios(opt.SystemDir, d.Station.Bios)
+	prefix := "schedules/"
+	d.VariantReason = "legacy"
+	var ix scheduleIndex
+	if _, err := getJSON(base, "schedules/index.json", &ix, refresh); err == nil && len(ix.Variants) > 0 {
+		for id := range ix.Variants {
+			d.Variants = append(d.Variants, id)
+		}
+		sort.Strings(d.Variants)
+		biosLang := ""
+		if d.Bios != nil {
+			biosLang = d.Bios.Language
+		}
+		lang := opt.Lang
+		if lang == "" || lang == "en" { // "en" is the config default, not a statement: the environment may say Japanese
+			if env := SystemLanguage(); env != "" {
+				lang = env
+			}
+		}
+		v, why := ChooseVariant(opt.Setting, lang, biosLang)
+		if _, ok := ix.Variants[v]; !ok {
+			v, why = ix.Default, "default"
+			if _, ok := ix.Variants[v]; !ok {
+				v = d.Variants[0]
+			}
+		}
+		d.Variant, d.VariantReason = v, why
+		prefix = "schedules/" + v + "/"
+	}
 	for _, s := range d.Station.Slots {
 		d.SlotIDs = append(d.SlotIDs, s.ID)
 	}
@@ -207,7 +252,7 @@ func Load(base string, now time.Time, refresh bool) (*Data, error) {
 	}
 	for k := 0; k < 2; k++ {
 		var sc schedule
-		cached, err := getJSON(base, "schedules/"+isoWeek(now.AddDate(0, 0, 7*k))+".json", &sc, refresh)
+		cached, err := getJSON(base, prefix+isoWeek(now.AddDate(0, 0, 7*k))+".json", &sc, refresh)
 		if err == nil {
 			d.Entries = append(d.Entries, parseEntries(sc.Entries)...)
 			d.Offline = d.Offline || cached
@@ -220,7 +265,7 @@ func Load(base string, now time.Time, refresh bool) (*Data, error) {
 		}
 	}
 	if !live {
-		if err := d.loadFallback(base, refresh); err != nil {
+		if err := d.loadFallback(base, prefix, refresh); err != nil {
 			return nil, err
 		}
 	}
@@ -228,9 +273,9 @@ func Load(base string, now time.Time, refresh bool) (*Data, error) {
 	return d, nil
 }
 
-func (d *Data) loadFallback(base string, refresh bool) error {
+func (d *Data) loadFallback(base, prefix string, refresh bool) error {
 	var sc schedule
-	if _, err := getJSON(base, "schedules/fallback.json", &sc, refresh); err != nil {
+	if _, err := getJSON(base, prefix+"fallback.json", &sc, refresh); err != nil {
 		return err
 	}
 	anchor, err := time.Parse(tsFmt, sc.Start)

@@ -69,6 +69,7 @@ type Game struct {
 	updChecked bool
 	restartNow bool
 	sel        int // selected slot index
+	tab        tab // Home | Settings | Library
 	playing    struct {
 		title, slot string
 		entry       station.Entry
@@ -116,6 +117,7 @@ func NewGame(version, autostart string) *Game {
 	g.ix = scan.NewIndex(filepath.Join(config.Sub("cache"), "scan.json"))
 	g.logo, g.stella = loadImg("logo.png"), loadImg("stella.png")
 	g.touch = runtime.GOOS == "android" || runtime.GOOS == "ios" || os.Getenv("RESTELLA_TOUCH") != ""
+	g.tab = debugTab()
 	g.refresh(true)
 	update.CleanupOld()
 	if !g.cfg.NoUpdateCheck {
@@ -143,7 +145,7 @@ func (g *Game) refresh(network bool) {
 	g.mu.Unlock()
 	go func() {
 		now := time.Now().UTC()
-		d, err := station.Load(g.cfg.BaseURL, now, network)
+		d, err := station.LoadWith(g.cfg.BaseURL, now, network, station.Options{Setting: g.cfg.ScheduleVariant, Lang: g.cfg.Lang, SystemDir: g.systemDir()})
 		if err == nil {
 			g.ix.Scan(g.cfg.EffectiveRomDirs())
 		}

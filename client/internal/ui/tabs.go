@@ -1,0 +1,260 @@
+package ui
+
+import (
+	"fmt"
+	"image/color"
+	"time"
+
+	"github.com/hajimehoshi/ebiten/v2"
+
+	"github.com/XargonWan/reStella-View/client/internal/corefind"
+	"github.com/XargonWan/reStella-View/client/internal/resolve"
+	"github.com/XargonWan/reStella-View/client/internal/station"
+)
+
+type tab int
+
+const (
+	tabHome tab = iota
+	tabSettings
+	tabLibrary
+)
+
+var tabNames = [...]string{"Home", "Settings", "Library"}
+
+// setupWarnings lists what stops BS-X from being useful: a missing core, BIOS, or no ROM at all matched by hash.
+// While there are any, the setup block stays on the Home tab; otherwise it lives in Settings only.
+func (g *Game) setupWarnings() []string {
+	var w []string
+	if corefindPath(g) == "" {
+		w = append(w, "Snes9x core not found")
+	}
+	if !fileExists(g.systemDir() + string(osSep()) + "BS-X.bin") {
+		w = append(w, "BS-X BIOS not found")
+	}
+	g.mu.Lock()
+	n := g.ix.Count()
+	g.mu.Unlock()
+	if n == 0 {
+		w = append(w, "no known ROM found in your folders")
+	}
+	return w
+}
+
+// drawTabs draws the tab strip and returns the y below it.
+func (g *Game) drawTabs(dst *ebiten.Image, x0, w, y, h, size float64) float64 {
+	warn := len(g.setupWarnings()) > 0
+	bw := (w - 2*8) / 3
+	for i, name := range tabNames {
+		r := rect{x0 + float64(i)*(bw+8), y, bw, h}
+		on := g.tab == tab(i)
+		c := colPanel2
+		if on {
+			c = color.RGBA{0x2a, 0x36, 0x7a, 0xff}
+		}
+		fillRect(dst, r.x, r.y, r.w, r.h, c)
+		line := colLine
+		if on {
+			line = colGold
+		}
+		strokeRect(dst, r.x, r.y, r.w, r.h, line)
+		label := name
+		if warn && tab(i) == tabSettings {
+			label += "  !"
+		}
+		col := color.Color(colFG)
+		if !on {
+			col = colMuted
+		}
+		drawText(dst, label, r.x+r.w/2-textWidth(label, size, true)/2, r.y+(h-size)/2-2, size, col, true)
+		t := tab(i)
+		g.addBtn(r, func() { g.tab = t; g.menuScroll = 0 })
+	}
+	return y + h + 12
+}
+
+// playButton is the one button that starts BS-X (the town with every building, as the original).
+func (g *Game) playButton(dst *ebiten.Image, x, y, w, h, size float64) float64 {
+	ready := len(g.setupWarnings()) == 0
+	c := color.RGBA{0x2c, 0x7a, 0x56, 0xff}
+	if !ready {
+		c = colPanel2
+	}
+	fillRect(dst, x, y, w, h, c)
+	strokeRect(dst, x, y, w, h, colGold)
+	label := "PLAY"
+	drawText(dst, label, x+w/2-textWidth(label, size*1.35, true)/2, y+h/2-size*1.0, size*1.35, colFG, true)
+	sub := "Start BS-X"
+	if !ready {
+		sub = "Start BS-X  (see Settings: something is missing)"
+	}
+	drawText(dst, sub, x+w/2-textWidth(sub, size*0.7, false)/2, y+h/2+size*0.55, size*0.7, colFG, false)
+	g.addBtn(rect{x, y, w, h}, g.enterTown)
+	return y + h + 14
+}
+
+func corefindPath(g *Game) string { return corefind.Find(g.cfg.CorePath) }
+
+// drawTabBody draws the content of the selected tab below the strip and returns the next y.
+func (g *Game) drawTabBody(dst *ebiten.Image, d *station.Data, x0, w, y, btnW float64) float64 {
+	switch g.tab {
+	case tabSettings:
+		y = g.drawSetup(dst, x0, w, y, btnW)
+		return g.drawVariantRow(dst, d, x0, w, y+6, btnW)
+	case tabLibrary:
+		return g.drawLibrary(dst, d, x0, w, y)
+	}
+	if len(g.setupWarnings()) > 0 {
+		drawText(dst, "Fix this to get the full programme:", x0, y, 14, colOrange, false)
+		return g.drawSetup(dst, x0, w, y+24, btnW)
+	}
+	return y
+}
+
+var variantLabels = map[string]string{"auto": "Automatic", "world": "World", "jp": "Japan"}
+
+func nextVariantSetting(s string) string {
+	switch s {
+	case "auto":
+		return "world"
+	case "world":
+		return "jp"
+	}
+	return "auto"
+}
+
+// drawVariantRow: which schedule variant is followed, and the manual override.
+func (g *Game) drawVariantRow(dst *ebiten.Image, d *station.Data, x0, w, y, btnW float64) float64 {
+	drawText(dst, "SCHEDULE", x0, y, 16, colGold, true)
+	y += 26
+	following := "this station publishes a single schedule"
+	if d != nil && d.Variant != "" {
+		why := map[string]string{"forced": "set by you", "language": "your language is Japanese", "bios": "your BS-X BIOS is Japanese", "default": "the default"}[d.VariantReason]
+		name := map[string]string{"world": "World", "jp": "Japan"}[d.Variant]
+		following = fmt.Sprintf("following %s (%s)", name, why)
+	}
+	s := "Schedule: " + variantLabels[g.cfg.ScheduleVariant] + " - " + following
+	ls := wrap(s, 15, w-btnW-70, false, 3)
+	for i, ln := range ls {
+		drawText(dst, ln, x0+40, y+float64(i)*18, 15, colFG, false)
+	}
+	drawText(dst, "OK", x0, y, 15, colGreen, true)
+	r := rect{x0 + w - btnW, y - 4, btnW, 30}
+	fillRect(dst, r.x, r.y, r.w, r.h, colPanel2)
+	strokeRect(dst, r.x, r.y, r.w, r.h, colGold)
+	act := "Change: " + variantLabels[nextVariantSetting(g.cfg.ScheduleVariant)]
+	drawText(dst, act, r.x+r.w/2-textWidth(act, 14, true)/2, r.y+6, 14, colGold, true)
+	g.addBtn(r, func() {
+		g.cfg.ScheduleVariant = nextVariantSetting(g.cfg.ScheduleVariant)
+		_ = g.cfg.Save()
+		g.refresh(false)
+	})
+	y += float64(len(ls))*18 + 22
+	return y
+}
+
+type libRow struct {
+	status, title, detail string
+	col                   color.Color
+}
+
+// libraryRows is what the schedule asks for in the next hours, with what the player has. A ROM is VERIFIED when a
+// local file has the hash the station publishes; otherwise MISSING and described (title, region, revision, hashes).
+func (g *Game) libraryRows(d *station.Data) (rows []libRow, verified, total int) {
+	if d == nil {
+		return
+	}
+	seen := map[string]bool{}
+	until := d.Now.Add(12 * time.Hour)
+	for _, e := range d.Entries {
+		if e.End.Before(d.Now) || e.Start.After(until) || seen[e.ContentID] {
+			continue
+		}
+		seen[e.ContentID] = true
+		m, ok := d.Catalog[e.ContentID]
+		if !ok {
+			continue
+		}
+		r := resolve.Check(m, g.ix, g.systemDir())
+		if r.Status == resolve.Unsupported {
+			continue
+		}
+		total++
+		row := libRow{title: m.Title}
+		var romMissing *resolve.Missing
+		for i := range r.Missing {
+			if r.Missing[i].Kind == "rom" {
+				romMissing = &r.Missing[i]
+				break
+			}
+		}
+		switch {
+		case romMissing != nil:
+			row.status, row.col = "MISSING", colOrange
+			row.detail = fmt.Sprintf("%s  rev %s  SHA-256 %s  CRC32 %s", romMissing.Region, romMissing.Revision, short(romMissing.SHA256, 16), romMissing.CRC32)
+		default:
+			row.status, row.col = "VERIFIED", colGreen
+			verified++
+		}
+		rows = append(rows, row)
+	}
+	return
+}
+
+func short(s string, n int) string {
+	if len(s) <= n {
+		return s
+	}
+	return s[:n] + "..."
+}
+
+func (g *Game) drawLibrary(dst *ebiten.Image, d *station.Data, x0, w, y float64) float64 {
+	drawText(dst, "BS-X BIOS", x0, y, 16, colGold, true)
+	y += 26
+	bios := g.systemDir() + string(osSep()) + "BS-X.bin"
+	switch {
+	case d != nil && d.Bios != nil:
+		lang := map[string]string{"ja": "Japanese", "en": "English"}[d.Bios.Language]
+		extra := ""
+		if d.Bios.DRMFree {
+			extra = ", DRM-free"
+		}
+		drawText(dst, "VERIFIED", x0, y, 15, colGreen, true)
+		drawText(dst, fmt.Sprintf("%s (%s%s): the hash is a known dump", d.Bios.Name, lang, extra), x0+110, y, 15, colFG, false)
+	case fileExists(bios):
+		drawText(dst, "FOUND", x0, y, 15, colOrange, true)
+		drawText(dst, "BS-X.bin is there but its hash is not in the station's table (language unknown)", x0+110, y, 15, colFG, false)
+	default:
+		drawText(dst, "MISSING", x0, y, 15, colOrange, true)
+		drawText(dst, "no BS-X BIOS in "+g.systemDir(), x0+110, y, 15, colFG, false)
+	}
+	y += 40
+	rows, ok, total := g.libraryRows(d)
+	drawText(dst, fmt.Sprintf("ROMS FOR THE NEXT 12 HOURS: %d of %d verified", ok, total), x0, y, 16, colGold, true)
+	y += 28
+	limit := 12
+	if compact {
+		limit = len(rows)
+	}
+	for i, r := range rows {
+		if i == limit {
+			drawText(dst, fmt.Sprintf("... and %d more", len(rows)-limit), x0, y, 14, colMuted, false)
+			y += 22
+			break
+		}
+		drawText(dst, r.status, x0, y, 14, r.col, true)
+		drawText(dst, wrapOne(r.title, w-130, 14), x0+100, y, 14, colFG, false)
+		y += 20
+		if r.detail != "" {
+			drawText(dst, wrapOne(r.detail, w-130, 12), x0+100, y, 12, colMuted, false)
+			y += 18
+		}
+		y += 4
+	}
+	if len(rows) == 0 {
+		drawText(dst, "Nothing to check yet.", x0, y, 14, colMuted, false)
+		y += 22
+	}
+	drawText(dst, "A ROM counts as verified only when a file with the station's published hash exists.", x0, y+4, 12, colMuted, false)
+	return y + 24
+}

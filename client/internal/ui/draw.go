@@ -230,7 +230,7 @@ func (g *Game) drawBottom(dst *ebiten.Image, d *station.Data) {
 		drawText(dst, right, 8, y+4, 13, colGold, false)
 		return
 	}
-	hint := "Up/Down: building    Enter: tune in    T: BS-X town    U: update"
+	hint := "Enter or T: play BS-X    Tab: next tab    U: update"
 	if g.mode == modeRunning {
 		hint = "Arrows  Z/X: B/A  A/S: Y/X  Q/W: L/R  Enter: Start  Backspace: Select  Esc: menu"
 	}
@@ -244,7 +244,7 @@ func (g *Game) drawBottom(dst *ebiten.Image, d *station.Data) {
 		}
 	}
 	if g.touch && g.mode == modeMenu {
-		hint = "Tap a building to select it, then 'Tune in'"
+		hint = "Tap PLAY to start BS-X"
 	}
 	drawText(dst, hint, 12, y+9, 16, colMuted, false)
 	right = wrapOne(right, 700, 16)
@@ -486,39 +486,12 @@ func (g *Game) drawMenuCenter(dst *ebiten.Image, d *station.Data) {
 		op.GeoM.Translate((cx-220)*uiScale, (float64(vpY)+14)*uiScale)
 		dst.DrawImage(g.logo, op)
 	}
-	y := float64(vpY) + 172
-	sys := g.systemDir()
-	if d != nil {
-		slot := d.SlotIDs[g.sel%len(d.SlotIDs)]
-		label := "Nothing on air in " + d.SlotName(slot)
-		ready := false
-		if e := d.Current(slot, d.Now); e != nil {
-			label = "Tune in: " + d.SlotName(slot) + " - " + e.Title
-			if m, ok := d.Catalog[e.ContentID]; ok {
-				ready = resolve.Check(m, g.ix, sys).Status == resolve.Ready
-			}
-		}
-		l := wrap(label, 22, 880, true, 2)
-		bh := 36.0 + float64(len(l))*28
-		c := colPanel2
-		if ready {
-			c = color.RGBA{0x2c, 0x7a, 0x56, 0xff}
-		}
-		fillRect(dst, cx-450, y, 900, bh, c)
-		strokeRect(dst, cx-450, y, 900, bh, colGold)
-		for i, ln := range l {
-			drawText(dst, ln, cx-textWidth(ln, 22, true)/2, y+16+float64(i)*28, 22, colFG, true)
-		}
-		g.addBtn(rect{cx - 450, y, 900, bh}, func() { g.tuneIn(d.SlotIDs[g.sel%len(d.SlotIDs)]) })
-		y += bh + 16
+	y := float64(vpY) + 160
+	y = g.drawTabs(dst, cx-450, 900, y, 40, 18)
+	if g.tab == tabHome {
+		y = g.playButton(dst, cx-450, y, 900, 110, 24)
 	}
-	fillRect(dst, cx-450, y, 900, 54, colPanel2)
-	strokeRect(dst, cx-450, y, 900, 54, colLine)
-	drawText(dst, "Enter the BS-X town (all buildings, original menu)", cx-textWidth("Enter the BS-X town (all buildings, original menu)", 20, true)/2, y+15, 20, colFG, true)
-	g.addBtn(rect{cx - 450, y, 900, 54}, g.enterTown)
-	y += 80
-
-	g.drawSetup(dst, cx-450, 900, y, 180)
+	g.drawTabBody(dst, d, cx-450, 900, y+6, 180)
 }
 
 // drawSetup draws the SETUP block (core, BIOS, ROM folders, updates) in a column [x0, x0+w) and returns the next y.
@@ -561,6 +534,9 @@ func (g *Game) drawSetup(dst *ebiten.Image, x0, w, y, btnW float64) float64 {
 		row(false, "Snes9x core not found: set core_path in config.json to a core you already have.", "", nil)
 	}
 	biosLabel := "BS-X BIOS (your own dump, any file name): " + sys
+	if d := g.snapshot(); d != nil && d.Bios != nil {
+		biosLabel = fmt.Sprintf("BS-X BIOS: %s (%s) - recognised by hash", d.Bios.Name, map[string]string{"ja": "Japanese", "en": "English"}[d.Bios.Language])
+	}
 	if !biosOK {
 		biosLabel = "BS-X BIOS not found. Pick your own dump (1 MiB, any name; internal memory or SD card)."
 	}
