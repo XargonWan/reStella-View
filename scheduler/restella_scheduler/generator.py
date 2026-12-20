@@ -398,6 +398,8 @@ def _base_doc(station, kind, week_id, start, end, seed, cat_version, config_hash
         night = local.hour >= 22 or local.hour < 6
         pool = [5, 40] if night else [2, 7, 19, 20, 21, 22, 30, 32, 37, 39, 40, 41]
         residents = random.Random(f"{seed}|town|{hour}").sample(pool, min(4, len(pool)))
+        if local.strftime("%m-%d") == "12-13" and not night and 32 not in residents:
+            residents[-1] = 32
         guide = [18, 6, 1][(hour // 2) % 3]
         doc["town"].append({"start": fmt_utc(begin), "end": fmt_utc(begin + timedelta(hours=2)),
                             "fountain": month, "season": 1 + (month % 12) // 3,
