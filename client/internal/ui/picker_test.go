@@ -4,6 +4,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"runtime"
 	"testing"
 	"time"
 
@@ -35,6 +36,9 @@ func TestExistingDir(t *testing.T) {
 }
 
 func TestWithoutAChooserTheBuiltInBrowserOpens(t *testing.T) {
+	if runtime.GOOS != "linux" {
+		t.Skip("Windows and macOS always have a chooser; this is the Linux fallback")
+	}
 	t.Setenv("PATH", t.TempDir()) // no zenity, no kdialog
 	t.Setenv("RESTELLA_DATA_DIR", t.TempDir())
 	g := &Game{}
@@ -50,6 +54,9 @@ func TestWithoutAChooserTheBuiltInBrowserOpens(t *testing.T) {
 }
 
 func TestWithAChooserTheMenuStaysAndTheAnswerArrives(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("the stand-in chooser is a Unix shell script")
+	}
 	dir := t.TempDir()
 	_ = os.WriteFile(filepath.Join(dir, "zenity"), []byte("#!/bin/sh\necho /chosen/by/os\n"), 0o755)
 	t.Setenv("PATH", dir)
