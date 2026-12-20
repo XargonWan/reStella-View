@@ -1,5 +1,11 @@
 # Editorial accessibility: playable without understanding Japanese; not a claim of translation.
-# Includes arcade, racing, sports and puzzle titles. Review in-game menus as needed.
+#
+# Criterion: after the title screen the game can be played with the d-pad and buttons and nothing has to be READ to
+# progress. In: arcade, puzzle, racing, shooters, simple platformers, party mini-games, team sports. Out: adventures,
+# simulations, golf (multi-step menus) and anything whose genre has not been checked. A game left out is not a verdict
+# on the game: World replaces it with another playable programme (see `reviewed_excluded` below), and a title can be
+# moved back after someone has played it and says it is fine. Nothing here has been checked in-game: it is a judgement
+# from the kind of game.
 language_independent:
   - bs_arkanoid_doh_it_again
   - bs_bs_f_zero_grand_prix_2_practice
@@ -9,7 +15,6 @@ language_independent:
   - bs_bs_f_zero_grand_prix_dai_4_shuu_ace_league
   - bs_bs_super_mario_collection_dai_3_shuu
   - bs_chrono_trigger_jet_bike_special
-  - bs_cock_a_doodle_do
   - bs_cu_on_pa_sfc
   - bs_darius_force
   - bs_dezaemon_bsx_version_bs_x_shooting
@@ -19,23 +24,16 @@ language_independent:
   - bs_excitebike_bunbun_mario_battle_stadium_3_xxxx_02_08
   - bs_excitebike_bunbun_mario_battle_stadium_4
   - bs_f_zero
-  - bs_firemen_the
-  - bs_golf_daisuki_o_b_club
-  - bs_ikari_no_yousai
   - bs_kid_klown_no_crazy_chase
   - bs_kikikai_kai_nazo_no_kuro_manteau
   - bs_kirby_no_omochabako_baseball
   - bs_kirby_no_omochabako_guruguru_ball
   - bs_kirby_no_omochabako_hoshi_kuzushi
   - bs_kirby_no_omochabako_pinball
-  - bs_konae_chan_no_dokidoki_penguin_kazoku
   - bs_lemmings
-  - bs_new_3d_golf_simulation_waialae_no_kiseki
-  - bs_nintama_rantarou_2
   - bs_panel_de_pon_event_98
   - bs_shanghai_banri_no_choujou
   - bs_sonic_blast_man
-  - bs_special_tee_shot
   - bs_spriggan_powered_bs_prelude
   - bs_super_bomber_man
   - bs_super_bomber_man_2
@@ -54,3 +52,14 @@ language_independent:
   - bs_tamori_no_picross_8_13_bakushow_mondai_no_houkago_ousama
   - bs_undake_30_same_game_daisakusen_mario_version
   - bs_wario_no_mori_futatabi
+
+# Reviewed and left out, with the reason. Not read by the scheduler; it keeps the decision visible.
+reviewed_excluded:
+  bs_firemen_the: "story and mission text drive the game"
+  bs_ikari_no_yousai: "not sure what the game asks of a player; unchecked"
+  bs_konae_chan_no_dokidoki_penguin_kazoku: "not sure of the genre (a children's title); unchecked"
+  bs_nintama_rantarou_2: "not sure of the genre (licensed anime game); unchecked"
+  bs_cock_a_doodle_do: "not sure of the genre; unchecked"
+  bs_golf_daisuki_o_b_club: "golf: club, wind and shot choices are menus in Japanese"
+  bs_new_3d_golf_simulation_waialae_no_kiseki: "golf simulation: multi-step Japanese menus"
+  bs_special_tee_shot: "golf: club, wind and shot choices are menus in Japanese"
