@@ -87,7 +87,7 @@ func Build(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Loc
 			}
 			f := &bsx.File{
 				Channel: bsx.Channel{Service: 0x0103, Program: nextProg << 8, Name: bsx.Cut(e.Title, 20), LCI: lci(), Timeout: 10, Type: bsx.TypeFile},
-				ID:      nextID, Desc: bsx.Cut(line, 254), Path: path, Autostart: 1, Dest: dest,
+				ID:      nextID, Desc: bsx.Cut(line, 254), Path: path, Autostart: 1, Dest: dest, AtHome: !m.SoundLink(),
 				Month: byte(st.Month()), Day: byte(st.Day()), StartH: byte(st.Hour()), StartM: byte(st.Minute()), EndH: byte(eh), EndM: byte(em),
 			}
 			fo.Files = append(fo.Files, f)

@@ -90,3 +90,19 @@ func TestRefusesPlainHTTPRemote(t *testing.T) {
 		t.Fatal("plain HTTP to a remote host must be refused")
 	}
 }
+
+func TestSoundLinkIsRecognisedFromTheDescriptionOrTheROMName(t *testing.T) {
+	for _, c := range []struct {
+		m    Manifest
+		want bool
+	}{
+		{Manifest{Description: "Satellaview broadcast content. Originally accompanied by SoundLink audio."}, true},
+		{Manifest{Files: []File{{Name: "Game (Japan) (BS SoundLink).sfc"}}}, true},
+		{Manifest{Description: "Satellaview broadcast content.", Files: []File{{Name: "Dr. Mario (Japan) (BS).sfc"}}}, false},
+		{Manifest{}, false},
+	} {
+		if got := c.m.SoundLink(); got != c.want {
+			t.Errorf("%+v: %v", c.m, got)
+		}
+	}
+}

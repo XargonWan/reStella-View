@@ -103,3 +103,35 @@ func TestAStandaloneGameIsNotBSDataAndStaysOutOfTheTown(t *testing.T) {
 		}
 	}
 }
+
+func TestOnlyNonSoundLinkContentIsOfferedFromHome(t *testing.T) {
+	t.Setenv("RESTELLA_DATA_DIR", t.TempDir())
+	dir, sys := t.TempDir(), t.TempDir()
+	rom := make([]byte, 0x40000)
+	rom[9] = 5
+	_ = os.WriteFile(filepath.Join(dir, "g.sfc"), rom, 0o644)
+	_ = os.WriteFile(filepath.Join(sys, "BS-X.bin"), make([]byte, 1024), 0o644)
+	sum := sha256.Sum256(rom)
+	sha := hex.EncodeToString(sum[:])
+	mk := func(desc string) station.Manifest {
+		m := station.Manifest{ID: "g", Title: "G", Description: desc, LoadMode: "bsx_rom", Files: []station.File{{Role: "rom", Name: "g.sfc", SHA256: sha, Source: "user_provided"}}}
+		m.Core.ID = "snes9x"
+		return m
+	}
+	now := time.Date(2026, 12, 19, 10, 5, 0, 0, time.UTC)
+	for desc, want := range map[string]bool{"Satellaview broadcast content.": true, "Originally accompanied by SoundLink audio": false} {
+		d := &station.Data{Now: now, SlotIDs: []string{"a"}, Station: station.Station{Slots: []station.Slot{{ID: "a", Name: "A", BuildingID: 2}},
+			Dialogue: map[string]map[string]string{"welcome": {"en": "W"}, "program_start": {"en": "x"}}},
+			Catalog: map[string]station.Manifest{"g": mk(desc)},
+			Entries: []station.Entry{{ID: "1", Slot: "a", ContentID: "g", Title: "G", Start: now.Add(-time.Minute), End: now.Add(time.Hour), Say: "program_start"}}}
+		ix := scan.NewIndex("")
+		ix.Scan([]string{dir})
+		b, err := Build(d, ix, sys, "en", time.UTC)
+		if err != nil || len(b.Folders[0].Files) != 1 {
+			t.Fatalf("%v %d", err, len(b.Folders))
+		}
+		if got := b.Folders[0].Files[0].AtHome; got != want {
+			t.Errorf("%q: AtHome=%v want %v", desc, got, want)
+		}
+	}
+}

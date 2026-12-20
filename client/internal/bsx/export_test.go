@@ -126,3 +126,25 @@ func TestNextLCISequence(t *testing.T) {
 		}
 	}
 }
+
+func TestAtHomeIsOneBitOfTheFileFlags(t *testing.T) {
+	mk := func(home bool) []byte {
+		return fileEntry(&File{Channel: Channel{Service: 0x0103, Name: "P"}, ID: 1, Desc: "d", AtHome: home}, 0x80000)
+	}
+	on, off := mk(true), mk(false)
+	if len(on) != len(off) {
+		t.Fatal("same length")
+	}
+	n := 0
+	for i := range on {
+		if on[i] != off[i] {
+			n++
+			if on[i] != 0x00 || off[i] != 0x04 {
+				t.Fatalf("byte %d: %02x vs %02x (the bit means NOT at home)", i, on[i], off[i])
+			}
+		}
+	}
+	if n != 1 {
+		t.Fatalf("%d bytes differ", n)
+	}
+}

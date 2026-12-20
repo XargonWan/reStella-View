@@ -352,3 +352,17 @@ def test_station_follows_the_variant_the_rules_pick(tmp_path, monkeypatch):
     assert Station(cfg, NOW, refresh=True).variant == "jp"
     cfg.schedule_variant = "world"
     assert Station(cfg, NOW, refresh=True).variant == "world"
+
+
+def test_soundlink_games_are_not_offered_from_home():
+    sl = {"description": "Satellaview broadcast content. Originally accompanied by SoundLink audio, which is not part of the ROM.", "files": []}
+    by_name = {"description": "x", "files": [{"name": "Bokujou Monogatari (Japan) (BS SoundLink).sfc"}]}
+    plain = {"description": "Satellaview broadcast content.", "files": [{"name": "Dr. Mario (Japan) (BS).sfc"}]}
+    assert town._soundlink(sl) and town._soundlink(by_name) and not town._soundlink(plain) and not town._soundlink({})
+
+
+def test_at_home_is_one_bit_of_the_file_flags():
+    on = bx._file_entry(bx.File(0x0103, 0, "P", 0x0127, file_id=1, desc="d", at_home=True), 0x80000)
+    off = bx._file_entry(bx.File(0x0103, 0, "P", 0x0127, file_id=1, desc="d", at_home=False), 0x80000)
+    diff = [(a, b) for a, b in zip(on, off) if a != b]
+    assert len(on) == len(off) and diff == [(0x00, 0x04)], "the bit means NOT at home: set for off"

@@ -52,13 +52,14 @@ type File struct {
 }
 
 type Manifest struct {
-	ID       string `json:"id"`
-	Title    string `json:"title"`
-	Category string `json:"category"`
-	Region   string `json:"region"`
-	Revision string `json:"revision"`
-	Files    []File `json:"files"`
-	Bios     *struct {
+	ID          string `json:"id"`
+	Title       string `json:"title"`
+	Description string `json:"description"`
+	Category    string `json:"category"`
+	Region      string `json:"region"`
+	Revision    string `json:"revision"`
+	Files       []File `json:"files"`
+	Bios        *struct {
 		Name string `json:"name"`
 	} `json:"bios_required"`
 	Core struct {
@@ -69,6 +70,22 @@ type Manifest struct {
 		Character string            `json:"character"`
 		Text      map[string]string `json:"text"`
 	} `json:"dialogue"`
+}
+
+// SoundLink reports whether the programme was a SoundLink game: one whose audio came over the radio channel during its
+// broadcast hour. The importer says so in the description ("Originally accompanied by SoundLink audio") and the ROM's
+// No-Intro name carries "(BS SoundLink)". Such a game could not be kept in a Memory Pack, so the BS-X home menu must
+// not offer it for booking ("At home" off); everything else may be booked from home.
+func (m Manifest) SoundLink() bool {
+	if strings.Contains(m.Description, "SoundLink") {
+		return true
+	}
+	for _, f := range m.Files {
+		if strings.Contains(f.Name, "SoundLink") {
+			return true
+		}
+	}
+	return false
 }
 
 type SeriesInfo struct {

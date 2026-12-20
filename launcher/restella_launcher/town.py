@@ -14,6 +14,12 @@ from .resolve import READY, materialize
 MAX_FILES_PER_FOLDER = 10        # SatellaWave: "Reached the file limit for this folder"
 
 
+def _soundlink(m: dict) -> bool:
+    """A SoundLink game: its audio came over the radio during its hour and it could not be kept in a Memory Pack, so the
+    BS-X home menu must not offer it for booking (At home off). Same rule as client/internal/station."""
+    return "SoundLink" in m.get("description", "") or any("SoundLink" in f.get("name", "") for f in m.get("files", []))
+
+
 def _cut(text: str, nbytes: int) -> str:
     out = ""
     for ch in text:
@@ -69,7 +75,7 @@ def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=N
             line = entry_line(station, r, m, lang)["text"]
             folder.files.append(bx.File(
                 0x0103, next_program << 8, _cut(r["title"], 20), lci(), file_id=next_id, desc=_cut(line, 254), path=path,
-                autostart=1, dest=1 if size <= 0x80000 else 2, month=s.month, day=s.day, start=(s.hour, s.minute), end=end))
+                autostart=1, at_home=not _soundlink(m), dest=1 if size <= 0x80000 else 2, month=s.month, day=s.day, start=(s.hour, s.minute), end=end))
             next_program += 1; next_id += 1
         directory.folders.append(folder)
     names = {1: "Dr. Hiroshi", 6: "Otakuman", 7: "Gorou", 39: "Rocky"}
