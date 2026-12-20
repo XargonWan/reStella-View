@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"github.com/XargonWan/reStella-View/client/internal/scan"
+	"github.com/XargonWan/reStella-View/client/internal/station"
 )
 
 // A change of the schedule setting made while the app is busy (updating, checking files, fetching from RomM) used to be
@@ -53,5 +54,29 @@ func TestTheScheduleRowDoesNotClaimWhatItHasNotLoaded(t *testing.T) {
 		if got := variantStale(c.setting, c.variant, c.reason); got != c.stale {
 			t.Errorf("%+v: stale=%v", c, got)
 		}
+	}
+}
+
+func TestAnOfflineLoadIsRetriedSoonAndAnOnlineOneIsNot(t *testing.T) {
+	now := time.Date(2026, 12, 20, 21, 0, 0, 0, time.UTC)
+	g := &Game{mode: modeMenu, lastRefresh: now.Add(-30 * time.Second)}
+	if g.needsRefresh(now) {
+		t.Fatal("no data yet and a recent load: wait")
+	}
+	g.data = &station.Data{Offline: true}
+	if !g.needsRefresh(now) {
+		t.Fatal("offline for 30 s: try the network again")
+	}
+	g.data.Offline = false
+	if g.needsRefresh(now) {
+		t.Fatal("online: the 5 minutes apply")
+	}
+	if !g.needsRefresh(now.Add(5*time.Minute + time.Second)) {
+		t.Fatal("and after 5 minutes it refreshes")
+	}
+	g.data.Offline = true
+	g.busy = "updating"
+	if g.needsRefresh(now) {
+		t.Fatal("never while busy")
 	}
 }

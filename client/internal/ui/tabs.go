@@ -180,7 +180,7 @@ func (g *Game) drawVariantRow(dst *ebiten.Image, d *station.Data, x0, w, y, btnW
 	g.addBtn(r, func() {
 		g.cfg.ScheduleVariant = nextVariantSetting(g.cfg.ScheduleVariant)
 		_ = g.cfg.Save()
-		g.refreshWhenIdle(false)
+		g.refreshWhenIdle(true) // another variant is other files: they may not be cached
 	})
 	y += float64(len(ls))*18 + 22
 	return y

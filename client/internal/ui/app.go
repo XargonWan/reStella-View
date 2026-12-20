@@ -169,6 +169,9 @@ func (g *Game) refresh(network bool) bool {
 		if err != nil {
 			g.message, g.messageT = "Schedule unavailable: "+err.Error(), time.Now()
 		} else {
+			if !network && g.data != nil {
+				d.Offline = g.data.Offline // a reload that did not use the network says nothing new about it
+			}
 			g.data = d
 		}
 		g.mu.Unlock()
@@ -180,6 +183,26 @@ func (g *Game) refresh(network bool) bool {
 		}
 	}()
 	return true
+}
+
+const (
+	refreshEvery = 5 * time.Minute
+	retryOffline = 20 * time.Second
+)
+
+// needsRefresh: every few minutes, and soon again while the last load could not reach the station (the network is
+// often not up yet when the app starts or wakes), instead of showing the cached schedule as "offline" for minutes.
+func (g *Game) needsRefresh(now time.Time) bool {
+	g.mu.Lock()
+	defer g.mu.Unlock()
+	if g.busy != "" || g.mode != modeMenu {
+		return false
+	}
+	wait := refreshEvery
+	if g.data != nil && g.data.Offline {
+		wait = retryOffline
+	}
+	return now.Sub(g.lastRefresh) > wait
 }
 
 // refreshWhenIdle reloads the schedule as soon as the app is not busy. A setting that changes what is loaded (the
@@ -428,7 +451,7 @@ func (g *Game) Update() error {
 			}
 		}
 	}
-	if time.Since(g.lastRefresh) > 5*time.Minute && g.busy == "" && g.mode == modeMenu {
+	if g.needsRefresh(time.Now()) {
 		g.refresh(true)
 	}
 	if g.mode == modeRunning && g.core != nil {

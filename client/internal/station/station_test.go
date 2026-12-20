@@ -1,8 +1,11 @@
 package station
 
 import (
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -104,5 +107,49 @@ func TestSoundLinkIsRecognisedFromTheDescriptionOrTheROMName(t *testing.T) {
 		if got := c.m.SoundLink(); got != c.want {
 			t.Errorf("%+v: %v", c.m, got)
 		}
+	}
+}
+
+// Reloading from the cache because the caller chose not to use the network (a settings change) is not "offline".
+func TestAReloadFromTheCacheByChoiceIsNotOffline(t *testing.T) {
+	t.Setenv("RESTELLA_DATA_DIR", t.TempDir())
+	dir := fixture(t)
+	now := time.Date(2027, 3, 3, 12, 0, 0, 0, time.UTC)
+	if _, err := Load(dir, now, true); err != nil {
+		t.Fatal(err)
+	}
+	d, err := Load(dir, now, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if d.Offline {
+		t.Fatal("no fetch was attempted, so nothing failed: the app must not say it is offline")
+	}
+}
+
+// With the network down the first file is retried and the rest fall straight to the cache: five files must not each
+// wait through their own retries (it took minutes to show the cached schedule).
+func TestADeadNetworkIsTriedOnceNotOncePerFile(t *testing.T) {
+	t.Setenv("RESTELLA_DATA_DIR", t.TempDir())
+	dir := fixture(t)
+	now := time.Date(2027, 3, 3, 12, 0, 0, 0, time.UTC)
+	if _, err := Load(dir, now, true); err != nil { // fills the cache
+		t.Fatal(err)
+	}
+	var hits atomic.Int32
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		hits.Add(1)
+		http.Error(w, "down", 503)
+	}))
+	defer srv.Close()
+	d, err := Load(srv.URL, now, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !d.Offline {
+		t.Fatal("the cache was used because the fetch failed: that is offline")
+	}
+	if n := hits.Load(); n > 3 {
+		t.Fatalf("%d requests: the first file is retried, the others must not be", n)
 	}
 }

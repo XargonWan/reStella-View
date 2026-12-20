@@ -177,7 +177,9 @@ func fetch(base, rel string) ([]byte, error) {
 	return nil, last
 }
 
-// getJSON returns (cached?, error). Network first, atomic cache write, cache fallback.
+// getJSON returns (fellBack, error). With refresh the network comes first, with an atomic cache write, and the cache is
+// the fallback; fellBack says the network was tried and failed. Without refresh the cache is read by choice and
+// fellBack is false: nothing failed, so nothing is "offline".
 func getJSON(base, rel string, v any, refresh bool) (bool, error) {
 	cp := filepath.Join(config.Sub("cache"), "api", filepath.FromSlash(rel))
 	if refresh {
@@ -191,9 +193,9 @@ func getJSON(base, rel string, v any, refresh bool) (bool, error) {
 	}
 	b, err := os.ReadFile(cp)
 	if err != nil {
-		return true, fmt.Errorf("%s unavailable and not cached", rel)
+		return refresh, fmt.Errorf("%s unavailable and not cached", rel)
 	}
-	return true, json.Unmarshal(b, v)
+	return refresh, json.Unmarshal(b, v)
 }
 
 func isoWeek(t time.Time) string {
@@ -237,6 +239,11 @@ func LoadWith(base string, now time.Time, refresh bool, opt Options) (*Data, err
 		return nil, err
 	}
 	d.Offline = c1
+	if c1 {
+		// The network just failed (after its retries): the other files go straight to the cache instead of each
+		// waiting through its own retries, which took minutes with no connection.
+		refresh = false
+	}
 	d.Catalog = map[string]Manifest{}
 	for _, m := range cat.Items {
 		d.Catalog[m.ID] = m
