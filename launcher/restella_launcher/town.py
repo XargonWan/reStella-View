@@ -251,6 +251,8 @@ def _festive_line(line, npc, state, jp):
     if npc == 5 or npc >= 39 or not state.get("start"):
         return line
     day = (parse_utc(state["start"]) + timedelta(hours=9)).strftime("%m-%d")
+    if day == "12-13" and npc == 32:
+        return ("今日は聖ルチアの日！イタリアのヴェローナなどでは、子どもたちが聖ルチアとロバに食べ物を用意するよ。夜にお菓子やプレゼントを届けてくれるんだ。" if jp else "Today is Saint Lucy's Day! In Verona and other parts of Italy, children leave treats for Saint Lucy and her donkey. During the night, she brings sweets and presents. Happy Saint Lucy's Day!")
     greetings = {
         "12-24": ("Merry Christmas!", "メリークリスマス！"),
         "12-25": ("Merry Christmas!", "メリークリスマス！"),
