@@ -10,6 +10,7 @@ from pathlib import Path
 
 from . import generator as g
 from . import loader as L
+from . import variants as V
 
 
 def _dump(path: Path, doc: dict) -> None:
@@ -27,8 +28,27 @@ def _load_all(root: Path):
     return station, catalog, events
 
 
-def _sched_dir(root: Path) -> Path:
-    return root / "station" / "schedules"
+def _sched_dir(root: Path, vid: str | None = None) -> Path:
+    base = root / "station" / "schedules"
+    return base / vid if vid else base
+
+
+def _variants(station: dict) -> list[dict]:
+    return V.variants_of(station)
+
+
+def _base_variant(station: dict) -> str | None:
+    """The variant whose files are the full, unlocalised timeline (the one that accepts every language)."""
+    vs = _variants(station)
+    for v in vs:
+        if v.get("legacy"):
+            return v["id"]
+    return vs[0]["id"] if vs else None
+
+
+def _all_dirs(root: Path, station: dict) -> list[tuple[str | None, Path]]:
+    vs = _variants(station)
+    return [(v["id"], _sched_dir(root, v["id"])) for v in vs] if vs else [(None, _sched_dir(root))]
 
 
 def cmd_validate(root: Path, _a) -> int:
@@ -37,18 +57,32 @@ def cmd_validate(root: Path, _a) -> int:
     y = datetime.now(timezone.utc).year
     g.seasonal_events(seasonal, catalog, datetime(y, 1, 1, tzinfo=timezone.utc), datetime(y + 1, 12, 31, tzinfo=timezone.utc))
     bad = 0
-    for p in sorted(_sched_dir(root).glob("*.json")):
-        if p.name == "index.json":
-            continue
-        doc = json.loads(p.read_text())
-        try:
-            L.validate(doc, "schedule", p.name)
-        except L.DataError as exc:
-            print(f"ERROR {exc}"); bad += 1; continue
-        for prob in g.check_schedule(doc, catalog):
-            print(f"ERROR {p.name}: {prob}"); bad += 1
+    files = 0
+    base = _base_variant(station)
+    base_docs: dict[str, dict] = {}
+    # The base timeline first: the other variants are checked against it.
+    for vid, d in sorted(_all_dirs(root, station), key=lambda x: x[0] != base):
+        for p in sorted(d.glob("*.json")):
+            if p.name == "index.json":
+                continue
+            files += 1
+            doc = json.loads(p.read_text())
+            try:
+                L.validate(doc, "schedule", f"{vid}/{p.name}")
+            except L.DataError as exc:
+                print(f"ERROR {exc}"); bad += 1; continue
+            for prob in g.check_schedule(doc, catalog):
+                print(f"ERROR {vid}/{p.name}: {prob}"); bad += 1
+            if vid == base:
+                base_docs[p.name] = doc
+            elif vid is not None and p.name in base_docs:
+                # A variant is a pure function of the base timeline: any drift is a bug or a hand edit.
+                want = V.localize(base_docs[p.name], catalog, station, V.variant(station, vid))
+                want["revision"] = doc["revision"]
+                if want != doc:
+                    print(f"ERROR {vid}/{p.name}: differs from the localisation of {base}/{p.name}"); bad += 1
     print(f"validated: {len(catalog)} catalog items, {len(events)} manual events, {len(seasonal)} seasonal rules, "
-          f"{len(list(_sched_dir(root).glob('*.json')))} schedule files, {bad} problem(s)")
+          f"{files} schedule files, {bad} problem(s)")
     return 1 if bad else 0
 
 
@@ -71,45 +105,69 @@ def _weeks(args, station: dict, now: datetime | None = None) -> list[str]:
     return weeks_to_publish(now or datetime.now(timezone.utc), station.get("publish_lead_days", 3), args.ahead)
 
 
+def _localised(station: dict, catalog: dict, base_doc: dict, vid: str) -> dict:
+    return V.localize(base_doc, catalog, station, V.variant(station, vid))
+
+
 def cmd_generate(root: Path, args) -> int:
     station, catalog, events = _load_all(root)
     seasonal = L.load_seasonal(root)
-    sd = _sched_dir(root)
-    fb = sd / "fallback.json"
+    base = _base_variant(station)
+    base_dir = _sched_dir(root, base)
+    fb = base_dir / "fallback.json"
     if args.refresh_fallback or not fb.exists():
-        _dump(fb, g.generate_fallback(station, catalog)); print("wrote fallback.json")
+        _dump(fb, g.generate_fallback(station, catalog)); print(f"wrote {base or ''}/fallback.json")
+    for vid, d in _all_dirs(root, station):
+        if vid and vid != base and (args.refresh_fallback or not (d / "fallback.json").exists()):
+            _dump(d / "fallback.json", _localised(station, catalog, json.loads(fb.read_text()), vid)); print(f"wrote {vid}/fallback.json")
     for wk in _weeks(args, station):
-        path = sd / f"{wk}.json"
+        path = base_dir / f"{wk}.json"
         if path.exists():
-            print(f"{wk}: already published, left untouched"); continue
-        lo, hi = g.week_bounds(wk)
-        doc, warns = g.generate_week(station, catalog, events + g.seasonal_events(seasonal, catalog, lo, hi), wk)
-        probs = g.check_schedule(doc, catalog)
-        L.validate(doc, "schedule", wk)
-        if probs:
-            print("\n".join(f"ERROR {wk}: {p}" for p in probs)); return 1
-        for wmsg in warns:
-            print(f"warning {wk}: {wmsg}")
-        _dump(path, doc); print(f"{wk}: published ({len(doc['entries'])} entries, seed {doc['seed'][:12]})")
+            print(f"{wk}: already published, left untouched")
+            doc = json.loads(path.read_text()); warns = []
+        else:
+            lo, hi = g.week_bounds(wk)
+            doc, warns = g.generate_week(station, catalog, events + g.seasonal_events(seasonal, catalog, lo, hi), wk)
+            probs = g.check_schedule(doc, catalog)
+            L.validate(doc, "schedule", wk)
+            if probs:
+                print("\n".join(f"ERROR {wk}: {p}" for p in probs)); return 1
+            for wmsg in warns:
+                print(f"warning {wk}: {wmsg}")
+            _dump(path, doc); print(f"{wk}: published ({len(doc['entries'])} entries, seed {doc['seed'][:12]})")
+        # Other variants are derived from the (possibly long published) base week; they are never regenerated.
+        for vid, d in _all_dirs(root, station):
+            if not vid or vid == base or (d / f"{wk}.json").exists():
+                continue
+            vdoc = _localised(station, catalog, doc, vid)
+            probs = g.check_schedule(vdoc, catalog)
+            L.validate(vdoc, "schedule", f"{vid}/{wk}")
+            if probs:
+                print("\n".join(f"ERROR {vid}/{wk}: {p}" for p in probs)); return 1
+            _dump(d / f"{wk}.json", vdoc)
+            sub = sum(1 for e in vdoc["entries"] if "localized_from" in e)
+            print(f"{wk}: {vid} derived ({sub} entries localised)")
     return 0
 
 
 def cmd_overrides(root: Path, args) -> int:
     station, catalog, events = _load_all(root)
-    targets = [_sched_dir(root) / f"{args.week}.json"] if args.week else sorted(
-        p for p in _sched_dir(root).glob("????-W??.json"))
-    for path in targets:
-        if not path.exists():
-            print(f"{path.name}: not published"); continue
-        doc = json.loads(path.read_text())
-        new, applied = g.splice_overrides(doc, catalog, events)
-        if not applied:
-            continue
-        probs = g.check_schedule(new, catalog)
-        if probs:
-            print("\n".join(f"ERROR {path.name}: {p}" for p in probs)); return 1
-        L.validate(new, "schedule", path.name)
-        _dump(path, new); print(f"{path.name}: applied overrides {applied} (revision {new['revision']})")
+    for vid, d in _all_dirs(root, station):
+        targets = [d / f"{args.week}.json"] if args.week else sorted(d.glob("????-W??.json"))
+        for path in targets:
+            if not path.exists():
+                print(f"{path.name}: not published"); continue
+            doc = json.loads(path.read_text())
+            new, applied = g.splice_overrides(doc, catalog, events)
+            if not applied:
+                continue
+            if vid and vid != _base_variant(station):
+                new = V.localize(new, catalog, station, V.variant(station, vid))
+            probs = g.check_schedule(new, catalog)
+            if probs:
+                print("\n".join(f"ERROR {path.name}: {p}" for p in probs)); return 1
+            L.validate(new, "schedule", path.name)
+            _dump(path, new); print(f"{vid or ''}/{path.name}: applied overrides {applied} (revision {new['revision']})")
     return 0
 
 
@@ -126,12 +184,29 @@ def cmd_build(root: Path, args) -> int:
         shutil.copytree(web, out)
     sched = api / "schedules"
     sched.mkdir(parents=True, exist_ok=True)
-    weeks = []
-    for p in sorted(_sched_dir(root).glob("*.json")):
-        shutil.copy(p, sched / p.name)
-        if p.name != "fallback.json":
-            weeks.append(p.stem)
-    _dump(sched / "index.json", {"protocol_version": 1, "weeks": weeks, "fallback": "fallback.json"})
+    index: dict = {"protocol_version": 1}
+    vs = _variants(station)
+    base = _base_variant(station)
+    if vs:
+        index["default"] = next((v["id"] for v in vs if v.get("default")), vs[0]["id"])
+        index["variants"] = {}
+    for vid, d in _all_dirs(root, station):
+        weeks = []
+        for p in sorted(d.glob("*.json")):
+            if vid:
+                (sched / vid).mkdir(exist_ok=True)
+                shutil.copy(p, sched / vid / p.name)
+            if vid is None or vid == base:
+                shutil.copy(p, sched / p.name)  # unprefixed paths: clients that predate variants read these
+            if p.name != "fallback.json":
+                weeks.append(p.stem)
+        if vid:
+            v = V.variant(station, vid)
+            index["variants"][vid] = {"name": v["name"], "languages": v["languages"], "weeks": weeks, "fallback": "fallback.json"}
+        if vid is None or vid == base:
+            index["weeks"], index["fallback"] = weeks, "fallback.json"
+    _dump(sched / "index.json", index)
+    weeks = index.get("weeks", [])
     _dump(api / "station.json", station)
     _dump(api / "catalog.json", {"protocol_version": 1, "catalog_version": L.catalog_version(catalog),
                                  "items": [catalog[k] for k in sorted(catalog)]})

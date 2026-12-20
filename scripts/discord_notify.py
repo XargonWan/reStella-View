@@ -54,6 +54,8 @@ def main() -> int:
     state = json.loads(STATE.read_text()) if STATE.exists() else {"notified": []}
     done = set(state["notified"])
     sd = ROOT / "station" / "schedules"
+    if (sd / "jp").is_dir():  # variants layout: the jp files are the full timeline
+        sd = sd / "jp"
     schedules = {p.stem: json.loads(p.read_text()) for p in sd.glob("????-W??.json")}
     now = datetime.now(timezone.utc)
     msgs: list[tuple[str, str]] = []
