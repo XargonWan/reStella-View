@@ -172,10 +172,18 @@ func (g *Game) drawTop(dst *ebiten.Image, d *station.Data) {
 		dst.DrawImage(g.logo, op)
 	}
 	now := time.Now()
-	if !compact {
+	if !compact && g.mode != modeRunning {
 		drawText(dst, "ONE STATION. ONE SKY. ONE COMMUNITY.", 560, 18, 18, colMuted, true)
 	}
 	if g.mode == modeRunning {
+		rr := g.resetBtn()
+		fillRect(dst, rr.x, rr.y, rr.w, rr.h, colPanel2)
+		edge, lab := colMuted, "Reset"
+		if g.resetIsArmed() {
+			edge, lab = colOrange, "Sure?"
+		}
+		strokeRect(dst, rr.x, rr.y, rr.w, rr.h, edge)
+		drawText(dst, lab, rr.x+rr.w/2-textWidth(lab, 17, true)/2, rr.y+rr.h/2-10, 17, edge, true)
 		r := g.menuBtn()
 		fillRect(dst, r.x, r.y, r.w, r.h, colPanel2)
 		strokeRect(dst, r.x, r.y, r.w, r.h, colGold)

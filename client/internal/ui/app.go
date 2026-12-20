@@ -78,7 +78,10 @@ type Game struct {
 		title, slot string
 		entry       station.Entry
 		hasEntry    bool
+		content     string // what the core was given, so Reset can start it again
+		town        bool   // it is the BS-X town (Reset rebuilds the broadcast from the current schedule)
 	}
+	resetArmed time.Time // first press of Reset; the second within resetConfirm restarts
 
 	core     *libretro.Core
 	ring     *ring
@@ -234,7 +237,44 @@ func (g *Game) enterTown() {
 		g.say("%v", err)
 		return
 	}
-	g.startCore(path, "BS-X Town", "", nil)
+	g.startCore(path, townTitle, "", nil)
+}
+
+const (
+	townTitle    = "BS-X Town"
+	resetConfirm = 3 * time.Second
+)
+
+// resetPress is the Reset button being pressed at now. A restart loses what the game has not saved, and a phone tap is
+// easy to get wrong, so the first press only arms it ("Sure?") and the second, within resetConfirm, restarts.
+func (g *Game) resetPress(now time.Time) bool {
+	if !g.resetArmed.IsZero() && now.Sub(g.resetArmed) <= resetConfirm {
+		g.resetArmed = time.Time{}
+		return true
+	}
+	g.resetArmed = now
+	return false
+}
+
+func (g *Game) resetIsArmed() bool {
+	return !g.resetArmed.IsZero() && time.Since(g.resetArmed) <= resetConfirm
+}
+
+// resetCore restarts what is running. The core is closed first (the battery is written), then BS-X is built again from
+// the current schedule, so a restart also refreshes what the broadcast offers; a stand-alone game starts again as it was.
+func (g *Game) resetCore() {
+	p := g.playing
+	g.stopCore()
+	if p.town {
+		g.enterTown()
+		return
+	}
+	var e *station.Entry
+	if p.hasEntry {
+		en := p.entry
+		e = &en
+	}
+	g.startCore(p.content, p.title, p.slot, e)
 }
 
 func (g *Game) startCore(content, title, slot string, e *station.Entry) {
@@ -269,6 +309,8 @@ func (g *Game) startCore(content, title, slot string, e *station.Entry) {
 	g.core = c
 	g.mode = modeRunning
 	g.playing.title, g.playing.slot, g.playing.hasEntry = title, slot, e != nil
+	g.playing.content, g.playing.town = content, title == townTitle
+	g.resetArmed = time.Time{}
 	if e != nil {
 		g.playing.entry = *e
 	}

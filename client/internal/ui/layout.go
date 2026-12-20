@@ -81,6 +81,14 @@ func (g *Game) arrange() {
 	brCancel = rect{vpX + vpW - 16 - bw, brBtnY, bw, brBtnH}
 }
 
+// resetBtn is left of the Menu button; it exists only while a game runs.
+func (g *Game) resetBtn() rect {
+	if compact {
+		return rect{W - 98 - 74, 6, 66, 28}
+	}
+	return rect{W - 190 - 130, 8, 120, 40}
+}
+
 func (g *Game) menuBtn() rect {
 	if compact {
 		return rect{W - 98, 6, 90, 28}
