@@ -17,13 +17,19 @@ function dayFromOffset(n){const x=localMidnight(new Date());x.setDate(x.getDate(
 function weekId(d){const x=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()));const day=x.getUTCDay()||7;x.setUTCDate(x.getUTCDate()+4-day);const y=x.getUTCFullYear();return y+"-W"+String(Math.ceil(((x-Date.UTC(y,0,1))/864e5+1)/7)).padStart(2,"0");}
 async function getJSON(url){const r=await fetch(url,{cache:"no-cache"});if(!r.ok)throw Error("HTTP "+r.status);return r.json();}
 function canonicalize(items){const seen=new Set();return items.filter(e=>{if(!e||!e.start||!e.end||!e.title||!Number.isFinite(Date.parse(e.start))||!Number.isFinite(Date.parse(e.end)))return false;const k=e.id||e.start+"|"+e.content_id;if(seen.has(k))return false;seen.add(k);return true;}).sort((a,b)=>Date.parse(a.start)-Date.parse(b.start));}
+let scheduleVariant=localStorage.getItem("restella-schedule")==="jp"?"jp":"world",loadGeneration=0;
+function updateScheduleTabs(){document.querySelectorAll("[data-variant]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.variant===scheduleVariant)));}
+document.querySelectorAll("[data-variant]").forEach(b=>b.addEventListener("click",()=>{if(scheduleVariant===b.dataset.variant)return;scheduleVariant=b.dataset.variant;localStorage.setItem("restella-schedule",scheduleVariant);dayOffset=0;epgFollow=true;$("slot-filter").value="";entries=[];events=[];render();load();}));
 async function load(){
+  const generation=++loadGeneration,base="api/v1/schedules/"+scheduleVariant+"/";updateScheduleTabs();
   try{const station=await getJSON("api/v1/station.json");stationSlots=station.slots||[];}catch{} const today=new Date(),weeks=new Set();for(let i=0;i<9;i++){weeks.add(weekId(dayFromOffset(i)));}
-  const fetched=await Promise.all([...weeks].map(async w=>{try{return (await getJSON("api/v1/schedules/"+w+".json")).entries||[]}catch{return []}}));
+  const fetched=await Promise.all([...weeks].map(async w=>{try{return (await getJSON(base+w+".json")).entries||[]}catch{return []}}));
+  if(generation!==loadGeneration)return;
   entries=canonicalize(fetched.flat());fallback=false;loadError=false;
   if(!entries.length){
-    try{const fb=await getJSON("api/v1/schedules/fallback.json");const anchor=Date.parse(fb.start),period=7*864e5,base=anchor+Math.floor((Date.now()-anchor)/period)*period;entries=canonicalize([-1,0,1,2].flatMap(k=>fb.entries.map(e=>({...e,start:new Date(Date.parse(e.start)-anchor+base+k*period).toISOString(),end:new Date(Date.parse(e.end)-anchor+base+k*period).toISOString()}))));fallback=true;}catch{loadError=true;}
+    try{const fb=await getJSON(base+"fallback.json");if(generation!==loadGeneration)return;const anchor=Date.parse(fb.start),period=7*864e5,base=anchor+Math.floor((Date.now()-anchor)/period)*period;entries=canonicalize([-1,0,1,2].flatMap(k=>fb.entries.map(e=>({...e,start:new Date(Date.parse(e.start)-anchor+base+k*period).toISOString(),end:new Date(Date.parse(e.end)-anchor+base+k*period).toISOString()}))));fallback=true;}catch{loadError=true;}
   }
+  if(generation!==loadGeneration)return;
   events=entries.filter(e=>e.source==="event"||e.source==="premiere");
   render();
 }

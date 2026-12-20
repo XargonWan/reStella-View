@@ -27,3 +27,5 @@
 
 /* Keep clip captions inside the visible portion of long broadcasts. */
 .epg-clip-label{display:block;min-width:0;pointer-events:none;text-align:left}.epg-block{display:block}.epg-clip-label strong,.epg-clip-label span{max-width:100%}
+
+.schedule-tabs{display:flex;gap:8px;margin:12px 0}.schedule-tabs button{flex:1;padding:12px 16px;border:1px solid #465486;border-radius:8px;background:#222d5d;color:#eef1ff;font:inherit;font-weight:700;cursor:pointer}.schedule-tabs button[aria-pressed=true]{background:#ffda54;color:#152049;border-color:#ffda54}.schedule-tabs button:hover{filter:brightness(1.12)}
