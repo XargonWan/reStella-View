@@ -23,6 +23,46 @@ def sjis_nonl(text: str) -> bytes:
     return text.replace("\r\n", " ").replace("\n", " ").replace("\r", " ").encode("cp932", errors="replace")
 
 
+def dialogue(text: str, limit: int) -> str:
+    """Wrap words at 32 Shift-JIS cells and enforce the encoded byte budget."""
+    out, line = "", ""
+    def add(token, space):
+        nonlocal out, line
+        sep = ""
+        if line:
+            if len(sjis(line)) + len(sjis(token)) + 1 > 32:
+                sep = "\n"
+            elif space:
+                sep = " "
+        if len(sjis(out + sep + token)) > limit:
+            return False
+        out += sep + token
+        line = token if sep == "\n" else line + sep + token
+        return True
+    for i, paragraph in enumerate(text.replace("\r\n", "\n").replace("\r", "\n").split("\n")):
+        if i:
+            if len(sjis(out)) + 1 > limit:
+                break
+            out += "\n"
+            line = ""
+        for word in paragraph.split():
+            token, space = "", True
+            for ch in word:
+                if len(sjis(ch)) > 1:
+                    if token:
+                        if not add(token, space):
+                            return out
+                        token, space = "", False
+                    if not add(ch, space):
+                        return out
+                    space = False
+                else:
+                    token += ch
+            if token and (len(sjis(token)) > 32 or not add(token, space)):
+                return out
+    return out
+
+
 @dataclass
 class Channel:
     service: int
@@ -145,7 +185,7 @@ def _fixed(b: bytes, n: int) -> bytes:
 def _file_entry(f: File, data_size: int) -> bytearray:
     c = bytearray([f.file_id, 0])
     c += _fixed(sjis(f.name), 20) + b"\x00"
-    d = sjis(f.desc)[:254]
+    d = sjis(dialogue(f.desc, 254))
     c.append(len(d) + 1); c += d; c.append(0)
     c += bytes([f.service >> 8, f.service & 0xFF, f.program >> 8, f.program & 0xFF])
     c += bytes([(data_size >> 16) & 0xFF, (data_size >> 8) & 0xFF, data_size & 0xFF, 0, 0, 0])
@@ -180,7 +220,7 @@ def export(channels: list[Channel], out_dir: Path, export_id: int = 0) -> list[P
                     raise ExportError(f"folder {fo.name!r} has more than 255 files")
                 c += bytes([0, len(fo.files)])
                 c += _fixed(sjis(fo.name), 20) + b"\x00"
-                msg = sjis(fo.message)[:254]
+                msg = sjis(dialogue(fo.message, 254))
                 c.append(len(msg) + 1); c += msg; c.append(0)
                 c.append((fo.purpose | (fo.type << 1)) & 0xFF); c.append(fo.id & 0xFF)
                 c += bytes([0, 0, fo.mugshot & 0xFF, 0, 0, 0])
@@ -215,7 +255,7 @@ def export(channels: list[Channel], out_dir: Path, export_id: int = 0) -> list[P
             written += save_channel_file(bytes(c), ch.lci, out_dir)
     for ch in channels:
         if isinstance(ch, Message):
-            written += save_channel_file(sjis(ch.text) + b"\x00", ch.lci, out_dir)
+            written += save_channel_file(sjis(dialogue(ch.text, 99)) + b"\x00", ch.lci, out_dir)
         elif isinstance(ch, Town):
             c = bytearray([0, export_id, export_id, 0, 0, 0, 0, ((ch.radio << 6) | (ch.apu << 4)) & 0xFF, 0])
             for x in range(8):
