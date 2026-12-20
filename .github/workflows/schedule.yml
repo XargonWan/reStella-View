@@ -9,6 +9,9 @@ on:
     branches: [main]
     paths:
       - station/language-independent.yml
+      - scheduler/**
+      - tests/**
+      - .github/workflows/schedule.yml
 permissions:
   contents: write
   pages: write
@@ -24,7 +27,7 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - run: uv sync
       - run: uv run pytest -q
-      - run: uv run restella generate --refresh-fallback
+      - run: uv run restella generate --refresh-fallback --regenerate
       - run: uv run restella apply-overrides
       - run: uv run restella validate
       - name: Discord announcement (no-op without secret)
