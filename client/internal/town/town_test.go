@@ -64,3 +64,35 @@ func TestBuildListsOnlyReadyContentPerBuilding(t *testing.T) {
 		t.Fatal("channel map missing")
 	}
 }
+
+func TestAStandaloneGameIsNotBSDataAndStaysOutOfTheTown(t *testing.T) {
+	t.Setenv("RESTELLA_DATA_DIR", t.TempDir())
+	dir, sys := t.TempDir(), t.TempDir()
+	rom := make([]byte, 0x40000)
+	rom[7] = 3
+	_ = os.WriteFile(filepath.Join(dir, "g.sfc"), rom, 0o644)
+	_ = os.WriteFile(filepath.Join(sys, "BS-X.bin"), make([]byte, 1024), 0o644)
+	sum := sha256.Sum256(rom)
+	sha := hex.EncodeToString(sum[:])
+	mk := func(mode string) station.Manifest {
+		m := station.Manifest{ID: "g", Title: "G", LoadMode: mode, Files: []station.File{{Role: "rom", Name: "g.sfc", SHA256: sha, Source: "user_provided"}}}
+		m.Core.ID = "snes9x"
+		return m
+	}
+	now := time.Date(2026, 12, 19, 10, 5, 0, 0, time.UTC)
+	for mode, want := range map[string]int{"bsx_rom": 1, "rom": 0} {
+		d := &station.Data{Now: now, SlotIDs: []string{"a"}, Station: station.Station{Slots: []station.Slot{{ID: "a", Name: "A", BuildingID: 2}},
+			Dialogue: map[string]map[string]string{"welcome": {"en": "W"}, "program_start": {"en": "x"}}},
+			Catalog: map[string]station.Manifest{"g": mk(mode)},
+			Entries: []station.Entry{{ID: "1", Slot: "a", ContentID: "g", Title: "G", Start: now.Add(-time.Minute), End: now.Add(time.Hour), Say: "program_start"}}}
+		ix := scan.NewIndex("")
+		ix.Scan([]string{dir})
+		b, err := Build(d, ix, sys, "en", time.UTC)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := len(b.Folders[0].Files); got != want {
+			t.Errorf("load_mode %q: %d file(s) in the town, want %d", mode, got, want)
+		}
+	}
+}

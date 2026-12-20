@@ -216,6 +216,9 @@ func (g *Game) libraryRows(d *station.Data) (rows []libRow, verified, total int)
 		default:
 			row.status, row.col = "VERIFIED", colGreen
 			verified++
+			if n := len(r.AudioMissing); n > 0 {
+				row.detail = fmt.Sprintf("MSU-1 music incomplete: %d file(s) missing next to the ROM (it plays without them)", n)
+			}
 		}
 		rows = append(rows, row)
 	}

@@ -201,10 +201,18 @@ func (g *Game) tuneIn(slot string) {
 		g.say("%s - see the details on the left", r.Status)
 		return
 	}
-	path, err := resolve.Materialize(r.Files[0])
+	if m.LoadMode != "rom" {
+		// BS data is received through the BS-X: started on its own it only shows the BIOS title.
+		g.say("%s arrives through BS-X: press PLAY", e.Title)
+		return
+	}
+	path, err := resolve.Launchable(m, r)
 	if err != nil {
 		g.say("Cannot prepare content: %v", err)
 		return
+	}
+	if n := len(r.AudioMissing); n > 0 {
+		g.say("Playing without its MSU-1 music: %d file(s) missing next to the ROM", n)
 	}
 	g.startCore(path, e.Title, slot, e)
 }

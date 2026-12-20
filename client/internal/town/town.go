@@ -54,6 +54,9 @@ func Build(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Loc
 			if !ok {
 				continue
 			}
+			if m.LoadMode == "rom" {
+				continue // a game that runs by itself is not BS data: it has no place in the town
+			}
 			r := resolve.Check(m, ix, systemDir)
 			if r.Status != resolve.Ready || len(r.Files) == 0 {
 				continue

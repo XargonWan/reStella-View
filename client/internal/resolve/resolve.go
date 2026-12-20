@@ -37,7 +37,15 @@ type Result struct {
 	Status  Status
 	Missing []Missing
 	Files   []scan.Hit
+	// Companions are the files an MSU-1 pack keeps next to its ROM (the .msu data and the .pcm audio tracks), found by
+	// exact name and size in the ROM's folder. Hashing gigabytes at every scan is not an option; the ROM carries the
+	// identity. A pack whose companions are not all there still plays, without its music: AudioMissing says how many.
+	Companions   []Companion
+	AudioMissing []string
 }
+
+// Companion is one found companion file.
+type Companion struct{ Name, Path string }
 
 // Check never says where to get a missing file; it only describes it.
 func Check(m station.Manifest, ix *scan.Index, systemDir string) Result {
@@ -50,6 +58,9 @@ func Check(m station.Manifest, ix *scan.Index, systemDir string) Result {
 			r.Status = DownloadRequired
 			continue
 		}
+		if f.Role == "data" || f.Role == "audio" {
+			continue // an MSU-1 companion: looked for beside the ROM below, never in the hash index
+		}
 		if h, ok := ix.Lookup(f.SHA256); ok {
 			r.Files = append(r.Files, h)
 		} else {
@@ -60,6 +71,9 @@ func Check(m station.Manifest, ix *scan.Index, systemDir string) Result {
 		if _, err := os.Stat(filepath.Join(systemDir, m.Bios.Name)); err != nil {
 			r.Missing = append(r.Missing, Missing{Kind: "bios", Name: m.Bios.Name, Region: m.Region})
 		}
+	}
+	if len(r.Files) > 0 {
+		r.findCompanions(m)
 	}
 	switch {
 	case hasKind(r.Missing, "rom"):
@@ -124,4 +138,95 @@ func Materialize(h scan.Hit) (string, error) {
 		return out, os.Rename(tmp, out)
 	}
 	return "", errors.New("archive member not found")
+}
+
+// findCompanions looks for the pack's .msu/.pcm files, by exact name and size, in the folder of the found ROM. A ROM
+// inside a ZIP has no folder of its own: its companions cannot be beside it.
+func (r *Result) findCompanions(m station.Manifest) {
+	dir := ""
+	if h := r.Files[0]; h.Member == "" {
+		dir = filepath.Dir(h.Path)
+	}
+	for _, f := range m.Files {
+		if f.Source != "user_provided" || (f.Role != "data" && f.Role != "audio") {
+			continue
+		}
+		p := filepath.Join(dir, safeBase(f.Name))
+		if st, err := os.Stat(p); dir != "" && err == nil && !st.IsDir() && (f.Size == 0 || st.Size() == f.Size) {
+			r.Companions = append(r.Companions, Companion{Name: f.Name, Path: p})
+		} else {
+			r.AudioMissing = append(r.AudioMissing, f.Name)
+		}
+	}
+}
+
+func safeBase(n string) string { return filepath.Base(filepath.FromSlash(n)) }
+
+// Launchable returns the path to hand to the core. For a plain ROM that is Materialize's answer. For an MSU-1 pack
+// whose ROM is not named as the pack names it (a renamed file, or a ZIP member), Snes9x could not find the tracks,
+// so a folder is made under the cache with the ROM and every companion linked under the names the pack uses.
+func Launchable(m station.Manifest, r Result) (string, error) {
+	if len(r.Files) == 0 {
+		return "", errors.New("no ROM")
+	}
+	h := r.Files[0]
+	romName := ""
+	for _, f := range m.Files {
+		if f.Role == "rom" || f.Role == "" {
+			romName = safeBase(f.Name)
+			break
+		}
+	}
+	if len(r.Companions) == 0 || (h.Member == "" && filepath.Base(h.Path) == romName) {
+		return Materialize(h)
+	}
+	rom, err := Materialize(h)
+	if err != nil {
+		return "", err
+	}
+	dir := filepath.Join(config.Sub("cache"), "msu", h.SHA256)
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return "", err
+	}
+	link := func(src, name string) error {
+		dst := filepath.Join(dir, safeBase(name))
+		if _, err := os.Lstat(dst); err == nil {
+			return nil // already linked
+		}
+		if err := os.Symlink(src, dst); err == nil {
+			return nil
+		}
+		if err := os.Link(src, dst); err == nil {
+			return nil
+		}
+		return copyFile(src, dst)
+	}
+	if err := link(rom, romName); err != nil {
+		return "", err
+	}
+	for _, c := range r.Companions {
+		if err := link(c.Path, c.Name); err != nil {
+			return "", err
+		}
+	}
+	return filepath.Join(dir, romName), nil
+}
+
+func copyFile(src, dst string) error {
+	in, err := os.Open(src)
+	if err != nil {
+		return err
+	}
+	defer in.Close()
+	out, err := os.Create(dst + ".part")
+	if err != nil {
+		return err
+	}
+	if _, err := io.Copy(out, in); err != nil {
+		out.Close()
+		os.Remove(dst + ".part")
+		return err
+	}
+	out.Close()
+	return os.Rename(dst+".part", dst)
 }
