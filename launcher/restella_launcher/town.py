@@ -236,10 +236,29 @@ def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=N
 }
     jp = lang == "ja"
     welcome.text = _cut("reStella Viewへようこそ！みんなでサテラビューを復活させるオープンソースプロジェクトだよ！" if jp else "Welcome to reStella View! An open, community-driven revival of the original Satellaview.", 99)
-    shift = int(parse_utc(state["start"]).timestamp() // 28800) if state.get("start") else 0
+    shift = int(parse_utc(state["start"]).timestamp() // 7200) if state.get("start") else 0
     for npc in state.get("npcs", []):
         if npc in residents:
             name, en, ja = residents[npc]
             lines = ja if jp else en
-            directory.folders.append(bx.Folder(name=name, message=_cut(lines[shift % len(lines)], 254), type=1, id=npc))
+            directory.folders.append(bx.Folder(name=name, message=_cut(_festive_line(lines[shift % len(lines)], npc, state, jp), 254), type=1, id=npc))
     return [welcome, town, directory, time_bsx, time_game]
+
+
+def _festive_line(line, npc, state, jp):
+    """Community-written seasonal greetings, not historical quotations."""
+    from datetime import timedelta
+    if npc == 5 or npc >= 39 or not state.get("start"):
+        return line
+    day = (parse_utc(state["start"]) + timedelta(hours=9)).strftime("%m-%d")
+    greetings = {
+        "12-24": ("Merry Christmas!", "メリークリスマス！"),
+        "12-25": ("Merry Christmas!", "メリークリスマス！"),
+        "10-31": ("Happy Halloween!", "ハッピーハロウィン！"),
+        "12-31": ("See you next year!", "よいお年を！"),
+        "07-07": ("Happy Tanabata!", "七夕だね！"),
+    }
+    for d in ("01-01", "01-02", "01-03"):
+        greetings[d] = ("Happy New Year!", "あけましておめでとう！")
+    greeting = greetings.get(day)
+    return greeting[int(jp)] + "\n" + line if greeting else line
