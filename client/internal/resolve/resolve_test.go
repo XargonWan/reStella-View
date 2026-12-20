@@ -8,6 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/XargonWan/reStella-View/client/internal/scan"
 	"github.com/XargonWan/reStella-View/client/internal/station"
@@ -78,12 +79,17 @@ func msuPack(t *testing.T, romName string) (dir string, m station.Manifest) {
 	_ = os.WriteFile(filepath.Join(dir, romName), rom, 0o644)
 	files := []station.File{{Role: "rom", Name: "Pack.smc", SHA256: hex.EncodeToString(sum[:]), Source: "user_provided"}}
 	for name, n := range map[string]int{"Pack.msu": 100, "Pack-1.pcm": 2000, "Pack-2.pcm": 3000} {
-		_ = os.WriteFile(filepath.Join(dir, name), make([]byte, n), 0o644)
+		body := make([]byte, n)
+		for i := range body {
+			body[i] = byte(i*7 + n) // different content per file, so a swapped file has another hash
+		}
+		_ = os.WriteFile(filepath.Join(dir, name), body, 0o644)
 		role := "audio"
 		if strings.HasSuffix(name, ".msu") {
 			role = "data"
 		}
-		files = append(files, station.File{Role: role, Name: name, Size: int64(n), SHA256: strings.Repeat("a", 64), Source: "user_provided"})
+		sum := sha256.Sum256(body)
+		files = append(files, station.File{Role: role, Name: name, Size: int64(n), SHA256: hex.EncodeToString(sum[:]), Source: "user_provided"})
 	}
 	m = station.Manifest{ID: "pack", Title: "Pack", LoadMode: "rom", Files: files}
 	m.Core.ID = "snes9x"
@@ -98,7 +104,7 @@ func TestMSUCompanionsAreFoundByNameAndSizeBesideTheROM(t *testing.T) {
 	if r.Status != Ready || len(r.Companions) != 3 || len(r.AudioMissing) != 0 {
 		t.Fatalf("complete pack: %+v", r)
 	}
-	// A companion is never looked up in the hash index (its recorded hash here matches nothing).
+	// A companion is never looked up in the ROM hash index.
 	_ = os.Remove(filepath.Join(dir, "Pack-2.pcm"))
 	r = Check(m, ix, t.TempDir())
 	if r.Status != Ready || len(r.AudioMissing) != 1 || r.AudioMissing[0] != "Pack-2.pcm" {
@@ -170,5 +176,82 @@ func TestLaunchableLinksATreeWithTheNamesThePackUses(t *testing.T) {
 	r2 := Check(m2, ix2, t.TempDir())
 	if p, err := Launchable(m2, r2); err != nil || p != filepath.Join(dir2, "Pack.smc") {
 		t.Fatalf("in place: %q %v", p, err)
+	}
+}
+
+func TestCompanionHashesAreVerifiedNotJustNamedAndSized(t *testing.T) {
+	SetMemoPath(filepath.Join(t.TempDir(), "hashes.json"))
+	defer SetMemoPath("")
+	dir, m := msuPack(t, "Pack.smc")
+	ix := scan.NewIndex("")
+	ix.Scan([]string{dir})
+	sys := t.TempDir()
+
+	r := Check(m, ix, sys)
+	if r.AudioUnverified != 3 || len(r.AudioBad) != 0 || len(r.Companions) != 3 {
+		t.Fatalf("before any hashing the right names and sizes play but are not proven: %+v", r)
+	}
+	if n := VerifyCompanions(r); n != 3 {
+		t.Fatalf("the background pass reads each file once: %d", n)
+	}
+	r = Check(m, ix, sys)
+	if r.AudioUnverified != 0 || len(r.AudioBad) != 0 {
+		t.Fatalf("after hashing: %+v", r)
+	}
+	for _, c := range r.Companions {
+		if c.State != Verified {
+			t.Fatalf("%s is %v", c.Name, c.State)
+		}
+	}
+	if VerifyCompanions(r) != 0 {
+		t.Fatal("nothing left to hash: the memo remembers")
+	}
+
+	// The same name and size with other content: caught once hashed, and never handed to the core.
+	bad := filepath.Join(dir, "Pack-1.pcm")
+	body, _ := os.ReadFile(bad)
+	body[10] ^= 0xff
+	_ = os.WriteFile(bad, body, 0o644)
+	future := time.Now().Add(2 * time.Second)
+	_ = os.Chtimes(bad, future, future) // a rewrite changes the mtime; the old memo no longer applies
+	r = Check(m, ix, sys)
+	if r.AudioUnverified != 1 {
+		t.Fatalf("a changed file is read again: %+v", r)
+	}
+	VerifyCompanions(r)
+	r = Check(m, ix, sys)
+	if len(r.AudioBad) != 1 || r.AudioBad[0] != "Pack-1.pcm" || len(r.Companions) != 2 {
+		t.Fatalf("the damaged track must be excluded: %+v", r)
+	}
+	t.Setenv("RESTELLA_DATA_DIR", t.TempDir())
+	p, err := Launchable(m, r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if p == filepath.Join(dir, "Pack.smc") {
+		t.Fatal("the ROM in place would let the core see the damaged track beside it: a clean tree is needed")
+	}
+	if _, err := os.Stat(filepath.Join(filepath.Dir(p), "Pack-1.pcm")); err == nil {
+		t.Fatal("the damaged track must not be in the folder the core gets")
+	}
+	if _, err := os.Stat(filepath.Join(filepath.Dir(p), "Pack-2.pcm")); err != nil {
+		t.Fatalf("the good ones are: %v", err)
+	}
+}
+
+func TestTheHashMemoSurvivesARestart(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "hashes.json")
+	SetMemoPath(path)
+	defer SetMemoPath("")
+	f := filepath.Join(t.TempDir(), "x.pcm")
+	_ = os.WriteFile(f, []byte("hello"), 0o644)
+	want, err := HashCompanion(f)
+	if err != nil {
+		t.Fatal(err)
+	}
+	SetMemoPath(path) // a new run
+	st, _ := os.Stat(f)
+	if got, ok := memoLookup(f, st); !ok || got != want {
+		t.Fatalf("%q %v", got, ok)
 	}
 }

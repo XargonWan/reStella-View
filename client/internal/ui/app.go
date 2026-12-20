@@ -13,6 +13,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/hajimehoshi/ebiten/v2"
@@ -50,13 +51,14 @@ type button struct {
 type Game struct {
 	cfg Config
 
-	mu       sync.Mutex // guards the fields below that background goroutines write
-	data     *station.Data
-	ix       *scan.Index
-	busy     string // what the background worker is doing ("" = idle)
-	message  string
-	messageT time.Time
-	coreSHA  string
+	verifying atomic.Bool // a hashing pass over MSU-1 companions is running
+	mu        sync.Mutex  // guards the fields below that background goroutines write
+	data      *station.Data
+	ix        *scan.Index
+	busy      string // what the background worker is doing ("" = idle)
+	message   string
+	messageT  time.Time
+	coreSHA   string
 
 	mode                mode
 	menuPtr             pointer
@@ -117,6 +119,7 @@ func loadImg(name string) *ebiten.Image {
 func NewGame(version, autostart string) *Game {
 	g := &Game{cfg: config.Load(), ring: &ring{}, autostart: autostart, version: version, started: time.Now()}
 	g.ix = scan.NewIndex(filepath.Join(config.Sub("cache"), "scan.json"))
+	resolve.SetMemoPath(filepath.Join(config.Sub("cache"), "companion-hashes.json"))
 	g.logo, g.stella = loadImg("logo.png"), loadImg("stella.png")
 	g.touch = runtime.GOOS == "android" || runtime.GOOS == "ios" || os.Getenv("RESTELLA_TOUCH") != ""
 	g.tab = debugTab()
@@ -162,6 +165,9 @@ func (g *Game) refresh(network bool) {
 			g.data = d
 		}
 		g.mu.Unlock()
+		if err == nil {
+			g.verifyCompanions()
+		}
 	}()
 }
 

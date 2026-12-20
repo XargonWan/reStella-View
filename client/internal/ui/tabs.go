@@ -3,6 +3,7 @@ package ui
 import (
 	"fmt"
 	"image/color"
+	"strings"
 	"time"
 
 	"github.com/hajimehoshi/ebiten/v2"
@@ -213,6 +214,12 @@ func (g *Game) libraryRows(d *station.Data) (rows []libRow, verified, total int)
 		case romMissing != nil:
 			row.status, row.col = "MISSING", colOrange
 			row.detail = fmt.Sprintf("%s  rev %s  SHA-256 %s  CRC32 %s", romMissing.Region, romMissing.Revision, short(romMissing.SHA256, 16), romMissing.CRC32)
+		case len(r.AudioBad) > 0:
+			row.status, row.col = "FOUND", colOrange
+			row.detail = fmt.Sprintf("%d MSU-1 file(s) do not match the published hash and are not used (it plays without them): %s", len(r.AudioBad), strings.Join(r.AudioBad, ", "))
+		case r.AudioUnverified > 0:
+			row.status, row.col = "FOUND", colOrange
+			row.detail = fmt.Sprintf("ROM verified; checking the hashes of %d MSU-1 file(s)...", r.AudioUnverified)
 		default:
 			row.status, row.col = "VERIFIED", colGreen
 			verified++

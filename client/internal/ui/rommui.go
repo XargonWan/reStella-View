@@ -94,12 +94,24 @@ func (g *Game) wanted(d *station.Data) (files []wantedFile, biosMissing bool) {
 			continue
 		}
 		r := resolve.Check(m, g.ix, g.systemDir())
+		var pack *station.Manifest
+		if hasCompanions(m) {
+			mc := m
+			pack = &mc
+		}
+		romMissing := false
 		for _, ms := range r.Missing {
 			if ms.Kind != "rom" || seen[ms.SHA256] {
 				continue
 			}
 			seen[ms.SHA256] = true
-			files = append(files, wantedFile{title: m.Title, file: station.File{Name: ms.Name, SHA256: ms.SHA256, SHA1: ms.SHA1, CRC32: ms.CRC32}})
+			romMissing = true
+			files = append(files, wantedFile{title: m.Title, file: station.File{Name: ms.Name, SHA256: ms.SHA256, SHA1: ms.SHA1, CRC32: ms.CRC32}, pack: pack})
+		}
+		// The ROM is here but its music is missing or damaged: the pack is fetched again (files that are right stay).
+		if pack != nil && !romMissing && len(r.Files) > 0 && (len(r.AudioMissing) > 0 || len(r.AudioBad) > 0) && !seen["pack:"+m.ID] {
+			seen["pack:"+m.ID] = true
+			files = append(files, wantedFile{title: m.Title, pack: pack})
 		}
 	}
 	return files, !fileExists(g.systemDir() + string(osSep()) + "BS-X.bin")
@@ -108,6 +120,48 @@ func (g *Game) wanted(d *station.Data) (files []wantedFile, biosMissing bool) {
 type wantedFile struct {
 	title string
 	file  station.File
+	// pack is set for an MSU-1 pack: the ROM and its companions are fetched together into one folder.
+	pack *station.Manifest
+}
+
+// hasCompanions reports whether a manifest is an MSU-1 pack (its files include .msu data or .pcm audio).
+func hasCompanions(m station.Manifest) bool {
+	for _, f := range m.Files {
+		if f.Role == "data" || f.Role == "audio" {
+			return true
+		}
+	}
+	return false
+}
+
+// verifyCompanions hashes, in the background, the MSU-1 files that have the right name and size but have not been
+// hashed yet (a track is up to half a gigabyte). The Library tab and the launcher read the results from the memo.
+func (g *Game) verifyCompanions() {
+	if !g.verifying.CompareAndSwap(false, true) {
+		return
+	}
+	go func() {
+		defer g.verifying.Store(false)
+		d := g.snapshot()
+		if d == nil {
+			return
+		}
+		bad := 0
+		for _, m := range d.Catalog {
+			if !hasCompanions(m) {
+				continue
+			}
+			r := resolve.Check(m, g.ix, g.systemDir())
+			if resolve.VerifyCompanions(r) > 0 {
+				bad += len(resolve.Check(m, g.ix, g.systemDir()).AudioBad)
+			} else {
+				bad += len(r.AudioBad)
+			}
+		}
+		if bad > 0 {
+			g.say("%d MSU-1 file(s) do not match their published hash and will not be used (see Library)", bad)
+		}
+	}()
 }
 
 // fetchFromRomm downloads what is missing, one file at a time, in the background. Each file is opened and the ROM
@@ -151,9 +205,18 @@ func (g *Game) fetchFromRomm() {
 				firstErr = err.Error()
 			}
 		}
+		noMusic := 0
 		for i, w := range files {
 			g.setBusy(fmt.Sprintf("RomM: %d/%d %s", i+1, len(files), w.title))
-			if _, err := c.FetchROM(w.file, w.title, dest); err != nil {
+			var err error
+			if w.pack != nil {
+				var pr romm.PackResult
+				pr, err = c.FetchPack(*w.pack, dest)
+				noMusic += len(pr.Missing)
+			} else {
+				_, err = c.FetchROM(w.file, w.title, dest)
+			}
+			if err != nil {
 				if strings.Contains(err.Error(), "expected dump") {
 					rejected++
 				} else {
@@ -168,7 +231,11 @@ func (g *Game) fetchFromRomm() {
 		}
 		g.ix.Scan(g.cfg.EffectiveRomDirs())
 		g.setBusy("")
+		g.verifyCompanions()
 		msg := fmt.Sprintf("RomM: %d fetched and verified", ok)
+		if noMusic > 0 {
+			msg += fmt.Sprintf(", %d MSU-1 file(s) not on RomM or not matching", noMusic)
+		}
 		if notFound+rejected > 0 {
 			msg += fmt.Sprintf(", %d not available, %d with a different dump", notFound, rejected)
 			if ok == 0 && firstErr != "" {

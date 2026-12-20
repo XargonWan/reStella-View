@@ -109,6 +109,10 @@ func ParsePairing(s string) (base, code string) {
 }
 
 func (c *Client) do(method, path string, auth bool, body []byte) (*http.Response, error) {
+	return c.doWith(c.HTTP, method, path, auth, body)
+}
+
+func (c *Client) doWith(hc *http.Client, method, path string, auth bool, body []byte) (*http.Response, error) {
 	var rd io.Reader
 	if body != nil {
 		rd = bytes.NewReader(body)
@@ -123,7 +127,7 @@ func (c *Client) do(method, path string, auth bool, body []byte) (*http.Response
 	if auth && c.Token != "" {
 		req.Header.Set("Authorization", "Bearer "+c.Token)
 	}
-	return c.HTTP.Do(req)
+	return hc.Do(req)
 }
 
 func describe(code int, what string) error {
@@ -230,7 +234,13 @@ func (c *Client) FindROM(f station.File, title string) ([]Candidate, error) {
 
 // download streams a RomM content URL to a temp file in dir (capped, never trusted) and returns its path.
 func (c *Client) download(path, dir, name string) (string, error) {
-	resp, err := c.do("GET", path, true, nil)
+	return c.downloadMax(c.HTTP, path, dir, name, maxDownload)
+}
+
+// downloadMax is download with its own client and size cap: a MSU-1 audio track is hundreds of megabytes, which the
+// 90-second request timeout of the API client would cut off on a slow link.
+func (c *Client) downloadMax(hc *http.Client, path, dir, name string, limit int64) (string, error) {
+	resp, err := c.doWith(hc, "GET", path, true, nil)
 	if err != nil {
 		return "", err
 	}
@@ -245,9 +255,9 @@ func (c *Client) download(path, dir, name string) (string, error) {
 	if err != nil {
 		return "", err
 	}
-	n, err := io.Copy(tmp, io.LimitReader(resp.Body, maxDownload+1))
+	n, err := io.Copy(tmp, io.LimitReader(resp.Body, limit+1))
 	tmp.Close()
-	if err != nil || n > maxDownload {
+	if err != nil || n > limit {
 		os.Remove(tmp.Name())
 		if err == nil {
 			err = errors.New("the file is larger than any Satellaview ROM")

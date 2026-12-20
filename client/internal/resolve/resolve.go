@@ -3,10 +3,13 @@ package resolve
 
 import (
 	"archive/zip"
+	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"io"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/XargonWan/reStella-View/client/internal/config"
 	"github.com/XargonWan/reStella-View/client/internal/scan"
@@ -42,10 +45,18 @@ type Result struct {
 	// identity. A pack whose companions are not all there still plays, without its music: AudioMissing says how many.
 	Companions   []Companion
 	AudioMissing []string
+	// AudioBad are companions with the right name and size whose hash is NOT the published one (a damaged or other copy).
+	// They are not in Companions and are never given to the core. AudioUnverified counts the ones not hashed yet.
+	AudioBad        []string
+	AudioUnverified int
 }
 
-// Companion is one found companion file.
-type Companion struct{ Name, Path string }
+// Companion is one found companion file that may be given to the core.
+type Companion struct {
+	Name, Path string
+	Size       int64
+	State      State
+}
 
 // Check never says where to get a missing file; it only describes it.
 func Check(m station.Manifest, ix *scan.Index, systemDir string) Result {
@@ -152,11 +163,24 @@ func (r *Result) findCompanions(m station.Manifest) {
 			continue
 		}
 		p := filepath.Join(dir, safeBase(f.Name))
-		if st, err := os.Stat(p); dir != "" && err == nil && !st.IsDir() && (f.Size == 0 || st.Size() == f.Size) {
-			r.Companions = append(r.Companions, Companion{Name: f.Name, Path: p})
-		} else {
+		st, err := os.Stat(p)
+		if dir == "" || err != nil || st.IsDir() || (f.Size != 0 && st.Size() != f.Size) {
 			r.AudioMissing = append(r.AudioMissing, f.Name)
+			continue
 		}
+		c := Companion{Name: f.Name, Path: p, Size: st.Size(), State: Unverified}
+		if sum, ok := memoLookup(p, st); ok && f.SHA256 != "" {
+			if strings.EqualFold(sum, f.SHA256) {
+				c.State = Verified
+			} else {
+				r.AudioBad = append(r.AudioBad, f.Name)
+				continue
+			}
+		}
+		if c.State == Unverified {
+			r.AudioUnverified++
+		}
+		r.Companions = append(r.Companions, c)
 	}
 }
 
@@ -177,14 +201,20 @@ func Launchable(m station.Manifest, r Result) (string, error) {
 			break
 		}
 	}
-	if len(r.Companions) == 0 || (h.Member == "" && filepath.Base(h.Path) == romName) {
+	inPlace := h.Member == "" && filepath.Base(h.Path) == romName && len(r.AudioBad) == 0
+	if len(r.Companions) == 0 && len(r.AudioBad) == 0 || inPlace {
 		return Materialize(h)
 	}
 	rom, err := Materialize(h)
 	if err != nil {
 		return "", err
 	}
-	dir := filepath.Join(config.Sub("cache"), "msu", h.SHA256)
+	// One folder per ROM and per set of good companions: a track that failed its check is simply not in it.
+	key := sha256.New()
+	for _, c := range r.Companions {
+		key.Write([]byte(c.Name + "\x00"))
+	}
+	dir := filepath.Join(config.Sub("cache"), "msu", h.SHA256[:16]+"-"+hex.EncodeToString(key.Sum(nil))[:12])
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return "", err
 	}
