@@ -103,7 +103,7 @@ func Build(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Loc
 	}
 	// Satebo speaks through the original welcome channel, not a street NPC ID.
 	jp := d.Variant == "jp"
-	shift := int(d.Now.Unix() / 28800)
+	shift := int(d.Now.Unix() / 7200)
 	if jp {
 		b.WelcomeTx = bsx.Cut("reStella Viewへようこそ！みんなでサテラビューを復活させるオープンソースプロジェクトだよ！", 99)
 	} else {
@@ -136,7 +136,7 @@ func Build(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Loc
 			if jp {
 				lines = person.ja
 			}
-			b.Folders = append(b.Folders, &bsx.Folder{Name: person.name, Message: bsx.Cut(lines[shift%len(lines)], 254), Type: 1, ID: byte(id), Mugshot: 16})
+			b.Folders = append(b.Folders, &bsx.Folder{Name: person.name, Message: bsx.Cut(festiveLine(lines[shift%len(lines)], id, d.Now, jp), 254), Type: 1, ID: byte(id), Mugshot: 16})
 		}
 	}
 	return b, nil
@@ -167,4 +167,21 @@ func PrepareBroadcast(d *station.Data, ix *scan.Index, systemDir, lang string) (
 	}
 	content := filepath.Join(out, "BS-X Town.sfc")
 	return content, b, os.WriteFile(content, data, 0o644)
+}
+
+// festiveLine adds original community-written seasonal greetings, not historical quotations.
+func festiveLine(line string, id int, now time.Time, jp bool) string {
+	if id == 5 || id >= 39 { return line }
+	t := now.UTC().Add(9*time.Hour)
+	en, ja := "", ""
+	switch t.Format("01-02") {
+	case "12-24", "12-25": en, ja = "Merry Christmas!", "メリークリスマス！"
+	case "10-31": en, ja = "Happy Halloween!", "ハッピーハロウィン！"
+	case "01-01", "01-02", "01-03": en, ja = "Happy New Year!", "あけましておめでとう！"
+	case "12-31": en, ja = "See you next year!", "よいお年を！"
+	case "07-07": en, ja = "Happy Tanabata!", "七夕だね！"
+	}
+	if jp { en = ja }
+	if en == "" { return line }
+	return en + "\n" + line
 }
