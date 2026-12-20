@@ -15,6 +15,7 @@ type BiosInfo struct {
 	Language string `json:"language"` // "ja" | "en"
 	DRMFree  bool   `json:"drm_free"`
 	SHA256   string `json:"sha256"`
+	SHA1     string `json:"sha1"`
 }
 
 // Options say how to pick the schedule variant. Setting is "auto" (default), "world" or "jp".
@@ -94,6 +95,21 @@ func DetectBios(dir string, known []BiosInfo) *BiosInfo {
 	for i := range known { // table order decides when several are present
 		if k, ok := found[known[i].SHA256]; ok {
 			return k
+		}
+	}
+	return nil
+}
+
+// KnownBios returns the table row whose SHA-256 is the hash of data (copier header ignored), or nil.
+func KnownBios(data []byte, known []BiosInfo) *BiosInfo {
+	if len(data)%1024 == 512 {
+		data = data[512:]
+	}
+	sum := sha256.Sum256(data)
+	h := hex.EncodeToString(sum[:])
+	for i := range known {
+		if strings.EqualFold(known[i].SHA256, h) {
+			return &known[i]
 		}
 	}
 	return nil

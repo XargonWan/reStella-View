@@ -30,3 +30,5 @@ func touchPos(id ebiten.TouchID) (int, int) {
 	x, y := ebiten.TouchPosition(id)
 	return int(float64(x) / uiScale), int(float64(y) / uiScale)
 }
+
+var osStat = os.Stat

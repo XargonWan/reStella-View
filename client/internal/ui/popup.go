@@ -16,7 +16,7 @@ import (
 func (g *Game) updatePopupActive() bool {
 	g.mu.Lock()
 	defer g.mu.Unlock()
-	return g.updPopup && g.upd != nil && g.upd.Newer && g.mode == modeMenu && g.busy == ""
+	return g.updPopup && g.upd != nil && g.upd.Newer && g.mode == modeMenu && g.busy == "" && g.prompt == nil
 }
 
 func (g *Game) dismissUpdatePopup() {

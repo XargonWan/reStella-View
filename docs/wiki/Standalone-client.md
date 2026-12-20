@@ -47,3 +47,18 @@ The check is a corruption/mix-up guard, not a signature: a compromised release w
 `internal/libretro` core host | `internal/station` schedule, catalog, dialogue, fallback | `internal/scan` hash scanner | `internal/resolve` readiness | `internal/bios` BIOS check/install |
 `internal/bsx` BS-X broadcast files | `internal/town` per-building directory | `internal/corefind` core location/install | `internal/update` self-update | `internal/ui` window, bezels, browser |
 `mobile/` Android entry (ebitenmobile) | `android/` Gradle shell (`MainActivity` provides storage roots and the APK installer).
+
+## RomM (your own server: ROMs and BIOS)
+Settings, **RomM, Connect**: type the server address (or paste RomM's pairing link), then the pairing code from RomM's web
+UI (Client API Tokens, Pair device; the code works once, for 5 minutes). The client trades it at
+`POST /api/client-tokens/exchange` for a client token and stores it in `config.json` (mode 0600). Plain `http` is accepted
+only for a server on your own network (localhost, private ranges, `*.local`); anything else needs `https`.
+
+Library shows what the next 12 hours need. **Get N missing file(s) from RomM** fetches them one at a time:
+- ROMs: RomM's `by-hash` and search only propose *candidates*. Each download is opened, the ROM inside is hashed (ZIP member
+  by member, decompressed, copier header removed) and kept only if that SHA-256 is the one the station published. The hash of
+  an archive is never used: it changes with the compression level. A different dump is deleted. `.7z` cannot be opened, so
+  it is never accepted.
+- BIOS: taken from RomM's firmware list and installed as `BS-X.bin` only if its SHA-256 is in the station's `bios` table
+  (so its language is known); the World/Japan choice decides which language is tried first.
+Files land in `<data>/roms/romm/`. Nothing is uploaded and no token is ever sent to anything but your server.

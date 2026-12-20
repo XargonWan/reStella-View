@@ -120,7 +120,8 @@ func (g *Game) drawTabBody(dst *ebiten.Image, d *station.Data, x0, w, y, btnW fl
 	switch g.tab {
 	case tabSettings:
 		y = g.drawSetup(dst, x0, w, y, btnW)
-		return g.drawVariantRow(dst, d, x0, w, y+6, btnW)
+		y = g.drawVariantRow(dst, d, x0, w, y+6, btnW)
+		return g.drawRommRow(dst, x0, w, y, btnW)
 	case tabLibrary:
 		return g.drawLibrary(dst, d, x0, w, y)
 	}
@@ -229,6 +230,7 @@ func short(s string, n int) string {
 }
 
 func (g *Game) drawLibrary(dst *ebiten.Image, d *station.Data, x0, w, y float64) float64 {
+	y = g.drawRommFetch(dst, d, x0, w, y)
 	drawText(dst, "BS-X BIOS", x0, y, 16, colGold, true)
 	y += 26
 	bios := g.systemDir() + string(osSep()) + "BS-X.bin"

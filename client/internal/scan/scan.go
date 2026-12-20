@@ -80,6 +80,10 @@ func hasExt(name string, exts []string) bool {
 	return false
 }
 
+// HashFile returns what is INSIDE a ROM file or a ZIP (member by member, decompressed, copier header removed).
+// This content hash is the only proof of identity: the bytes of an archive change with the compression level.
+func HashFile(path string) []Hit { return hashFile(path) }
+
 func hashFile(path string) []Hit {
 	var hits []Hit
 	low := strings.ToLower(path)

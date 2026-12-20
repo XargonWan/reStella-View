@@ -58,6 +58,9 @@ type Config struct {
 	NoUpdateCheck bool     `json:"no_update_check"`
 	// ScheduleVariant: "auto" (Japan if the language or the BS-X BIOS is Japanese, else World), "world" or "jp".
 	ScheduleVariant string `json:"schedule_variant"`
+	// RomM: the user's own server and the client API token obtained by pairing (a secret: config.json is 0600).
+	RommURL   string `json:"romm_url"`
+	RommToken string `json:"romm_token"`
 }
 
 func Load() Config {
@@ -95,7 +98,7 @@ func Load() Config {
 func (c Config) Save() error {
 	b, _ := json.MarshalIndent(c, "", "  ")
 	_ = os.MkdirAll(DataDir(), 0o755)
-	return os.WriteFile(filepath.Join(DataDir(), "config.json"), b, 0o644)
+	return os.WriteFile(filepath.Join(DataDir(), "config.json"), b, 0o600)
 }
 
 // AndroidShared is the user-visible folder on Android (roms/ and system/ live here, the executable

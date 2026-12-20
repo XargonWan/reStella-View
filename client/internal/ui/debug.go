@@ -32,6 +32,13 @@ func debugTab() tab {
 	return tabHome
 }
 
+// RESTELLA_PROMPT=1 opens the RomM server prompt at start (to look at the on-screen keyboard).
+func (g *Game) debugPrompt() {
+	if os.Getenv("RESTELLA_PROMPT") != "" {
+		g.connectRomm()
+	}
+}
+
 func (g *Game) debugShot(dst *ebiten.Image) {
 	path := os.Getenv("RESTELLA_SCREENSHOT")
 	if path == "" {

@@ -100,6 +100,9 @@ func (g *Game) Draw(dst *ebiten.Image) {
 	if g.updatePopupActive() {
 		g.drawUpdatePopup(dst)
 	}
+	if g.prompt != nil {
+		g.drawPrompt(dst)
+	}
 	if g.touchPadVisible() {
 		fs := 20.0
 		if compact {
