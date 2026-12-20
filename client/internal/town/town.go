@@ -171,21 +171,34 @@ func PrepareBroadcast(d *station.Data, ix *scan.Index, systemDir, lang string) (
 
 // festiveLine adds original community-written seasonal greetings, not historical quotations.
 func festiveLine(line string, id int, now time.Time, jp bool) string {
-	if id == 5 || id >= 39 { return line }
-	t := now.UTC().Add(9*time.Hour)
+	if id == 5 || id >= 39 {
+		return line
+	}
+	t := now.UTC().Add(9 * time.Hour)
 	en, ja := "", ""
 	if t.Format("01-02") == "12-13" && id == 32 {
-		if jp { return "今日は聖ルチアの日！イタリアのヴェローナなどでは、子どもたちが聖ルチアとロバに食べ物を用意するよ。夜にお菓子やプレゼントを届けてくれるんだ。" }
+		if jp {
+			return "今日は聖ルチアの日！イタリアのヴェローナなどでは、子どもたちが聖ルチアとロバに食べ物を用意するよ。夜にお菓子やプレゼントを届けてくれるんだ。"
+		}
 		return "Today is Saint Lucy's Day! In Verona and other parts of Italy, children leave treats for Saint Lucy and her donkey. During the night, she brings sweets and presents. Happy Saint Lucy's Day!"
 	}
 	switch t.Format("01-02") {
-	case "12-24", "12-25": en, ja = "Merry Christmas!", "メリークリスマス！"
-	case "10-31": en, ja = "Happy Halloween!", "ハッピーハロウィン！"
-	case "01-01", "01-02", "01-03": en, ja = "Happy New Year!", "あけましておめでとう！"
-	case "12-31": en, ja = "See you next year!", "よいお年を！"
-	case "07-07": en, ja = "Happy Tanabata!", "七夕だね！"
+	case "12-24", "12-25":
+		en, ja = "Merry Christmas!", "メリークリスマス！"
+	case "10-31":
+		en, ja = "Happy Halloween!", "ハッピーハロウィン！"
+	case "01-01", "01-02", "01-03":
+		en, ja = "Happy New Year!", "あけましておめでとう！"
+	case "12-31":
+		en, ja = "See you next year!", "よいお年を！"
+	case "07-07":
+		en, ja = "Happy Tanabata!", "七夕だね！"
 	}
-	if jp { en = ja }
-	if en == "" { return line }
+	if jp {
+		en = ja
+	}
+	if en == "" {
+		return line
+	}
 	return en + "\n" + line
 }
