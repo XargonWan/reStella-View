@@ -149,3 +149,86 @@ def test_cli_derives_world_from_a_published_jp_week_without_rewriting_it(tmp_pat
     d = json.loads(wd.read_text()); d["entries"][0]["title"] = "hand edited"; d["entries"][0]["content_id"] = d["entries"][1]["content_id"]
     wd.write_text(json.dumps(d))
     assert main(["--root", str(tmp_path), "validate"]) == 1
+
+
+# ---- translations: the English version of a programme replaces it in World ----
+
+def _tr_catalog(data):
+    st, cat, _ = _setup(data, english=("demo_orbit_racer",))
+    ja = [c for c, m in cat.items() if m["languages"] == ["ja"]][:2]
+    a, b = ja
+    tr = {**copy.deepcopy(cat[a]), "id": "tr_a", "title": "A (English)", "languages": ["en"], "translation_of": a,
+          "scheduling": {**cat[a].get("scheduling", {}), "auto": False}}
+    cat["tr_a"] = tr
+    return st, cat, a, b
+
+
+def _doc(a, b, series=False):
+    ea = {"id": "20261221T0000-main-a", "start": "2026-12-21T00:00:00Z", "end": "2026-12-21T00:20:00Z", "content_id": a,
+          "title": "A", "category": "satellaview_original", "source": "series" if series else "auto", "slot": "main"}
+    if series:
+        ea["series"] = {"id": "s", "part": 2, "parts": 4}
+    eb = {**ea, "id": "20261221T0020-main-b", "start": "2026-12-21T00:20:00Z", "end": "2026-12-21T00:40:00Z", "content_id": b,
+          "title": "B", "source": "auto"}
+    eb.pop("series", None)
+    return {"seed": "cd" * 32, "entries": [ea, eb]}
+
+
+def test_a_translation_replaces_its_original_in_world(data):
+    st, cat, a, b = _tr_catalog(data)
+    w = V.localize(_doc(a, b), cat, st, WORLD)
+    first = w["entries"][0]
+    assert first["content_id"] == "tr_a" and first["localized_from"] == a
+    assert first["title"] == "A (English)"
+    other = w["entries"][1]
+    assert other["content_id"] == "demo_orbit_racer" and other["localized_from"] == b, "no translation: a pool block"
+
+
+def test_a_translation_is_the_same_programme_so_it_keeps_its_series_part(data):
+    st, cat, a, b = _tr_catalog(data)
+    first = V.localize(_doc(a, b, series=True), cat, st, WORLD)["entries"][0]
+    assert first["series"] == {"id": "s", "part": 2, "parts": 4} and first["source"] == "series"
+
+
+def test_japan_airs_the_original_and_never_the_translation(data):
+    st, cat, a, b = _tr_catalog(data)
+    jp = V.localize(_doc(a, b), cat, st, JP)
+    assert [e["content_id"] for e in jp["entries"]] == [a, b]
+
+
+def test_translations_are_never_scheduled_as_programmes_of_their_own(data):
+    st, cat, a, b = _tr_catalog(data)
+    doc, _ = g.generate_week(st, cat, [], WEEK)
+    assert "tr_a" not in {e["content_id"] for e in doc["entries"]}
+    assert "tr_a" in V._pool(WORLD, cat), "but it is available to World"
+
+
+def test_world_with_a_full_week_still_has_no_holes_and_prefers_translations(data):
+    st, cat, a, b = _tr_catalog(data)
+    doc, _ = g.generate_week(st, cat, [], WEEK)
+    w = V.localize(doc, cat, st, WORLD)
+    assert g.check_schedule(w, cat) == []
+    for e in w["entries"]:
+        if e.get("localized_from") == a:
+            assert e["content_id"] == "tr_a"
+
+
+def test_loader_rejects_bad_translation_links(data):
+    st, cat, ev = data
+    cat = copy.deepcopy(cat)
+    ids = [c for c in cat][:3]
+    base = copy.deepcopy(cat[ids[0]])
+    for bad, why in [({"translation_of": "nope"}, "not another"), ({"translation_of": "tr_x"}, "not another"),
+                     ({"translation_of": ids[1], "languages": ["ja"]}, "add a language")]:
+        c2 = copy.deepcopy(cat)
+        c2["tr_x"] = {**base, "id": "tr_x", "languages": ["en"], **bad, "files": []}
+        if bad.get("translation_of") == ids[1]:
+            c2[ids[1]]["languages"] = ["ja"]
+        with pytest.raises(L.DataError, match=why):
+            L.check_references(st, c2, ev)
+    c3 = copy.deepcopy(cat)
+    c3[ids[1]]["translation_of"] = ids[2]
+    c3[ids[1]]["languages"], c3[ids[2]]["languages"] = ["en"], ["ja"]
+    c3["tr_y"] = {**base, "id": "tr_y", "languages": ["en"], "translation_of": ids[1], "files": []}
+    with pytest.raises(L.DataError, match="itself a translation"):
+        L.check_references(st, c3, ev)

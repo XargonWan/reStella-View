@@ -164,9 +164,22 @@ def check_references(station: dict, catalog: dict[str, dict], events: list[dict]
         for cid in e["content"]:
             if cid not in catalog:
                 raise DataError(f"event {e['id']}: unknown content {cid!r}")
+    for m in catalog.values():
+        orig = m.get("translation_of")
+        if not orig:
+            continue
+        if orig not in catalog or orig == m["id"]:
+            raise DataError(f"{m['id']}: translation_of {orig!r} is not another catalog item")
+        if catalog[orig].get("translation_of"):
+            raise DataError(f"{m['id']}: translation_of {orig!r} is itself a translation")
+        if set(m.get("languages", ["ja"])) <= set(catalog[orig].get("languages", ["ja"])):
+            raise DataError(f"{m['id']}: a translation must add a language the original does not have")
     seen: dict[str, str] = {}
     for m in catalog.values():
         for f in m.get("files", []):
+            # Identity is the ROM. Companion files (MSU-1 audio, data) are legitimately shared between packs.
+            if f.get("role", "rom") != "rom":
+                continue
             if f["sha256"] in seen and seen[f["sha256"]] != m["id"]:
                 raise DataError(f"same file hash in {seen[f['sha256']]!r} and {m['id']!r}")
             seen[f["sha256"]] = m["id"]

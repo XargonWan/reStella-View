@@ -35,14 +35,27 @@ def accepts(v: dict, m: dict) -> bool:
     return ANY in langs or bool(set(langs) & set(v["languages"]))
 
 
+def translations_of(catalog: dict) -> dict[str, list[str]]:
+    """{original id: [ids of its translations]}, in id order."""
+    out: dict[str, list[str]] = {}
+    for cid in sorted(catalog):
+        orig = catalog[cid].get("translation_of")
+        if orig:
+            out.setdefault(orig, []).append(cid)
+    return out
+
+
 def _pool(v: dict, catalog: dict) -> list[str]:
-    """Programmes a variant can air as replacements: playable, schedulable, not interludes, not series parts."""
+    """Programmes a variant can air as replacement blocks: playable, not interludes, not series parts. A translation is
+    in the pool even though it is kept out of the base timeline (`scheduling.auto: false`): it exists to be aired here."""
     out = []
     for cid in sorted(catalog):
         m = catalog[cid]
         if m.get("category") == "interlude" or not accepts(v, m) or ANY in languages_of(m):
             continue
-        if not m.get("scheduling", {}).get("auto", True) or m.get("series") or m.get("episode"):
+        if m.get("series") or m.get("episode"):
+            continue
+        if not m.get("scheduling", {}).get("auto", True) and not m.get("translation_of"):
             continue
         out.append(cid)
     return out
@@ -55,12 +68,17 @@ def _rng(seed: str, vid: str, slot: str) -> random.Random:
 def localize(doc: dict, catalog: dict, station: dict, v: dict) -> dict:
     """The variant's version of a full timeline. Entries already playable are untouched.
 
-    A replacement is drawn by the seeded RNG from the pool minus the programmes the slot aired most recently (half of
+    First choice is the programme's own translation when the catalog has one that the variant can play: it is the same
+    programme (same series part, premiere mark and daypart), only in another language. Only a programme with no such
+    translation gets a block drawn from the pool.
+
+    A pool replacement is drawn by the seeded RNG from the pool minus the programmes the slot aired most recently (half of
     the pool, at least one), so blocks vary from slot to slot and day to day without a fixed cycle, and a title is
     never repeated back to back unless it is the only one. With an empty pool the station filler (language
     independent) is used.
     """
     pool = _pool(v, catalog)
+    own = translations_of(catalog)
     filler = station["filler_content"]
     recent: dict[str, list[str]] = {}
     keep = max(1, len(pool) // 2)
@@ -72,6 +90,13 @@ def localize(doc: dict, catalog: dict, station: dict, v: dict) -> dict:
             out.append(dict(e))
             continue
         slot = e.get("slot", "")
+        tr = next((t for t in own.get(e["content_id"], []) if accepts(v, catalog[t])), None)
+        if tr:
+            rep = catalog[tr]
+            stamp = e["start"].replace("-", "").replace(":", "")[:13]
+            out.append({**e, "content_id": tr, "title": rep["title"], "category": rep["category"],
+                        "localized_from": e["content_id"], "id": f"{stamp}-{slot}-{tr}"})
+            continue
         rng = rngs.setdefault(slot, _rng(doc["seed"], v["id"], slot))
         if pool:
             seen = recent.setdefault(slot, [])

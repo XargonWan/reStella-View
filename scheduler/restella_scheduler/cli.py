@@ -51,6 +51,10 @@ def _all_dirs(root: Path, station: dict) -> list[tuple[str | None, Path]]:
     return [(v["id"], _sched_dir(root, v["id"])) for v in vs] if vs else [(None, _sched_dir(root))]
 
 
+def parse_end(doc: dict) -> datetime:
+    return L.parse_utc(doc["end"])
+
+
 def cmd_validate(root: Path, _a) -> int:
     station, catalog, events = _load_all(root)
     seasonal = L.load_seasonal(root)
@@ -75,8 +79,9 @@ def cmd_validate(root: Path, _a) -> int:
                 print(f"ERROR {vid}/{p.name}: {prob}"); bad += 1
             if vid == base:
                 base_docs[p.name] = doc
-            elif vid is not None and p.name in base_docs:
-                # A variant is a pure function of the base timeline: any drift is a bug or a hand edit.
+            elif vid is not None and p.name in base_docs and parse_end(doc) > datetime.now(timezone.utc):
+                # A variant is a pure function of the base timeline and the catalog: any drift in a week that is not
+                # over yet is a bug, a hand edit, or a catalog change that `generate` has not re-derived.
                 want = V.localize(base_docs[p.name], catalog, station, V.variant(station, vid))
                 want["revision"] = doc["revision"]
                 if want != doc:
@@ -137,9 +142,17 @@ def cmd_generate(root: Path, args) -> int:
             _dump(path, doc); print(f"{wk}: published ({len(doc['entries'])} entries, seed {doc['seed'][:12]})")
         # Other variants are derived from the (possibly long published) base week; they are never regenerated.
         for vid, d in _all_dirs(root, station):
-            if not vid or vid == base or (d / f"{wk}.json").exists():
+            if not vid or vid == base:
                 continue
             vdoc = _localised(station, catalog, doc, vid)
+            if (d / f"{wk}.json").exists():
+                old = json.loads((d / f"{wk}.json").read_text())
+                if old["entries"] == vdoc["entries"] or parse_end(old) <= datetime.now(timezone.utc):
+                    continue  # unchanged, or a week that is over: kept as it was published
+                vdoc["revision"] = old["revision"] + 1  # clients take a higher revision of a file they already have
+                _dump(d / f"{wk}.json", vdoc)
+                print(f"{wk}: {vid} re-derived after a catalog change (revision {vdoc['revision']})")
+                continue
             probs = g.check_schedule(vdoc, catalog)
             L.validate(vdoc, "schedule", f"{vid}/{wk}")
             if probs:
