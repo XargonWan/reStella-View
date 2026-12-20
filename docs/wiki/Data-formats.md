@@ -55,6 +55,14 @@ bios:                           # BS-X BIOS dumps recognised by hash; never a UR
 Manifests gain `languages: ["ja"]` (default), `["en"]`, `["en","ja"]` or `["any"]` (interludes). The importer reads the
 No-Intro `(En)` / `(En,Ja)` tag. BIOS metadata comes from the RetroBIOS project (https://abdess.github.io/retrobios/).
 
+### Translations and MSU-1 packs
+`translation_of: <catalog id>` marks a manifest as the translation of another programme (`languages` must add one the
+original lacks). `station/translations.yml` is the reviewable map the importer reads. An MSU-1 pack is one manifest whose
+`files` are the ROM (`role: rom`, the programme's identity), the `.msu` data file (`role: data`) and the `.pcm` tracks
+(`role: audio`); companions may be shared between packs. A client must put them next to the ROM under their own names
+(Snes9x looks for `<rom name>-<track>.pcm`). `load_mode: rom` is a game that runs by itself; `bsx_rom` is BS data received
+through the BS-X town.
+
 ## Events (`station/events/*.yml`)
 ```yaml
 id: christmas_special

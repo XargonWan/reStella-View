@@ -48,9 +48,13 @@ timeline *localised* (`scheduler/restella_scheduler/variants.py`):
   unless the pool has one title, and is identical on every run.
 - A published base week is **never rewritten**: `generate` derives missing variant files from it. `validate` re-derives
   every variant file and fails when it differs (a hand edit or a changed catalog without republishing).
-- The English pool is the catalog items with `languages` containing `en`. Today that is only the four No-Intro
-  `(En)` titles (Dezaemon, Lemmings, Super Bomber Man, Yoshi no Panepon), so most of `world` is those four rotating plus
-  interludes. More English-playable content (translations, homebrew, open-source games) widens it with no code change.
+- A programme with a **translation** (`translation_of` in the translation's manifest) is replaced by it, not by a random
+  block: same slot, times, series part and daypart; `localized_from` names the original. Translations are kept out of the
+  base timeline (`scheduling.auto: false`): they exist to be aired by World. If a week is already published and the
+  catalog later gains translations, `generate` re-derives the variant files of weeks that are not over, with `revision + 1`
+  (clients take the higher revision); a finished week is left as published.
+- A programme with no translation gets a block from the English pool: the catalog items with `languages` containing `en`
+  (native English content and translations alike). Importing the user's fan-translation set (`scripts/import_translations.py`) took it from 4 to 26 programmes.
 - Overrides are applied to each variant file and re-localised.
 
 Files: `station/schedules/jp/` (base) and `station/schedules/world/` (derived).
