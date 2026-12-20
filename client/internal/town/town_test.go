@@ -47,8 +47,15 @@ func TestBuildListsOnlyReadyContentPerBuilding(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(b.Folders) != 2 || len(b.Folders[0].Files) != 1 || len(b.Folders[1].Files) != 0 {
-		t.Fatalf("folders: %d / %d / %d", len(b.Folders), len(b.Folders[0].Files), len(b.Folders[1].Files))
+	// The town's characters (Type 1, after the buildings) come and go with the date; only the buildings are counted.
+	var buildings []*bsx.Folder
+	for _, f := range b.Folders {
+		if f.Type == 0 {
+			buildings = append(buildings, f)
+		}
+	}
+	if len(buildings) != 2 || len(buildings[0].Files) != 1 || len(buildings[1].Files) != 0 {
+		t.Fatalf("buildings: %d (of %d folders)", len(buildings), len(b.Folders))
 	}
 	if len(bsx.SJIS(b.Folders[0].Name)) > 20 {
 		t.Fatal("building name must fit 20 bytes")
