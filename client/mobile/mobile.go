@@ -2,6 +2,8 @@
 package mobile
 
 import (
+	"strings"
+
 	"github.com/hajimehoshi/ebiten/v2/mobile"
 
 	"github.com/XargonWan/reStella-View/client/internal/config"
@@ -15,12 +17,21 @@ type Platform interface {
 	StorageRoots() string
 	// InstallAPK starts the system installer for a downloaded APK; returns "" or an error text.
 	InstallAPK(path string) string
+	// StartPick opens the system file (kind 1) or folder (kind 0) chooser. exts is "|"-separated, with the dot.
+	// Returns "" when the dialog is up; the answer comes back through DeliverPick.
+	StartPick(kind int, title string, exts string) string
 }
+
+// DeliverPick is called by the activity with the chosen path, or "" (and a message, when it failed) on cancel.
+func DeliverPick(path, msg string) { platform.DeliverPick(path, msg) }
 
 // SetPlatform wires the Android services; call it before SetDataDir.
 func SetPlatform(p Platform) {
 	platform.StorageRoots = p.StorageRoots
 	platform.InstallAPK = p.InstallAPK
+	platform.StartPick = func(kind platform.Kind, title string, exts []string) string {
+		return p.StartPick(int(kind), title, strings.Join(exts, "|"))
+	}
 }
 
 // SetDataDir must be called by the Java side (getFilesDir) before the view is created.

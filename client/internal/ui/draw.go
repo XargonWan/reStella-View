@@ -552,7 +552,7 @@ func (g *Game) drawSetup(dst *ebiten.Image, x0, w, y, btnW float64) float64 {
 		if !biosOK {
 			start = "" // empty system folder: start from the storage list (internal memory / SD card)
 		}
-		g.openFileBrowser("Select your BS-X BIOS file", start, []string{".bin", ".sfc", ".smc", ".rom"}, func(p string) {
+		g.pickFile("Select your BS-X BIOS file", start, []string{".bin", ".sfc", ".smc", ".rom"}, func(p string) {
 			dest := config.Sub("system")
 			out, err := bios.Install(p, dest)
 			if err != nil {
@@ -568,7 +568,7 @@ func (g *Game) drawSetup(dst *ebiten.Image, x0, w, y, btnW float64) float64 {
 	n := g.ix.Count()
 	g.mu.Unlock()
 	row(n > 0, fmt.Sprintf("ROM folders: %d known files found by hash (names do not matter, ZIP is fine, nothing is uploaded)", n), "Add folder", func() {
-		g.openBrowser("Choose a ROM folder", "", func(p string) {
+		g.pickFolder("Choose a ROM folder", "", func(p string) {
 			if g.cfg.AddRomDir(p) {
 				_ = g.cfg.Save()
 				g.refresh(false)
