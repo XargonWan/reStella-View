@@ -273,67 +273,41 @@ class _Filler:
         return None
 
 
-def _series_blocks(catalog: dict, slot: str, default: str, week_start: datetime, lo: datetime, hi: datetime,
-                   seed: str, free, station: dict | None = None) -> list[dict]:
-    """One block per active series per week: its next parts back-to-back, continuing last week's block.
-
-    A series with N parts airs `run = ceil(N/2)` parts per week for two weeks, then rests for two weeks
-    (offset per series), so viewers always get the story in order and rotation changes every week.
-    """
-    out: list[dict] = []
+def _series_blocks(catalog, slot, default, week_start, lo, hi, seed, free, station=None):
+    """One episode per active week, daily repeats, followed by an equally long hiatus."""
+    station = station or {}
+    out = []
     ordinal = (week_start - REFERENCE_MONDAY).days // 7
     for sid, parts in sorted(series_parts(catalog).items()):
         if item_slot(parts[0], default) != slot or not _autoschedulable(parts[0]):
             continue
         n = len(parts)
-        run = math.ceil(n / 2)
-        arc = math.ceil(n / run)
-        period = arc * 2
-        off = int(hashlib.sha256(sid.encode()).hexdigest()[:8], 16) % period
-        pos = (ordinal - off) % period
-        if pos >= arc:
+        pos = (ordinal - int(hashlib.sha256(sid.encode()).hexdigest()[:8], 16)) % (2*n)
+        if pos >= n:
             continue
-        block = parts[pos * run:(pos + 1) * run]
-        dpid = parts[0].get("scheduling", {}).get("daypart")
-        dp = next((d for d in dayparts_of(station) if d["id"] == dpid), None) if station else None   # live window = id equals the group name
-        if dp:
-            # one part per day, same time, consecutive days (the original weekly episodes ran in the same window)
-            rng = random.Random(int(hashlib.sha256(f"{seed}|{slot}|{sid}".encode()).hexdigest(), 16))
-            days = [d for d in range(0, 7 - len(block) + 1)
-                    if all(free(lo + timedelta(days=d + k, minutes=dp["_from"]),
-                                lo + timedelta(days=d + k, minutes=dp["_from"]) + m["duration_minutes"] * MIN)
-                           for k, m in enumerate(block))]
-            if not days:
-                continue
-            d0 = rng.choice(days)
-            placed = []
-            for k, m in enumerate(block):
-                st = lo + timedelta(days=d0 + k, minutes=dp["_from"])
-                placed.append(_entry(m, st, st + m["duration_minutes"] * MIN, "series", slot, daypart=dp["id"],
-                                     series={"id": sid, "part": m["scheduling"]["series"]["part"], "parts": n}))
-            out += placed
-            for e in placed:
-                free.taken.append((parse_utc(e["start"]), parse_utc(e["end"])))
-            continue
-        total = sum(m["duration_minutes"] for m in block) * MIN
-        rng = random.Random(int(hashlib.sha256(f"{seed}|{slot}|{sid}".encode()).hexdigest(), 16))
-        cands, t = [], lo
-        while t + total <= hi:
-            if free(t, t + total):
-                cands.append(t)
-            t += 30 * MIN
-        if not cands:
-            continue
-        cur = rng.choice(cands)
-        placed = []
-        for m in block:
-            end = cur + m["duration_minutes"] * MIN
-            placed.append(_entry(m, cur, end, "series", slot,
-                                 series={"id": sid, "part": m["scheduling"]["series"]["part"], "parts": n}))
-            cur = end
-        out += placed
-        # reserve immediately so later series do not collide
-        free.taken.append((parse_utc(placed[0]["start"]), parse_utc(placed[-1]["end"])))
+        m = parts[pos]
+        dur = m["duration_minutes"] * MIN
+        bound = m.get("scheduling", {}).get("daypart")
+        dp = next((d for d in dayparts_of(station) if d["id"] == bound), None)
+        world = station.get("_world", False)
+        offsets = [0, 8, 16] if world else [0, 12]
+        candidates = [dp["_from"]] if dp else list(range(0, 480 if world else 720, 30))
+        rng = random.Random(f"{seed}|{slot}|{sid}")
+        rng.shuffle(candidates)
+        best = []
+        for minute in candidates:
+            starts = sorted({lo + timedelta(days=d, minutes=(minute + h*60)%1440)
+                             for d in range(7) for h in offsets})
+            available = [t for t in starts if free(t, t+dur)]
+            if len(available) > len(best):
+                best = available
+            if len(best) == len(starts):
+                break
+        for t in best:
+            e = _entry(m, t, t+dur, "series", slot,
+                       series={"id": sid, "part": m["scheduling"]["series"]["part"], "parts": n})
+            out.append(e)
+            free.taken.append((t,t+dur))
     return out
 
 
