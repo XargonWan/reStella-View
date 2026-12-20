@@ -90,6 +90,9 @@ type Game struct {
 	autostart    string
 	started      time.Time
 	version      string
+
+	shotFrames int  // debug.go
+	shotDone   bool // debug.go
 }
 
 // Config is the part of the settings the UI needs.
@@ -310,6 +313,9 @@ func (g *Game) openDataFolder() {
 // ---- ebiten ----
 
 func (g *Game) Update() error {
+	if g.shotDone {
+		return ebiten.Termination
+	}
 	g.arrange()
 	if g.restartNow {
 		g.stopCore()
@@ -347,11 +353,11 @@ func (g *Game) Update() error {
 
 func (g *Game) pressed() (int, int, bool) {
 	if inpututil.IsMouseButtonJustPressed(ebiten.MouseButtonLeft) {
-		x, y := ebiten.CursorPosition()
+		x, y := cursorPos()
 		return x, y, true
 	}
 	for _, id := range inpututil.AppendJustPressedTouchIDs(nil) {
-		x, y := ebiten.TouchPosition(id)
+		x, y := touchPos(id)
 		g.touch = true
 		return x, y, true
 	}
@@ -475,7 +481,7 @@ func (g *Game) pollGameInput() {
 		}
 	}
 	for _, id := range ebiten.AppendTouchIDs(nil) {
-		x, y := ebiten.TouchPosition(id)
+		x, y := touchPos(id)
 		g.touch = true
 		if !g.touchPadVisible() {
 			continue

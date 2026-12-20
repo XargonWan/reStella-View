@@ -239,11 +239,11 @@ func (g *Game) closeBrowser() {
 func (g *Game) readPointer() (x, y int, down bool) {
 	if ids := ebiten.AppendTouchIDs(nil); len(ids) > 0 {
 		g.touch = true
-		x, y = ebiten.TouchPosition(ids[0])
+		x, y = touchPos(ids[0])
 		return x, y, true
 	}
 	if ebiten.IsMouseButtonPressed(ebiten.MouseButtonLeft) {
-		x, y = ebiten.CursorPosition()
+		x, y = cursorPos()
 		return x, y, true
 	}
 	return 0, 0, false

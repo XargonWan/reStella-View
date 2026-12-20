@@ -3,6 +3,8 @@ package ui
 import (
 	"math"
 	"runtime"
+
+	"github.com/hajimehoshi/ebiten/v2"
 )
 
 // Geometry. Desktop uses a fixed 1600x900 logical canvas. Compact mode (Android and small windows) uses the real
@@ -23,15 +25,26 @@ const (
 	maxUpcoming = 9
 )
 
-// Layout implements ebiten.Game. Sizes are in device-independent pixels.
+// Layout implements ebiten.Game. ow, oh are in device-independent pixels. The canvas it returns is in PHYSICAL pixels
+// (dp times the device scale factor, or the largest whole fit on desktop) and uiScale maps layout units to it, so
+// nothing is rasterised small and stretched by the system.
 func (g *Game) Layout(ow, oh int) (int, int) {
+	s := ebiten.Monitor().DeviceScaleFactor()
+	if s < 1 {
+		s = 1
+	}
+	if e := envScale(); e > 0 {
+		s = e
+	}
 	compact = runtime.GOOS == "android" || ow < 1100 || oh < 620
 	if !compact {
 		W, H = 1600, 900
-		return 1600, 900
+		uiScale = math.Max(1, math.Min(float64(ow)/1600, float64(oh)/900)*s)
+		return int(math.Round(1600 * uiScale)), int(math.Round(900 * uiScale))
 	}
 	W, H = float64(ow), float64(oh)
-	return ow, oh
+	uiScale = s
+	return int(math.Round(W * s)), int(math.Round(H * s))
 }
 
 // arrange computes the regions for the current mode; called at the start of Update and Draw.

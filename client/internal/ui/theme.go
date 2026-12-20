@@ -43,16 +43,22 @@ func face(size float64, bold bool) *text.GoTextFace {
 	return &text.GoTextFace{Source: s, Size: size}
 }
 
+// uiScale is physical pixels per layout unit. The UI is laid out in density-independent units (W x H); the canvas
+// is that size times uiScale, so text and lines are rasterised at the real screen resolution instead of being
+// drawn small and magnified by the system (which looks blurry on a phone). Every primitive below applies it.
+var uiScale = 1.0
+
 func drawText(dst *ebiten.Image, s string, x, y, size float64, c color.Color, bold bool) {
 	op := &text.DrawOptions{}
-	op.GeoM.Translate(x, y)
+	op.GeoM.Translate(x*uiScale, y*uiScale)
 	op.ColorScale.ScaleWithColor(c)
-	text.Draw(dst, s, face(size, bold), op)
+	text.Draw(dst, s, face(size*uiScale, bold), op)
 }
 
+// textWidth is in layout units, whatever the scale.
 func textWidth(s string, size float64, bold bool) float64 {
-	w, _ := text.Measure(s, face(size, bold), 0)
-	return w
+	w, _ := text.Measure(s, face(size*uiScale, bold), 0)
+	return w / uiScale
 }
 
 // wrap splits s into lines no wider than maxW.
@@ -96,11 +102,11 @@ func wrap(s string, size, maxW float64, bold bool, maxLines int) []string {
 }
 
 func fillRect(dst *ebiten.Image, x, y, w, h float64, c color.Color) {
-	vector.FillRect(dst, float32(x), float32(y), float32(w), float32(h), c, false)
+	vector.FillRect(dst, float32(x*uiScale), float32(y*uiScale), float32(w*uiScale), float32(h*uiScale), c, false)
 }
 
 func strokeRect(dst *ebiten.Image, x, y, w, h float64, c color.Color) {
-	vector.StrokeRect(dst, float32(x), float32(y), float32(w), float32(h), 2, c, false)
+	vector.StrokeRect(dst, float32(x*uiScale), float32(y*uiScale), float32(w*uiScale), float32(h*uiScale), float32(2*uiScale), c, false)
 }
 
 type rect struct{ x, y, w, h float64 }

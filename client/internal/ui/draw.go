@@ -72,6 +72,7 @@ func fmtClock(d time.Duration) string {
 }
 
 func (g *Game) Draw(dst *ebiten.Image) {
+	defer g.debugShot(dst)
 	g.arrange()
 	dst.Fill(colBG)
 	g.buttons = g.buttons[:0]
@@ -134,8 +135,8 @@ func (g *Game) drawViewport(dst *ebiten.Image) {
 		dh, dw = vpH, vpH*aspect
 	}
 	op := &ebiten.DrawImageOptions{Filter: ebiten.FilterNearest}
-	op.GeoM.Scale(dw/float64(f.W), dh/float64(f.H))
-	op.GeoM.Translate(vpX+(vpW-dw)/2, vpY+(vpH-dh)/2)
+	op.GeoM.Scale(dw/float64(f.W)*uiScale, dh/float64(f.H)*uiScale)
+	op.GeoM.Translate((vpX+(vpW-dw)/2)*uiScale, (vpY+(vpH-dh)/2)*uiScale)
 	dst.DrawImage(g.frameImg, op)
 }
 
@@ -160,8 +161,8 @@ func (g *Game) drawTop(dst *ebiten.Image, d *station.Data) {
 	if g.logo != nil {
 		op := &ebiten.DrawImageOptions{Filter: ebiten.FilterLinear}
 		sc := lh / float64(g.logo.Bounds().Dy())
-		op.GeoM.Scale(sc, sc)
-		op.GeoM.Translate(10, 4)
+		op.GeoM.Scale(sc*uiScale, sc*uiScale)
+		op.GeoM.Translate(10*uiScale, 4*uiScale)
 		dst.DrawImage(g.logo, op)
 	}
 	now := time.Now()
@@ -343,8 +344,8 @@ func (g *Game) drawSpeechBox(dst *ebiten.Image, x, y, w, h, scale float64, speak
 	off := 0.0
 	if g.stella != nil {
 		op := &ebiten.DrawImageOptions{Filter: ebiten.FilterLinear}
-		op.GeoM.Scale(scale, scale)
-		op.GeoM.Translate(x+6, y+8)
+		op.GeoM.Scale(scale*uiScale, scale*uiScale)
+		op.GeoM.Translate((x+6)*uiScale, (y+8)*uiScale)
 		dst.DrawImage(g.stella, op)
 		off = float64(g.stella.Bounds().Dx())*scale + 14
 	}
@@ -481,8 +482,8 @@ func (g *Game) drawMenuCenter(dst *ebiten.Image, d *station.Data) {
 	if g.logo != nil {
 		op := &ebiten.DrawImageOptions{Filter: ebiten.FilterLinear}
 		sc := 440.0 / float64(g.logo.Bounds().Dx())
-		op.GeoM.Scale(sc, sc)
-		op.GeoM.Translate(cx-220, float64(vpY)+14)
+		op.GeoM.Scale(sc*uiScale, sc*uiScale)
+		op.GeoM.Translate((cx-220)*uiScale, (float64(vpY)+14)*uiScale)
 		dst.DrawImage(g.logo, op)
 	}
 	y := float64(vpY) + 172
