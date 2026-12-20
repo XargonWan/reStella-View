@@ -52,6 +52,37 @@ func Cut(s string, n int) string {
 	return out
 }
 
+// Dialogue wraps Latin words and Japanese glyphs before encoding. CR costs one byte.
+func Dialogue(s string, limit int) string {
+	const width = 32
+	out, line := "", ""
+	add := func(token string, space bool) bool {
+		sep := ""
+		if line != "" {
+			if len(SJIS(line))+len(SJIS(token))+1 > width { sep = "\n" } else if space { sep = " " }
+		}
+		if len(SJIS(out+sep+token)) > limit { return false }
+		out += sep+token
+		if sep == "\n" { line = token } else { line += sep+token }
+		return true
+	}
+	for i, paragraph := range strings.Split(strings.ReplaceAll(strings.ReplaceAll(s,"\r\n","\n"),"\r","\n"),"\n") {
+		if i > 0 { if len(SJIS(out))+1 > limit { break }; out += "\n"; line = "" }
+		for _, word := range strings.Fields(paragraph) {
+			token := ""
+			space := true
+			for _, ch := range word {
+				if len(SJIS(string(ch))) > 1 {
+					if token != "" { if !add(token,space) { return out }; token = ""; space = false }
+					if !add(string(ch),space) { return out }; space = false
+				} else { token += string(ch) }
+			}
+			if token != "" { if len(SJIS(token)) > width || !add(token,space) { return out } }
+		}
+	}
+	return out
+}
+
 type Channel struct {
 	Service, Program uint16
 	Name             string
@@ -163,10 +194,7 @@ func fileEntry(f *File, size int) []byte {
 	c := []byte{f.ID, 0}
 	c = append(c, fixed(SJIS(f.Name), 20)...)
 	c = append(c, 0)
-	d := SJIS(f.Desc)
-	if len(d) > 254 {
-		d = d[:254]
-	}
+	d := SJIS(Dialogue(f.Desc, 254))
 	c = append(c, byte(len(d)+1))
 	c = append(c, d...)
 	c = append(c, 0)
@@ -207,10 +235,7 @@ func Export(b *Broadcast, dir string) (int, error) {
 		d = append(d, 0, byte(len(fo.Files)))
 		d = append(d, fixed(SJIS(fo.Name), 20)...)
 		d = append(d, 0)
-		msg := SJIS(fo.Message)
-		if len(msg) > 254 {
-			msg = msg[:254]
-		}
+		msg := SJIS(Dialogue(fo.Message, 254))
 		d = append(d, byte(len(msg)+1))
 		d = append(d, msg...)
 		d = append(d, 0, fo.Purpose|fo.Type<<1, fo.ID, 0, 0, fo.Mugshot, 0, 0, 0)
@@ -270,7 +295,7 @@ func Export(b *Broadcast, dir string) (int, error) {
 		return written, err
 	}
 	// welcome message
-	if err := count(SaveChannelFile(append(SJIS(b.WelcomeTx), 0), b.Welcome.LCI, dir)); err != nil {
+	if err := count(SaveChannelFile(append(SJIS(Dialogue(b.WelcomeTx, 99)), 0), b.Welcome.LCI, dir)); err != nil {
 		return written, err
 	}
 	// town status (id 0, no NPC flags)
