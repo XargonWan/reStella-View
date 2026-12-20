@@ -80,8 +80,166 @@ def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=N
                 autostart=1, at_home=not _soundlink(m), dest=1 if size <= 0x80000 else 2, month=s.month, day=s.day, start=(s.hour, s.minute), end=end))
             next_program += 1; next_id += 1
         directory.folders.append(folder)
-    names = {1: "Dr. Hiroshi", 6: "Otakuman", 7: "Gorou", 39: "Rocky"}
+    residents = {
+  1: [
+    "Dr. Hiroshi",
+    [
+      "We're looking for a broadcast scheduler! Help plan weekly programmes and special events.",
+      "reStella View is free and open source. Everyone can help!"
+    ],
+    [
+      "番組表を作る仲間を募集中！特別番組も一緒に考えよう。",
+      "reStella Viewは自由なオープンソースのプロジェクトだよ。"
+    ]
+  ],
+  2: [
+    "Dororin",
+    [
+      "Who stole the town's name?",
+      "This town still has secrets."
+    ],
+    [
+      "街の名前を盗んだのは誰だろう？",
+      "この街にはまだ秘密があるよ。"
+    ]
+  ],
+  5: [
+    "Ghost",
+    [
+      "..."
+    ],
+    [
+      "……"
+    ]
+  ],
+  6: [
+    "Otakuman",
+    [
+      "The server sends the schedule, not game ROMs. Keep your own game files on your device.",
+      "Missing a game's ROM? You cannot receive that game until its file is available locally."
+    ],
+    [
+      "サーバーが送るのは番組表だけ。ゲームのROMは自分の端末に用意してね。",
+      "ROMがないゲームは受信できないよ。"
+    ]
+  ],
+  7: [
+    "Gorou",
+    [
+      "Nice day for a walk."
+    ],
+    [
+      "散歩にはいい日だね。"
+    ]
+  ],
+  18: [
+    "MIO",
+    [
+      "Japan is for Japanese audiences. World is for our international community. Choose in the client!",
+      "Japan and World have separate programme schedules. Check which one you selected!"
+    ],
+    [
+      "Japanは日本向け、Worldは世界向けの番組表だよ。クライアントで選んでね！",
+      "JapanとWorldでは番組表が違うよ。選んだ方を確認してね！"
+    ]
+  ],
+  19: [
+    "Reiko",
+    [
+      "Hello!"
+    ],
+    [
+      "こんにちは！"
+    ]
+  ],
+  20: [
+    "Marina",
+    [
+      "See you around!"
+    ],
+    [
+      "またね！"
+    ]
+  ],
+  21: [
+    "Akane",
+    [
+      "Good to see you!"
+    ],
+    [
+      "会えてうれしい！"
+    ]
+  ],
+  22: [
+    "Mako",
+    [
+      "Enjoy your day!"
+    ],
+    [
+      "今日も楽しんでね！"
+    ]
+  ],
+  30: [
+    "Miki",
+    [
+      "Perhaps the stars have a clue."
+    ],
+    [
+      "星が何か教えてくれるかも。"
+    ]
+  ],
+  32: [
+    "Kimono Girl",
+    [
+      "Hello."
+    ],
+    [
+      "こんにちは。"
+    ]
+  ],
+  37: [
+    "Sachiko",
+    [
+      "See you later."
+    ],
+    [
+      "またあとでね。"
+    ]
+  ],
+  39: [
+    "Rocky",
+    [
+      "Woof!"
+    ],
+    [
+      "ワン！"
+    ]
+  ],
+  40: [
+    "Jitsu Hyoue",
+    [
+      "Meow!"
+    ],
+    [
+      "ニャー！"
+    ]
+  ],
+  41: [
+    "Quack",
+    [
+      "Quack!"
+    ],
+    [
+      "ガーガー！"
+    ]
+  ]
+}
+    jp = lang == "ja"
+    welcome.text = _cut("reStella Viewへようこそ！Reは復活、Stellaはイタリア語で星だよ。" if jp else "Welcome to reStella View! Re means return and restore. Stella means star in Italian.", 99)
+    shift = int(parse_utc(state["start"]).timestamp() // 28800) if state.get("start") else 0
     for npc in state.get("npcs", []):
-        if npc in names:
-            directory.folders.append(bx.Folder(name=names[npc], message=_cut(render(station, "welcome", None, lang), 254), type=1, id=npc))
+        if npc in residents:
+            name, en, ja = residents[npc]
+            lines = ja if jp else en
+            directory.folders.append(bx.Folder(name=name, message=_cut(lines[shift % len(lines)], 254), type=1, id=npc))
     return [welcome, town, directory, time_bsx, time_game]
