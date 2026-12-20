@@ -235,7 +235,7 @@ def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=N
   ]
 }
     jp = lang == "ja"
-    welcome.text = _cut("reStella Viewへようこそ！Reは復活、Stellaはイタリア語で星だよ。" if jp else "Welcome to reStella View! Re means return and restore. Stella means star in Italian.", 99)
+    welcome.text = _cut("reStella Viewへようこそ！みんなでサテラビューを復活させるオープンソースプロジェクトだよ！" if jp else "Welcome to reStella View! An open, community-driven revival of the original Satellaview.", 99)
     shift = int(parse_utc(state["start"]).timestamp() // 28800) if state.get("start") else 0
     for npc in state.get("npcs", []):
         if npc in residents:
