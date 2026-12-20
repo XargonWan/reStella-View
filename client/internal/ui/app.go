@@ -81,9 +81,10 @@ type Game struct {
 		content     string // what the core was given, so Reset can start it again
 		town        bool   // it is the BS-X town (Reset rebuilds the broadcast from the current schedule)
 	}
-	offered    []offeredRow // what the BS-X was handed when the town last started
-	offeredAt  time.Time
-	resetArmed time.Time // first press of Reset; the second within resetConfirm restarts
+	offered      []offeredRow // what the BS-X was handed when the town last started
+	offeredAt    time.Time
+	afterRefresh func()    // test hook: called when a refresh has finished
+	resetArmed   time.Time // first press of Reset; the second within resetConfirm restarts
 
 	core     *libretro.Core
 	ring     *ring
@@ -146,12 +147,13 @@ func (g *Game) say(format string, a ...any) {
 	g.mu.Unlock()
 }
 
-// refresh downloads the schedule (optionally) and rescans local files in the background.
-func (g *Game) refresh(network bool) {
+// refresh downloads the schedule (optionally) and rescans local files in the background. It reports whether it
+// started: while the app is busy with something else it does nothing and says false.
+func (g *Game) refresh(network bool) bool {
 	g.mu.Lock()
 	if g.busy != "" {
 		g.mu.Unlock()
-		return
+		return false
 	}
 	g.busy = "updating"
 	g.mu.Unlock()
@@ -172,6 +174,23 @@ func (g *Game) refresh(network bool) {
 		g.mu.Unlock()
 		if err == nil {
 			g.verifyCompanions()
+		}
+		if g.afterRefresh != nil {
+			g.afterRefresh()
+		}
+	}()
+	return true
+}
+
+// refreshWhenIdle reloads the schedule as soon as the app is not busy. A setting that changes what is loaded (the
+// schedule variant) must not be lost because the app was updating or checking files when it was changed.
+func (g *Game) refreshWhenIdle(network bool) {
+	go func() {
+		for i := 0; i < 600; i++ { // up to a minute
+			if g.refresh(network) {
+				return
+			}
+			time.Sleep(100 * time.Millisecond)
 		}
 	}()
 }

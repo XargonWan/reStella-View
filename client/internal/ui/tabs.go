@@ -145,12 +145,23 @@ func nextVariantSetting(s string) string {
 	return "auto"
 }
 
+// variantStale reports that what was loaded does not match the setting now (the setting changed and the schedule has
+// not been reloaded yet), so the row must not say "following X" about the old load.
+func variantStale(setting, variant, reason string) bool {
+	if setting == "auto" || setting == "" {
+		return reason == "forced"
+	}
+	return reason != "forced" || variant != setting
+}
+
 // drawVariantRow: which schedule variant is followed, and the manual override.
 func (g *Game) drawVariantRow(dst *ebiten.Image, d *station.Data, x0, w, y, btnW float64) float64 {
 	drawText(dst, "SCHEDULE", x0, y, 16, colGold, true)
 	y += 26
 	following := "this station publishes a single schedule"
-	if d != nil && d.Variant != "" {
+	if d != nil && d.Variant != "" && variantStale(g.cfg.ScheduleVariant, d.Variant, d.VariantReason) {
+		following = "updating..."
+	} else if d != nil && d.Variant != "" {
 		why := map[string]string{"forced": "set by you", "language": "your language is Japanese", "bios": "your BS-X BIOS is Japanese", "default": "the default"}[d.VariantReason]
 		name := map[string]string{"world": "World", "jp": "Japan"}[d.Variant]
 		following = fmt.Sprintf("following %s (%s)", name, why)
@@ -169,7 +180,7 @@ func (g *Game) drawVariantRow(dst *ebiten.Image, d *station.Data, x0, w, y, btnW
 	g.addBtn(r, func() {
 		g.cfg.ScheduleVariant = nextVariantSetting(g.cfg.ScheduleVariant)
 		_ = g.cfg.Save()
-		g.refresh(false)
+		g.refreshWhenIdle(false)
 	})
 	y += float64(len(ls))*18 + 22
 	return y

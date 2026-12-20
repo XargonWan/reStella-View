@@ -103,31 +103,40 @@ func Build(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Loc
 	}
 	// Satebo speaks through the original welcome channel, not a street NPC ID.
 	jp := d.Variant == "jp"
-	shift := int(d.Now.Unix()/28800)
-	if jp { b.WelcomeTx = bsx.Cut("reStella Viewへようこそ！みんなでサテラビューを復活させるオープンソースプロジェクトだよ！",99) } else { b.WelcomeTx = bsx.Cut("Welcome to reStella View! An open, community-driven revival of the original Satellaview.",99) }
-	residents := map[int]struct{name string; en,ja []string}{
-1: {"Dr. Hiroshi", []string{"We're looking for a broadcast scheduler! Help plan weekly programmes and special events.","reStella View is free and open source. Everyone can help!"}, []string{"番組表を作る仲間を募集中！特別番組も一緒に考えよう。","reStella Viewは自由なオープンソースのプロジェクトだよ。"}},
-6: {"Otakuman", []string{"The server sends the schedule, not game ROMs. Keep your own game files on your device.","Missing a game's ROM? You cannot receive that game until its file is available locally."}, []string{"サーバーが送るのは番組表だけ。ゲームのROMは自分の端末に用意してね。","ROMがないゲームは受信できないよ。"}},
-18: {"MIO", []string{"Japan is for Japanese audiences. World is for our international community. Choose in the client!","Japan and World have separate programme schedules. Check which one you selected!"}, []string{"Japanは日本向け、Worldは世界向けの番組表だよ。クライアントで選んでね！","JapanとWorldでは番組表が違うよ。選んだ方を確認してね！"}},
-2: {"Dororin", []string{"Who stole the town's name?","This town still has secrets."}, []string{"街の名前を盗んだのは誰だろう？","この街にはまだ秘密があるよ。"}},
-5: {"Ghost", []string{"..."}, []string{"……"}},
-7: {"Gorou", []string{"Nice day for a walk."}, []string{"散歩にはいい日だね。"}},
-19: {"Reiko", []string{"Hello!"}, []string{"こんにちは！"}},
-20: {"Marina", []string{"See you around!"}, []string{"またね！"}},
-21: {"Akane", []string{"Good to see you!"}, []string{"会えてうれしい！"}},
-22: {"Mako", []string{"Enjoy your day!"}, []string{"今日も楽しんでね！"}},
-30: {"Miki", []string{"Perhaps the stars have a clue."}, []string{"星が何か教えてくれるかも。"}},
-32: {"Kimono Girl", []string{"Hello."}, []string{"こんにちは。"}},
-37: {"Sachiko", []string{"See you later."}, []string{"またあとでね。"}},
-39: {"Rocky", []string{"Woof!"}, []string{"ワン！"}},
-40: {"Jitsu Hyoue", []string{"Meow!"}, []string{"ニャー！"}},
-41: {"Quack", []string{"Quack!"}, []string{"ガーガー！"}},
+	shift := int(d.Now.Unix() / 28800)
+	if jp {
+		b.WelcomeTx = bsx.Cut("reStella Viewへようこそ！みんなでサテラビューを復活させるオープンソースプロジェクトだよ！", 99)
+	} else {
+		b.WelcomeTx = bsx.Cut("Welcome to reStella View! An open, community-driven revival of the original Satellaview.", 99)
+	}
+	residents := map[int]struct {
+		name   string
+		en, ja []string
+	}{
+		1:  {"Dr. Hiroshi", []string{"We're looking for a broadcast scheduler! Help plan weekly programmes and special events.", "reStella View is free and open source. Everyone can help!"}, []string{"番組表を作る仲間を募集中！特別番組も一緒に考えよう。", "reStella Viewは自由なオープンソースのプロジェクトだよ。"}},
+		6:  {"Otakuman", []string{"The server sends the schedule, not game ROMs. Keep your own game files on your device.", "Missing a game's ROM? You cannot receive that game until its file is available locally."}, []string{"サーバーが送るのは番組表だけ。ゲームのROMは自分の端末に用意してね。", "ROMがないゲームは受信できないよ。"}},
+		18: {"MIO", []string{"Japan is for Japanese audiences. World is for our international community. Choose in the client!", "Japan and World have separate programme schedules. Check which one you selected!"}, []string{"Japanは日本向け、Worldは世界向けの番組表だよ。クライアントで選んでね！", "JapanとWorldでは番組表が違うよ。選んだ方を確認してね！"}},
+		2:  {"Dororin", []string{"Who stole the town's name?", "This town still has secrets."}, []string{"街の名前を盗んだのは誰だろう？", "この街にはまだ秘密があるよ。"}},
+		5:  {"Ghost", []string{"..."}, []string{"……"}},
+		7:  {"Gorou", []string{"Nice day for a walk."}, []string{"散歩にはいい日だね。"}},
+		19: {"Reiko", []string{"Hello!"}, []string{"こんにちは！"}},
+		20: {"Marina", []string{"See you around!"}, []string{"またね！"}},
+		21: {"Akane", []string{"Good to see you!"}, []string{"会えてうれしい！"}},
+		22: {"Mako", []string{"Enjoy your day!"}, []string{"今日も楽しんでね！"}},
+		30: {"Miki", []string{"Perhaps the stars have a clue."}, []string{"星が何か教えてくれるかも。"}},
+		32: {"Kimono Girl", []string{"Hello."}, []string{"こんにちは。"}},
+		37: {"Sachiko", []string{"See you later."}, []string{"またあとでね。"}},
+		39: {"Rocky", []string{"Woof!"}, []string{"ワン！"}},
+		40: {"Jitsu Hyoue", []string{"Meow!"}, []string{"ニャー！"}},
+		41: {"Quack", []string{"Quack!"}, []string{"ガーガー！"}},
 	}
 	for _, id := range state.NPCs {
 		if person, ok := residents[id]; ok {
 			lines := person.en
-			if jp { lines = person.ja }
-			b.Folders = append(b.Folders, &bsx.Folder{Name: person.name, Message: bsx.Cut(lines[shift%len(lines)],254), Type:1, ID:byte(id), Mugshot:16})
+			if jp {
+				lines = person.ja
+			}
+			b.Folders = append(b.Folders, &bsx.Folder{Name: person.name, Message: bsx.Cut(lines[shift%len(lines)], 254), Type: 1, ID: byte(id), Mugshot: 16})
 		}
 	}
 	return b, nil
