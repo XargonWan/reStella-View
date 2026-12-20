@@ -388,6 +388,14 @@ def _base_doc(station, kind, week_id, start, end, seed, cat_version, config_hash
         "catalog_version": cat_version, "config_hash": config_hash, "revision": 1,
         "entries": sorted(decorate(entries, station), key=lambda e: (e["start"], e["slot"])),
     }
+    doc["town"] = []
+    for day in range(7):
+        for hour in (0, 8, 16):
+            begin = start + timedelta(days=day, hours=hour)
+            month = begin.month
+            doc["town"].append({"start": fmt_utc(begin), "end": fmt_utc(begin + timedelta(hours=8)),
+                                "fountain": month, "season": 1 + (month % 12) // 3,
+                                "npcs": [1, [6, 7, 39][(day + hour // 8) % 3]]})
     if week_id:
         doc["week"] = week_id
     return doc
