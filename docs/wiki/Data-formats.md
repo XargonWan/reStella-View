@@ -44,6 +44,17 @@ Example (user-provided commercial game; the hash is a placeholder):
  "files":[{"role":"rom","name":"Example (J).sfc","sha256":"<64 hex>","source":"user_provided"}]}
 ```
 
+### `variants` and `bios` in `station.yml`
+```yaml
+variants:                       # at least one; `legacy: true` marks the one served at the unprefixed paths
+  - {id: world, name: World, languages: [en], default: true}
+  - {id: jp,    name: Japan, languages: [ja, en], legacy: true}
+bios:                           # BS-X BIOS dumps recognised by hash; never a URL
+  - {id: bsx_en_drm_free, name: "BS-X (En) (DRM-Free).bin", language: en, drm_free: true, size: 1048576, sha1: ..., sha256: ..., crc32: ...}
+```
+Manifests gain `languages: ["ja"]` (default), `["en"]`, `["en","ja"]` or `["any"]` (interludes). The importer reads the
+No-Intro `(En)` / `(En,Ja)` tag. BIOS metadata comes from the RetroBIOS project (https://abdess.github.io/retrobios/).
+
 ## Events (`station/events/*.yml`)
 ```yaml
 id: christmas_special

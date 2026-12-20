@@ -36,3 +36,21 @@ Published weeks are immutable. The only way to change one is an event with `over
 
 ## Tests
 `uv run pytest -q` uses fixed fixtures in `scheduler/tests/fixtures/station` (not the real catalog) so tests do not depend on the content.
+
+## Variants (World and Japan)
+The generator builds **one** complete timeline (the `jp` variant, original language). Every other variant is that
+timeline *localised* (`scheduler/restella_scheduler/variants.py`):
+
+- A programme the variant can play stays. One it cannot (a Japanese-only game in `world`) is replaced, entry by entry, by
+  a block of a playable programme; same slot, same start and end.
+- The replacement is drawn by an RNG seeded with `seed | variant | slot` from the pool minus the programmes the slot aired
+  most recently (half the pool, at least one). It varies from slot to slot and day to day, never repeats back to back
+  unless the pool has one title, and is identical on every run.
+- A published base week is **never rewritten**: `generate` derives missing variant files from it. `validate` re-derives
+  every variant file and fails when it differs (a hand edit or a changed catalog without republishing).
+- The English pool is the catalog items with `languages` containing `en`. Today that is only the four No-Intro
+  `(En)` titles (Dezaemon, Lemmings, Super Bomber Man, Yoshi no Panepon), so most of `world` is those four rotating plus
+  interludes. More English-playable content (translations, homebrew, open-source games) widens it with no code change.
+- Overrides are applied to each variant file and re-localised.
+
+Files: `station/schedules/jp/` (base) and `station/schedules/world/` (derived).

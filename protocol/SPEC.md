@@ -34,3 +34,23 @@ Clients render `dialogue[say][lang]` (fallback `en`), replacing `{title}` and `{
  "region":"NTSC-J","revision":"1.0","license":"user-owned","provenance":"User's own cartridge dump",
  "files":[{"role":"rom","name":"Example (J).sfc","sha256":"<64 hex>","source":"user_provided"}]}
 ```
+
+## Schedule variants (World, Japan)
+`schedules/index.json` lists variants: `{"default": "world", "variants": {"world": {"name", "languages", "weeks", "fallback"}, "jp": {...}}}`.
+A variant's files are `schedules/<variant>/<week>.json` and `schedules/<variant>/fallback.json`. The unprefixed
+`schedules/<week>.json`, `schedules/fallback.json` and the top-level `weeks`/`fallback` keys are the **legacy** variant
+(`jp`, the complete original-language timeline) so clients written before variants keep working unchanged.
+A station without `variants` in the index has a single schedule at the unprefixed paths.
+
+Both variants have the same slots and the same start/end times. In `world`, an entry whose content has no playable
+language (manifest `languages`, default `["ja"]`, `any` matches everything) is replaced by a programme the variant can
+play; the entry then carries `localized_from` (the content it replaced) and its `series`/`premiere` marks are dropped.
+With no playable programme at all the station filler (`languages: ["any"]`) airs, so there is never a hole.
+
+### Choosing a variant (normative for clients)
+1. A setting of `world` or `jp` is final (manual override).
+2. Otherwise (`auto`): **jp** when the user's language is Japanese **or** the BS-X BIOS found is a known non-English
+   one; in every other case **world**.
+3. A BIOS is classified only by hash against `station.json` `bios[]` (`language`: `ja` | `en`, optional `drm_free`). A BIOS
+   with an unknown hash gives no language information and must not be guessed from its name.
+4. If the chosen variant is not in the index, use `default`.
