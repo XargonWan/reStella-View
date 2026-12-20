@@ -59,25 +59,56 @@ func Dialogue(s string, limit int) string {
 	add := func(token string, space bool) bool {
 		sep := ""
 		if line != "" {
-			if len(SJIS(line))+len(SJIS(token))+1 > width { sep = "\n" } else if space { sep = " " }
+			if len(SJIS(line))+len(SJIS(token))+1 > width {
+				sep = "\n"
+			} else if space {
+				sep = " "
+			}
 		}
-		if len(SJIS(out+sep+token)) > limit { return false }
-		out += sep+token
-		if sep == "\n" { line = token } else { line += sep+token }
+		if len(SJIS(out+sep+token)) > limit {
+			return false
+		}
+		out += sep + token
+		if sep == "\n" {
+			line = token
+		} else {
+			line += sep + token
+		}
 		return true
 	}
-	for i, paragraph := range strings.Split(strings.ReplaceAll(strings.ReplaceAll(s,"\r\n","\n"),"\r","\n"),"\n") {
-		if i > 0 { if len(SJIS(out))+1 > limit { break }; out += "\n"; line = "" }
+	for i, paragraph := range strings.Split(strings.ReplaceAll(strings.ReplaceAll(s, "\r\n", "\n"), "\r", "\n"), "\n") {
+		if i > 0 {
+			if len(SJIS(out))+1 > limit {
+				break
+			}
+			out += "\n"
+			line = ""
+		}
 		for _, word := range strings.Fields(paragraph) {
 			token := ""
 			space := true
 			for _, ch := range word {
 				if len(SJIS(string(ch))) > 1 {
-					if token != "" { if !add(token,space) { return out }; token = ""; space = false }
-					if !add(string(ch),space) { return out }; space = false
-				} else { token += string(ch) }
+					if token != "" {
+						if !add(token, space) {
+							return out
+						}
+						token = ""
+						space = false
+					}
+					if !add(string(ch), space) {
+						return out
+					}
+					space = false
+				} else {
+					token += string(ch)
+				}
 			}
-			if token != "" { if len(SJIS(token)) > width || !add(token,space) { return out } }
+			if token != "" {
+				if len(SJIS(token)) > width || !add(token, space) {
+					return out
+				}
+			}
 		}
 	}
 	return out
