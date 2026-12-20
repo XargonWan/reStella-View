@@ -127,7 +127,7 @@ def cmd_generate(root: Path, args) -> int:
             _dump(d / "fallback.json", _localised(station, catalog, json.loads(fb.read_text()), vid)); print(f"wrote {vid}/fallback.json")
     for wk in _weeks(args, station):
         path = base_dir / f"{wk}.json"
-        if path.exists():
+        if path.exists() and not args.regenerate:
             print(f"{wk}: already published, left untouched")
             doc = json.loads(path.read_text()); warns = []
         else:
@@ -139,6 +139,8 @@ def cmd_generate(root: Path, args) -> int:
                 print("\n".join(f"ERROR {wk}: {p}" for p in probs)); return 1
             for wmsg in warns:
                 print(f"warning {wk}: {wmsg}")
+            if path.exists():
+                doc["revision"] = json.loads(path.read_text())["revision"] + 1
             _dump(path, doc); print(f"{wk}: published ({len(doc['entries'])} entries, seed {doc['seed'][:12]})")
         # Other variants are derived from the (possibly long published) base week; they are never regenerated.
         for vid, d in _all_dirs(root, station):
@@ -147,9 +149,13 @@ def cmd_generate(root: Path, args) -> int:
             vdoc = _localised(station, catalog, doc, vid)
             if (d / f"{wk}.json").exists():
                 old = json.loads((d / f"{wk}.json").read_text())
-                if old["entries"] == vdoc["entries"] or parse_end(old) <= datetime.now(timezone.utc):
+                if not args.regenerate and (old["entries"] == vdoc["entries"] and old.get("town") == vdoc.get("town") or parse_end(old) <= datetime.now(timezone.utc)):
                     continue  # unchanged, or a week that is over: kept as it was published
                 vdoc["revision"] = old["revision"] + 1  # clients take a higher revision of a file they already have
+                probs = g.check_schedule(vdoc, catalog)
+                L.validate(vdoc, "schedule", f"{vid}/{wk}")
+                if probs:
+                    print("\n".join(probs)); return 1
                 _dump(d / f"{wk}.json", vdoc)
                 print(f"{wk}: {vid} re-derived after a catalog change (revision {vdoc['revision']})")
                 continue
@@ -244,6 +250,7 @@ def main(argv: list[str] | None = None) -> int:
     gp = sub.add_parser("generate")
     gp.add_argument("--week"); gp.add_argument("--ahead", type=int)
     gp.add_argument("--refresh-fallback", action="store_true")
+    gp.add_argument("--regenerate", action="store_true", help="Rewrite selected published weeks during development")
     op = sub.add_parser("apply-overrides"); op.add_argument("--week")
     bp = sub.add_parser("build"); bp.add_argument("--out", default="dist")
     args = ap.parse_args(argv)
