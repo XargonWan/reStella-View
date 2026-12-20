@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 	"time"
@@ -112,9 +113,11 @@ func TestPairingPromptFlowStoresTheTokenAndKeepsConfigPrivate(t *testing.T) {
 	if c := config.Load(); c.RommToken != "rmm_new" {
 		t.Fatal("the token must be saved")
 	}
-	st, err := osStat(filepath.Join(config.DataDir(), "config.json"))
-	if err != nil || st.Mode().Perm() != 0o600 {
-		t.Fatalf("config.json holds a secret and must be 0600: %v %v", st, err)
+	if runtime.GOOS != "windows" { // Windows has no Unix permission bits
+		st, err := osStat(filepath.Join(config.DataDir(), "config.json"))
+		if err != nil || st.Mode().Perm() != 0o600 {
+			t.Fatalf("config.json holds a secret and must be 0600: %v %v", st, err)
+		}
 	}
 	g.disconnectRomm()
 	if g.rommConnected() || config.Load().RommToken != "" {
