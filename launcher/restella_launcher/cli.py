@@ -241,7 +241,7 @@ def cmd_town(a, cfg: Config) -> int:
     if not os.path.isfile(bios):
         print("BS-X.bin not found in the system directory (use --system-dir / config).", file=sys.stderr); return E_NOT_READY
     rows = _rows(a, cfg, st, 80)
-    channels = town.build(st.station, st.catalog, rows, a.lang, tz=_dt.now().astimezone().tzinfo)
+    channels = town.build(st.station, st.catalog, rows, a.lang, tz=_dt.now().astimezone().tzinfo, town_state=st.current_town())
     out = os.path.abspath(a.out) if a.out else str(cache_dir() / "town")
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out)
