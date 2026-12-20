@@ -51,6 +51,7 @@ func (g *Game) drawMenuCompact(dst *ebiten.Image, d *station.Data) {
 	if g.tab == tabHome {
 		g.drawSoundLink(dst, x0, y+4, cw, false)
 		y += 100
+		y += g.drawReceiver(dst, x0, y+4, cw, 12) + 4
 	}
 	drawText(dst, "Independent from Nintendo. No ROMs or BIOS are provided.", x0, y, 13, colMuted, false)
 	y += 30

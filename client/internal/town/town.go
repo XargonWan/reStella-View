@@ -48,11 +48,16 @@ func Build(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Loc
 			gr = sl.Greeting["en"]
 		}
 		fo := &bsx.Folder{Name: bsx.Cut(sl.Name, 20), Message: bsx.Cut(gr, 254), ID: byte(sl.BuildingID), Mugshot: byte(sl.Mugshot)}
+		// Only what is on air now. The BS-X BIOS does not enforce a file's time window: whatever the directory lists can
+		// be received, so listing the next programmes let a player receive and play one hours before it airs. A restart
+		// (the Reset button) builds the directory again for the programmes then on air.
 		var rows []station.Entry
-		if c := d.Current(sl.ID, d.Now); c != nil {
-			rows = append(rows, *c)
+		for i := range d.Entries {
+			e := &d.Entries[i]
+			if d.SlotOf(*e) == sl.ID && !e.Start.After(d.Now) && d.Now.Before(e.End) {
+				rows = append(rows, *e)
+			}
 		}
-		rows = append(rows, d.Upcoming(d.Now, 40, sl.ID)...)
 		for _, e := range rows {
 			if d.SlotOf(e) != sl.ID {
 				continue
@@ -108,20 +113,26 @@ func Build(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Loc
 // Prepare exports the broadcast to a cache folder and copies the BS-X BIOS next to it as the content to boot.
 // Returns the content path (BS-X Town.sfc).
 func Prepare(d *station.Data, ix *scan.Index, systemDir, lang string) (string, error) {
+	p, _, err := PrepareBroadcast(d, ix, systemDir, lang)
+	return p, err
+}
+
+// PrepareBroadcast is Prepare that also returns what was built, so the client can show what the BS-X is being offered.
+func PrepareBroadcast(d *station.Data, ix *scan.Index, systemDir, lang string) (string, *bsx.Broadcast, error) {
 	bios := filepath.Join(systemDir, "BS-X.bin")
 	data, err := os.ReadFile(bios)
 	if err != nil {
-		return "", errors.New("BS-X.bin not found in the system folder")
+		return "", nil, errors.New("BS-X.bin not found in the system folder")
 	}
 	b, err := Build(d, ix, systemDir, lang, time.Local)
 	if err != nil {
-		return "", err
+		return "", nil, err
 	}
 	out := filepath.Join(config.Sub("cache"), "town")
 	_ = os.RemoveAll(out)
 	if _, err := bsx.Export(b, out); err != nil {
-		return "", err
+		return "", nil, err
 	}
 	content := filepath.Join(out, "BS-X Town.sfc")
-	return content, os.WriteFile(content, data, 0o644)
+	return content, b, os.WriteFile(content, data, 0o644)
 }

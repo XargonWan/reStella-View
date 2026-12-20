@@ -135,3 +135,44 @@ func TestOnlyNonSoundLinkContentIsOfferedFromHome(t *testing.T) {
 		}
 	}
 }
+
+func TestOnlyWhatIsOnAirNowIsOfferedToTheBSX(t *testing.T) {
+	t.Setenv("RESTELLA_DATA_DIR", t.TempDir())
+	dir, sys := t.TempDir(), t.TempDir()
+	mkrom := func(tag byte) []byte {
+		b := make([]byte, 0x40000)
+		b[11] = tag
+		return b
+	}
+	cat := map[string]station.Manifest{}
+	for i, id := range []string{"now", "later", "earlier"} {
+		rom := mkrom(byte(i + 1))
+		_ = os.WriteFile(filepath.Join(dir, id+".sfc"), rom, 0o644)
+		sum := sha256.Sum256(rom)
+		m := station.Manifest{ID: id, Title: id, LoadMode: "bsx_rom", Files: []station.File{{Role: "rom", Name: id + ".sfc", SHA256: hex.EncodeToString(sum[:]), Source: "user_provided"}}}
+		m.Core.ID = "snes9x"
+		cat[id] = m
+	}
+	_ = os.WriteFile(filepath.Join(sys, "BS-X.bin"), make([]byte, 1024), 0o644)
+	now := time.Date(2026, 12, 20, 20, 30, 0, 0, time.UTC)
+	ent := func(id string, from, to time.Duration) station.Entry {
+		return station.Entry{ID: id, Slot: "a", ContentID: id, Title: id, Start: now.Add(from), End: now.Add(to), Say: "program_start"}
+	}
+	d := &station.Data{Now: now, SlotIDs: []string{"a"}, Station: station.Station{Slots: []station.Slot{{ID: "a", Name: "A", BuildingID: 2}},
+		Dialogue: map[string]map[string]string{"welcome": {"en": "W"}, "program_start": {"en": "x"}}},
+		Catalog: cat,
+		Entries: []station.Entry{ent("earlier", -time.Hour, -40*time.Minute), ent("now", -5*time.Minute, 15*time.Minute), ent("later", 150*time.Minute, 170*time.Minute)}}
+	ix := scan.NewIndex("")
+	ix.Scan([]string{dir})
+	b, err := Build(d, ix, sys, "en", time.UTC)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []string
+	for _, f := range b.Folders[0].Files {
+		got = append(got, f.Name)
+	}
+	if len(got) != 1 || got[0] != "now" {
+		t.Fatalf("the BS-X was offered %v; only what is on air may be (a programme two hours ahead was received and played)", got)
+	}
+}

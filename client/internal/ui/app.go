@@ -81,6 +81,8 @@ type Game struct {
 		content     string // what the core was given, so Reset can start it again
 		town        bool   // it is the BS-X town (Reset rebuilds the broadcast from the current schedule)
 	}
+	offered    []offeredRow // what the BS-X was handed when the town last started
+	offeredAt  time.Time
 	resetArmed time.Time // first press of Reset; the second within resetConfirm restarts
 
 	core     *libretro.Core
@@ -232,11 +234,20 @@ func (g *Game) enterTown() {
 		g.say("No schedule yet")
 		return
 	}
-	path, err := town.Prepare(d, g.ix, g.systemDir(), g.cfg.Lang)
+	path, b, err := town.PrepareBroadcast(d, g.ix, g.systemDir(), g.cfg.Lang)
 	if err != nil {
 		g.say("%v", err)
 		return
 	}
+	var rows []offeredRow
+	for _, fo := range b.Folders {
+		for _, f := range fo.Files {
+			rows = append(rows, offeredRow{building: fo.Name, title: f.Name, until: fmt.Sprintf("%02d:%02d", f.EndH, f.EndM), atHome: f.AtHome})
+		}
+	}
+	g.mu.Lock()
+	g.offered, g.offeredAt = rows, time.Now()
+	g.mu.Unlock()
 	g.startCore(path, townTitle, "", nil)
 }
 

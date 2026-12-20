@@ -449,6 +449,9 @@ func (g *Game) drawRightBezel(dst *ebiten.Image, d *station.Data) {
 	drawText(dst, "UP NEXT", x0+14, topH+8, 17, colGold, true)
 	g.drawUpNextRows(dst, d, x0, topH+34, bezelW, maxUpcoming, 40)
 	g.drawSoundLink(dst, x0+6, 478, bezelW-14, false)
+	if g.mode == modeRunning && g.playing.town {
+		g.drawReceiver(dst, x0+6, 570, bezelW-14, 9)
+	}
 	if g.mode == modeMenu {
 		drawText(dst, "Independent from Nintendo.", x0+14, H-botH-60, 13, colMuted, false)
 		drawText(dst, "No ROMs or BIOS are provided.", x0+14, H-botH-42, 13, colMuted, false)

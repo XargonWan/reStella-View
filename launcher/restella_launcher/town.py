@@ -63,6 +63,8 @@ def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=N
         for r in rows:
             if (r.get("slot") or default_slot) != sl["id"] or r["requirements"]["status"] != READY:
                 continue
+            if not r.get("on_air", True):
+                continue      # the BS-X BIOS does not enforce a file's time window: only what is on air may be offered
             if len(folder.files) >= MAX_FILES_PER_FOLDER:
                 break
             m = catalog.get(r["content_id"])
