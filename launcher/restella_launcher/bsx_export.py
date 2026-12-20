@@ -100,7 +100,7 @@ class ExportError(Exception):
 def next_lci(used: set[int]) -> int:
     """SatellaWave's Program.GetNextLCI()."""
     n = 0x0120
-    while n in used:
+    while n in used or n == 0x0124:
         n = (n & 0x1F) | (n >> 3)
         n += 1
         n = (n | ((n & 0x3E0) << 3) | 0x0020) & 0xFFFF
