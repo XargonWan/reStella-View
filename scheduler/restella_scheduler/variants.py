@@ -77,6 +77,8 @@ def localize(doc: dict, catalog: dict, station: dict, v: dict) -> dict:
     never repeated back to back unless it is the only one. With an empty pool the station filler (language
     independent) is used.
     """
+    if v["id"] == "world" and doc.get("town"):
+        doc = _world_timeline(doc, catalog, station, v)
     pool = _pool(v, catalog)
     own = translations_of(catalog)
     filler = station["filler_content"]
@@ -116,3 +118,38 @@ def localize(doc: dict, catalog: dict, station: dict, v: dict) -> dict:
         out.append(n)
     out.sort(key=lambda x: (x["start"], x.get("slot", "")))
     return {**doc, "variant": v["id"], "entries": out}
+
+
+def _world_timeline(doc, catalog, station, v):
+    """Independent deterministic World rotation; preserve published special events."""
+    from . import generator as g
+    from .loader import parse_utc
+    from datetime import timedelta
+    from copy import deepcopy
+    st = {**station, "_world": True, "dayparts": [], "replay_offsets_hours": [8, 16]}
+    cat = deepcopy(catalog)
+    for m in cat.values():
+        sc = m.setdefault("scheduling", {})
+        sc.pop("daypart", None)
+        if not accepts(v, m):
+            sc["auto"] = False
+        elif m.get("translation_of"):
+            sc["auto"] = True
+    events = {}
+    for e in doc["entries"]:
+        if e.get("source") != "event" or not e.get("event_id"):
+            continue
+        key = (e["event_id"], e.get("slot"))
+        events.setdefault(key, []).append(e)
+    fixed = []
+    for (eid, slot), rows in events.items():
+        rows.sort(key=lambda e: e["start"])
+        fixed.append({"id": eid, "slot": slot, "title": rows[0].get("event_title", eid),
+                      "start": rows[0]["start"], "duration_minutes": int((parse_utc(rows[-1]["end"])-parse_utc(rows[0]["start"])).total_seconds()/60),
+                      "content": [e["content_id"] for e in rows], "priority": 50,
+                      "announcement": rows[0].get("announcement", False), "replay": True})
+    if doc["kind"] == "fallback":
+        result = g.generate_fallback(st, cat)
+    else:
+        result, _ = g.generate_week(st, cat, fixed, doc["week"])
+    return {**doc, "entries": result["entries"], "town": result["town"]}
