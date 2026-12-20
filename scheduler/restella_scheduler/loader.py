@@ -62,12 +62,18 @@ def load_station(root: Path) -> dict:
 
 def load_catalog(root: Path) -> dict[str, dict]:
     items: dict[str, dict] = {}
+    editorial = root / "station" / "language-independent.yml"
+    independent = set(_read(editorial)["language_independent"]) if editorial.exists() else set()
     for p in sorted((root / "station" / "catalog").rglob("*.json")):
         m = _read(p)
+        if m["id"] in independent:
+            m["languages"] = sorted(set(m.get("languages", ["ja"])) | {"any"})
         validate(m, "manifest", str(p.relative_to(root)))
         if m["id"] in items:
             raise DataError(f"duplicate content id {m['id']!r} ({p})")
         items[m["id"]] = m
+    if independent - items.keys():
+        raise DataError(f"Unknown language-independent IDs: {sorted(independent - items.keys())}")
     return items
 
 

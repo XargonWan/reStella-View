@@ -5,6 +5,10 @@ on:
   schedule:
     - cron: "17 3 * * 6,0"   # Saturday and Sunday 03:17 UTC (idempotent; publishes the week starting within publish_lead_days)
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - station/language-independent.yml
 permissions:
   contents: write
   pages: write
@@ -20,7 +24,7 @@ jobs:
       - uses: astral-sh/setup-uv@v5
       - run: uv sync
       - run: uv run pytest -q
-      - run: uv run restella generate
+      - run: uv run restella generate --refresh-fallback
       - run: uv run restella apply-overrides
       - run: uv run restella validate
       - name: Discord announcement (no-op without secret)

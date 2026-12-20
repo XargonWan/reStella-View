@@ -51,7 +51,7 @@ def _pool(v: dict, catalog: dict) -> list[str]:
     out = []
     for cid in sorted(catalog):
         m = catalog[cid]
-        if m.get("category") == "interlude" or not accepts(v, m) or ANY in languages_of(m):
+        if m.get("category") == "interlude" or not accepts(v, m):
             continue
         if m.get("series") or m.get("episode"):
             continue
