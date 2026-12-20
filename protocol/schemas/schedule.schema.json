@@ -171,6 +171,11 @@
           },
           "daypart": {
             "type": "string"
+          },
+          "localized_from": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_]{1,63}$",
+            "description": "The content this entry replaced because the variant's languages do not cover it."
           }
         }
       }
@@ -183,6 +188,11 @@
         "pattern": "^[a-z0-9][a-z0-9_]{0,31}$"
       },
       "description": "Parallel timelines (BS-X buildings). Entries never overlap inside one slot."
+    },
+    "variant": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_]{0,15}$",
+      "description": "Schedule variant this document belongs to (world, jp)."
     }
   }
 }

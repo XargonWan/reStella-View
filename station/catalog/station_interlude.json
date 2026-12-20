@@ -16,5 +16,8 @@
   "provenance": "Original reStella View station content (no external material).",
   "scheduling": {
     "auto": false
-  }
+  },
+  "languages": [
+    "any"
+  ]
 }

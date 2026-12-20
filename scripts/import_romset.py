@@ -73,7 +73,7 @@ def parse_name(stem: str) -> dict:
     bad = any(b == "b" for _, b in tags)
     extra = [t for t in flat if t not in ("Japan", "En", "BS", "BS SoundLink", "b")]
     return {"title": title, "bad": bad, "soundlink": "BS SoundLink" in flat,
-            "english": "En" in flat, "extra": extra}
+            "english": any(t in ("En", "En,Ja") for t in flat), "langs": next((t for t in flat if t in ("En", "En,Ja")), ""), "extra": extra}
 
 
 PART_WORDS = {"zenpen": 1, "chuuhen": 2, "kouhen": 3}
@@ -137,6 +137,7 @@ def main() -> int:
             "description": "Satellaview broadcast content." + (" Originally accompanied by SoundLink audio, which is not part of the ROM." if info["soundlink"] else ""),
             "category": cl["category"],
             "genres": ["satellaview"], "duration_minutes": cl["minutes"],
+            "languages": (["en", "ja"] if "Ja" in info.get("langs", "") else ["en"]) if info["english"] else ["ja"],
             "region": "NTSC-J", "revision": "1", "availability": "user_provided",
             "files": [{"role": "rom", "name": Path(roms[0]).name, **h, "source": "user_provided"}],
             "bios_required": {"name": "BS-X.bin", "region": "NTSC-J"},

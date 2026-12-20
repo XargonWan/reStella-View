@@ -185,6 +185,19 @@
         }
       },
       "description": "Optional custom line used instead of the template description."
+    },
+    "languages": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "ja",
+          "en",
+          "any"
+        ]
+      },
+      "description": "Languages the content is playable in. Default (absent): [\"ja\"]. \"any\" = language independent (interludes)."
     }
   },
   "$defs": {

@@ -171,3 +171,53 @@ dialogue:
     en: "Oh no! You're missing some required files."
     it: "Oh no! Mancano dei file necessari."
     ja: "たいへん！ひつような ファイルが たりません。"
+
+# Schedule variants. The generator builds one full (Japanese) timeline; every variant is that timeline localised to the
+# languages it accepts. Content that no accepted language covers is replaced, deterministically, by a block of a
+# playable (English) programme so the variant has no holes. Hashes only below: BIOS files are never distributed here.
+variants:
+  - id: world
+    name: World
+    languages: [en]
+    default: true
+    description: English-playable programmes; Japanese-only content airs as English blocks.
+  - id: jp
+    name: Japan
+    languages: [ja, en]
+    legacy: true
+    description: The complete Satellaview timeline in the original language.
+
+# BS-X BIOS dumps recognised by hash (metadata from the RetroBIOS project, https://abdess.github.io/retrobios/).
+# `language` is what the BIOS menus speak: it drives the automatic choice of schedule variant.
+bios:
+  - id: bsx_jp
+    name: BS-X.bin
+    language: ja
+    size: 1048576
+    sha1: 4891d739a8a8b67923681bad4fb67edab2e90e50
+    sha256: a49827b45ff9ac9cf5b4658190e1428e59251bc82d8a63d8e9e0f71e439f008f
+    crc32: e5a91ad4
+    note: Not marked as translated by RetroBIOS; treated as the original Japanese BIOS.
+  - id: bsx_jp_sfc
+    name: Satellaview_BS-X.sfc
+    language: ja
+    size: 1048576
+    sha1: 604556b2e62860af18db5a77f2956ebc75450020
+    sha256: 3ce321496edc5d77038de2034eb3fb354d7724afd0bc7fd0319f3eb5d57b984d
+    crc32: f51f07a0
+    note: Not marked as translated by RetroBIOS; treated as the original Japanese BIOS.
+  - id: bsx_en
+    name: BS-X (En).bin
+    language: en
+    size: 1048576
+    sha1: f3cdff70de5d0f5c52ca3a8f46588b863d48b8ec
+    sha256: 24638c100442adf724da690d5eb5e7552dfef9d9ea05c67de869fdc133cb815d
+    crc32: 347e1c4e
+  - id: bsx_en_drm_free
+    name: BS-X (En) (DRM-Free).bin
+    language: en
+    drm_free: true
+    size: 1048576
+    sha1: 7996bd1c01b99800e0d5d34beff93db283784864
+    sha256: 35a2a8620c63019bde530c24603431e851185248a93d1b92e23fb5f8c869a88e
+    crc32: 8c573c7e
