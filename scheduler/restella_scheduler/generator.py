@@ -395,7 +395,7 @@ def _base_doc(station, kind, week_id, start, end, seed, cat_version, config_hash
             month = begin.month
             doc["town"].append({"start": fmt_utc(begin), "end": fmt_utc(begin + timedelta(hours=8)),
                                 "fountain": month, "season": 1 + (month % 12) // 3,
-                                "npcs": [1, [6, 7, 39][(day + hour // 8) % 3]]})
+                                "npcs": [1, 6, 18] + random.Random(f"{seed}|town|{day}|{hour}").sample([2, 5, 7, 19, 20, 21, 22, 30, 32, 37, 39, 40, 41], 4)})
     if week_id:
         doc["week"] = week_id
     return doc
