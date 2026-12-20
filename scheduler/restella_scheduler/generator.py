@@ -222,9 +222,9 @@ class _Filler:
                 continue
             bound = sc.get("daypart")
             grp = (dp.get("group") or dp["id"]) if dp else None
-            if bound and grp != bound:
+            if bound and grp != bound and not self.st.get("_world"):
                 continue                      # e.g. SoundLink items only air in their window(s)
-            if dp is not None and dp.get("exclusive") and bound != grp:
+            if dp is not None and dp.get("exclusive") and bound != grp and self.slot == self.default_slot:
                 continue
             if not _autoschedulable(m) or sc.get("weight", 1) <= 0:
                 continue
@@ -265,6 +265,9 @@ class _Filler:
                         w *= 5
                     if m["category"] == self.prev_category:
                         w *= pen
+                    if not self.st.get("_world") and (now.hour + 9) % 24 >= 20 or not self.st.get("_world") and (now.hour + 9) % 24 < 2:
+                        if any(tag in (m.get("title", "") + " " + m.get("description", "")).lower() for tag in ("horror", "radical dreamers", "tsukikomori", "dynami tracer", "mystery", "adventure")):
+                            w *= 3
                     weights.append(max(w, 1e-9))
                 return self.rng.choices(c, weights=weights, k=1)[0]
         return None
@@ -395,8 +398,8 @@ def _base_doc(station, kind, week_id, start, end, seed, cat_version, config_hash
         begin = start + timedelta(hours=hour)
         local = begin + timedelta(hours=9)
         month = local.month
-        night = local.hour >= 22 or local.hour < 6
-        pool = [5, 40] if night else [2, 7, 19, 20, 21, 22, 30, 32, 37, 39, 40, 41]
+        night = not station.get("_world") and (local.hour >= 22 or local.hour < 6)
+        pool = [5, 40] if night else [2, 7, 19, 20, 21, 22, 30, 32, 37, 39, 40, 41] + ([5] if station.get("_world") else [])
         residents = random.Random(f"{seed}|town|{hour}").sample(pool, min(4, len(pool)))
         if local.strftime("%m-%d") == "12-13" and not night and 32 not in residents:
             residents[-1] = 32
@@ -455,7 +458,7 @@ def generate_week(station: dict, catalog: dict, events: list[dict], week_id: str
         for ev in chosen:
             if not ev.get("replay"):
                 continue
-            for off in station.get("replay_offsets_hours", []):
+            for off in ([8, 16] if station.get("_world") else [12] if station.get("variants") else station.get("replay_offsets_hours", [])):
                 if off * 60 < ev["duration_minutes"]:
                     warnings.append(f"[{slot}] replay of {ev['id']!r} at +{off}h skipped: offset shorter than event")
                     continue
