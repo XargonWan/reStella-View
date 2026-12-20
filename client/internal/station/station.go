@@ -93,22 +93,22 @@ type Entry struct {
 }
 
 type TownState struct {
-	Start string `json:"start"`
-	End string `json:"end"`
-	Fountain byte `json:"fountain"`
-	Season byte `json:"season"`
-	NPCs []int `json:"npcs"`
+	Start    string `json:"start"`
+	End      string `json:"end"`
+	Fountain byte   `json:"fountain"`
+	Season   byte   `json:"season"`
+	NPCs     []int  `json:"npcs"`
 }
 
 type schedule struct {
-	Town []TownState `json:"town"`
-	Start   string  `json:"start"`
-	Entries []Entry `json:"entries"`
+	Town    []TownState `json:"town"`
+	Start   string      `json:"start"`
+	Entries []Entry     `json:"entries"`
 }
 
 // Data is a consistent snapshot of the station for one point in time.
 type Data struct {
-	Town []TownState
+	Town     []TownState
 	Station  Station
 	Catalog  map[string]Manifest
 	Entries  []Entry
@@ -298,14 +298,21 @@ func (d *Data) loadFallback(base, prefix string, refresh bool) error {
 	es := parseEntries(sc.Entries)
 	d.Entries = nil
 	d.Town = nil
-	for k := 0; k < 2; k++ { for _, state := range sc.Town {
-		a, e1 := time.Parse(tsFmt,state.Start); z,e2 := time.Parse(tsFmt,state.End)
-		if e1 != nil || e2 != nil { continue }
-		a = baseT.Add(a.Sub(anchor)+time.Duration(k)*loop); z = baseT.Add(z.Sub(anchor)+time.Duration(k)*loop)
-		state.Start,state.End = a.Format(tsFmt),z.Format(tsFmt)
-		state.Fountain=byte(a.Month());state.Season=byte(1+int(a.Month())%12/3)
-		d.Town=append(d.Town,state)
-	} }
+	for k := 0; k < 2; k++ {
+		for _, state := range sc.Town {
+			a, e1 := time.Parse(tsFmt, state.Start)
+			z, e2 := time.Parse(tsFmt, state.End)
+			if e1 != nil || e2 != nil {
+				continue
+			}
+			a = baseT.Add(a.Sub(anchor) + time.Duration(k)*loop)
+			z = baseT.Add(z.Sub(anchor) + time.Duration(k)*loop)
+			state.Start, state.End = a.Format(tsFmt), z.Format(tsFmt)
+			state.Fountain = byte(a.Month())
+			state.Season = byte(1 + int(a.Month())%12/3)
+			d.Town = append(d.Town, state)
+		}
+	}
 	for k := 0; k < 2; k++ {
 		for _, e := range es {
 			e.Start = baseT.Add(e.Start.Sub(anchor) + time.Duration(k)*loop)
@@ -371,9 +378,12 @@ func (d *Data) CharacterName(id string) string {
 
 func (d *Data) CurrentTown() TownState {
 	for _, s := range d.Town {
-		a,e1:=time.Parse(tsFmt,s.Start); z,e2:=time.Parse(tsFmt,s.End)
-		if e1==nil && e2==nil && !d.Now.Before(a) && d.Now.Before(z) { return s }
+		a, e1 := time.Parse(tsFmt, s.Start)
+		z, e2 := time.Parse(tsFmt, s.End)
+		if e1 == nil && e2 == nil && !d.Now.Before(a) && d.Now.Before(z) {
+			return s
+		}
 	}
-	m:=int(d.Now.UTC().Month())
-	return TownState{Fountain:byte(m),Season:byte(1+m%12/3),NPCs:[]int{1,6}}
+	m := int(d.Now.UTC().Month())
+	return TownState{Fountain: byte(m), Season: byte(1 + m%12/3), NPCs: []int{1, 6}}
 }

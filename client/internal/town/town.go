@@ -29,8 +29,12 @@ func Build(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Loc
 		Extra:   []bsx.Channel{{Service: 0x0101, Program: 0x0008, Name: "Time Channel [BS-X]", Timeout: 10}, {Service: 0x0102, Program: 0x0030, Name: "Time Channel [Game]", Timeout: 10}},
 	}
 	state := d.CurrentTown()
-	b.TownFountain,b.TownSeason = state.Fountain,state.Season
-	for _, id := range state.NPCs { if id >= 0 && id < 64 { b.TownNPC[id]=true } }
+	b.TownFountain, b.TownSeason = state.Fountain, state.Season
+	for _, id := range state.NPCs {
+		if id >= 0 && id < 64 {
+			b.TownNPC[id] = true
+		}
+	}
 	b.WelcomeTx = bsx.Cut(d.Render("welcome", nil, lang), 99)
 	slots := d.Station.Slots
 	if len(slots) == 0 {
@@ -50,7 +54,9 @@ func Build(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Loc
 		}
 		rows = append(rows, d.Upcoming(d.Now, 40, sl.ID)...)
 		for _, e := range rows {
-			if d.SlotOf(e) != sl.ID { continue }
+			if d.SlotOf(e) != sl.ID {
+				continue
+			}
 			if len(fo.Files) >= maxFilesPerFolder {
 				break
 			}
@@ -91,9 +97,9 @@ func Build(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Loc
 		b.Folders = append(b.Folders, fo)
 	}
 	for _, id := range state.NPCs {
-		names := map[int]string{1:"Dr. Hiroshi",6:"Otakuman",7:"Gorou",39:"Rocky"}
-		if name,ok := names[id]; ok {
-			b.Folders=append(b.Folders,&bsx.Folder{Name:name,Message:bsx.Cut(d.Render("welcome",nil,lang),254),Type:1,ID:byte(id),Mugshot:16})
+		names := map[int]string{1: "Dr. Hiroshi", 6: "Otakuman", 7: "Gorou", 39: "Rocky"}
+		if name, ok := names[id]; ok {
+			b.Folders = append(b.Folders, &bsx.Folder{Name: name, Message: bsx.Cut(d.Render("welcome", nil, lang), 254), Type: 1, ID: byte(id), Mugshot: 16})
 		}
 	}
 	return b, nil
