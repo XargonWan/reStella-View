@@ -61,7 +61,7 @@ slots:
     name: Broadcast Station
     kind: building
     building_id: 2
-    mugshot: 8
+    mugshot: 8 # DJ; editorial
     host: stella
     description: "St.GIGA's own building: SoundLink games and station productions."
     greeting:
@@ -72,7 +72,7 @@ slots:
     name: News Wall
     kind: building
     building_id: 1
-    mugshot: 8
+    mugshot: 11 # editorial
     host: stella
     description: "The wall-newspaper office: digital magazines and news."
     greeting:
@@ -83,7 +83,7 @@ slots:
     name: Game Factory
     kind: building
     building_id: 10
-    mugshot: 8
+    mugshot: 13 # editorial
     host: stella
     description: "Home of Tamori's Picross lessons: puzzle and creation games."
     greeting:
@@ -94,7 +94,7 @@ slots:
     name: Stadium
     kind: building
     building_id: 7
-    mugshot: 8
+    mugshot: 14 # robot; documented for Spriggan Powered
     host: stella
     description: "Sports games and tournaments."
     greeting:
@@ -105,7 +105,7 @@ slots:
     name: Game Museum
     kind: building
     building_id: 12
-    mugshot: 8
+    mugshot: 9 # butler; editorial
     host: stella
     description: "Everything about games: classic Super Famicom titles and data packs."
     greeting:
@@ -116,7 +116,7 @@ slots:
     name: Event Plaza
     kind: building
     building_id: 15
-    mugshot: 8
+    mugshot: 10 # schoolgirl; editorial
     host: stella
     description: "Special events: seasonal broadcasts, anniversaries, premieres."
     greeting:
