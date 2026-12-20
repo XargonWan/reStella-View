@@ -27,7 +27,7 @@ def _tm(iso: str, tz) -> datetime:
     return parse_utc(iso).astimezone(tz)
 
 
-def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=None) -> list[bx.Channel]:
+def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=None, town_state=None) -> list[bx.Channel]:
     """`rows` come from cli._rows (entries + requirements). Only READY entries become downloadable files."""
     used: set[int] = set()
 
@@ -36,6 +36,12 @@ def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=N
 
     welcome = bx.Message(0x0101, 0x0004, "Welcome Message", lci(), text=_cut(render(station, "welcome", None, lang), 99))
     town = bx.Town(0x0101, 0x0005, "Town Status", lci())
+    state = town_state or {}
+    town.fountain = state.get("fountain", 0)
+    town.season = state.get("season", 0)
+    for npc in state.get("npcs", []):
+        if 0 <= npc < 64:
+            town.npc[npc] = True
     directory = bx.Directory(0x0101, 0x0006, "Directory", lci())
     time_bsx = bx.Channel(0x0101, 0x0008, "Time Channel [BS-X]", 0x0000)
     time_game = bx.Channel(0x0102, 0x0030, "Time Channel [Game]", 0x0000)
@@ -54,6 +60,8 @@ def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=N
             if len(folder.files) >= MAX_FILES_PER_FOLDER:
                 break
             m = catalog.get(r["content_id"])
+            if not m or m.get("load_mode") == "rom":
+                continue
             path = str(materialize(r["requirements"]["files"][0]))
             s, e = _tm(r["start"], tz), _tm(r["end"], tz)
             end = (e.hour, e.minute) if e.date() == s.date() else (23, 59)     # no cross-midnight windows
@@ -64,4 +72,8 @@ def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=N
                 autostart=1, dest=1 if size <= 0x80000 else 2, month=s.month, day=s.day, start=(s.hour, s.minute), end=end))
             next_program += 1; next_id += 1
         directory.folders.append(folder)
+    names = {1: "Dr. Hiroshi", 6: "Otakuman", 7: "Gorou", 39: "Rocky"}
+    for npc in state.get("npcs", []):
+        if npc in names:
+            directory.folders.append(bx.Folder(name=names[npc], message=_cut(render(station, "welcome", None, lang), 254), type=1, id=npc))
     return [welcome, town, directory, time_bsx, time_game]
