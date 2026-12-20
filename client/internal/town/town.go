@@ -104,7 +104,7 @@ func Build(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Loc
 	// Satebo speaks through the original welcome channel, not a street NPC ID.
 	jp := d.Variant == "jp"
 	shift := int(d.Now.Unix()/28800)
-	if jp { b.WelcomeTx = bsx.Cut("reStella Viewへようこそ！Reは復活、Stellaはイタリア語で星だよ。",99) } else { b.WelcomeTx = bsx.Cut("Welcome to reStella View! Re means return and restore. Stella means star in Italian.",99) }
+	if jp { b.WelcomeTx = bsx.Cut("reStella Viewへようこそ！みんなでサテラビューを復活させるオープンソースプロジェクトだよ！",99) } else { b.WelcomeTx = bsx.Cut("Welcome to reStella View! An open, community-driven revival of the original Satellaview.",99) }
 	residents := map[int]struct{name string; en,ja []string}{
 1: {"Dr. Hiroshi", []string{"We're looking for a broadcast scheduler! Help plan weekly programmes and special events.","reStella View is free and open source. Everyone can help!"}, []string{"番組表を作る仲間を募集中！特別番組も一緒に考えよう。","reStella Viewは自由なオープンソースのプロジェクトだよ。"}},
 6: {"Otakuman", []string{"The server sends the schedule, not game ROMs. Keep your own game files on your device.","Missing a game's ROM? You cannot receive that game until its file is available locally."}, []string{"サーバーが送るのは番組表だけ。ゲームのROMは自分の端末に用意してね。","ROMがないゲームは受信できないよ。"}},
