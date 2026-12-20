@@ -12,3 +12,5 @@
 * [Launcher CLI](Launcher-CLI)
 * [Releases and CI](Releases-and-CI)
 * [Copyright policy](Copyright-policy)
+
+* [Manual scheduling](Manual-scheduling)
