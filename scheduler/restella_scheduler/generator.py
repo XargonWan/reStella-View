@@ -274,7 +274,7 @@ class _Filler:
 
 
 def _series_blocks(catalog, slot, default, week_start, lo, hi, seed, free, station=None):
-    """One episode per active week, daily repeats, followed by an equally long hiatus."""
+    """One episode per active week, six days of daily repeats, followed by an equally long hiatus."""
     station = station or {}
     out = []
     ordinal = (week_start - REFERENCE_MONDAY).days // 7
@@ -297,7 +297,7 @@ def _series_blocks(catalog, slot, default, week_start, lo, hi, seed, free, stati
         best = []
         for minute in candidates:
             starts = sorted({lo + timedelta(days=d, minutes=(minute + h*60)%1440)
-                             for d in range(7) for h in offsets})
+                             for d in range(6) for h in offsets})
             available = [t for t in starts if free(t, t+dur)]
             if len(available) > len(best):
                 best = available
