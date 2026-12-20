@@ -535,3 +535,28 @@ def check_schedule(doc: dict, catalog: dict) -> list[str]:
         if cur != hi:
             problems.append(f"[{slot}] schedule ends at {fmt_utc(cur)}, expected {fmt_utc(hi)}")
     return problems
+
+
+def coverage_problems(doc: dict, catalog: dict, minimum: int) -> list[str]:
+    """Count distinct buildings with playable game content at every minute."""
+    lo, hi = parse_utc(doc["start"]), parse_utc(doc["end"])
+    changes = {}
+    for e in doc["entries"]:
+        m = catalog.get(e["content_id"], {})
+        if e.get("source") == "filler" or m.get("category") in ("interlude", "magazine", "news", "radio", "data") or e.get("slot") == "news_wall":
+            continue
+        if not m.get("files"):
+            continue
+        slot = e.get("slot", "main")
+        for t, delta in ((max(lo, parse_utc(e["start"])), 1), (min(hi, parse_utc(e["end"])), -1)):
+            changes.setdefault(t, []).append((slot, delta))
+    active = {}
+    bad = 0
+    prev = lo
+    for t in sorted(set(changes) | {hi}):
+        if sum(n > 0 for n in active.values()) < minimum:
+            bad += int((t-prev).total_seconds()/60)
+        for slot, delta in changes.get(t, []):
+            active[slot] = active.get(slot, 0) + delta
+        prev = t
+    return [f"{bad} minutes below {minimum} active game buildings"] if bad else []
