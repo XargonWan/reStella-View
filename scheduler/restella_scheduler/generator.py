@@ -297,7 +297,7 @@ def _series_blocks(catalog, slot, default, week_start, lo, hi, seed, free, stati
         best = []
         for minute in candidates:
             starts = sorted({lo + timedelta(days=d, minutes=(minute + h*60)%1440)
-                             for d in range(6) for h in offsets})
+                             for d in range(1, 7) for h in offsets})
             available = [t for t in starts if free(t, t+dur)]
             if len(available) > len(best):
                 best = available
