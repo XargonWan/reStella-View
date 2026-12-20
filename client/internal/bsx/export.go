@@ -100,7 +100,7 @@ var ErrTooBig = errors.New("broadcast too big for the BS-X directory")
 // NextLCI is SatellaWave's Program.GetNextLCI().
 func NextLCI(used map[uint16]bool) uint16 {
 	n := uint32(0x0120)
-	for used[uint16(n)] {
+	for used[uint16(n)] || n == 0x0124 {
 		n = (n & 0x1f) | (n >> 3)
 		n++
 		n = (n | ((n & 0x3e0) << 3) | 0x0020) & 0xffff
