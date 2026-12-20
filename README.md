@@ -30,6 +30,10 @@ See [docs/copyright.md](docs/copyright.md).
 
 **Technical documentation:** the [project wiki](https://github.com/XargonWan/reStella-View/wiki) (protocol, data formats, scheduler, SatellaWave, building your own client, releases). Its source is `docs/wiki/`.
 
+## Help run the station
+
+Want to become a broadcast scheduler? No coding experience is required. Help curate programmes, plan special events and prototype broadcasts with SatellaWave. Read the [manual scheduling guide](https://xargonwan.github.io/reStella-View/satellastory/community/manual-scheduling/) ([GitHub Wiki](https://github.com/XargonWan/reStella-View/wiki/Manual-scheduling)).
+
 ## Quick start
 
 ```sh
@@ -92,8 +96,8 @@ scripts/      Discord notifier, repository compliance check
 * **Seasonal events** (`station/seasonal.yml`) recur every year: Christmas Eve, New Year's Eve and Day, Valentine, the Satellaview anniversary,
   a summer special. They can air a whole series back to back, an ordered list, or a pool pick that changes every year. Community events
   still go in `station/events/` by pull request.
-* **Series progression.** Multi-part programs (`scheduling.series`, e.g. *Zelda no Densetsu - Inishie no Sekiban* parts 1-4) always air in
-  order, back to back as one block; a series runs `ceil(N/2)` parts per week for two weeks (so the story continues next week), then rests.
+* **Series progression.** Multi-part programs (`scheduling.series`, e.g. *Zelda no Densetsu - Inishie no Sekiban* parts 1-4) air in
+  order, one episode per week, Tuesday through Sunday, with daily repeat opportunities, then rest after the series ends.
 * **Slots** are the BS-X buildings (Broadcast Station, News Wall, Game Factory, Stadium, Game Museum, Event Plaza): parallel timelines, each with its own programme, paced like the original (20-min games, 10-min magazines, one-hour live SoundLink window; see [docs/history.md](docs/history.md)). Entries carry a host
   character and a dialogue template ([docs/satellawave.md](docs/satellawave.md)).
 * Order inside a slot: events (priority wins) -> premieres -> replays -> series blocks -> weighted filler honouring seasons, anniversaries,
