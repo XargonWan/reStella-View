@@ -233,7 +233,7 @@ func (g *Game) drawBottom(dst *ebiten.Image, d *station.Data) {
 		drawText(dst, right, 8, y+4, 13, colGold, false)
 		return
 	}
-	hint := "Enter or T: play BS-X    Tab: next tab    U: update"
+	hint := "Enter or T: play BS-X    Tab: next tab    U: refresh schedule"
 	if g.mode == modeRunning {
 		hint = "Arrows  Z/X: B/A  A/S: Y/X  Q/W: L/R  Enter: Start  Backspace: Select  Esc: menu"
 	}
@@ -493,6 +493,7 @@ func (g *Game) drawMenuCenter(dst *ebiten.Image, d *station.Data) {
 	y = g.drawTabs(dst, cx-450, 900, y, 40, 18)
 	if g.tab == tabHome {
 		y = g.playButton(dst, cx-450, y, 900, 110, 24)
+		y = g.updateButton(dst, cx-450, y, 900, 40, 16)
 	}
 	g.drawTabBody(dst, d, cx-450, 900, y+6, 180)
 }

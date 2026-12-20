@@ -93,6 +93,26 @@ func (g *Game) playButton(dst *ebiten.Image, x, y, w, h, size float64) float64 {
 	return y + h + 14
 }
 
+// updateButton is the always-visible Update button: green "Update to vX" when a newer release is known, otherwise
+// "Check for updates and update". One click does everything (see updateNow).
+func (g *Game) updateButton(dst *ebiten.Image, x, y, w, h, size float64) float64 {
+	g.mu.Lock()
+	in, busy := g.upd, g.busy
+	g.mu.Unlock()
+	label, c := "Check for updates and update ("+g.version+")", colPanel2
+	switch {
+	case busy != "":
+		label = "Updating: " + busy + "..."
+	case in != nil && in.Newer:
+		label, c = "Update to "+in.Tag+" now ("+g.version+" installed)", color.RGBA{0x2c, 0x7a, 0x56, 0xff}
+	}
+	fillRect(dst, x, y, w, h, c)
+	strokeRect(dst, x, y, w, h, colGold)
+	drawText(dst, label, x+w/2-textWidth(label, size, true)/2, y+(h-size)/2-2, size, colFG, true)
+	g.addBtn(rect{x, y, w, h}, g.updateNow)
+	return y + h + 14
+}
+
 func corefindPath(g *Game) string { return corefind.Find(g.cfg.CorePath) }
 
 // drawTabBody draws the content of the selected tab below the strip and returns the next y.

@@ -46,3 +46,12 @@ func TestUpdatePopupOnlyForAnAutomaticCheckInTheMenu(t *testing.T) {
 		t.Fatal("no popup without a newer release")
 	}
 }
+
+func TestUpdateNowDoesNothingWhileBusy(t *testing.T) {
+	g := &Game{busy: "downloading v9"}
+	g.upd = &update.Info{Tag: "v9", Newer: true}
+	g.updateNow() // must neither start a second download nor a check
+	if g.busy != "downloading v9" {
+		t.Fatalf("busy changed: %q", g.busy)
+	}
+}

@@ -40,6 +40,39 @@ func (g *Game) startCheck() {
 	go g.checkUpdate(true)
 }
 
+// updateNow is the one-click update: if a newer release is already known install it, otherwise check first and
+// install what is found. Desktop: download, verify SHA-256, replace the program and restart. Android: hand the
+// verified APK to the system installer.
+func (g *Game) updateNow() {
+	g.mu.Lock()
+	in, busy := g.upd, g.busy
+	g.mu.Unlock()
+	if busy != "" {
+		return
+	}
+	if in != nil && in.Newer {
+		g.updDismissed()
+		g.installUpdate()
+		return
+	}
+	g.mu.Lock()
+	g.busy = "checking for updates"
+	g.mu.Unlock()
+	go func() {
+		g.checkUpdate(true)
+		g.mu.Lock()
+		g.busy = ""
+		found := g.upd != nil && g.upd.Newer
+		g.mu.Unlock()
+		if found {
+			g.installUpdate()
+		}
+	}()
+}
+
+// updDismissed closes the startup popup: the user acted on the update another way.
+func (g *Game) updDismissed() { g.dismissUpdatePopup() }
+
 func (g *Game) updateAvailable() bool {
 	g.mu.Lock()
 	defer g.mu.Unlock()

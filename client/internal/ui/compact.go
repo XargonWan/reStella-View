@@ -21,6 +21,7 @@ func (g *Game) drawMenuCompact(dst *ebiten.Image, d *station.Data) {
 	y = g.drawTabs(dst, x0, cw, y, 36, 16)
 	if g.tab == tabHome {
 		y = g.playButton(dst, x0, y, cw, 84, 20)
+		y = g.updateButton(dst, x0, y, cw, 38, 15)
 	}
 	if d != nil && g.tab == tabHome {
 		drawText(dst, "ON AIR", x0, y, 16, colGold, true)
