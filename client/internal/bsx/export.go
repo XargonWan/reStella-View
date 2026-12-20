@@ -90,6 +90,9 @@ type Broadcast struct {
 	Town      Channel
 	TownApu   byte
 	TownRadio byte
+	TownNPC [64]bool
+	TownFountain byte
+	TownSeason byte
 	Dir       Channel
 	Folders   []*Folder
 	Extra     []Channel // time channels
@@ -272,8 +275,15 @@ func Export(b *Broadcast, dir string) (int, error) {
 	}
 	// town status (id 0, no NPC flags)
 	t := []byte{0, 0, 0, 0, 0, 0, 0, b.TownRadio<<6 | b.TownApu<<4, 0}
-	t = append(t, make([]byte, 8)...)
-	t = append(t, 0, 0, 0, 0, 0, 0, byte(len(fileIDs)))
+	for x := 0; x < 8; x++ {
+		var flag byte
+		for y := 0; y < 8; y++ { if b.TownNPC[x*8+y] { flag |= 1 << y } }
+		t = append(t, flag)
+	}
+	var setup uint16
+	if b.TownFountain > 0 && b.TownFountain <= 12 { setup |= 1 << (b.TownFountain-1) }
+	if b.TownSeason > 0 && b.TownSeason <= 4 { setup |= 1 << (b.TownSeason+11) }
+	t = append(t, byte(setup), byte(setup>>8), 0, 0, 0, 0, byte(len(fileIDs)))
 	t = append(t, fileIDs...)
 	if len(t) > 256 {
 		return written, errors.New("town status > 256 bytes (too many files)")
