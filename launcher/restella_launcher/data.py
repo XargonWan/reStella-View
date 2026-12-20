@@ -76,7 +76,7 @@ def get_json(cfg: Config, rel: str, refresh: bool = True) -> tuple[dict, bool]:
 class Station:
     """Catalog + schedule window around `now`, with fallback loop when weekly data is missing."""
 
-    def __init__(self, cfg: Config, now: datetime, refresh: bool = True):
+    def __init__(self, cfg: Config, now: datetime, refresh: bool = True, variant: str | None = None):
         self.cfg, self.now = cfg, now
         cat, c1 = get_json(cfg, "catalog.json", refresh)
         self.catalog = {m["id"]: m for m in cat["items"]}
@@ -84,6 +84,8 @@ class Station:
             self.station, _ = get_json(cfg, "station.json", refresh)
         except DataUnavailable:
             self.station = {}
+        self.variant, self.variant_reason, self.bios = self._pick_variant(refresh, variant)
+        self._prefix = f"schedules/{self.variant}/" if self.variant else "schedules/"
         slots = self.station.get("slots") or [{"id": "main"}]
         self.slot_order = [x["id"] for x in slots]
         self.offline = c1
@@ -92,7 +94,7 @@ class Station:
         for k in (0, 1):
             wk = week_id(now + timedelta(weeks=k))
             try:
-                doc, cached = get_json(cfg, f"schedules/{wk}.json", refresh)
+                doc, cached = get_json(cfg, f"{self._prefix}{wk}.json", refresh)
                 self.entries += doc["entries"]
                 self.offline = self.offline or cached
             except DataUnavailable:
@@ -102,8 +104,26 @@ class Station:
             self._load_fallback(refresh)
         self.entries.sort(key=lambda e: e["start"])
 
+    def _pick_variant(self, refresh: bool, forced: str | None) -> tuple[str | None, str, dict | None]:
+        """(variant id or None for a station without variants, why, the BIOS found). Never raises."""
+        from . import variant as V
+        try:
+            index, _ = get_json(self.cfg, "schedules/index.json", refresh)
+        except DataUnavailable:
+            index = {}
+        offered = index.get("variants") or {}
+        if not offered:
+            return None, "legacy", None
+        bios = V.detect_bios(self.cfg.system_dir, self.station.get("bios", []))
+        setting = forced or self.cfg.schedule_variant
+        lang = self.cfg.language or V.system_language()
+        vid, why = V.choose(setting, lang, bios["language"] if bios else None)
+        if vid not in offered:
+            vid, why = index.get("default") or next(iter(offered)), "default"
+        return vid, why, bios
+
     def _load_fallback(self, refresh: bool) -> None:
-        fb, _ = get_json(self.cfg, "schedules/fallback.json", refresh)
+        fb, _ = get_json(self.cfg, f"{self._prefix}fallback.json", refresh)
         anchor = parse_utc(fb["start"]); loop = timedelta(days=7)
         base = anchor + ((self.now - anchor) // loop) * loop
         self.entries = []

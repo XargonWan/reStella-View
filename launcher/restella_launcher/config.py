@@ -34,6 +34,8 @@ class Config:
     base_url: str = DEFAULT_BASE_URL          # https URL or a local directory (offline mirror)
     rom_dirs: list[str] = field(default_factory=list)
     system_dir: str = ""                      # frontend system/BIOS directory containing BS-X.bin
+    schedule_variant: str = "auto"            # auto | world | jp (auto: Japan if the language or the BS-X BIOS is Japanese)
+    language: str = ""                        # overrides the environment language for the variant choice (e.g. "ja")
     core_path: str = ""                       # Libretro core, e.g. snes9x_libretro.so
     frontend_command: list[str] = field(default_factory=lambda: ["retroarch"])
     frontend_args: list[str] = field(default_factory=list)   # extra args, e.g. ["--fullscreen"]
@@ -48,6 +50,7 @@ class Config:
             cfg.rom_dirs = os.environ["RESTELLA_ROM_DIRS"].split(os.pathsep)
         cfg.system_dir = os.environ.get("RESTELLA_SYSTEM_DIR", cfg.system_dir)
         cfg.core_path = os.environ.get("RESTELLA_CORE", cfg.core_path)
+        cfg.schedule_variant = os.environ.get("RESTELLA_VARIANT", cfg.schedule_variant)
         if os.environ.get("RESTELLA_FRONTEND"):
             import shlex
             cfg.frontend_command = shlex.split(os.environ["RESTELLA_FRONTEND"])

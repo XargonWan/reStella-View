@@ -37,7 +37,7 @@ def _out(a, obj, text: str) -> None:
 
 
 def _station(a, cfg: Config) -> Station:
-    return Station(cfg, _now(a), refresh=not a.offline)
+    return Station(cfg, _now(a), refresh=not a.offline, variant=getattr(a, "variant", None))
 
 
 def _status(st: Station, cfg: Config, entry: dict, local: dict, system_dir: str) -> dict:
@@ -77,7 +77,7 @@ def cmd_config(a, cfg: Config) -> int:
 
 
 def cmd_update(a, cfg: Config) -> int:
-    st = Station(cfg, _now(a), refresh=True)
+    st = Station(cfg, _now(a), refresh=True, variant=getattr(a, "variant", None))
     _out(a, {"entries": len(st.entries), "offline": st.offline, "fallback": st.fallback},
          f"{len(st.entries)} schedule entries loaded" + (" (offline cache)" if st.offline else "") + (" [fallback schedule]" if st.fallback else ""))
     return OK
@@ -107,12 +107,13 @@ def cmd_schedule(a, cfg: Config) -> int:
     st = _station(a, cfg)
     rows = _rows(a, cfg, st, a.count)
     def text():
-        out = [("[offline cache] " if st.offline else "") + ("[fallback schedule]" if st.fallback else "")]
+        out = [("[offline cache] " if st.offline else "") + ("[fallback schedule] " if st.fallback else "")
+               + (f"[schedule: {st.variant} ({st.variant_reason})]" if st.variant else "")]
         for r in rows:
             mark = "ON AIR" if r["on_air"] else _local_time(r["start"])
             out.append(f"{mark:<16} {r['slot'][:10]:<10} {r['title'][:44]:<44} {LABEL.get(r['requirements']['status'], '?')}")
         return "\n".join(out)
-    _out(a, {"offline": st.offline, "fallback": st.fallback, "entries": rows}, text())
+    _out(a, {"offline": st.offline, "fallback": st.fallback, "variant": st.variant, "variant_reason": st.variant_reason, "entries": rows}, text())
     return OK if rows else E_NOTHING
 
 
@@ -283,7 +284,7 @@ def main(argv: list[str] | None = None) -> int:
     common.add_argument("--offline", action="store_true", help="do not touch the network, use cached data")
     common.add_argument("--no-scan", action="store_true", help="reuse the last scan instead of rescanning")
     common.add_argument("--now", help=argparse.SUPPRESS)
-    common.add_argument("--system-dir"); common.add_argument("--core"); common.add_argument("--slot", help="building/slot id for now/next")
+    common.add_argument("--system-dir"); common.add_argument("--core"); common.add_argument("--variant", choices=["auto", "world", "jp"], help="schedule variant (default: from the config; auto = Japan if language or BIOS is Japanese)"); common.add_argument("--slot", help="building/slot id for now/next")
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("config", parents=[common], help="show/set configuration")
     c.add_argument("--base-url"); c.add_argument("--rom-dir", action="append"); c.add_argument("--frontend", help='e.g. "flatpak run org.libretro.RetroArch"')

@@ -281,3 +281,74 @@ def test_town_build_limits_and_ready_only(env, capsys):
     assert len(bx.sjis(welcome.text)) <= 99
     folder = directory.folders[0]
     assert len(bx.sjis(folder.name)) <= 20 and len(folder.files) == 1 and folder.files[0].desc == "Now: Show A"   # interlude not ready -> skipped
+
+
+# ---- schedule variants ----
+
+from restella_launcher import variant as V  # noqa: E402
+
+BIOS_JP = b"JP" + b"\x00" * (1024 * 1024 - 2)
+BIOS_EN = b"EN" + b"\x00" * (1024 * 1024 - 2)
+
+
+def _bios_table():
+    return [{"id": "jp", "name": "BS-X.bin", "language": "ja", "sha256": hashlib.sha256(BIOS_JP).hexdigest()},
+            {"id": "en", "name": "BS-X (En).bin", "language": "en", "sha256": hashlib.sha256(BIOS_EN).hexdigest()}]
+
+
+def test_choose_rules():
+    assert V.choose("world", "ja", "ja") == ("world", "forced")
+    assert V.choose("jp", "en", None) == ("jp", "forced")
+    assert V.choose("auto", "ja", None) == ("jp", "language")
+    assert V.choose("auto", "en", "ja") == ("jp", "bios")
+    assert V.choose("auto", "ja", "en") == ("jp", "language")     # either one is enough
+    assert V.choose("auto", "en", "en") == ("world", "default")
+    assert V.choose("auto", "", None) == ("world", "default")
+    assert V.choose("auto", "it", None) == ("world", "default")
+
+
+def test_system_language_reads_the_locale_variables_in_order():
+    assert V.system_language({"LANG": "ja_JP.UTF-8"}) == "ja"
+    assert V.system_language({"LC_ALL": "en_US.UTF-8", "LANG": "ja_JP.UTF-8"}) == "en"
+    assert V.system_language({"LANGUAGE": "ja:en"}) == "ja"
+    assert V.system_language({"LANG": "C"}) == ""
+    assert V.system_language({}) == ""
+
+
+def test_detect_bios_by_hash_not_by_name(tmp_path):
+    (tmp_path / "BS-X.bin").write_bytes(BIOS_EN)            # right name, English content
+    assert V.detect_bios(str(tmp_path), _bios_table())["id"] == "en"
+    (tmp_path / "BS-X.bin").write_bytes(b"\x00" * 1024 * 1024)
+    assert V.detect_bios(str(tmp_path), _bios_table()) is None, "an unknown hash says nothing about language"
+    (tmp_path / "BS-X.bin").write_bytes(b"\x00" * 512 + BIOS_JP)   # copier header is ignored
+    assert V.detect_bios(str(tmp_path), _bios_table())["language"] == "ja"
+    assert V.detect_bios(str(tmp_path / "nope"), _bios_table()) is None
+    assert V.detect_bios("", _bios_table()) is None
+
+
+def test_station_follows_the_variant_the_rules_pick(tmp_path, monkeypatch):
+    from restella_launcher.config import Config
+    from restella_launcher.data import Station
+    api = tmp_path / "api"; (api / "schedules" / "world").mkdir(parents=True); (api / "schedules" / "jp").mkdir()
+    (api / "catalog.json").write_text(json.dumps({"items": []}))
+    (api / "station.json").write_text(json.dumps({"bios": _bios_table(), "slots": [{"id": "main"}]}))
+    (api / "schedules" / "index.json").write_text(json.dumps({"default": "world", "variants": {"world": {}, "jp": {}}}))
+    for vid in ("world", "jp"):
+        (api / "schedules" / vid / "2026-W52.json").write_text(json.dumps({"entries": [
+            {"id": vid, "start": "2026-12-21T00:00:00Z", "end": "2026-12-22T00:00:00Z", "content_id": "x", "title": vid, "category": "c", "source": "auto"}]}))
+    sysdir = tmp_path / "sys"; sysdir.mkdir()
+    monkeypatch.setenv("RESTELLA_CACHE_DIR", str(tmp_path / "cache"))
+    for k in ("LC_ALL", "LC_MESSAGES", "LANGUAGE"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("LANG", "en_US.UTF-8")
+    cfg = Config(base_url=str(api), system_dir=str(sysdir))
+    assert Station(cfg, NOW, refresh=True).variant == "world"
+    (sysdir / "BS-X.bin").write_bytes(BIOS_JP)
+    st = Station(cfg, NOW, refresh=True)
+    assert (st.variant, st.variant_reason, st.entries[0]["title"]) == ("jp", "bios", "jp")
+    assert Station(cfg, NOW, refresh=True, variant="world").entries[0]["title"] == "world"
+    monkeypatch.setenv("LANG", "ja_JP.UTF-8")
+    (sysdir / "BS-X.bin").write_bytes(BIOS_EN)
+    assert Station(cfg, NOW, refresh=True).variant == "jp"
+    cfg.schedule_variant = "world"
+    assert Station(cfg, NOW, refresh=True).variant == "world"
