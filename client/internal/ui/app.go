@@ -67,6 +67,7 @@ type Game struct {
 
 	upd        *update.Info // latest release (Newer tells whether it applies)
 	updChecked bool
+	updPopup   bool // raised by the automatic check, see popup.go
 	restartNow bool
 	sel        int // selected slot index
 	tab        tab // Home | Settings | Library
@@ -118,6 +119,7 @@ func NewGame(version, autostart string) *Game {
 	g.logo, g.stella = loadImg("logo.png"), loadImg("stella.png")
 	g.touch = runtime.GOOS == "android" || runtime.GOOS == "ios" || os.Getenv("RESTELLA_TOUCH") != ""
 	g.tab = debugTab()
+	g.debugFakeUpdate()
 	g.refresh(true)
 	update.CleanupOld()
 	if !g.cfg.NoUpdateCheck {
@@ -374,6 +376,10 @@ func (g *Game) clickedBack() bool {
 }
 
 func (g *Game) updateMenu() {
+	if g.updatePopupActive() {
+		g.updateUpdatePopup()
+		return
+	}
 	d := g.snapshot()
 	n := 1
 	if d != nil {

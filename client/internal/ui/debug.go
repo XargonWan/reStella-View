@@ -1,6 +1,7 @@
 package ui
 
 import (
+	"github.com/XargonWan/reStella-View/client/internal/update"
 	"image/png"
 	"math"
 	"os"
@@ -56,4 +57,12 @@ func envInt(k string, def int) int {
 		return v
 	}
 	return def
+}
+
+// RESTELLA_FAKE_UPDATE=v9.9.9 behaves as if the automatic check found that release (nothing is downloaded unless accepted).
+func (g *Game) debugFakeUpdate() {
+	if tag := os.Getenv("RESTELLA_FAKE_UPDATE"); tag != "" {
+		g.upd = &update.Info{Tag: tag, Newer: true, PageURL: "https://github.com/XargonWan/reStella-View/releases", Notes: "## What's new\n- Home with one Play button\n- Settings and Library tabs\n- Crisp rendering on Android"}
+		g.updPopup = true
+	}
 }

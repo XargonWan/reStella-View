@@ -26,6 +26,7 @@ func (g *Game) checkUpdate(manual bool) {
 		}
 	case in.Newer:
 		g.upd = in
+		g.updPopup = !manual // an automatic check at startup asks; a manual one already shows its result in the menu
 		g.message, g.messageT = "Update "+in.Tag+" is available", time.Now()
 	default:
 		g.upd = in
