@@ -1,0 +1,43 @@
+{
+  "protocol_version": 1,
+  "id": "tr_kaizou_choujin_shubibinman_zero",
+  "title": "Kaizou Choujin Shubibinman Zero (English)",
+  "description": "Fan English translation. Supplied by the user: reStella View does not distribute it.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview",
+    "translation"
+  ],
+  "duration_minutes": 20,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "languages": [
+    "en"
+  ],
+  "files": [
+    {
+      "role": "rom",
+      "name": "Kaizou Choujin Shubibinman Zero (Japan) (En) [T-En].bs",
+      "size": 1572864,
+      "sha256": "c888a363a665d6c80b494cc1540436ab350436446d5e90adcf74b714cc60adc4",
+      "sha1": "3c164e8d88ec5c5b8f149df99dbf702286abf63a",
+      "crc32": "75d84c0f",
+      "source": "user_provided"
+    }
+  ],
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "rom",
+  "license": "user-owned",
+  "provenance": "Fan translation / MSU-1 pack from the user's own collection; matched by hash only.",
+  "scheduling": {
+    "slot": "game_museum",
+    "weight": 1.0,
+    "min_repeat_hours": 3,
+    "auto": false,
+    "fallback_eligible": false
+  },
+  "translation_of": "bs_kaizou_chounin_shubibinman_zero"
+}

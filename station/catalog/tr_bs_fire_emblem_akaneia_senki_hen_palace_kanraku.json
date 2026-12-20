@@ -1,0 +1,48 @@
+{
+  "protocol_version": 1,
+  "id": "tr_bs_fire_emblem_akaneia_senki_hen_palace_kanraku",
+  "title": "BS Fire Emblem - Akaneia Senki Hen - Palace Kanraku (English)",
+  "description": "Fan English translation. Supplied by the user: reStella View does not distribute it.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview",
+    "translation"
+  ],
+  "duration_minutes": 60,
+  "region": "NTSC-J",
+  "revision": "1.01",
+  "availability": "user_provided",
+  "languages": [
+    "en"
+  ],
+  "files": [
+    {
+      "role": "rom",
+      "name": "BS Fire Emblem - Akaneia Senki Hen - Palace Kanraku (Japan) (En) (rev-1.01) [T-En].bs",
+      "size": 1048576,
+      "sha256": "0000b7be8d820371b3d228bd6fbd2e4888c323ae9bca59a5cb34fd6bd8cfb9ac",
+      "sha1": "12f8ccc10f878c1af1f0e1ec5d677b1429793b9d",
+      "crc32": "13561465",
+      "source": "user_provided"
+    }
+  ],
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Fan translation / MSU-1 pack from the user's own collection; matched by hash only.",
+  "scheduling": {
+    "slot": "broadcast_station",
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "daypart": "soundlink",
+    "auto": false,
+    "fallback_eligible": false
+  },
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "translation_of": "bs_bs_fire_emblem_akaneia_senki_hen_dai_1_wa_palace_kanraku"
+}

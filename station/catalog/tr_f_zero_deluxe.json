@@ -1,0 +1,328 @@
+{
+  "protocol_version": 1,
+  "id": "tr_f_zero_deluxe",
+  "title": "F-Zero Deluxe (English)",
+  "description": "English version with MSU-1 audio. Supplied by the user: reStella View does not distribute it.",
+  "category": "rom_hack",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 20,
+  "region": "NTSC-U",
+  "revision": "1",
+  "availability": "user_provided",
+  "languages": [
+    "en"
+  ],
+  "files": [
+    {
+      "role": "rom",
+      "name": "F-Zero Deluxe (USA) (MSU1).sfc",
+      "size": 1048576,
+      "sha256": "a2db237196a26fdac715f0ffec03af6a2496cbb99a70f3f31ee4e1e31db87f5c",
+      "sha1": "2f72ba187aa248d1fbfe827b464cc3b62b9ee886",
+      "crc32": "89797201",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-1.pcm",
+      "size": 712196,
+      "sha256": "afa8a119de9d4006ba91dc68a7921f3ee8682ce0b81b1182667fb7a0ece9edfb",
+      "sha1": "58ba12e983e76b50e28c70d8cf89379e0678c1b7",
+      "crc32": "cf325e2d",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-10.pcm",
+      "size": 10307092,
+      "sha256": "8fd2febf707e45ae92d38c71ad1e8bfd2eefae8359dfc7523c051f587730fa1e",
+      "sha1": "058f1c1fb85ff9721f13e27e7386923db8537843",
+      "crc32": "a3fcbb19",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-11.pcm",
+      "size": 36385752,
+      "sha256": "fb45d041c053deeea974a78bf5d3eb85d10b64b9051900a7fdfe3b41be83663b",
+      "sha1": "bdd686034c94667b85a09d39728a3bb28fc5d1a2",
+      "crc32": "ebe7367c",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-12.pcm",
+      "size": 28080508,
+      "sha256": "81b209c35f69bf8722b55bd05b0716e14783171d9a2fd8268c42dda299d73092",
+      "sha1": "0a5fb5099db97323d336e083c33d7e0487f70bdb",
+      "crc32": "972c96ac",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-13.pcm",
+      "size": 25927496,
+      "sha256": "6d7d9825ae447b12f762194a7b9f99a0b074edb75f4a9f84737194f37c45324b",
+      "sha1": "6864baf105969b0c260c9f7561b78f6ac274b580",
+      "crc32": "7056e2bd",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-14.pcm",
+      "size": 23617012,
+      "sha256": "921797adbcd7dff96495035ac5bb8496d1c1a3945e4dfc7142ebb92d71a15d9c",
+      "sha1": "7ccd4c5b250c068c868269ce6d68c90d5798a926",
+      "crc32": "b2828adf",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-15.pcm",
+      "size": 40000288,
+      "sha256": "7e0bf52d282db0d7758ff64676c28ae3399a55824361781fd57c2844db2fb8a6",
+      "sha1": "d94e589c1bf368e3a82f4c777898065a77f3fb0b",
+      "crc32": "902bd482",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-16.pcm",
+      "size": 20634440,
+      "sha256": "c93be30ec69afcf44256151f0fcd65d27a77f62678662a9d24d579333e301ca7",
+      "sha1": "4b374b303c0fe3b3df4d5ee040de02786809942a",
+      "crc32": "8858269c",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-17.pcm",
+      "size": 19610292,
+      "sha256": "1e9846527cab6cfc13a2d35e33a8200c9a62a57f4cc1d7599a61979e0f307060",
+      "sha1": "3d047e9b59b1b9676681c390fb829cae79c7cf86",
+      "crc32": "56fda783",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-18.pcm",
+      "size": 11072136,
+      "sha256": "c00130b8dcf6421f1ee8231e95d6a3d18e233e5df12601067d669ec426460bed",
+      "sha1": "5fb9c9d67e5657366e0f98c3ad316a3d32bcdcb6",
+      "crc32": "9b5188c5",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-19.pcm",
+      "size": 12573716,
+      "sha256": "b1965ea99641b2159b570b0090142597d619eae46ccbbcf6d227812561e62480",
+      "sha1": "3157ed401f2185df7686da19e095d164b17d870a",
+      "crc32": "da128805",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-2.pcm",
+      "size": 682768,
+      "sha256": "100b4951e6af8b0990ef7e6643e3086fd5e0de400ffe1857dfb45beea454f021",
+      "sha1": "135b42693a0e66f00fd5c565164299ec6ef7d9d4",
+      "crc32": "e5d098ad",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-20.pcm",
+      "size": 11553620,
+      "sha256": "614621df30c9789d280a041a72cc6dd5bcce3c2052bb6c64ddb57cab2421913d",
+      "sha1": "bff9991000597c4f9a157d2635a43e582308c1a7",
+      "crc32": "3271e969",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-21.pcm",
+      "size": 13873800,
+      "sha256": "ff9bcab7657e5ac0cbb62e7602d8b82df6b5b4fc31d29d7b79d72ecbfa301a99",
+      "sha1": "38f08dc8597151033e6b3a1796acf75a95c9c9c2",
+      "crc32": "b857f43b",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-22.pcm",
+      "size": 21310984,
+      "sha256": "d049643e03381fa68de1377a7bea703d15b20fc1199c24917f6cf5a16b53bfc8",
+      "sha1": "765c012a65faf6d6595365c56a31b2148d49235a",
+      "crc32": "39eda399",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-23.pcm",
+      "size": 24775624,
+      "sha256": "296f7348916a375bd4d5b44806b84d0b1f7c946222af3b126e1b6cd166580310",
+      "sha1": "c88abe277b8c231dfb093ae465ad6bf705daedfc",
+      "crc32": "e863cf0a",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-24.pcm",
+      "size": 29516392,
+      "sha256": "cfa7827dcc3623c2b1cb360d02ddcdc22be60ff4ce8ef652b4ab631eeeda3255",
+      "sha1": "c62fb5278e27ce04460760cbffb4c4e810152aed",
+      "crc32": "50300eed",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-25.pcm",
+      "size": 41497812,
+      "sha256": "241cae46e6e86dbdfe6da45221780e91335a6a769f0c06a1b503baeacc14dcb7",
+      "sha1": "e15de5b8b856769920b5c7fc5b7573da52c70b81",
+      "crc32": "f50c9ed0",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-26.pcm",
+      "size": 15887460,
+      "sha256": "664957344285e86be5b481fb1ad340d392348910bf35f7e29aff05fe543216d8",
+      "sha1": "5c44f84e430fb58f260c8f20706373005caabe0c",
+      "crc32": "612ef541",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-27.pcm",
+      "size": 23617012,
+      "sha256": "921797adbcd7dff96495035ac5bb8496d1c1a3945e4dfc7142ebb92d71a15d9c",
+      "sha1": "7ccd4c5b250c068c868269ce6d68c90d5798a926",
+      "crc32": "b2828adf",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-28.pcm",
+      "size": 14127304,
+      "sha256": "d0b0bfa84e482840e034090623ab6a8923d4859b866516a5a8373c1f802bf022",
+      "sha1": "4a7d1063ba0711dd895e2fa12e59f50f3654822e",
+      "crc32": "fd9aa429",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-29.pcm",
+      "size": 17395256,
+      "sha256": "b249ae0cd0c66be2918c073d6cd5ead5a101bd77331ecd0cec9bacc5295774bc",
+      "sha1": "e8f5f099f2ac634f47209dec010c7b36e1517041",
+      "crc32": "7bcb3338",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-3.pcm",
+      "size": 529736,
+      "sha256": "104f12c2cab0ed081a4ee6554f8f52625cdcf94d8fc5b32399cfd4482756a23d",
+      "sha1": "782df00de732b7af5761394830e551ce90234b54",
+      "crc32": "86a27366",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-30.pcm",
+      "size": 35445796,
+      "sha256": "7bfa35a5fe3fb530a9079916458f33bdde4beb048dca7732d4e1bd805b59a43f",
+      "sha1": "7c43a46d2f8235fc7da162900658b74b1dc4e712",
+      "crc32": "69169a9c",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-31.pcm",
+      "size": 35523796,
+      "sha256": "342a9ffba6d94c7ceed279db6312b808d6ec6a59f1e047d4a307b9e1fc27b600",
+      "sha1": "9058e193e0fed2de415ca0bdbe4dab4e4213eb34",
+      "crc32": "af24c7e6",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-4.pcm",
+      "size": 5261480,
+      "sha256": "8def079dbe6f6ce741cfc92b268b375f0f2b6a9e9e0748cb0be030a889973d14",
+      "sha1": "36dc2be034a906fb1bb6212e7e7e7b7856b1da6c",
+      "crc32": "0d5e7496",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-5.pcm",
+      "size": 24836720,
+      "sha256": "dc81051c0a42ad31973b19afd6eb7cc0eac1bbeba9bff5a6b5c05539b53a0159",
+      "sha1": "48f58ec6e7c199c076e47558d59ca363bb7af9d5",
+      "crc32": "9900e6b9",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-6.pcm",
+      "size": 32511436,
+      "sha256": "e67f0b506db8a048bbe17c09342a24baa9d394155ca2af9cedb930eb7c350191",
+      "sha1": "f6e99485afcafb3cad187adbf9ada0322fad2ae1",
+      "crc32": "c528fcfb",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-7.pcm",
+      "size": 4986556,
+      "sha256": "9bde7ce076469bd2f4bc1383afbfebb4a4b188cbfb15ed708167bf5d04fa708d",
+      "sha1": "b61548d3cfeb70063a7a4d7e23eec2173af1d2be",
+      "crc32": "f2e53cb4",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-8.pcm",
+      "size": 22716564,
+      "sha256": "d98a69e4fb6307c2286594f21cc1e8a96ae59d7480614e3596c00b3e5b5f5499",
+      "sha1": "9c293e7b985a6b35e82f5c10e8afd475f466869d",
+      "crc32": "281c5b2f",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "F-Zero Deluxe (USA) (MSU1)-9.pcm",
+      "size": 21978576,
+      "sha256": "fca8217a68b164ac8638e14e517c47a64f2844a7b5d496d5adfd15d7984169ca",
+      "sha1": "0e83046c6a49b91cd486723404578c2605bd6322",
+      "crc32": "56a9d676",
+      "source": "user_provided"
+    },
+    {
+      "role": "data",
+      "name": "F-Zero Deluxe (USA) (MSU1).msu",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+      "crc32": "00000000",
+      "source": "user_provided"
+    }
+  ],
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "rom",
+  "license": "user-owned",
+  "provenance": "Fan translation / MSU-1 pack from the user's own collection; matched by hash only.",
+  "scheduling": {
+    "slot": "game_museum",
+    "weight": 1.0,
+    "min_repeat_hours": 3,
+    "fallback_eligible": false
+  }
+}

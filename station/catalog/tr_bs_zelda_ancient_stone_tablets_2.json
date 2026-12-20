@@ -1,0 +1,88 @@
+{
+  "protocol_version": 1,
+  "id": "tr_bs_zelda_ancient_stone_tablets_2",
+  "title": "BS Zelda - Ancient Stone Tablets 2 (English)",
+  "description": "English version with MSU-1 audio. Supplied by the user: reStella View does not distribute it.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 60,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "languages": [
+    "en"
+  ],
+  "files": [
+    {
+      "role": "rom",
+      "name": "BS Zelda - Ancient Stone Tablets 2.smc",
+      "size": 4194304,
+      "sha256": "10ed7b8a1d77a0e674489d5831e0ebfd7af73557401fc7fc6920342160d7ae0f",
+      "sha1": "7b537471bbbe39ed41a44d3796e18b9c31115b27",
+      "crc32": "5fa6131b",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Zelda - Ancient Stone Tablets 2-1.pcm",
+      "size": 63597740,
+      "sha256": "bb452df1f85a84a7ddfb614e76eeb3225a3f51897ad5946dfdcd979b94c8d4cc",
+      "sha1": "f205e0b2737a5d0b9b97aebec6ef685bea4b0e78",
+      "crc32": "a84eddc0",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Zelda - Ancient Stone Tablets 2-2.pcm",
+      "size": 3451400,
+      "sha256": "df889fc85b43fb4e6333c25af29ad862c8f8f2f2af60988b550280497b24c8bb",
+      "sha1": "cf06695d4368eda8e4b2ae8a08ea8323a3a75be2",
+      "crc32": "6c6b16ca",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Zelda - Ancient Stone Tablets 2-3.pcm",
+      "size": 4301712,
+      "sha256": "0d5aa6d277925be4bf8442c64573ed6875fd0511cc30cd9909cae9a7a4f8cce2",
+      "sha1": "cd142037ffaecefdcaa622a3b49b11cc19a0c044",
+      "crc32": "6689646e",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Zelda - Ancient Stone Tablets 2-4.pcm",
+      "size": 573236144,
+      "sha256": "12acd3f1bdcb0d046df4370eeecb1090df44de9655644f53d3d5b3c5f26cb649",
+      "sha1": "b79cd2d60c6a534247203b49ab4e8bb8c5054a89",
+      "crc32": "c0ffe567",
+      "source": "user_provided"
+    },
+    {
+      "role": "data",
+      "name": "BS Zelda - Ancient Stone Tablets 2.msu",
+      "size": 358442501,
+      "sha256": "12d7dde99af027049820908ec81d4062973fd8fbf6182f9cd6d981de83283041",
+      "sha1": "341f1c57f5c95904f9d4b49822c469e40bfa63b7",
+      "crc32": "db7c7d59",
+      "source": "user_provided"
+    }
+  ],
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "rom",
+  "license": "user-owned",
+  "provenance": "Fan translation / MSU-1 pack from the user's own collection; matched by hash only.",
+  "scheduling": {
+    "slot": "broadcast_station",
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "daypart": "soundlink",
+    "auto": false,
+    "fallback_eligible": false
+  },
+  "translation_of": "bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_2_wa"
+}

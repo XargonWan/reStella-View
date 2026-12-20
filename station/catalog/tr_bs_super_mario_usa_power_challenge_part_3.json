@@ -1,0 +1,48 @@
+{
+  "protocol_version": 1,
+  "id": "tr_bs_super_mario_usa_power_challenge_part_3",
+  "title": "BS Super Mario USA Power Challenge - Part 3 (English)",
+  "description": "Fan English translation. Supplied by the user: reStella View does not distribute it.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview",
+    "translation"
+  ],
+  "duration_minutes": 60,
+  "region": "NTSC-J",
+  "revision": "1.1",
+  "availability": "user_provided",
+  "languages": [
+    "en"
+  ],
+  "files": [
+    {
+      "role": "rom",
+      "name": "BS Super Mario USA Power Challenge - Part 3 (Japan) (En) (rev-1.1) [T-En].sfc",
+      "size": 1048576,
+      "sha256": "51098840ed56d9676dc900c3e040719c2f2828d23df9f1cb9753d1ed87a726d8",
+      "sha1": "0b9061ee5508189876f0537524502a1a82547920",
+      "crc32": "3c173ee1",
+      "source": "user_provided"
+    }
+  ],
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Fan translation / MSU-1 pack from the user's own collection; matched by hash only.",
+  "scheduling": {
+    "slot": "broadcast_station",
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "daypart": "soundlink",
+    "auto": false,
+    "fallback_eligible": false
+  },
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "translation_of": "bs_bs_super_mario_usa_power_challenge_dai_3_kai"
+}

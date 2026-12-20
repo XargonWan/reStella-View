@@ -1,0 +1,48 @@
+{
+  "protocol_version": 1,
+  "id": "tr_bs_fire_emblem_akaneia_senki_hen_akai_ryuu_kishi",
+  "title": "BS Fire Emblem - Akaneia Senki Hen - Akai Ryuu Kishi (English)",
+  "description": "Fan English translation. Supplied by the user: reStella View does not distribute it.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview",
+    "translation"
+  ],
+  "duration_minutes": 60,
+  "region": "NTSC-J",
+  "revision": "1.01",
+  "availability": "user_provided",
+  "languages": [
+    "en"
+  ],
+  "files": [
+    {
+      "role": "rom",
+      "name": "BS Fire Emblem - Akaneia Senki Hen - Akai Ryuu Kishi (Japan) (En) (rev-1.01) [T-En].bs",
+      "size": 1048576,
+      "sha256": "78fdcf9bb1729854b908891d152236ac92ee5c742d36b7ea307df67424a7eb9b",
+      "sha1": "46a8c79d6414e5028abca657d9f1b9e0ad819fb4",
+      "crc32": "11715a99",
+      "source": "user_provided"
+    }
+  ],
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Fan translation / MSU-1 pack from the user's own collection; matched by hash only.",
+  "scheduling": {
+    "slot": "broadcast_station",
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "daypart": "soundlink",
+    "auto": false,
+    "fallback_eligible": false
+  },
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "translation_of": "bs_bs_fire_emblem_akaneia_senki_hen_dai_2_wa_akai_ryuu_kishi"
+}

@@ -1,0 +1,48 @@
+{
+  "protocol_version": 1,
+  "id": "tr_bs_fire_emblem_akaneia_senki_hen_hajimari_no_toki",
+  "title": "BS Fire Emblem - Akaneia Senki Hen - Hajimari no Toki (English)",
+  "description": "Fan English translation. Supplied by the user: reStella View does not distribute it.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview",
+    "translation"
+  ],
+  "duration_minutes": 60,
+  "region": "NTSC-J",
+  "revision": "1.01",
+  "availability": "user_provided",
+  "languages": [
+    "en"
+  ],
+  "files": [
+    {
+      "role": "rom",
+      "name": "BS Fire Emblem - Akaneia Senki Hen - Hajimari no Toki (Japan) (En) (rev-1.01) [T-En].bs",
+      "size": 1048576,
+      "sha256": "62a8de1997c23bc0da6bfe801f63017af4dce0dcd377617c4a013d0be381f3a3",
+      "sha1": "08661008074163f993a9e5ff5180141a60ce10e2",
+      "crc32": "78de9569",
+      "source": "user_provided"
+    }
+  ],
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Fan translation / MSU-1 pack from the user's own collection; matched by hash only.",
+  "scheduling": {
+    "slot": "broadcast_station",
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "daypart": "soundlink",
+    "auto": false,
+    "fallback_eligible": false
+  },
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "translation_of": "bs_bs_fire_emblem_akaneia_senki_hen_dai_4_wa_hajimari_no_tok"
+}

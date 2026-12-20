@@ -1,0 +1,47 @@
+{
+  "protocol_version": 1,
+  "id": "tr_koi_wa_balance_tatoeba_k_kun_no_tabou_na_ichinichi_hen",
+  "title": "Koi wa Balance - Tatoeba K-kun no Tabou na Ichinichi Hen (English)",
+  "description": "Fan English translation. Supplied by the user: reStella View does not distribute it.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview",
+    "translation"
+  ],
+  "duration_minutes": 20,
+  "region": "NTSC-J",
+  "revision": "1.1",
+  "availability": "user_provided",
+  "languages": [
+    "en"
+  ],
+  "files": [
+    {
+      "role": "rom",
+      "name": "Koi wa Balance - Tatoeba K-kun no Tabou na Ichinichi Hen (Japan) (En) (rev-1.1) [T-En].bs",
+      "size": 1048576,
+      "sha256": "77096ef741e5f206b62effa9296566b57536bcb8b93ab89862292b1582856ee1",
+      "sha1": "e513be2fefa0befe4796590cc3bdfe79b97447e8",
+      "crc32": "3f6c0f1c",
+      "source": "user_provided"
+    }
+  ],
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Fan translation / MSU-1 pack from the user's own collection; matched by hash only.",
+  "scheduling": {
+    "slot": "broadcast_station",
+    "weight": 1.0,
+    "min_repeat_hours": 3,
+    "auto": false,
+    "fallback_eligible": false
+  },
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "translation_of": "bs_koi_wa_balance_tatoeba_k_kun_no_tabou_na_ichinichi_hen"
+}

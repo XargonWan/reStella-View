@@ -1,0 +1,47 @@
+{
+  "protocol_version": 1,
+  "id": "tr_dynami_tracer",
+  "title": "Dynami Tracer (English)",
+  "description": "Fan English translation. Supplied by the user: reStella View does not distribute it.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview",
+    "translation"
+  ],
+  "duration_minutes": 20,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "languages": [
+    "en"
+  ],
+  "files": [
+    {
+      "role": "rom",
+      "name": "Dynami Tracer (Japan) (En) [T-En].bs",
+      "size": 1048576,
+      "sha256": "6e1c5e562986cbc1dc49baed85f626642d564207b86897df68a2beb61b13652f",
+      "sha1": "20e15560f743f9f6fb8e7ca432fc3b22b5a724f2",
+      "crc32": "27704932",
+      "source": "user_provided"
+    }
+  ],
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Fan translation / MSU-1 pack from the user's own collection; matched by hash only.",
+  "scheduling": {
+    "slot": "broadcast_station",
+    "weight": 1.0,
+    "min_repeat_hours": 3,
+    "auto": false,
+    "fallback_eligible": false
+  },
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "translation_of": "bs_dynami_tracer"
+}

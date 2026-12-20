@@ -1,0 +1,187 @@
+{
+  "protocol_version": 1,
+  "id": "tr_bs_radical_dreamers_le_tresor_interdit",
+  "title": "BS Radical Dreamers - Le Tresor Interdit (English)",
+  "description": "Fan English translation with MSU-1 audio. Supplied by the user: reStella View does not distribute it.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview",
+    "translation"
+  ],
+  "duration_minutes": 20,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "languages": [
+    "en"
+  ],
+  "files": [
+    {
+      "role": "rom",
+      "name": "BS Radical Dreamers - Le Tresor Interdit (Japan) (MSU1) [T-En] [n].sfc",
+      "size": 3145728,
+      "sha256": "e5cff9df2908f45e09600d4dcb327a617213951dd9cf181b1a2ed8d0b6ba215b",
+      "sha1": "a8960790f2e9c10737319614de88e9daba22ec30",
+      "crc32": "b36121af",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Radical Dreamers - Le Tresor Interdit (Japan) (MSU1) [T-En] [n]-1.pcm",
+      "size": 27863788,
+      "sha256": "c96784b34b09381bf6577f58a08b4e125f637178f316f65a8ee7eecf949130c2",
+      "sha1": "9dd3d150bd7e226d18f45f2c76c3bb5de36aeefc",
+      "crc32": "99fa2771",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Radical Dreamers - Le Tresor Interdit (Japan) (MSU1) [T-En] [n]-14.pcm",
+      "size": 10967492,
+      "sha256": "e297a1ee157f191c565f7f5ffdfe9d9d752775e4c2a3647b444bc6e6cfd57493",
+      "sha1": "b6c2e907e17b9f16c57b08fc9a570c14b94b9019",
+      "crc32": "b14a8c8c",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Radical Dreamers - Le Tresor Interdit (Japan) (MSU1) [T-En] [n]-15.pcm",
+      "size": 65593176,
+      "sha256": "4f4cce6fc8829056ab88560c856612926f8cddaa94ed2aa5f4d3db11a50db119",
+      "sha1": "bc486ec51b76b45ac518761c685a0b5dbbd32c61",
+      "crc32": "c691cba1",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Radical Dreamers - Le Tresor Interdit (Japan) (MSU1) [T-En] [n]-17.pcm",
+      "size": 25900980,
+      "sha256": "2ae6d90b38b28daf64d03904c328d0a39aea4a6eab1ef8263934b157f50b65dc",
+      "sha1": "1ee27509ad10eef65f9b0c7ef22fcff2441180a6",
+      "crc32": "ec392b07",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Radical Dreamers - Le Tresor Interdit (Japan) (MSU1) [T-En] [n]-18.pcm",
+      "size": 6168720,
+      "sha256": "b4a88241fb8dd733e2829f6860f7a5951d8a440a3f67cef3b303f9256f88ed62",
+      "sha1": "f647b75f9be5fc113c8f2d85e3bd7341599f6b1b",
+      "crc32": "6ff12e88",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Radical Dreamers - Le Tresor Interdit (Japan) (MSU1) [T-En] [n]-19.pcm",
+      "size": 18119372,
+      "sha256": "7360667d877b0ffd272865297d4cc38005cc34f13012d12fdd9e6c98981eb312",
+      "sha1": "63c2e0842ea602e9904492e91614a9ffc492be27",
+      "crc32": "b058f1a8",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Radical Dreamers - Le Tresor Interdit (Japan) (MSU1) [T-En] [n]-2.pcm",
+      "size": 12028592,
+      "sha256": "c26bcc5766427bf1be09aaacf20e6758c6144984e62567454ca8b289632936dc",
+      "sha1": "e29a9fa37be268ff7be7bb74dea1619251270379",
+      "crc32": "c8ac1eb0",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Radical Dreamers - Le Tresor Interdit (Japan) (MSU1) [T-En] [n]-20.pcm",
+      "size": 18427508,
+      "sha256": "eb7d50b3c401739be038b3c2081a41a9a4da3917aea5351c6bc811d34784013f",
+      "sha1": "c8885c9010eb82e7492daf022c0a8ad1b31cd3bb",
+      "crc32": "89b916e7",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Radical Dreamers - Le Tresor Interdit (Japan) (MSU1) [T-En] [n]-21.pcm",
+      "size": 32688172,
+      "sha256": "28c972de09511eccc9fd5c74f010473498a43751c0728cba5ef86ceae5422ee3",
+      "sha1": "bb4bd8eed23d2eabcc73d602bba306611d53c233",
+      "crc32": "fcaf0699",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Radical Dreamers - Le Tresor Interdit (Japan) (MSU1) [T-En] [n]-3.pcm",
+      "size": 4585508,
+      "sha256": "a2d2ec97617b2587558a8f320b193d82c1479d8b05289d2c010dbbd0bd24478f",
+      "sha1": "b8a2d643cd0e46e7ce7f48906085ca6b471ffdd7",
+      "crc32": "7c9336f3",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Radical Dreamers - Le Tresor Interdit (Japan) (MSU1) [T-En] [n]-4.pcm",
+      "size": 33521496,
+      "sha256": "a1a2fea92c4dd3e876b09b0f741da7948f5ac3be5226a61609b14d1b50b51534",
+      "sha1": "d1ef420b636c9a4177db1778ed2d114ed37730c9",
+      "crc32": "3747b313",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Radical Dreamers - Le Tresor Interdit (Japan) (MSU1) [T-En] [n]-5.pcm",
+      "size": 16526160,
+      "sha256": "1fef94bc9fdf53becfca04731d80a34253665902d970ceacbe9f1230b1845e44",
+      "sha1": "20e8797e187734cd50adffa720588d210e456b15",
+      "crc32": "6b9d827b",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Radical Dreamers - Le Tresor Interdit (Japan) (MSU1) [T-En] [n]-6.pcm",
+      "size": 36456552,
+      "sha256": "96ca5559365638084e45e3fe5a70158cf6254bfb817b3ad54d97d87e725dead3",
+      "sha1": "ff0e04520f748a61dbde82cc88821fdcaf6435ec",
+      "crc32": "4e260ddb",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Radical Dreamers - Le Tresor Interdit (Japan) (MSU1) [T-En] [n]-7.pcm",
+      "size": 27539448,
+      "sha256": "8e5b1ce520f4fd36aa140e64b13dd1c3993510f2da2dd0c0268acb753fce7563",
+      "sha1": "00b6ca884701356ecfc7f48044c799b1ee69c9a7",
+      "crc32": "083d67a3",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Radical Dreamers - Le Tresor Interdit (Japan) (MSU1) [T-En] [n]-8.pcm",
+      "size": 15894340,
+      "sha256": "af432203db3a699aa21f22e2a5fabf350ef677b8fd87da4ea7d5567076aa7aee",
+      "sha1": "1d758087be8301af0afa237ded9a474c3b8a851b",
+      "crc32": "0e21d803",
+      "source": "user_provided"
+    },
+    {
+      "role": "data",
+      "name": "BS Radical Dreamers - Le Tresor Interdit (Japan) (MSU1) [T-En] [n].msu",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
+      "crc32": "00000000",
+      "source": "user_provided"
+    }
+  ],
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "rom",
+  "license": "user-owned",
+  "provenance": "Fan translation / MSU-1 pack from the user's own collection; matched by hash only.",
+  "scheduling": {
+    "slot": "broadcast_station",
+    "weight": 1.0,
+    "min_repeat_hours": 3,
+    "auto": false,
+    "fallback_eligible": false
+  },
+  "translation_of": "bs_radical_dreamers_nusume_nai_houseki"
+}

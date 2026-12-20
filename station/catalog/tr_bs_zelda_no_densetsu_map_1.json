@@ -1,0 +1,184 @@
+{
+  "protocol_version": 1,
+  "id": "tr_bs_zelda_no_densetsu_map_1",
+  "title": "BS Zelda no Densetsu - Map 1 (English)",
+  "description": "English version with MSU-1 audio. Supplied by the user: reStella View does not distribute it.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 20,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "languages": [
+    "en"
+  ],
+  "files": [
+    {
+      "role": "rom",
+      "name": "BS Zelda no Densetsu - Map 1.smc",
+      "size": 4194304,
+      "sha256": "d93ea2999c23fdfd753eac79b0c8dec3b2e7dd8437abf5fcf8036c1a062245de",
+      "sha1": "4ae3738a3d31a4ee7205ac8a701d968a29caedbc",
+      "crc32": "3f7995f3",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Zelda no Densetsu - Map 1-1.pcm",
+      "size": 63702884,
+      "sha256": "e5b822fb5d8325e3739185ed98036aeff1fe63838ee581ab7b7c9127a08a0cf3",
+      "sha1": "a778473430b19e6a145bd0e2fd421d66a2c92725",
+      "crc32": "c2c073b2",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Zelda no Densetsu - Map 1-10.pcm",
+      "size": 5304200,
+      "sha256": "5c6adac7758e0f5de94f68d329991938188da6da722e04ee62f0e00284d4ea63",
+      "sha1": "1d2a5035c8472e05b71f67ef6d5f98ad35a4f7ab",
+      "crc32": "b2e280d5",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Zelda no Densetsu - Map 1-10a.pcm",
+      "size": 9702008,
+      "sha256": "4ac350095685b61cf3aa580f40ab93699a7865167239d9dc9093f63d549a2bb0",
+      "sha1": "962bc651a2d3a3965be3b3d97d873c12b6fccc61",
+      "crc32": "46f9503e",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Zelda no Densetsu - Map 1-10b.pcm",
+      "size": 8,
+      "sha256": "c2c3abbc7918cd1c49ff9e0b035e40f1e0f00e350558ccec107ce8d715e1b232",
+      "sha1": "b269d2bf9b36b1a379bc8b1995a4bd6a40827e59",
+      "crc32": "0585f30d",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Zelda no Densetsu - Map 1-11.pcm",
+      "size": 19426512,
+      "sha256": "dbeb15bba47dda4c67b79293f3794df02cf499bad29f1ba5560f4c559d4e1262",
+      "sha1": "ef1ab1928e91eb2c84f2b3097ba592b2cfa35752",
+      "crc32": "2dbe3d6a",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Zelda no Densetsu - Map 1-12.pcm",
+      "size": 2543260,
+      "sha256": "ec7cfde11a12753dbf7743a324ff8056bcc3d3f83c7c2c58908cc48ff700768e",
+      "sha1": "c809c2813ae2b8c65e6d5198bf68b6373458db76",
+      "crc32": "b1f318e1",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Zelda no Densetsu - Map 1-13.pcm",
+      "size": 11642408,
+      "sha256": "9bb9b4e41f345a5ea2e92701aeda236d9750584d1ff1bfaf8b21071071772466",
+      "sha1": "e87705a29ff20ab76b55d176f08e417a87f5187c",
+      "crc32": "bff9b485",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Zelda no Densetsu - Map 1-2.pcm",
+      "size": 539784008,
+      "sha256": "ba4eddb99d7d3c35d2fa95695145b5ab1ba6afd942839a1a73ec0f7757d22ec9",
+      "sha1": "3f4c853dce6baea93076a988b0642ae2abb85b09",
+      "crc32": "cca680cf",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Zelda no Densetsu - Map 1-3.pcm",
+      "size": 539784008,
+      "sha256": "47ebd3991e355d7c55a8813bdca6132434b0c7c1ef5587596c172b7ca305dbfa",
+      "sha1": "0c60e99f6a0ebe92bcb208bb7ba82e7d3cb3b78e",
+      "crc32": "83388c1e",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Zelda no Densetsu - Map 1-4.pcm",
+      "size": 539784008,
+      "sha256": "2e9e14d17a6431691bb65a2426ee38bc2d8503909ad88587c675d967831d4268",
+      "sha1": "866b64030cf71c381c01687546c688b7ffe15ce4",
+      "crc32": "1d71ac0f",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Zelda no Densetsu - Map 1-5.pcm",
+      "size": 539784008,
+      "sha256": "ca18c2bf8cc79cc7795e42839dfe24460fb220a1650645634c9f9f0a24c83df9",
+      "sha1": "acecc21f3389648402540ac4fc5f0f9c5cf1958b",
+      "crc32": "cb95aad7",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Zelda no Densetsu - Map 1-6.pcm",
+      "size": 10594592,
+      "sha256": "376dee655123a4817e647fd36a7befe601634290eb3b57562ceeaee51e319034",
+      "sha1": "c80811f2da70b8817e1aaaf55562b8eb1e50d557",
+      "crc32": "73e62019",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Zelda no Densetsu - Map 1-7.pcm",
+      "size": 11148652,
+      "sha256": "641a8c98ae7cac108e0c293a01a6d8fe685c1f5f573cd34b618095055802ffd4",
+      "sha1": "0cd83473b00e1932e84c7ad48f7c60f9b880d196",
+      "crc32": "bb4e8d67",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Zelda no Densetsu - Map 1-8.pcm",
+      "size": 10230984,
+      "sha256": "2151d787f54db96e5251a2ac1906f5aedfb29b38655f10bb10f954ccde9f8eba",
+      "sha1": "99b532609546b69a736df79c38eeca7efbd7e2a5",
+      "crc32": "4abc7db1",
+      "source": "user_provided"
+    },
+    {
+      "role": "audio",
+      "name": "BS Zelda no Densetsu - Map 1-9.pcm",
+      "size": 10023660,
+      "sha256": "7c74c77bdae3962a7d0e09ccee7fd48787790151bee2113c905764221d978a6c",
+      "sha1": "4171198401efc8625d644b72967d97288572a998",
+      "crc32": "6096be67",
+      "source": "user_provided"
+    },
+    {
+      "role": "data",
+      "name": "BS Zelda no Densetsu - Map 1.msu",
+      "size": 356989445,
+      "sha256": "1403342508a184b3ed8c502d1674278dabfc8a1eb422d0c0c8efbb53aecc6260",
+      "sha1": "0cae31d55b078ae3db925022a46a6b0bab5d6110",
+      "crc32": "54247b57",
+      "source": "user_provided"
+    }
+  ],
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "rom",
+  "license": "user-owned",
+  "provenance": "Fan translation / MSU-1 pack from the user's own collection; matched by hash only.",
+  "scheduling": {
+    "slot": "game_museum",
+    "weight": 1.0,
+    "min_repeat_hours": 3,
+    "fallback_eligible": false
+  }
+}

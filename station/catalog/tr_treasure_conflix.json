@@ -1,0 +1,47 @@
+{
+  "protocol_version": 1,
+  "id": "tr_treasure_conflix",
+  "title": "Treasure Conflix (English)",
+  "description": "Fan English translation. Supplied by the user: reStella View does not distribute it.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview",
+    "translation"
+  ],
+  "duration_minutes": 20,
+  "region": "NTSC-J",
+  "revision": "1.1",
+  "availability": "user_provided",
+  "languages": [
+    "en"
+  ],
+  "files": [
+    {
+      "role": "rom",
+      "name": "Treasure Conflix (Japan) (En) (rev-1.1) [T-En].bs",
+      "size": 1048576,
+      "sha256": "2d3806fdf930f207110659fd0fbcbba521d62905eb562b4b9681f66252a2c0cd",
+      "sha1": "79a5a22cfa6b9fe998e934ecbe59a23414a30c5b",
+      "crc32": "ed9a97c1",
+      "source": "user_provided"
+    }
+  ],
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Fan translation / MSU-1 pack from the user's own collection; matched by hash only.",
+  "scheduling": {
+    "slot": "broadcast_station",
+    "weight": 1.0,
+    "min_repeat_hours": 3,
+    "auto": false,
+    "fallback_eligible": false
+  },
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "translation_of": "bs_treasure_conflix"
+}

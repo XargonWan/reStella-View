@@ -1,0 +1,29 @@
+# Editorial map used by scripts/import_translations.py: which catalog programme each fan translation replaces in the
+# World schedule. Matching by file name tag only is too loose, so every link is written down here and reviewable.
+# A translation with no entry is still English content (it joins the pool World draws replacement blocks from), it just
+# is not "the English version of" a particular Japanese programme.
+#
+# key: the ROM file name inside the package (without its folder), value: the catalog id it translates.
+translations:
+  "BS Fire Emblem - Akaneia Senki Hen - Palace Kanraku (Japan) (En) (rev-1.01) [T-En].bs": bs_bs_fire_emblem_akaneia_senki_hen_dai_1_wa_palace_kanraku
+  "BS Fire Emblem - Akaneia Senki Hen - Akai Ryuu Kishi (Japan) (En) (rev-1.01) [T-En].bs": bs_bs_fire_emblem_akaneia_senki_hen_dai_2_wa_akai_ryuu_kishi
+  "BS Fire Emblem - Akaneia Senki Hen - Seigi no Touzokudan (Japan) (En) (rev-1.01) [T-En].bs": bs_bs_fire_emblem_akaneia_senki_hen_dai_3_wa_seigi_no_touzok
+  "BS Fire Emblem - Akaneia Senki Hen - Hajimari no Toki (Japan) (En) (rev-1.01) [T-En].bs": bs_bs_fire_emblem_akaneia_senki_hen_dai_4_wa_hajimari_no_tok
+  "BS Super Mario USA Power Challenge - Part 1 (Japan) (En) (rev-1.1) [T-En].sfc": bs_bs_super_mario_usa_power_challenge_dai_1_kai
+  "BS Super Mario USA Power Challenge - Part 2 (Japan) (En) (rev-1.1) [T-En].sfc": bs_bs_super_mario_usa_power_challenge_dai_2_kai
+  "BS Super Mario USA Power Challenge - Part 3 (Japan) (En) (rev-1.1) [T-En].sfc": bs_bs_super_mario_usa_power_challenge_dai_3_kai
+  "BS Super Mario USA Power Challenge - Part 4 (Japan) (En) (rev-1.1) [T-En].sfc": bs_bs_super_mario_usa_power_challenge_dai_4_kai
+  "Chrono Trigger - Music Library (Japan) (En) (rev-1.00e) [T-En].sfc": bs_chrono_trigger_music_library
+  "Dynami Tracer (Japan) (En) [T-En].bs": bs_dynami_tracer
+  "Kaizou Choujin Shubibinman Zero (Japan) (En) [T-En].bs": bs_kaizou_chounin_shubibinman_zero
+  "Koi wa Balance - Tatoeba K-kun no Tabou na Ichinichi Hen (Japan) (En) (rev-1.1) [T-En].bs": bs_koi_wa_balance_tatoeba_k_kun_no_tabou_na_ichinichi_hen
+  "Super Aleste (Japan) (En) [T-En].sfc": bs_super_aleste
+  "Treasure Conflix (Japan) (En) (rev-1.1) [T-En].bs": bs_treasure_conflix
+  "BS Zelda - Ancient Stone Tablets 1.smc": bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_1_wa
+  "BS Zelda - Ancient Stone Tablets 2.smc": bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_2_wa
+  "BS Zelda - Ancient Stone Tablets 3.smc": bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_3_wa
+  "BS Zelda - Ancient Stone Tablets 4.smc": bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_4_wa
+  # "Le Tresor Interdit" is the fan translation of Radical Dreamers - Nusume Nai Houseki.
+  "BS Radical Dreamers - Le Tresor Interdit (Japan) (MSU1) [T-En] [n].sfc": bs_radical_dreamers_nusume_nai_houseki
+  # Not linked on purpose: BS Zelda no Densetsu - Map 1 / Map 2 (which Japanese broadcast they match is not established
+  # here) and F-Zero Deluxe (an MSU-1 ROM hack, not a Satellaview programme). They are English content all the same.

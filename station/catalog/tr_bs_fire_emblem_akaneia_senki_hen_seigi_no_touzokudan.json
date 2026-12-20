@@ -1,0 +1,48 @@
+{
+  "protocol_version": 1,
+  "id": "tr_bs_fire_emblem_akaneia_senki_hen_seigi_no_touzokudan",
+  "title": "BS Fire Emblem - Akaneia Senki Hen - Seigi no Touzokudan (English)",
+  "description": "Fan English translation. Supplied by the user: reStella View does not distribute it.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview",
+    "translation"
+  ],
+  "duration_minutes": 60,
+  "region": "NTSC-J",
+  "revision": "1.01",
+  "availability": "user_provided",
+  "languages": [
+    "en"
+  ],
+  "files": [
+    {
+      "role": "rom",
+      "name": "BS Fire Emblem - Akaneia Senki Hen - Seigi no Touzokudan (Japan) (En) (rev-1.01) [T-En].bs",
+      "size": 1048576,
+      "sha256": "44411483e4d4d9e62be247f9363984143edf4a226ba5fc3d491e5d851c9eaa3a",
+      "sha1": "12adef5da82cf1dc0f851ead698d748ebfb7fc45",
+      "crc32": "643aadb4",
+      "source": "user_provided"
+    }
+  ],
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Fan translation / MSU-1 pack from the user's own collection; matched by hash only.",
+  "scheduling": {
+    "slot": "broadcast_station",
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "daypart": "soundlink",
+    "auto": false,
+    "fallback_eligible": false
+  },
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "translation_of": "bs_bs_fire_emblem_akaneia_senki_hen_dai_3_wa_seigi_no_touzok"
+}

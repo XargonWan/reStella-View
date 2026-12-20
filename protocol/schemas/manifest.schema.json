@@ -198,6 +198,11 @@
         ]
       },
       "description": "Languages the content is playable in. Default (absent): [\"ja\"]. \"any\" = language independent (interludes)."
+    },
+    "translation_of": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_]{1,63}$",
+      "description": "Catalog id of the programme this is the translation of. A variant whose languages do not cover the original airs this instead."
     }
   },
   "$defs": {
