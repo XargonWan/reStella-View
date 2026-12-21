@@ -160,6 +160,12 @@
     "scheduling": {
       "$ref": "#/$defs/scheduling"
     },
+    "mugshot": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 16,
+      "description": "Optional contextual BS-X portrait while this programme is receivable."
+    },
     "dialogue": {
       "type": "object",
       "required": [
