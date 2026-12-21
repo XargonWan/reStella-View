@@ -50,6 +50,10 @@ def to_xml(channels: list[bx.Channel]) -> str:
                 for f in fo.files:
                     emit_file(f, '\t'*4)
                 out.append("\t\t\t</folder>")
+            if ch.expansions:
+                raise ValueError("Raw expansion chunks cannot be represented in SatellaWave XML")
+            for plaza in ch.plazas:
+                out.append("\t\t\t" + plaza)
             out.append("\t\t</directory>")
         out.append("\t</channel>")
     out.append("</bsx>")
@@ -128,6 +132,9 @@ def from_xml(xml: str) -> list[bx.Channel]:
         elif kind == bx.TYPE_DIRECTORY and child.tag == "directory" and not child.attrib:
             directory = bx.Directory(**h)
             for folder in child:
+                if folder.tag == "eventplaza":
+                    directory.plazas.append(ET.tostring(folder, encoding="unicode").strip())
+                    continue
                 if folder.tag != "folder":
                     raise ValueError("Unsupported directory entry")
                 v = fields(folder, "name message purpose type id mugshot")
