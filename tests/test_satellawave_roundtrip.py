@@ -26,3 +26,15 @@ def test_unsupported_xml_rejected():
         from_xml('<bsx version="0.1"><unknown /></bsx>')
     with pytest.raises(ValueError):
         from_xml('<!DOCTYPE bsx><bsx version="0.1"/>')
+
+
+def test_editor_preserves_extensions():
+    from restella_launcher.satellawave import read_editor_snapshot, write_editor_snapshot
+    xml = """<bsx version="0.1"><channel name="Directory" broadcast="0.1.0.2" lci="0122" timeout="10" type="3"><directory><eventplaza name="Festival"><palette>AAAA</palette><animation><frame duration="2"><tile x="1" y="2" bg1tile="0001" bg2tile="0002"/></frame></animation></eventplaza><script fileType="1" filePath="/not/read.bin"/></directory></channel></bsx>"""
+    root = read_editor_snapshot(xml)
+    saved = write_editor_snapshot(root)
+    assert write_editor_snapshot(read_editor_snapshot(saved)) == saved
+    assert root.find(".//tile").get("bg2tile") == "0002"
+    assert root.find(".//script").get("filePath") == "/not/read.bin"
+    with pytest.raises(ValueError):
+        from_xml(saved)
