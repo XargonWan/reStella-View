@@ -176,7 +176,7 @@ type Folder struct {
 }
 
 type Broadcast struct {
-	ExportID byte // shared revision of town status and directory
+	ExportID     byte // shared revision of town status and directory
 	Welcome      Channel
 	WelcomeTx    string
 	Town         Channel
