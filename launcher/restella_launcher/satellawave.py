@@ -131,3 +131,28 @@ def from_xml(xml: str) -> list[bx.Channel]:
         else:
             raise ValueError(f"Unsupported channel type {kind}: {child.tag}")
     return result
+
+
+def read_editor_snapshot(xml: str):
+    """Preserve the complete XML tree for editorial round trips.
+
+    This is not a native broadcast model: unsupported channels must still
+    be rejected by from_xml before binary export. No paths are opened.
+    """
+    import xml.etree.ElementTree as ET
+
+    if "<!DOCTYPE" in xml.upper() or "<!ENTITY" in xml.upper():
+        raise ValueError("DTD and entities are not supported")
+    root = ET.fromstring(xml)
+    if root.tag != "bsx" or root.get("version") != "0.1":
+        raise ValueError("Unsupported repository format")
+    return root
+
+
+def write_editor_snapshot(root) -> str:
+    """Serialize an editorial tree, including unported native extensions."""
+    import xml.etree.ElementTree as ET
+
+    if root.tag != "bsx" or root.get("version") != "0.1":
+        raise ValueError("Unsupported repository format")
+    return ET.tostring(root, encoding="unicode", xml_declaration=True) + "\n"
