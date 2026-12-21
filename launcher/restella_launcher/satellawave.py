@@ -16,6 +16,20 @@ def _attrs(**kw) -> str:
 
 def to_xml(channels: list[bx.Channel]) -> str:
     out = ['<?xml version="1.0" encoding="utf-8"?>', '<bsx version="0.1">']
+    def emit_file(f, indent, allow_children=True):
+        a = _attrs(name=f.name, id=f.file_id, broadcast=f.number(), lci=f"{f.lci:04X}", timeout=f.timeout, type=f.type,
+                   description=f.desc, usage="", price="000000000000", oneuse="false", path=f.path,
+                   autostart=f.autostart, destination=f.dest, home=str(f.at_home).lower(), streamed=str(f.streamed).lower(),
+                   month=f.month, day=f.day, starttime=f"{f.start[0]:02d}:{f.start[1]:02d}", endtime=f"{f.end[0]:02d}:{f.end[1]:02d}")
+        if f.includes:
+            if not allow_children:
+                raise ValueError('Nested include files are unsupported')
+            out.append(f'{indent}<file {a}>')
+            for included in f.includes:
+                emit_file(included, indent + '\t', False)
+            out.append(f'{indent}</file>')
+        else:
+            out.append(f'{indent}<file {a} />')
     for ch in channels:
         head = _attrs(name=ch.name, broadcast=ch.number(), lci=f"{ch.lci:04X}", timeout=ch.timeout, type=ch.type)
         out.append(f"\t<channel {head}>")
@@ -34,11 +48,7 @@ def to_xml(channels: list[bx.Channel]) -> str:
                                autostart=0, destination=0, home='false', streamed='false', month=1, day=1, starttime='00:00', endtime='23:59')
                     out.append(f'\t\t\t\t<file {a} />')
                 for f in fo.files:
-                    a = _attrs(name=f.name, id=f.file_id, broadcast=f.number(), lci=f"{f.lci:04X}", timeout=f.timeout, type=f.type,
-                               description=f.desc, usage="", price="000000000000", oneuse="false", path=f.path,
-                               autostart=f.autostart, destination=f.dest, home=str(f.at_home).lower(), streamed=str(f.streamed).lower(),
-                               month=f.month, day=f.day, starttime=f"{f.start[0]:02d}:{f.start[1]:02d}", endtime=f"{f.end[0]:02d}:{f.end[1]:02d}")
-                    out.append(f"\t\t\t\t<file {a} />")
+                    emit_file(f, '\t'*4)
                 out.append("\t\t\t</folder>")
             out.append("\t\t</directory>")
         out.append("\t</channel>")
@@ -87,6 +97,18 @@ def from_xml(xml: str) -> list[bx.Channel]:
             raise ValueError("Invalid time")
         return h, m
 
+    def parse_file(entry, allow_children=True):
+        if entry.tag != "file" or (len(entry) and not allow_children):
+            raise ValueError("Unsupported file entry")
+        e = fields(entry, "name id broadcast lci timeout type description usage price oneuse path autostart destination home streamed month day starttime endtime")
+        if int(e["type"]) != bx.TYPE_FILE:
+            raise ValueError("Unsupported file type")
+        return bx.File(**head(e), file_id=int(e["id"]), desc=e["description"], path=e["path"],
+                       autostart=int(e["autostart"]), dest=int(e["destination"]), month=int(e["month"]),
+                       day=int(e["day"]), start=clock(e["starttime"]), end=clock(e["endtime"]),
+                       at_home=boolean(e["home"]), streamed=boolean(e["streamed"]),
+                       includes=[parse_file(child, False) for child in entry])
+
     result = []
     for node in root:
         if node.tag != "channel" or len(node) != 1:
@@ -114,7 +136,7 @@ def from_xml(xml: str) -> list[bx.Channel]:
                 if fo.purpose not in (0, 1):
                     raise ValueError("Unsupported folder purpose")
                 for entry in folder:
-                    if entry.tag != "file" or len(entry):
+                    if entry.tag != "file" or (fo.purpose == 1 and len(entry)):
                         raise ValueError("Unsupported file entry")
                     e = fields(entry, "name id broadcast lci timeout type description usage price oneuse path autostart destination home streamed month day starttime endtime")
                     if int(e["type"]) != bx.TYPE_FILE:
@@ -122,10 +144,7 @@ def from_xml(xml: str) -> list[bx.Channel]:
                     if fo.purpose == 1:
                         fo.items.append(bx.Item(int(e["id"]), e["name"], e["description"], e["usage"], int(e["price"]), boolean(e["oneuse"])))
                     else:
-                        fo.files.append(bx.File(**head(e), file_id=int(e["id"]), desc=e["description"], path=e["path"],
-                                                autostart=int(e["autostart"]), dest=int(e["destination"]), month=int(e["month"]),
-                                                day=int(e["day"]), start=clock(e["starttime"]), end=clock(e["endtime"]),
-                                                at_home=boolean(e["home"]), streamed=boolean(e["streamed"])))
+                        fo.files.append(parse_file(entry))
                 directory.folders.append(fo)
             result.append(directory)
         else:
