@@ -53,8 +53,14 @@ func assetName() string {
 	return ""
 }
 
+// urlOverride lets tests point Install at a local server.
+var urlOverride string
+
 // DownloadURL is the RetroXR/snes9x release asset for this platform ("" if unknown).
 func DownloadURL() string {
+	if urlOverride != "" {
+		return urlOverride
+	}
 	if a := assetName(); a != "" {
 		return releaseBase + a
 	}
@@ -75,16 +81,35 @@ func Find(configured string) string {
 	}
 	p := filepath.Join(config.DataDir(), "cores", coreFileName())
 	if st, err := os.Stat(p); err == nil && !st.IsDir() {
-		if b, err := os.ReadFile(p + ".source"); err == nil && strings.TrimSpace(string(b)) == sourceMark {
+		if b, err := os.ReadFile(p + ".source"); err == nil && strings.HasPrefix(strings.TrimSpace(string(b)), sourceMark) {
 			return p
 		}
 	}
 	return ""
 }
 
+// Ensure keeps the app-folder core right without the user doing anything: a core that is missing, is not the
+// RetroXR build (no mark), or was installed by another app version (post-update: the build may have changed)
+// is deleted and downloaded again. Dev builds (unparseable version) only fill a missing/unmarked core.
+// It reports whether it (re)installed.
+func Ensure(appVersion string, release bool) (bool, error) {
+	p := filepath.Join(config.DataDir(), "cores", coreFileName())
+	mark, _ := os.ReadFile(p + ".source")
+	_, statErr := os.Stat(p)
+	want := sourceMark + " " + appVersion
+	ok := statErr == nil && strings.HasPrefix(strings.TrimSpace(string(mark)), sourceMark)
+	if ok && (!release || strings.TrimSpace(string(mark)) == want) {
+		return false, nil
+	}
+	_ = os.Remove(p)
+	_ = os.Remove(p + ".source")
+	_, _, err := Install(appVersion)
+	return err == nil, err
+}
+
 // Install downloads the core from the RetroXR/snes9x release into the app folder (user-initiated).
 // It returns the path and the SHA-256 of the installed library so the user can see exactly what was installed.
-func Install() (path, sum string, err error) {
+func Install(appVersion string) (path, sum string, err error) {
 	url := DownloadURL()
 	if url == "" {
 		return "", "", fmt.Errorf("no official core build for %s/%s: point to a core you already have", runtime.GOOS, runtime.GOARCH)
@@ -138,7 +163,7 @@ func Install() (path, sum string, err error) {
 	if err := os.Rename(path+".tmp", path); err != nil {
 		return "", "", err
 	}
-	if err := os.WriteFile(path+".source", []byte(sourceMark+"\n"), 0o644); err != nil {
+	if err := os.WriteFile(path+".source", []byte(sourceMark+" "+appVersion+"\n"), 0o644); err != nil {
 		return "", "", err
 	}
 	h := sha256.Sum256(data)

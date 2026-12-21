@@ -4,7 +4,7 @@ The standalone client: one app, one code base (Go + Ebitengine) for Windows, Lin
 the left bezel shows what is on air in every BS-X building (with its readiness and Stella's dialogue), the right bezel shows the upcoming programmes and the SoundLink panel (locked **OFF** for now).
 
 It does not contain an emulator: it hosts the existing **Snes9x Libretro core** (no new core, see ADR 0002) through the libretro C ABI
-(dlopen via purego, no cgo). The core is not bundled either: **Install core** downloads the RetroXR/snes9x build (GitHub releases; it persists the BS-X Memory Pack), or the client uses a core you already have
+(dlopen via purego, no cgo). The core is not bundled either: the client downloads the RetroXR/snes9x build by itself at start (GitHub releases; it persists the BS-X Memory Pack) and replaces it after every app update, deleting whatever core was in its cores folder
 (RetroArch/RetroDECK cores are NOT used: stock Snes9x cannot keep the BS-X Memory Pack; `RESTELLA_CORE`/`core_path` override explicitly).
 
 ## Releases

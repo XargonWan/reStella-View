@@ -546,8 +546,10 @@ func (g *Game) drawSetup(dst *ebiten.Image, x0, w, y, btnW float64) float64 {
 			s += "  (installed, SHA-256 " + g.coreSHA[:16] + "...)"
 		}
 		row(true, s, "", nil)
+	} else if g.coreIsBusy() {
+		row(false, "Preparing the emulator core (automatic download)...", "", nil)
 	} else if corefind.DownloadURL() != "" {
-		row(false, "Snes9x core not found. It is not bundled (own license): install the RetroXR Snes9x build (keeps the Memory Pack).", "Install core", g.installCore)
+		row(false, "Emulator core not available (automatic download failed, retried at next start).", "Retry", g.ensureCore)
 	} else {
 		row(false, "Snes9x core not found: set core_path in config.json to a core you already have.", "", nil)
 	}

@@ -28,7 +28,7 @@ var tabNames = [...]string{"Home", "Settings", "Library"}
 func (g *Game) setupWarnings() []string {
 	var w []string
 	if corefindPath(g) == "" {
-		w = append(w, "Snes9x core not found")
+		w = append(w, "emulator core not ready")
 	}
 	if !fileExists(g.systemDir() + string(osSep()) + "BS-X.bin") {
 		w = append(w, "BS-X BIOS not found")

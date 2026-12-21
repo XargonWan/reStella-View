@@ -5,7 +5,7 @@ It hosts the existing Libretro Snes9x core through the libretro C ABI (purego `d
 
 ## Install
 Latest release assets: `restella-view-windows-x64.exe`, `restella-view-linux-x86_64.AppImage` (`chmod +x`), `restella-view-android-arm64.apk` (allow installing unknown apps), plus `SHA256SUMS.txt`.
-The core: **Install core** in the menu downloads the RetroXR/snes9x build from its GitHub releases (it persists the BS-X Memory Pack) (SHA-256 shown). Stock Snes9x cores from RetroArch/RetroDECK are not picked up automatically (they cannot keep the Memory Pack); set `core_path` / `RESTELLA_CORE` to force one.
+The core: The client downloads the RetroXR/snes9x build from its GitHub releases by itself, invisibly, when missing and after every app update (any core in its own cores folder is deleted and replaced; it persists the BS-X Memory Pack). Stock Snes9x cores from RetroArch/RetroDECK are not picked up automatically (they cannot keep the Memory Pack); set `core_path` / `RESTELLA_CORE` to force one.
 
 ## What you provide
 * your own BS-X BIOS: **Choose file** (any file name, 1 MiB, header checked) copies it as `BS-X.bin` into the app's system folder; the original stays untouched;

@@ -60,6 +60,7 @@ type Game struct {
 	message   string
 	messageT  time.Time
 	coreSHA   string
+	coreBusy  bool // the core is being (re)installed in the background
 
 	mode                mode
 	menuPtr             pointer
@@ -133,6 +134,7 @@ func NewGame(version, autostart string) *Game {
 	g.debugFakeUpdate()
 	g.debugPrompt()
 	g.refresh(true)
+	g.ensureCore()
 	update.CleanupOld()
 	if !g.cfg.NoUpdateCheck {
 		if update.Parseable(version) {
@@ -334,7 +336,8 @@ func (g *Game) resetCore() {
 func (g *Game) startCore(content, title, slot string, e *station.Entry) {
 	corePath := corefind.Find(g.cfg.CorePath)
 	if corePath == "" {
-		g.say("No Snes9x core found: use 'Install core' (see Setup)")
+		g.ensureCore()
+		g.say("Preparing the emulator core, try again in a moment")
 		return
 	}
 	c, err := libretro.Open(corePath, g.systemDir(), config.Sub("saves"))
@@ -384,7 +387,7 @@ func (g *Game) startCore(content, title, slot string, e *station.Entry) {
 	}
 	g.frameSeq = 0
 	if noPack {
-		g.say("Running: %s (this core cannot keep the Memory Pack: Install core in Setup)", title)
+		g.say("Running: %s (this core cannot keep the Memory Pack)", title)
 		return
 	}
 	g.say("Running: %s", title)
@@ -401,25 +404,29 @@ func (g *Game) stopCore() {
 	g.mode = modeMenu
 }
 
-func (g *Game) installCore() {
+func (g *Game) coreIsBusy() bool {
 	g.mu.Lock()
-	if g.busy != "" {
+	defer g.mu.Unlock()
+	return g.coreBusy
+}
+
+// ensureCore runs at every start, silently: it installs the RetroXR snes9x core when it is missing and
+// replaces it after an app update (see corefind.Ensure). Nothing is shown unless it fails.
+func (g *Game) ensureCore() {
+	g.mu.Lock()
+	if g.coreBusy {
 		g.mu.Unlock()
 		return
 	}
-	g.busy = "installing core"
+	g.coreBusy = true
 	g.mu.Unlock()
 	go func() {
-		path, sum, err := corefind.Install()
+		_, err := corefind.Ensure(g.version, update.Parseable(g.version))
 		g.mu.Lock()
-		g.busy = ""
+		g.coreBusy = false
 		if err != nil {
-			g.message = "Core install failed: " + err.Error()
-		} else {
-			g.message = "Core installed: " + path
-			g.coreSHA = sum
+			g.message, g.messageT = "Emulator core download failed (will retry at next start): "+err.Error(), time.Now()
 		}
-		g.messageT = time.Now()
 		g.mu.Unlock()
 	}()
 }
