@@ -127,12 +127,18 @@ slots:
 # Ordinary messages come from these templates (no external AI). Placeholders:
 # {title} {event_title}. Entries reference a template by key (`say`).
 dialogue:
-  npc_2: # reconstructed, not an original quotation
+  npc_2_1: # reconstructed, not an original quotation
     en: "Keep your voice down. A rumor is worth following, even when it leads nowhere."
     ja: "声をひそめて。うわさは、どこへ続くか分からなくても追ってみるものさ。"
-  npc_30: # reconstructed, not an original quotation
+  npc_2_2: # reconstructed
+    en: "Have you heard any rumors today? I prefer to listen before I speak."
+    ja: "今日は何かうわさを聞いた？ぼくは話すより聞く方が好きなんだ。"
+  npc_30_1: # reconstructed, not an original quotation
     en: "The stars cannot tell me who stole our name. Perhaps the townspeople can."
     ja: "街の名前を盗んだ人は星にも分からないわ。街の人に聞いてみたら？"
+  npc_30_2: # reconstructed
+    en: "A fortune is only a hint. You must decide where to look next."
+    ja: "占いはヒントにすぎないわ。次にどこを探すかは自分で決めてね。"
   welcome:
     en: "Welcome to reStella View! One station. One sky. One community."
     it: "Benvenuto su reStella View! Una stazione. Un cielo. Una community."
