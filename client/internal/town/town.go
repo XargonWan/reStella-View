@@ -149,7 +149,18 @@ func Build(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Loc
 			if jp {
 				language = "ja"
 			}
-			if override := d.Station.Dialogue["npc_"+strconv.Itoa(id)][language]; override != "" {
+			key := "npc_" + strconv.Itoa(id)
+			var configured []string
+			for i := 1; ; i++ {
+				value := d.Station.Dialogue[key+"_"+strconv.Itoa(i)][language]
+				if value == "" {
+					break
+				}
+				configured = append(configured, value)
+			}
+			if len(configured) > 0 {
+				line = configured[shift%len(configured)]
+			} else if override := d.Station.Dialogue[key][language]; override != "" {
 				line = override
 			}
 			b.Folders = append(b.Folders, &bsx.Folder{Name: person.name, Message: bsx.Cut(festiveLine(line, id, d.Now, jp), 254), Type: 1, ID: byte(id), Mugshot: 16})
