@@ -127,6 +127,27 @@ slots:
 # Ordinary messages come from these templates (no external AI). Placeholders:
 # {title} {event_title}. Entries reference a template by key (`say`).
 dialogue:
+  npc_7_1: # community-written reconstruction; not historical dialogue
+    en: "I like walking around town. You never know whom you might meet."
+    ja: "街を散歩するのが好きなんだ。誰に会えるか楽しみだね。"
+  npc_19_1: # community-written reconstruction; not historical dialogue
+    en: "Have you checked the News Wall today? There might be something interesting."
+    ja: "今日の壁新聞は見た？面白い記事があるかも。"
+  npc_20_1: # community-written reconstruction; not historical dialogue
+    en: "I wonder what will be broadcast next. Shall we check the station?"
+    ja: "次は何が放送されるのかな。放送局を見に行こうか。"
+  npc_21_1: # community-written reconstruction; not historical dialogue
+    en: "Every day brings something different to this town."
+    ja: "この街では毎日何か新しいことがあるね。"
+  npc_22_1: # community-written reconstruction; not historical dialogue
+    en: "Have you visited the Game Museum lately?"
+    ja: "最近ゲーム博物館に行った？"
+  npc_32_1: # community-written reconstruction; not historical dialogue
+    en: "The seasons change, but this town still has no name."
+    ja: "季節は変わっても、この街にはまだ名前がないのね。"
+  npc_37_1: # community-written reconstruction; not historical dialogue
+    en: "If you discover something about our town, tell me next time."
+    ja: "街のことが何か分かったら、今度教えてね。"
   npc_2_1: # reconstructed, not an original quotation
     en: "Keep your voice down. A rumor is worth following, even when it leads nowhere."
     ja: "声をひそめて。うわさは、どこへ続くか分からなくても追ってみるものさ。"
