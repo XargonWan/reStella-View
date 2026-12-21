@@ -137,6 +137,27 @@ type File struct {
 	AtHome, Streamed bool
 }
 
+type Item struct {
+ ID byte
+ Name, Desc, Usage string
+ Price uint64
+ OneUse bool
+}
+
+func itemEntry(i Item) ([]byte, error) {
+ if i.Price > 999999999999 { return nil, fmt.Errorf("item price exceeds 12 digits") }
+ c := []byte{i.ID, 0}
+ c = append(c, fixed(SJIS(Cut(i.Name,20)),20)...)
+ c = append(c,0,0x79)
+ c = append(c,fixed(SJIS(Cut(strings.NewReplacer("\r"," ","\n"," ").Replace(i.Desc),36)),36)...)
+ c = append(c,0)
+ c = append(c,fixed(SJIS(Dialogue(i.Usage,70)),70)...)
+ c = append(c,0)
+ c = append(c,[]byte(fmt.Sprintf("%012d",i.Price))...)
+ if i.OneUse { c = append(c,0) } else { c = append(c,1) }
+ return append(c,make([]byte,26)...),nil
+}
+
 type Folder struct {
 	Name, Message string
 	Type          byte // 0 building, 1 NPC
@@ -144,6 +165,7 @@ type Folder struct {
 	Mugshot       byte
 	Purpose       byte
 	Files         []*File
+ Items []Item
 }
 
 type Broadcast struct {
@@ -260,16 +282,20 @@ func Export(b *Broadcast, dir string) (int, error) {
 	// directory
 	d := []byte{0, byte(len(b.Folders)), 0, 0, 0}
 	for _, fo := range b.Folders {
-		if len(fo.Files) >= 256 {
+		if (fo.Purpose == 1 && len(fo.Files)>0) || (fo.Purpose != 1 && len(fo.Items)>0) { return written, fmt.Errorf("folder %q mixes shop and download entries",fo.Name) }
+ if len(fo.Files)+len(fo.Items) >= 256 {
 			return written, fmt.Errorf("folder %q has more than 255 files", fo.Name)
 		}
-		d = append(d, 0, byte(len(fo.Files)))
+		d = append(d, 0, byte(len(fo.Files)+len(fo.Items)))
 		d = append(d, fixed(SJIS(fo.Name), 20)...)
 		d = append(d, 0)
 		msg := SJIS(Dialogue(fo.Message, 254))
 		d = append(d, byte(len(msg)+1))
 		d = append(d, msg...)
 		d = append(d, 0, fo.Purpose|fo.Type<<1, fo.ID, 0, 0, fo.Mugshot, 0, 0, 0)
+		for _, item := range fo.Items {
+ entry, err := itemEntry(item); if err != nil { return written,err }; d=append(d,entry...)
+ }
 		for _, f := range fo.Files {
 			raw, err := os.ReadFile(f.Path)
 			if err != nil {
