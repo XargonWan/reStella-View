@@ -1,0 +1,471 @@
+{
+  "status": "research_only",
+  "notes": "IDs are decimal. Historical appearance windows are unknown; null is not an all-day schedule. Character descriptions are paraphrases, not original dialogue. IDs 46 and 56 require client and BIOS verification before activation.",
+  "residents": [
+    {
+      "id": 1,
+      "name": "Dr. Hiroshi",
+      "description": "Inventor associated with Satebo and Parabo; sells inventions.",
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html",
+        "https://w.atwiki.jp/nitendo/pages/8726.html"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Dororin",
+      "description": "Sneaks around.",
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Hikari Ota",
+      "description": "Bakusho Mondai performer and broadcast personality.",
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Yuji Tanaka",
+      "description": "Bakusho Mondai performer and broadcast personality.",
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Ghost",
+      "description": null,
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Otakuman",
+      "description": null,
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Gorou",
+      "description": null,
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Samson",
+      "description": null,
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "Gozen Reiji",
+      "description": null,
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Tamotsu Sekishita",
+      "description": "Computer shop manager; rumored to be Otakuman.",
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Mr. Arai",
+      "description": null,
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Rinzo Charikawa",
+      "description": null,
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Star Rarawo",
+      "description": null,
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Manbei",
+      "description": "Energetic despite his age.",
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Kenichi",
+      "description": null,
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Youta",
+      "description": null,
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 17,
+      "name": "MIO",
+      "description": "Popular idol.",
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 18,
+      "name": "MIO (school uniform)",
+      "description": "School-going form of MIO.",
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Reiko",
+      "description": null,
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Marina",
+      "description": null,
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Akane",
+      "description": null,
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Mako",
+      "description": null,
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Midori",
+      "description": null,
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Suzu Charikawa",
+      "description": null,
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Ms. Sera",
+      "description": "Convenience Center cashier.",
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Secretary Akiko",
+      "description": "Dr. Hiroshi's mysterious secretary.",
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 27,
+      "name": "Tomoko Shirase",
+      "description": null,
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Yuka Tsutsumi",
+      "description": null,
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 29,
+      "name": "Ina Sanda",
+      "description": null,
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 30,
+      "name": "Fortuneteller Miki",
+      "description": "Mysterious fortune teller.",
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 31,
+      "name": "Asaji Kayo",
+      "description": null,
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 32,
+      "name": "Kimono Girl",
+      "description": null,
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 33,
+      "name": "Ikebe",
+      "description": "Knowledgeable about the town and residents.",
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 34,
+      "name": "Ms. Ochiyo",
+      "description": null,
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 35,
+      "name": "Old Woman",
+      "description": null,
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 36,
+      "name": "Tell",
+      "description": "Rumored to conceal something at home.",
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 37,
+      "name": "Sachiko",
+      "description": null,
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 38,
+      "name": "Akiko",
+      "description": null,
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 39,
+      "name": "Rocky",
+      "description": "Dog.",
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 40,
+      "name": "Jitsu Hyoue",
+      "description": "Cat.",
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 41,
+      "name": "Quack",
+      "description": "Duck.",
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 42,
+      "name": "TeeVee",
+      "description": "Works for Hiroshi; rival of Wide TeeVee.",
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 43,
+      "name": "Wide TeeVee",
+      "description": "Works for Hiroshi; rival of TeeVee.",
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 46,
+      "name": "Fisher Take",
+      "description": "Rewards fishing catches.",
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    },
+    {
+      "id": 56,
+      "name": "Mr. Money",
+      "description": "Sometimes gives money.",
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://project.satellaview.org/games/bsx-npcs.html"
+      ]
+    }
+  ],
+  "mascots": [
+    {
+      "name": "Satebo",
+      "dialogue": [
+        {
+          "classification": "original",
+          "ja": "『ＢＳ－Ｘ』の世界へようこそ！",
+          "en": "Welcome to the world of BS-X!",
+          "source": "https://glitterberri.com/satellaview/interface-and-town/",
+          "context": "Startup greeting, not street NPC dialogue"
+        }
+      ]
+    }
+  ]
+}
