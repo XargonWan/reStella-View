@@ -361,6 +361,34 @@ def decorate(entries: list[dict], station: dict) -> list[dict]:
     return out
 
 
+# BS-X person ids of the street residents and the JST hours [from, to) when each may walk the town. The original
+# appearance times are not documented: these windows are an editorial choice (docs/wiki/Original-town-story.md).
+# Left out on purpose: 0 and 44-58 (coconut, scripts, gameplay flags, Fisher Take, Mr. Money), 3-4 (real
+# performers), 1/6/17/18 (the guides, scheduled separately).
+RESIDENT_HOURS = {
+    2: (18, 6), 5: (22, 4), 7: (6, 20), 8: (12, 20), 9: (18, 24), 10: (10, 20), 11: (6, 18), 12: (8, 18),
+    13: (18, 24), 14: (5, 12), 15: (15, 19), 16: (15, 19), 19: (15, 21), 20: (15, 21), 21: (15, 21), 22: (15, 21),
+    23: (15, 21), 24: (15, 19), 25: (8, 22), 26: (9, 18), 27: (10, 20), 28: (10, 20), 29: (10, 20), 30: (18, 2),
+    31: (10, 20), 32: (10, 18), 33: (8, 20), 34: (6, 17), 35: (6, 17), 36: (10, 18), 37: (12, 20), 38: (12, 20),
+    39: (6, 20), 40: (0, 24), 41: (6, 18), 42: (9, 21), 43: (9, 21),
+}
+
+
+def _within(hour: int, window: tuple[int, int]) -> bool:
+    lo, hi = window
+    return lo <= hour < hi if lo < hi else hour >= lo or hour < hi
+
+
+def residents_at(local: datetime, world: bool = False) -> list[int]:
+    """Residents who may be out at this JST time. World players live in every timezone, so World ignores the hours."""
+    return sorted(i for i, w in RESIDENT_HOURS.items() if world or _within(local.hour, w))
+
+
+def mio_at(local: datetime) -> int:
+    """MIO wears her school uniform (person 18) on JST weekdays 08-16, her idol outfit (17) otherwise (editorial)."""
+    return 18 if local.weekday() < 5 and 8 <= local.hour < 16 else 17
+
+
 def _base_doc(station, kind, week_id, start, end, seed, cat_version, config_hash, entries) -> dict:
     doc = {
         "protocol_version": 1, "station_id": station["id"], "kind": kind,
@@ -369,19 +397,18 @@ def _base_doc(station, kind, week_id, start, end, seed, cat_version, config_hash
         "catalog_version": cat_version, "config_hash": config_hash, "revision": 1,
         "entries": sorted(decorate(entries, station), key=lambda e: (e["start"], e["slot"])),
     }
-    # SatellaWave limits ordinary simultaneous NPC/event flags to five.
+    # SatellaWave limits ordinary simultaneous NPC/event flags to five: one guide plus four residents.
     # Town time is JST for both variants, independent of the player's timezone.
     doc["town"] = []
     for hour in range(0, 168, 2):
         begin = start + timedelta(hours=hour)
         local = begin + timedelta(hours=9)
         month = local.month
-        night = not station.get("_world") and (local.hour >= 22 or local.hour < 6)
-        pool = [5, 40] if night else [2, 7, 19, 20, 21, 22, 30, 32, 37, 39, 40, 41] + ([5] if station.get("_world") else [])
+        pool = residents_at(local, world=bool(station.get("_world")))
         residents = random.Random(f"{seed}|town|{hour}").sample(pool, min(4, len(pool)))
-        if local.strftime("%m-%d") == "12-13" and not night and 32 not in residents:
+        if local.strftime("%m-%d") == "12-13" and 32 in pool and 32 not in residents:
             residents[-1] = 32
-        guide = [18, 6, 1][(hour // 2) % 3]
+        guide = [mio_at(local), 6, 1][(hour // 2) % 3]
         doc["town"].append({"start": fmt_utc(begin), "end": fmt_utc(begin + timedelta(hours=2)),
                             "fountain": month, "season": 1 + (month % 12) // 3,
                             "npcs": [guide] + residents})
