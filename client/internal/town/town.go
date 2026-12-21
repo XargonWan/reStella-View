@@ -18,6 +18,9 @@ import (
 
 const maxFilesPerFolder = 10 // SatellaWave: folder file limit
 
+// FirstProgram is the first program number given to a downloadable file (shifted left by 8 in the channel number).
+const FirstProgram = 1
+
 // Build assembles the broadcast for the entries on air now and next, per building.
 func Build(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Location) (*bsx.Broadcast, error) {
 	used := map[uint16]bool{}
@@ -41,7 +44,10 @@ func Build(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Loc
 	if len(slots) == 0 {
 		slots = []station.Slot{{ID: d.SlotIDs[0], Name: "Main", BuildingID: 2, Mugshot: 16}}
 	}
-	var nextProg uint16
+	// Program number 0x0000 is never listed by the BS-X BIOS (verified in Snes9x with the real BIOS: the file carrying
+	// it is missing from the Receive Program list while the same file with any other number shows). SatellaWave starts
+	// there, so its first file would be invisible: allocation starts at 1.
+	nextProg := uint16(FirstProgram)
 	var nextID byte
 	for _, sl := range slots {
 		gr := sl.Greeting[lang]

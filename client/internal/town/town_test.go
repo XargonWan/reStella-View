@@ -263,6 +263,10 @@ func TestNativeBroadcastAcrossBuildings(t *testing.T) {
 		if ids[folder.Files[0].ID] {
 			t.Fatal("duplicate file ID")
 		}
+		if folder.Files[0].Program == 0 {
+			// Real BS-X BIOS (Snes9x): a file with program number 0 is never listed in Receive Program.
+			t.Fatalf("building %d: file has the unlisted program number 0", folder.ID)
+		}
 		ids[folder.Files[0].ID] = true
 	}
 	if len(ids) != 6 {

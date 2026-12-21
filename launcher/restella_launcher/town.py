@@ -12,6 +12,7 @@ from .dialogue import entry_line, render
 from .resolve import READY, materialize
 
 MAX_FILES_PER_FOLDER = 10        # SatellaWave: "Reached the file limit for this folder"
+FIRST_PROGRAM = 1                 # program number 0 is never listed by the BS-X BIOS (SatellaWave starts at 0)
 
 
 def _soundlink(m: dict) -> bool:
@@ -52,7 +53,8 @@ def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=N
     time_bsx = bx.Channel(0x0101, 0x0008, "Time Channel [BS-X]", 0x0000)
     time_game = bx.Channel(0x0102, 0x0030, "Time Channel [Game]", 0x0000)
 
-    next_program, next_id = 0, 0
+    # Program number 0 is never listed by the BS-X BIOS (verified with the real BIOS, see FIRST_PROGRAM in the Go client).
+    next_program, next_id = FIRST_PROGRAM, 0
     slots = station.get("slots") or [{"id": "main", "name": "Main", "building_id": 2, "mugshot": 16}]
     default_slot = slots[0]["id"]
     for sl in slots:
