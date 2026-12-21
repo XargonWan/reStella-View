@@ -198,7 +198,7 @@ const (
 func (g *Game) needsRefresh(now time.Time) bool {
 	g.mu.Lock()
 	defer g.mu.Unlock()
-	if g.busy != "" || g.mode != modeMenu {
+	if g.busy != "" || (g.mode != modeMenu && !(g.mode == modeRunning && g.playing.town)) {
 		return false
 	}
 	wait := refreshEvery
