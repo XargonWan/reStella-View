@@ -34,6 +34,7 @@ func main() {
 	out := flag.String("out", ".", "screenshot folder")
 	frames := flag.Int("frames", 1200, "frames to run")
 	at := flag.String("at", "", "pretend it is this UTC time (2006-01-02T15:04)")
+	packIn := flag.String("pack", "", "start from a copy of this Memory Pack image instead of a blank one")
 	townDir := flag.String("town", "", "use this ready-made town folder (BS-X Town.sfc + BSX*.bin, e.g. from the SatellaWave harness) instead of building one")
 	flag.Parse()
 	now := time.Now().UTC()
@@ -46,7 +47,7 @@ func main() {
 		now = t
 	}
 	if *townDir != "" {
-		runCore(*core, *system, filepath.Join(*townDir, "BS-X Town.sfc"), *keys, *shots, *out, *frames)
+		runCore(*core, *system, filepath.Join(*townDir, "BS-X Town.sfc"), *keys, *shots, *out, *frames, *packIn)
 		return
 	}
 	d, err := station.LoadWith(config.DefaultBaseURL, now, true, station.Options{Lang: "en", SystemDir: *system})
@@ -67,10 +68,10 @@ func main() {
 			fmt.Printf("  %-18s %-22s %02d-%02d %02d:%02d-%02d:%02d athome=%v\n", fo.Name, f.Name, f.Month, f.Day, f.StartH, f.StartM, f.EndH, f.EndM, f.AtHome)
 		}
 	}
-	runCore(*core, *system, path, *keys, *shots, *out, *frames)
+	runCore(*core, *system, path, *keys, *shots, *out, *frames, *packIn)
 }
 
-func runCore(core, system, path, keys, shots, out string, frames int) {
+func runCore(core, system, path, keys, shots, out string, frames int, packIn string) {
 	c, err := libretro.Open(core, system, os.TempDir())
 	if err != nil {
 		fmt.Println("open:", err)
@@ -79,6 +80,14 @@ func runCore(core, system, path, keys, shots, out string, frames int) {
 	defer c.Close()
 	saves, _ := os.MkdirTemp("", "probe-saves")
 	defer os.RemoveAll(saves)
+	if packIn != "" {
+		b, rerr := os.ReadFile(packIn)
+		if rerr != nil {
+			fmt.Println("pack:", rerr)
+			os.Exit(2)
+		}
+		_ = os.WriteFile(filepath.Join(saves, "probe.bs"), b, 0o644)
+	}
 	if err = c.LoadBSX(path, filepath.Join(saves, "probe.bs")); err != nil {
 		fmt.Println("bsx subsystem load failed, plain load:", err)
 		err = c.Load(path)
