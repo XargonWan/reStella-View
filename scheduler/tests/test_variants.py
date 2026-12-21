@@ -49,7 +49,9 @@ def test_world_keeps_every_slot_gapless_and_valid(data):
     w = V.localize(doc, cat, st, WORLD)
     assert g.check_schedule(w, cat) == []
     L.validate(w, "schedule", "world")
-    assert [(e["start"], e["end"], e.get("slot")) for e in w["entries"]] == [(e["start"], e["end"], e.get("slot")) for e in doc["entries"]]
+    assert (w["start"], w["end"], w["slots"]) == (doc["start"], doc["end"], doc["slots"])
+    assert w["entries"] != doc["entries"]
+    assert all(len(t["npcs"]) == 5 for t in w["town"])
 
 
 def test_localisation_is_deterministic_and_does_not_touch_the_base(data):
@@ -107,12 +109,13 @@ def test_series_and_premiere_marks_are_dropped_on_replacement(data):
             assert "series" not in e and "premiere" not in e and e["source"] != "series"
 
 
-def test_a_programme_native_to_the_variant_is_never_replaced(data):
+def test_world_independent_rotation_uses_accepted_programmes(data):
     st, cat, ev = _setup(data)
     doc, _ = g.generate_week(st, cat, ev, WEEK)
     w = V.localize(doc, cat, st, WORLD)
-    native = {e["id"] for e in doc["entries"] if V.accepts(WORLD, cat[e["content_id"]])}
-    assert native <= {e["id"] for e in w["entries"]}
+    assert all(V.accepts(WORLD, cat[e["content_id"]]) for e in w["entries"])
+    assert g.check_schedule(w, cat) == []
+    assert w["entries"] != doc["entries"]
 
 
 def test_live_catalog_languages_and_bios_table():
