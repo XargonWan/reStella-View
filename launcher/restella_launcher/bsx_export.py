@@ -109,6 +109,7 @@ class File(Channel):
     end: tuple = (23, 59)
     at_home: bool = False
     streamed: bool = False
+    includes: list[File] = field(default_factory=list)
 
     def __post_init__(self):
         self.type = TYPE_FILE
@@ -226,6 +227,8 @@ def _file_entry(f: File, data_size: int) -> bytearray:
 
 def export(channels: list[Channel], out_dir: Path, export_id: int = 0) -> list[Path]:
     """Write all BSX files for `channels` into out_dir; returns the written paths."""
+    if any(f.includes for ch in channels if isinstance(ch, Directory) for fo in ch.folders for f in fo.files):
+        raise ExportError('Native include-file export is not implemented')
     out_dir.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
     files: list[File] = []
