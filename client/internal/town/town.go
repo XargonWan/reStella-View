@@ -95,6 +95,9 @@ func Build(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Loc
 				ID:      nextID, Desc: bsx.Cut(line, 254), Path: path, Autostart: 1, Dest: dest, AtHome: !m.SoundLink(),
 				Month: byte(st.Month()), Day: byte(st.Day()), StartH: byte(st.Hour()), StartM: byte(st.Minute()), EndH: byte(eh), EndM: byte(em),
 			}
+			if len(fo.Files) == 0 && m.Mugshot != nil && *m.Mugshot >= 0 && *m.Mugshot <= 16 {
+				fo.Mugshot = byte(*m.Mugshot)
+			}
 			fo.Files = append(fo.Files, f)
 			nextProg++
 			nextID++
