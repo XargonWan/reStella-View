@@ -5,11 +5,20 @@
     {
       "id": 1,
       "name": "Dr. Hiroshi",
-      "description": "Inventor associated with Satebo and Parabo; sells inventions.",
+      "description": "Confident, optimistic inventor; leads investigations in SatellaWalker and runs a laboratory in the robot building. Sells useful and joke inventions in BS-X.",
       "appearance": null,
-      "dialogue": [],
+      "dialogue": [
+        {
+          "classification": "reconstructed",
+          "en": "A fine invention needs a fine name! My laboratory is always full of new ideas.",
+          "ja": "発明には名前も大事じゃ！研究所には新しいアイデアがいっぱいじゃぞ。",
+          "source": "https://w.atwiki.jp/nitendo/pages/8726.html",
+          "context": "New dialogue inspired by documented personality, not a historical quotation."
+        }
+      ],
       "sources": [
         "https://project.satellaview.org/games/bsx-npcs.html",
+        "https://w.atwiki.jp/nitendo/pages/8726.html",
         "https://w.atwiki.jp/nitendo/pages/8726.html"
       ]
     },
@@ -466,6 +475,25 @@
           "context": "Startup greeting, not street NPC dialogue"
         }
       ]
+    },
+    {
+      "name": "Parabo",
+      "description": "A parabolic antenna robot created by Dr. Hiroshi; accompanies the player in SatellaWalker.",
+      "appearance": null,
+      "dialogue": [],
+      "sources": [
+        "https://w.atwiki.jp/nitendo/pages/4388.html",
+        "https://satella.kirara.st/satella/about/glossary.php"
+      ]
+    }
+  ],
+  "native_dialogue_notes": [
+    {
+      "speaker": "Troublesome Tree",
+      "classification": "documented",
+      "summary": "Native tutorial explains Y for inventory, A for interaction, B for sprint with shoes, and transfer device travel.",
+      "source": "https://glitterberri.com/satellaview/interface-and-town/",
+      "policy": "Preserve native dialogue; do not broadcast a replacement."
     }
   ]
 }
