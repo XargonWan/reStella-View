@@ -127,6 +127,27 @@ slots:
 # Ordinary messages come from these templates (no external AI). Placeholders:
 # {title} {event_title}. Entries reference a template by key (`say`).
 dialogue:
+  npc_7_2: # community-written reconstruction
+    en: "Sometimes a walk is better than sitting in front of the television."
+    ja: "たまにはテレビの前にいるより散歩もいいね。"
+  npc_19_2: # community-written reconstruction
+    en: "I wonder what the next town magazine will tell us."
+    ja: "次の街マガジンには何が載るのかな。"
+  npc_20_2: # community-written reconstruction
+    en: "Did you catch the last broadcast?"
+    ja: "前の放送は見られた？"
+  npc_21_2: # community-written reconstruction
+    en: "Maybe we will learn something new about the town today."
+    ja: "今日は街の新しいことが分かるかもね。"
+  npc_22_2: # community-written reconstruction
+    en: "There is always another game to discover."
+    ja: "まだ知らないゲームがきっとあるよ。"
+  npc_32_2: # community-written reconstruction
+    en: "Have you noticed how the fountain changes with the seasons?"
+    ja: "噴水が季節とともに変わるのに気づいた？"
+  npc_37_2: # community-written reconstruction
+    en: "The town has more stories than we know."
+    ja: "この街にはまだ知らない話がたくさんあるね。"
   npc_7_1: # community-written reconstruction; not historical dialogue
     en: "I like walking around town. You never know whom you might meet."
     ja: "街を散歩するのが好きなんだ。誰に会えるか楽しみだね。"
