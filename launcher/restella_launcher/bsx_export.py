@@ -2,7 +2,7 @@
 
 Port of the relevant subset of LuigiBlood/sat_wave (MIT, SatellaWave/Program.cs ExportBSX / SaveChannelFile):
 welcome message, town status, directory (folders + download files) and the channel map.
-NOT ported: shop items, include files, Event Plaza/script expansions, patches.
+Shop items and include files are supported; Event Plaza encoding and patches remain incomplete.
 Snes9x reads these files from the directory of the loaded content (see docs/satellawave.md).
 """
 from __future__ import annotations
@@ -140,6 +140,7 @@ class Folder:
 @dataclass
 class Directory(Channel):
     folders: list = field(default_factory=list)
+    expansions: list[tuple[int, bytes]] = field(default_factory=list)
 
     def __post_init__(self):
         self.type = TYPE_DIRECTORY
@@ -229,6 +230,26 @@ def _file_entry(f: File, data_size: int, next_file: File | None = None, included
     return c
 
 
+def expansion_packet(chunks: list[tuple[int, bytes]], has_folders: bool) -> bytes:
+    """Encode native directory expansion framing (SatellaWave ExportBSX).
+
+    Chunk payloads must already be encoded; this function never opens paths.
+    """
+    if not chunks:
+        return b"\x00"
+    if not has_folders:
+        raise ExportError("Directory expansions require at least one folder")
+    body = bytearray()
+    for kind, payload in sorted(chunks, key=lambda chunk: chunk[0]):
+        if kind not in (1, 2) or len(payload) > 0xFFFF:
+            raise ExportError("Invalid expansion chunk")
+        body += bytes([kind]) + len(payload).to_bytes(2, "little") + payload
+    body.append(0)
+    if len(body) > 0xFFFF:
+        raise ExportError("Expansion entry too large")
+    return bytes([1, 0, 0]) + len(body).to_bytes(2, "big") + body
+
+
 def export(channels: list[Channel], out_dir: Path, export_id: int = 0) -> list[Path]:
     """Write all BSX files for `channels` into out_dir; returns the written paths."""
     if any(i.includes for ch in channels if isinstance(ch, Directory) for fo in ch.folders for f in fo.files for i in f.includes):
@@ -299,7 +320,7 @@ def export(channels: list[Channel], out_dir: Path, export_id: int = 0) -> list[P
                         written += save_channel_file(raw, included.lci, out_dir)
                         following = chain[index + 1] if index + 1 < len(chain) else None
                         c += _file_entry(included, len(raw), following, included=True)
-            c.append(0)                                        # no expansion entries
+            c += expansion_packet(ch.expansions, bool(ch.folders))
             if len(c) > 0x4000:
                 raise ExportError("directory too big (max 16 KiB); reduce files or text")
             written += save_channel_file(bytes(c), ch.lci, out_dir)
