@@ -68,7 +68,13 @@ func main() {
 		os.Exit(2)
 	}
 	defer c.Close()
-	if err := c.Load(path); err != nil {
+	saves, _ := os.MkdirTemp("", "probe-saves")
+	defer os.RemoveAll(saves)
+	if err = c.LoadBSX(path, filepath.Join(saves, "probe.bs")); err != nil {
+		fmt.Println("bsx subsystem load failed, plain load:", err)
+		err = c.Load(path)
+	}
+	if err != nil {
 		fmt.Println("load:", err)
 		os.Exit(3)
 	}

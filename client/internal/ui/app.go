@@ -344,6 +344,7 @@ func (g *Game) startCore(content, title, slot string, e *station.Entry) {
 	}
 	g.ring.setRate(32040)
 	c.SetAudioSink(g.ring.push)
+	noPack := false
 	if title == townTitle {
 		// BS-X: shell + persistent Memory Pack through the "bsx" subsystem (RetroXR snes9x core).
 		pack := strings.TrimSuffix(content, filepath.Ext(content)) + ".bs"
@@ -352,6 +353,7 @@ func (g *Game) startCore(content, title, slot string, e *station.Entry) {
 		if err != nil {
 			// A core without the subsystem (stock build): plain load, no pack persistence.
 			err = c.Load(content)
+			noPack = true
 		}
 	} else {
 		err = c.Load(content)
@@ -381,6 +383,10 @@ func (g *Game) startCore(content, title, slot string, e *station.Entry) {
 		g.playing.entry = *e
 	}
 	g.frameSeq = 0
+	if noPack {
+		g.say("Running: %s (this core cannot keep the Memory Pack: Install core in Setup)", title)
+		return
+	}
 	g.say("Running: %s", title)
 }
 

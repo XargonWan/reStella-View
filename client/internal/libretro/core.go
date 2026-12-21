@@ -239,13 +239,23 @@ func (c *Core) LoadBSX(shellPath, packPath string) error {
 		c.srmPth = filepath.Join(c.SaveDir, base+".srm")
 		c.loadSRAM()
 	}
-	if mem := c.region(memoryBSXPack); mem != nil && len(mem) == len(pack) {
-		copy(mem, pack)
-		c.packPth = packPath
-		c.packSaved = append([]byte(nil), pack...)
+	mem := c.region(memoryBSXPack)
+	if mem == nil || len(mem) != len(pack) {
+		// A core that takes the subsystem but does not expose the pack (stock Snes9x) also never sets the
+		// content folder, so the BS-X finds no broadcast ("no signal"). Unload and let the caller load plainly.
+		c.fnUnloadGame()
+		c.loaded = false
+		c.srmPth = ""
+		return ErrNoPack
 	}
+	copy(mem, pack)
+	c.packPth = packPath
+	c.packSaved = append([]byte(nil), pack...)
 	return nil
 }
+
+// ErrNoPack means the core does not expose the BS-X Memory Pack (it is not the RetroXR snes9x build).
+var ErrNoPack = errors.New("this core does not expose the BS-X Memory Pack: install the RetroXR snes9x core")
 
 // blankPack is erased flash (0xFF) PLUS a valid BS header at the LoROM offset. Plain 0xFF is not enough:
 // Snes9x only treats the second content as a Memory Pack (Settings.BS) when is_bsx() accepts its header,
