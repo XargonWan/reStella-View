@@ -188,8 +188,19 @@ func PrepareBroadcast(d *station.Data, ix *scan.Index, systemDir, lang string) (
 		return "", nil, err
 	}
 	out := filepath.Join(config.Sub("cache"), "town")
+	// Preserve a rolling revision outside the town cache, like SatellaWave's lastExportID.
+	// A constant zero can leave a receiver with no indication that the directory changed.
+	revisionPath := filepath.Join(config.Sub("cache"), "town-revision")
+	if previous, err := os.ReadFile(revisionPath); err == nil && len(previous) == 1 {
+		b.ExportID = previous[0] + 1
+	} else {
+		b.ExportID = 1
+	}
 	_ = os.RemoveAll(out)
 	if _, err := bsx.Export(b, out); err != nil {
+		return "", nil, err
+	}
+	if err := os.WriteFile(revisionPath, []byte{b.ExportID}, 0o644); err != nil {
 		return "", nil, err
 	}
 	content := filepath.Join(out, "BS-X Town.sfc")
