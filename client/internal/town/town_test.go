@@ -3,6 +3,7 @@ package town
 import (
 	"crypto/sha256"
 	"encoding/hex"
+	"fmt"
 	"os"
 	"path/filepath"
 	"testing"
@@ -222,5 +223,52 @@ func TestEventPlazaOnlyAdvertisedWithReadyBroadcast(t *testing.T) {
 				t.Fatalf("Event Plaza present=%v, want %v", found, tc.want)
 			}
 		})
+	}
+}
+
+func TestNativeBroadcastAcrossBuildings(t *testing.T) {
+	t.Setenv("RESTELLA_DATA_DIR", t.TempDir())
+	dir, sys := t.TempDir(), t.TempDir()
+	now := time.Date(2026, 12, 21, 12, 0, 0, 0, time.UTC)
+	d := &station.Data{Now: now, Catalog: map[string]station.Manifest{}}
+	for i, id := range []int{2, 1, 10, 7, 12, 15} {
+		name := fmt.Sprintf("slot%d", id)
+		rom := make([]byte, 0x40000)
+		rom[100] = byte(i + 1)
+		if err := os.WriteFile(filepath.Join(dir, name+".sfc"), rom, 0o644); err != nil {
+			t.Fatal(err)
+		}
+		sum := sha256.Sum256(rom)
+		m := station.Manifest{ID: name, Title: name, LoadMode: "bsx_rom", Files: []station.File{{Role: "rom", Name: name + ".sfc", SHA256: hex.EncodeToString(sum[:]), Source: "user_provided"}}}
+		m.Core.ID = "snes9x"
+		d.Catalog[name] = m
+		d.SlotIDs = append(d.SlotIDs, name)
+		d.Station.Slots = append(d.Station.Slots, station.Slot{ID: name, Name: name, BuildingID: id})
+		d.Entries = append(d.Entries, station.Entry{ID: name, Slot: name, ContentID: name, Title: name, Start: now, End: now.Add(time.Hour)})
+	}
+	ix := scan.NewIndex("")
+	ix.Scan([]string{dir})
+	b, err := Build(d, ix, sys, "en", time.UTC)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ids := map[byte]bool{}
+	for _, folder := range b.Folders {
+		if folder.Type != 0 {
+			continue
+		}
+		if len(folder.Files) != 1 || folder.Files[0].Name != fmt.Sprintf("slot%d", folder.ID) {
+			t.Fatalf("incorrect native content in building %d", folder.ID)
+		}
+		if ids[folder.Files[0].ID] {
+			t.Fatal("duplicate file ID")
+		}
+		ids[folder.Files[0].ID] = true
+	}
+	if len(ids) != 6 {
+		t.Fatalf("expected six buildings with distinct files, got %d", len(ids))
+	}
+	if _, err := bsx.Export(b, t.TempDir()); err != nil {
+		t.Fatal(err)
 	}
 }
