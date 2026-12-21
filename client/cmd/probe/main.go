@@ -29,11 +29,12 @@ func main() {
 	core := flag.String("core", "", "libretro core")
 	system := flag.String("system", "", "system dir with BS-X.bin")
 	roms := flag.String("roms", "", "folder with the Satellaview ROMs")
-	keys := flag.String("keys", "", "frame:BUTTON,... (each press is held 6 frames)")
+	keys := flag.String("keys", "", "frame:BUTTON[/hold],... (a press is held 6 frames unless /hold says more)")
 	shots := flag.String("shots", "", "frames to screenshot, comma separated")
 	out := flag.String("out", ".", "screenshot folder")
 	frames := flag.Int("frames", 1200, "frames to run")
 	at := flag.String("at", "", "pretend it is this UTC time (2006-01-02T15:04)")
+	townDir := flag.String("town", "", "use this ready-made town folder (BS-X Town.sfc + BSX*.bin, e.g. from the SatellaWave harness) instead of building one")
 	flag.Parse()
 	now := time.Now().UTC()
 	if *at != "" {
@@ -43,6 +44,10 @@ func main() {
 			os.Exit(2)
 		}
 		now = t
+	}
+	if *townDir != "" {
+		runCore(*core, *system, filepath.Join(*townDir, "BS-X Town.sfc"), *keys, *shots, *out, *frames)
+		return
 	}
 	d, err := station.LoadWith(config.DefaultBaseURL, now, true, station.Options{Lang: "en", SystemDir: *system})
 	if err != nil {
@@ -62,7 +67,11 @@ func main() {
 			fmt.Printf("  %-18s %-22s %02d-%02d %02d:%02d-%02d:%02d athome=%v\n", fo.Name, f.Name, f.Month, f.Day, f.StartH, f.StartM, f.EndH, f.EndM, f.AtHome)
 		}
 	}
-	c, err := libretro.Open(*core, *system, os.TempDir())
+	runCore(*core, *system, path, *keys, *shots, *out, *frames)
+}
+
+func runCore(core, system, path, keys, shots, out string, frames int) {
+	c, err := libretro.Open(core, system, os.TempDir())
 	if err != nil {
 		fmt.Println("open:", err)
 		os.Exit(2)
@@ -79,30 +88,36 @@ func main() {
 		os.Exit(3)
 	}
 	press := map[int]int{}
-	for _, k := range strings.Split(*keys, ",") {
+	holdFor := map[int]int{}
+	for _, k := range strings.Split(keys, ",") {
 		if k == "" {
 			continue
 		}
 		p := strings.SplitN(k, ":", 2)
 		n, _ := strconv.Atoi(p[0])
-		press[n] = names[strings.ToUpper(p[1])]
-		if _, ok := names[strings.ToUpper(p[1])]; !ok {
+		btn, hold, _ := strings.Cut(p[1], "/") // BUTTON[/frames]: hold longer than the default 6 frames
+		press[n] = names[strings.ToUpper(btn)]
+		holdFor[n] = 6
+		if h, err := strconv.Atoi(hold); err == nil && h > 0 {
+			holdFor[n] = h
+		}
+		if _, ok := names[strings.ToUpper(btn)]; !ok {
 			fmt.Println("unknown key", p[1])
 			os.Exit(2)
 		}
 	}
 	want := map[int]bool{}
-	for _, s := range strings.Split(*shots, ",") {
+	for _, s := range strings.Split(shots, ",") {
 		if n, err := strconv.Atoi(s); err == nil {
 			want[n] = true
 		}
 	}
-	_ = os.MkdirAll(*out, 0o755)
+	_ = os.MkdirAll(out, 0o755)
 	held := map[int]int{} // button -> frame to release
-	for i := 0; i <= *frames; i++ {
+	for i := 0; i <= frames; i++ {
 		if b, ok := press[i]; ok {
 			c.SetButton(b, true)
-			held[b] = i + 6
+			held[b] = i + holdFor[i]
 		}
 		for b, until := range held {
 			if i >= until {
@@ -115,7 +130,7 @@ func main() {
 			f, _ := c.Frame()
 			img := image.NewRGBA(image.Rect(0, 0, f.W, f.H))
 			copy(img.Pix, f.Pix)
-			fh, _ := os.Create(filepath.Join(*out, fmt.Sprintf("f%05d.png", i)))
+			fh, _ := os.Create(filepath.Join(out, fmt.Sprintf("f%05d.png", i)))
 			_ = png.Encode(fh, img)
 			fh.Close()
 		}
