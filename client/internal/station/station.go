@@ -66,6 +66,7 @@ type Manifest struct {
 		ID string `json:"id"`
 	} `json:"core"`
 	LoadMode string `json:"load_mode"`
+	Mugshot  *int   `json:"mugshot"`
 	Dialogue *struct {
 		Character string            `json:"character"`
 		Text      map[string]string `json:"text"`
