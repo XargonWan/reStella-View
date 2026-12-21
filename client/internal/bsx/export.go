@@ -135,6 +135,7 @@ type File struct {
 	StartH, StartM   byte
 	EndH, EndM       byte
 	AtHome, Streamed bool
+	Includes         []*File
 }
 
 type Item struct {
@@ -269,8 +270,12 @@ func fileEntry(f *File, size int) []byte {
 	c = append(c, fl, 0, f.Autostart|f.Dest<<2, 0, 0)
 	c = append(c, f.Month<<4, f.Day<<3)
 	c = append(c, f.StartH<<3|f.StartM>>3, f.StartM<<5|f.EndH, f.EndM<<2)
-	c = append(c, 0, 0, 0, 0, 0, 0) // no include files
+	c = append(c, 0, 0, 0, 0, 0, 0)
 	return c
+}
+
+func linkInclude(entry []byte, next *File) {
+	copy(entry[len(entry)-6:], []byte{byte(next.Service >> 8), byte(next.Service), byte(next.Program >> 8), byte(next.Program)})
 }
 
 // Export writes the whole broadcast into dir and returns the number of files written.
@@ -282,11 +287,32 @@ func Export(b *Broadcast, dir string) (int, error) {
 	count := func(p []string, err error) error { written += len(p); return err }
 	var fileIDs []byte
 	var allFiles []*File
+	var chains [][]*File
+	includeCount := 0
+	folderCount := len(b.Folders)
 	for _, fo := range b.Folders {
-		allFiles = append(allFiles, fo.Files...)
+		for _, f := range fo.Files {
+			allFiles = append(allFiles, f)
+			for _, child := range f.Includes {
+				if child == nil || len(child.Includes) > 0 {
+					return written, errors.New("invalid nested include chain")
+				}
+			}
+			if len(f.Includes) > 0 {
+				chains = append(chains, f.Includes)
+				includeCount += len(f.Includes)
+				allFiles = append(allFiles, f.Includes...)
+			}
+		}
+	}
+	if includeCount > 0 {
+		folderCount++
+	}
+	if includeCount > 255 || folderCount > 255 {
+		return written, errors.New("too many include files or folders")
 	}
 	// directory
-	d := []byte{0, byte(len(b.Folders)), 0, 0, 0}
+	d := []byte{0, byte(folderCount), 0, 0, 0}
 	for _, fo := range b.Folders {
 		if (fo.Purpose == 1 && len(fo.Files) > 0) || (fo.Purpose != 1 && len(fo.Items) > 0) {
 			return written, fmt.Errorf("folder %q mixes shop and download entries", fo.Name)
@@ -353,7 +379,39 @@ func Export(b *Broadcast, dir string) (int, error) {
 				return written, err
 			}
 			fileIDs = append(fileIDs, f.ID)
-			d = append(d, fileEntry(f, size)...)
+			entry := fileEntry(f, size)
+			if len(f.Includes) > 0 {
+				linkInclude(entry, f.Includes[0])
+			}
+			d = append(d, entry...)
+		}
+	}
+	if includeCount > 0 {
+		d = append(d, 0, byte(includeCount))
+		d = append(d, fixed([]byte("Include"), 20)...)
+		d = append(d, 0, 14)
+		d = append(d, []byte("Include Files")...)
+		d = append(d, 0, 4, 0x15, 0, 0, 16, 0, 0, 0)
+		for _, chain := range chains {
+			for i, f := range chain {
+				raw, err := os.ReadFile(f.Path)
+				if err != nil {
+					return written, err
+				}
+				limits := map[byte]int{1: 0x80000, 2: 0x100000, 3: 0x80000}
+				if lim, ok := limits[f.Dest]; (ok && len(raw) > lim) || len(raw) > 0xffffff {
+					return written, errors.New("include file exceeds destination capacity")
+				}
+				if err := count(SaveChannelFile(raw, f.LCI, dir)); err != nil {
+					return written, err
+				}
+				entry := fileEntry(f, len(raw))
+				entry[0] = 1
+				if i+1 < len(chain) {
+					linkInclude(entry, chain[i+1])
+				}
+				d = append(d, entry...)
+			}
 		}
 	}
 	d = append(d, 0)
