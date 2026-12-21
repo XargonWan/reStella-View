@@ -1,0 +1,263 @@
+{
+  "status": "research_only",
+  "sources": [
+    "https://project.satellaview.org/games/bsx-items.html",
+    "https://wiki.superfamicom.org/bs-x-sram-map",
+    "https://bsx.seesaa.net/article/47956451.html"
+  ],
+  "notes": "ROM pointers are not broadcast IDs. Do not activate native items until purchase-to-ROM mapping is verified. one_use values are provisional. Unknown shop assignments are null.",
+  "items": [
+    {
+      "id": "transfer_device",
+      "name": {
+        "en": "Transfer Device",
+        "ja": "転送装置"
+      },
+      "price": 5000,
+      "rom_pointer": "88C229",
+      "shop": "convenience_center",
+      "one_use": false,
+      "broadcast_id": null
+    },
+    {
+      "id": "telephone_card",
+      "name": {
+        "en": "Telephone Card",
+        "ja": "テレホンカード"
+      },
+      "price": 1000,
+      "rom_pointer": "88C2B8",
+      "shop": "convenience_center",
+      "one_use": false,
+      "broadcast_id": null
+    },
+    {
+      "id": "fishing_rod",
+      "name": {
+        "en": "Fishing Rod",
+        "ja": "釣りざお"
+      },
+      "price": 3000,
+      "rom_pointer": "88C583",
+      "shop": "convenience_center",
+      "one_use": false,
+      "broadcast_id": null
+    },
+    {
+      "id": "express_ticket",
+      "name": {
+        "en": "Express Ticket",
+        "ja": "とっきゅうキップ"
+      },
+      "price": 3000,
+      "rom_pointer": "88C612",
+      "shop": "convenience_center",
+      "one_use": true,
+      "broadcast_id": null
+    },
+    {
+      "id": "regular_ticket",
+      "name": {
+        "en": "Regular Ticket",
+        "ja": "どんこうキップ"
+      },
+      "price": 1000,
+      "rom_pointer": "88C6A1",
+      "shop": "convenience_center",
+      "one_use": true,
+      "broadcast_id": null
+    },
+    {
+      "id": "bus_ticket",
+      "name": {
+        "en": "Bus Ticket",
+        "ja": "バス券"
+      },
+      "price": 1000,
+      "rom_pointer": "88C630",
+      "shop": "convenience_center",
+      "one_use": true,
+      "broadcast_id": null
+    },
+    {
+      "id": "taxi_ticket",
+      "name": {
+        "en": "Taxi Ticket",
+        "ja": "タクシーチケット"
+      },
+      "price": 2000,
+      "rom_pointer": "88C7BF",
+      "shop": "convenience_center",
+      "one_use": true,
+      "broadcast_id": null
+    },
+    {
+      "id": "rental_car_ticket",
+      "name": {
+        "en": "Rental Car Ticket",
+        "ja": "レンタカーチケット"
+      },
+      "price": 2000,
+      "rom_pointer": "88C84E",
+      "shop": "convenience_center",
+      "one_use": true,
+      "broadcast_id": null
+    },
+    {
+      "id": "sprint_shoes",
+      "name": {
+        "en": "Sprint Shoes",
+        "ja": "ダッシュシューズ"
+      },
+      "price": 3000,
+      "rom_pointer": "88C8DD",
+      "shop": "hiroshi",
+      "one_use": null,
+      "broadcast_id": null
+    },
+    {
+      "id": "soap_shoes",
+      "name": {
+        "en": "Soap Shoes",
+        "ja": "ダッシュウシューズ"
+      },
+      "price": 3000,
+      "rom_pointer": "88C96C",
+      "shop": "hiroshi",
+      "one_use": null,
+      "broadcast_id": null
+    },
+    {
+      "id": "whale_bait",
+      "name": {
+        "en": "Whale Bait",
+        "ja": "くじらのえさ"
+      },
+      "price": 3000,
+      "rom_pointer": "88C9FB",
+      "shop": "beach_house",
+      "one_use": true,
+      "broadcast_id": null
+    },
+    {
+      "id": "dolphin_bait",
+      "name": {
+        "en": "Dolphin Bait",
+        "ja": "いるかのえさ"
+      },
+      "price": 2000,
+      "rom_pointer": "88CA8A",
+      "shop": "beach_house",
+      "one_use": true,
+      "broadcast_id": null
+    },
+    {
+      "id": "ricefish_bait",
+      "name": {
+        "en": "Ricefish Bait",
+        "ja": "めだかのえさ"
+      },
+      "price": 1000,
+      "rom_pointer": "88CB19",
+      "shop": "beach_house",
+      "one_use": true,
+      "broadcast_id": null
+    },
+    {
+      "id": "genderbender",
+      "name": {
+        "en": "Genderbender",
+        "ja": "セイテン缶"
+      },
+      "price": 10000,
+      "rom_pointer": "88CBA8",
+      "shop": null,
+      "one_use": null,
+      "broadcast_id": null
+    },
+    {
+      "id": "male_symbol",
+      "name": {
+        "en": "Male Symbol",
+        "ja": "おとこのしるし"
+      },
+      "price": 100000,
+      "rom_pointer": "88CC37",
+      "shop": null,
+      "one_use": null,
+      "broadcast_id": null
+    },
+    {
+      "id": "female_symbol",
+      "name": {
+        "en": "Female Symbol",
+        "ja": "おんなのしるし"
+      },
+      "price": 100000,
+      "rom_pointer": "88CCC6",
+      "shop": null,
+      "one_use": null,
+      "broadcast_id": null
+    },
+    {
+      "id": "club_card",
+      "name": {
+        "en": "Select Club Card",
+        "ja": "入館証"
+      },
+      "price": 50000,
+      "rom_pointer": "88CD55",
+      "shop": null,
+      "one_use": false,
+      "broadcast_id": null
+    },
+    {
+      "id": "name_frog",
+      "name": {
+        "en": "Name Frog",
+        "ja": "ナマエカエル"
+      },
+      "price": 0,
+      "rom_pointer": "88CDE4",
+      "shop": null,
+      "one_use": null,
+      "broadcast_id": null
+    },
+    {
+      "id": "frame_frog",
+      "name": {
+        "en": "Frame Frog",
+        "ja": "ワクカエル"
+      },
+      "price": 0,
+      "rom_pointer": "88CE73",
+      "shop": null,
+      "one_use": null,
+      "broadcast_id": null
+    },
+    {
+      "id": "color_frog",
+      "name": {
+        "en": "Color Frog",
+        "ja": "イロカエル"
+      },
+      "price": 0,
+      "rom_pointer": "88CF02",
+      "shop": null,
+      "one_use": null,
+      "broadcast_id": null
+    },
+    {
+      "id": "arrow_frog",
+      "name": {
+        "en": "Arrow Frog",
+        "ja": "ヤジルシカエル"
+      },
+      "price": 0,
+      "rom_pointer": "88CF91",
+      "shop": null,
+      "one_use": null,
+      "broadcast_id": null
+    }
+  ]
+}
