@@ -141,6 +141,7 @@ class Folder:
 class Directory(Channel):
     folders: list = field(default_factory=list)
     expansions: list[tuple[int, bytes]] = field(default_factory=list)
+    plazas: list[str] = field(default_factory=list)
 
     def __post_init__(self):
         self.type = TYPE_DIRECTORY
@@ -230,16 +231,27 @@ def _file_entry(f: File, data_size: int, next_file: File | None = None, included
     return c
 
 
-def expansion_packet(chunks: list[tuple[int, bytes]], has_folders: bool) -> bytes:
+def expansion_packet(chunks: list[tuple[int, bytes]], has_folders: bool, plazas=(), offset: int = 0) -> bytes:
     """Encode native directory expansion framing (SatellaWave ExportBSX).
 
     Chunk payloads must already be encoded; this function never opens paths.
     """
-    if not chunks:
+    if not chunks and not plazas:
         return b"\x00"
     if not has_folders:
         raise ExportError("Directory expansions require at least one folder")
     body = bytearray()
+    if plazas:
+        from .event_plaza import encode_plaza
+        from .satellawave import read_editor_snapshot
+        for xml in plazas:
+            root = read_editor_snapshot('<bsx version="0.1">' + xml + '</bsx>')
+            if len(root) != 1 or root[0].tag != 'eventplaza':
+                raise ExportError('Invalid plaza XML')
+            payload = encode_plaza(root[0], offset + 5 + len(body) + 3)
+            if len(payload) > 0xFFFF:
+                raise ExportError('Plaza chunk too large')
+            body += bytes([1]) + len(payload).to_bytes(2, 'little') + payload
     for kind, payload in sorted(chunks, key=lambda chunk: chunk[0]):
         if kind not in (1, 2) or len(payload) > 0xFFFF:
             raise ExportError("Invalid expansion chunk")
@@ -320,7 +332,7 @@ def export(channels: list[Channel], out_dir: Path, export_id: int = 0) -> list[P
                         written += save_channel_file(raw, included.lci, out_dir)
                         following = chain[index + 1] if index + 1 < len(chain) else None
                         c += _file_entry(included, len(raw), following, included=True)
-            c += expansion_packet(ch.expansions, bool(ch.folders))
+            c += expansion_packet(ch.expansions, bool(ch.folders), ch.plazas, len(c))
             if len(c) > 0x4000:
                 raise ExportError("directory too big (max 16 KiB); reduce files or text")
             written += save_channel_file(bytes(c), ch.lci, out_dir)
