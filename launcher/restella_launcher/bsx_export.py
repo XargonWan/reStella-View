@@ -360,8 +360,8 @@ def export(channels: list[Channel], out_dir: Path, export_id: int = 0) -> list[P
         if isinstance(ch, Directory):
             for fo in ch.folders:
                 for f in fo.files:
-                    ordered.append(f)
                     ordered.extend(f.includes)
+                    ordered.append(f)
         ordered.append(ch)
     services: list[int] = []
     for ch in ordered:
