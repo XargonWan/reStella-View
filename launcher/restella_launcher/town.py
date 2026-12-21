@@ -30,11 +30,22 @@ def _cut(text: str, nbytes: int) -> str:
     return out
 
 
+# BS-X person ids the town may raise (SatellaWave's people list); keep equal to town.Residents in the Go client.
+RESIDENTS = {
+    1: "Dr. Hiroshi", 2: "Dororin", 5: "Ghost", 6: "Otakuman", 7: "Gorou", 8: "Samson", 9: "Gozen Reiji",
+    10: "Tamotsu Sekishita", 11: "Mr. Arai", 12: "Rinzo Charikawa", 13: "Star Rarawo", 14: "Manbei", 15: "Kenichi",
+    16: "Youta", 17: "MIO", 18: "MIO", 19: "Reiko", 20: "Marina", 21: "Akane", 22: "Mako", 23: "Midori",
+    24: "Suzu Charikawa", 25: "Ms. Sera", 26: "Secretary Akiko", 27: "Tomoko Shirase", 28: "Yuka Tsutsumi",
+    29: "Ina Sanda", 30: "Miki", 31: "Asaji Kayo", 32: "Kimono Girl", 33: "Ikebe", 34: "Ms. Ochiyo", 35: "Old Woman",
+    36: "Tell", 37: "Sachiko", 38: "Akiko", 39: "Rocky", 40: "Jitsu Hyoue", 41: "Quack", 42: "TeeVee", 43: "Wide TeeVee",
+}
+
+
 def _tm(iso: str, tz) -> datetime:
     return parse_utc(iso).astimezone(tz)
 
 
-def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=None, town_state=None) -> list[bx.Channel]:
+def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=None, town_state=None, variant=None) -> list[bx.Channel]:
     """`rows` come from cli._rows (entries + requirements). Only READY entries become downloadable files."""
     used: set[int] = set()
 
@@ -47,7 +58,7 @@ def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=N
     town.fountain = state.get("fountain", 0)
     town.season = state.get("season", 0)
     for npc in state.get("npcs", []):
-        if 0 <= npc < 64:
+        if npc in RESIDENTS:  # never raise a flag the town has no person for (44/45 are script triggers)
             town.npc[npc] = True
     directory = bx.Directory(0x0101, 0x0006, "Directory", lci())
     time_bsx = bx.Channel(0x0101, 0x0008, "Time Channel [BS-X]", 0x0000)
@@ -88,175 +99,21 @@ def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=N
         if sl["id"] == "event_plaza" and not folder.files:
             continue
         directory.folders.append(folder)
-    residents = {
-  1: [
-    "Dr. Hiroshi",
-    [
-      "We're looking for a broadcast scheduler! Help plan weekly programmes and special events.",
-      "reStella View is free and open source. Everyone can help!"
-    ],
-    [
-      "番組表を作る仲間を募集中！特別番組も一緒に考えよう。",
-      "reStella Viewは自由なオープンソースのプロジェクトだよ。"
-    ]
-  ],
-  2: [
-    "Dororin",
-    [
-      "Who stole the town's name?",
-      "This town still has secrets."
-    ],
-    [
-      "街の名前を盗んだのは誰だろう？",
-      "この街にはまだ秘密があるよ。"
-    ]
-  ],
-  5: [
-    "Ghost",
-    [
-      "..."
-    ],
-    [
-      "……"
-    ]
-  ],
-  6: [
-    "Otakuman",
-    [
-      "The server sends the schedule, not game ROMs. Keep your own game files on your device.",
-      "Missing a game's ROM? You cannot receive that game until its file is available locally."
-    ],
-    [
-      "サーバーが送るのは番組表だけ。ゲームのROMは自分の端末に用意してね。",
-      "ROMがないゲームは受信できないよ。"
-    ]
-  ],
-  7: [
-    "Gorou",
-    [
-      "Nice day for a walk."
-    ],
-    [
-      "散歩にはいい日だね。"
-    ]
-  ],
-  18: [
-    "MIO",
-    [
-      "Japan is for Japanese audiences. World is for our international community. Choose in the client!",
-      "Japan and World have separate programme schedules. Check which one you selected!"
-    ],
-    [
-      "Japanは日本向け、Worldは世界向けの番組表だよ。クライアントで選んでね！",
-      "JapanとWorldでは番組表が違うよ。選んだ方を確認してね！"
-    ]
-  ],
-  19: [
-    "Reiko",
-    [
-      "Hello!"
-    ],
-    [
-      "こんにちは！"
-    ]
-  ],
-  20: [
-    "Marina",
-    [
-      "See you around!"
-    ],
-    [
-      "またね！"
-    ]
-  ],
-  21: [
-    "Akane",
-    [
-      "Good to see you!"
-    ],
-    [
-      "会えてうれしい！"
-    ]
-  ],
-  22: [
-    "Mako",
-    [
-      "Enjoy your day!"
-    ],
-    [
-      "今日も楽しんでね！"
-    ]
-  ],
-  30: [
-    "Miki",
-    [
-      "Perhaps the stars have a clue."
-    ],
-    [
-      "星が何か教えてくれるかも。"
-    ]
-  ],
-  32: [
-    "Kimono Girl",
-    [
-      "Hello."
-    ],
-    [
-      "こんにちは。"
-    ]
-  ],
-  37: [
-    "Sachiko",
-    [
-      "See you later."
-    ],
-    [
-      "またあとでね。"
-    ]
-  ],
-  39: [
-    "Rocky",
-    [
-      "Woof!"
-    ],
-    [
-      "ワン！"
-    ]
-  ],
-  40: [
-    "Jitsu Hyoue",
-    [
-      "Meow!"
-    ],
-    [
-      "ニャー！"
-    ]
-  ],
-  41: [
-    "Quack",
-    [
-      "Quack!"
-    ],
-    [
-      "ガーガー！"
-    ]
-  ]
-}
-    jp = lang == "ja"
+    jp = variant == "jp" if variant else lang == "ja"
     welcome.text = _cut("reStella Viewへようこそ！みんなでサテラビューを復活させるオープンソースプロジェクトだよ！" if jp else "Welcome to reStella View! An open, community-driven revival of the original Satellaview.", 99)
     shift = int(parse_utc(state["start"]).timestamp() // 7200) if state.get("start") else 0
+    dialogue = station.get("dialogue") or {}
+    language = "ja" if jp else "en"
     for npc in state.get("npcs", []):
-        if npc in residents:
-            name, en, ja = residents[npc]
-            lines = ja if jp else en
-            dialogue = station.get("dialogue") or {}
-            language = "ja" if jp else "en"
-            configured = []
-            while value := dialogue.get(f"npc_{npc}_{len(configured) + 1}", {}).get(language):
-                configured.append(value)
-            line = configured[shift % len(configured)] if configured else (
-                dialogue.get(f"npc_{npc}", {}).get(language) or lines[shift % len(lines)])
-            directory.folders.append(bx.Folder(name=name, message=_cut(_festive_line(line, npc, state, jp), 254), type=1, id=npc))
+        if npc not in RESIDENTS:
+            continue
+        # Lines live in the station's dialogue (npc_<id>_<n>), shared with the Go client; one per 2 hours.
+        lines = []
+        while value := dialogue.get(f"npc_{npc}_{len(lines) + 1}", {}).get(language):
+            lines.append(value)
+        line = lines[shift % len(lines)] if lines else (
+            dialogue.get(f"npc_{npc}", {}).get(language) or ("こんにちは！" if jp else "Hello!"))
+        directory.folders.append(bx.Folder(name=RESIDENTS[npc], message=_cut(_festive_line(line, npc, state, jp), 254), type=1, id=npc))
     return [welcome, town, directory, time_bsx, time_game]
 
 

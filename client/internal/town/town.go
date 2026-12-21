@@ -35,7 +35,7 @@ func Build(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Loc
 	state := d.CurrentTown()
 	b.TownFountain, b.TownSeason = state.Fountain, state.Season
 	for _, id := range state.NPCs {
-		if id >= 0 && id < 64 {
+		if _, ok := Residents[id]; ok {
 			b.TownNPC[id] = true
 		}
 	}
@@ -123,56 +123,45 @@ func Build(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Loc
 	} else {
 		b.WelcomeTx = bsx.Cut("Welcome to reStella View! An open, community-driven revival of the original Satellaview.", 99)
 	}
-	residents := map[int]struct {
-		name   string
-		en, ja []string
-	}{
-		1:  {"Dr. Hiroshi", []string{"We're looking for a broadcast scheduler! Help plan weekly programmes and special events.", "reStella View is free and open source. Everyone can help!"}, []string{"番組表を作る仲間を募集中！特別番組も一緒に考えよう。", "reStella Viewは自由なオープンソースのプロジェクトだよ。"}},
-		6:  {"Otakuman", []string{"The server sends the schedule, not game ROMs. Keep your own game files on your device.", "Missing a game's ROM? You cannot receive that game until its file is available locally."}, []string{"サーバーが送るのは番組表だけ。ゲームのROMは自分の端末に用意してね。", "ROMがないゲームは受信できないよ。"}},
-		18: {"MIO", []string{"Japan is for Japanese audiences. World is for our international community. Choose in the client!", "Japan and World have separate programme schedules. Check which one you selected!"}, []string{"Japanは日本向け、Worldは世界向けの番組表だよ。クライアントで選んでね！", "JapanとWorldでは番組表が違うよ。選んだ方を確認してね！"}},
-		2:  {"Dororin", []string{"Who stole the town's name?", "This town still has secrets."}, []string{"街の名前を盗んだのは誰だろう？", "この街にはまだ秘密があるよ。"}},
-		5:  {"Ghost", []string{"..."}, []string{"……"}},
-		7:  {"Gorou", []string{"Nice day for a walk."}, []string{"散歩にはいい日だね。"}},
-		19: {"Reiko", []string{"Hello!"}, []string{"こんにちは！"}},
-		20: {"Marina", []string{"See you around!"}, []string{"またね！"}},
-		21: {"Akane", []string{"Good to see you!"}, []string{"会えてうれしい！"}},
-		22: {"Mako", []string{"Enjoy your day!"}, []string{"今日も楽しんでね！"}},
-		30: {"Miki", []string{"Perhaps the stars have a clue."}, []string{"星が何か教えてくれるかも。"}},
-		32: {"Kimono Girl", []string{"Hello."}, []string{"こんにちは。"}},
-		37: {"Sachiko", []string{"See you later."}, []string{"またあとでね。"}},
-		39: {"Rocky", []string{"Woof!"}, []string{"ワン！"}},
-		40: {"Jitsu Hyoue", []string{"Meow!"}, []string{"ニャー！"}},
-		41: {"Quack", []string{"Quack!"}, []string{"ガーガー！"}},
+	language := "en"
+	if jp {
+		language = "ja"
 	}
 	for _, id := range state.NPCs {
-		if person, ok := residents[id]; ok {
-			lines := person.en
-			if jp {
-				lines = person.ja
-			}
-			line := lines[shift%len(lines)]
-			language := "en"
-			if jp {
-				language = "ja"
-			}
-			key := "npc_" + strconv.Itoa(id)
-			var configured []string
-			for i := 1; ; i++ {
-				value := d.Station.Dialogue[key+"_"+strconv.Itoa(i)][language]
-				if value == "" {
-					break
-				}
-				configured = append(configured, value)
-			}
-			if len(configured) > 0 {
-				line = configured[shift%len(configured)]
-			} else if override := d.Station.Dialogue[key][language]; override != "" {
-				line = override
-			}
-			b.Folders = append(b.Folders, &bsx.Folder{Name: person.name, Message: bsx.Cut(festiveLine(line, id, d.Now, jp), 254), Type: 1, ID: byte(id), Mugshot: 16})
+		name, ok := Residents[id]
+		if !ok {
+			continue // never raise a flag the town has no person for (44/45 are script triggers)
 		}
+		// Lines live in the station's dialogue (npc_<id>_<n>), shared with the Python launcher; one per 2 hours.
+		key := "npc_" + strconv.Itoa(id)
+		var lines []string
+		for i := 1; ; i++ {
+			value := d.Station.Dialogue[key+"_"+strconv.Itoa(i)][language]
+			if value == "" {
+				break
+			}
+			lines = append(lines, value)
+		}
+		line := d.Station.Dialogue[key][language]
+		if len(lines) > 0 {
+			line = lines[shift%len(lines)]
+		} else if line == "" {
+			line = map[bool]string{false: "Hello!", true: "こんにちは！"}[jp]
+		}
+		b.Folders = append(b.Folders, &bsx.Folder{Name: name, Message: bsx.Cut(festiveLine(line, id, d.Now, jp), 254), Type: 1, ID: byte(id), Mugshot: 16})
 	}
 	return b, nil
+}
+
+// Residents names the BS-X person ids the town may raise (SatellaWave's people list). Only these get a flag and a
+// dialogue folder; keep it equal to RESIDENTS in launcher/restella_launcher/town.py.
+var Residents = map[int]string{
+	1: "Dr. Hiroshi", 2: "Dororin", 5: "Ghost", 6: "Otakuman", 7: "Gorou", 8: "Samson", 9: "Gozen Reiji",
+	10: "Tamotsu Sekishita", 11: "Mr. Arai", 12: "Rinzo Charikawa", 13: "Star Rarawo", 14: "Manbei", 15: "Kenichi",
+	16: "Youta", 17: "MIO", 18: "MIO", 19: "Reiko", 20: "Marina", 21: "Akane", 22: "Mako", 23: "Midori",
+	24: "Suzu Charikawa", 25: "Ms. Sera", 26: "Secretary Akiko", 27: "Tomoko Shirase", 28: "Yuka Tsutsumi",
+	29: "Ina Sanda", 30: "Miki", 31: "Asaji Kayo", 32: "Kimono Girl", 33: "Ikebe", 34: "Ms. Ochiyo", 35: "Old Woman",
+	36: "Tell", 37: "Sachiko", 38: "Akiko", 39: "Rocky", 40: "Jitsu Hyoue", 41: "Quack", 42: "TeeVee", 43: "Wide TeeVee",
 }
 
 // Prepare exports the broadcast to a cache folder and copies the BS-X BIOS next to it as the content to boot.

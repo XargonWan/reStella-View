@@ -127,60 +127,170 @@ slots:
 # Ordinary messages come from these templates (no external AI). Placeholders:
 # {title} {event_title}. Entries reference a template by key (`say`).
 dialogue:
-  npc_7_2: # community-written reconstruction
-    en: "Sometimes a walk is better than sitting in front of the television."
-    ja: "たまにはテレビの前にいるより散歩もいいね。"
-  npc_19_2: # community-written reconstruction
-    en: "I wonder what the next town magazine will tell us."
-    ja: "次の街マガジンには何が載るのかな。"
-  npc_20_2: # community-written reconstruction
-    en: "Did you catch the last broadcast?"
-    ja: "前の放送は見られた？"
-  npc_21_2: # community-written reconstruction
-    en: "Maybe we will learn something new about the town today."
-    ja: "今日は街の新しいことが分かるかもね。"
-  npc_22_2: # community-written reconstruction
-    en: "There is always another game to discover."
-    ja: "まだ知らないゲームがきっとあるよ。"
-  npc_32_2: # community-written reconstruction
-    en: "Have you noticed how the fountain changes with the seasons?"
-    ja: "噴水が季節とともに変わるのに気づいた？"
-  npc_37_2: # community-written reconstruction
-    en: "The town has more stories than we know."
-    ja: "この街にはまだ知らない話がたくさんあるね。"
-  npc_7_1: # community-written reconstruction; not historical dialogue
-    en: "I like walking around town. You never know whom you might meet."
-    ja: "街を散歩するのが好きなんだ。誰に会えるか楽しみだね。"
-  npc_19_1: # community-written reconstruction; not historical dialogue
-    en: "Have you checked the News Wall today? There might be something interesting."
-    ja: "今日の壁新聞は見た？面白い記事があるかも。"
-  npc_20_1: # community-written reconstruction; not historical dialogue
-    en: "I wonder what will be broadcast next. Shall we check the station?"
-    ja: "次は何が放送されるのかな。放送局を見に行こうか。"
-  npc_21_1: # community-written reconstruction; not historical dialogue
-    en: "Every day brings something different to this town."
-    ja: "この街では毎日何か新しいことがあるね。"
-  npc_22_1: # community-written reconstruction; not historical dialogue
-    en: "Have you visited the Game Museum lately?"
-    ja: "最近ゲーム博物館に行った？"
-  npc_32_1: # community-written reconstruction; not historical dialogue
-    en: "The seasons change, but this town still has no name."
-    ja: "季節は変わっても、この街にはまだ名前がないのね。"
-  npc_37_1: # community-written reconstruction; not historical dialogue
-    en: "If you discover something about our town, tell me next time."
-    ja: "街のことが何か分かったら、今度教えてね。"
-  npc_2_1: # reconstructed, not an original quotation
+  # Resident lines: npc_<BS-X person id>_<n>, rotated every 2 hours. All of them are written by reStella View
+  # (classification: reconstructed), not original BS-X quotations; see docs/wiki/Original-town-story.md.
+  npc_1_1: # Dr. Hiroshi; reconstructed
+    en: "Dr. Hiroshi here! I am looking for a volunteer scheduler to plan our weekly programmes. Will you help?"
+    ja: "ワシは番組表を作ってくれるボランティアを探しておるのじゃ。手伝ってくれんかのう？"
+  npc_1_2: # reconstructed
+    en: "Special events need planning too. The schedule is open: anyone can propose a programme!"
+    ja: "特別番組も計画が必要じゃ。番組表は公開しておる。だれでも提案できるぞ！"
+  npc_1_3: # reconstructed
+    en: "A fine invention needs a fine name! And this town needs its own name back, too."
+    ja: "発明には名前が大事じゃ！この街も、自分の名前を取り戻さねばのう。"
+  npc_6_1: # Otakuman; reconstructed
+    en: "Nothing but the timetable comes from the sky here. The games you own stay on your own device."
+    ja: "空から届くのは番組表だけ。自分のゲームは、自分の機械に入れておくのだ！"
+  npc_6_2: # reconstructed
+    en: "A programme whose data you do not have locally cannot be received. Check your client's Library!"
+    ja: "手元にデータがない番組は受信できない。クライアントのライブラリを確認しよう！"
+  npc_6_3: # reconstructed
+    en: "Who is under this mask? The computer shop manager? I could not possibly say!"
+    ja: "この仮面の下はだれかって？パソコン屋の店長？さあ、なんのことやら！"
+  npc_17_1: # MIO; reconstructed
+    en: "Japan airs the original Japanese line-up. World airs English and language-free games. Choose in the client!"
+    ja: "Japanは日本の番組表、Worldは英語や言葉なしで遊べるゲームの番組表だよ。クライアントで選んでね！"
+  npc_17_2: # reconstructed
+    en: "Japan and World have different programmes at the same hour. Check which one you picked!"
+    ja: "JapanとWorldでは、同じ時間でも番組がちがうよ。どっちを選んだか確認してね！"
+  npc_18_1: # MIO; reconstructed
+    en: "Even idols go to school! Between classes I check the schedule: Japan or World?"
+    ja: "アイドルだって学校があるの！休み時間に番組表をチェック。JapanかWorld、どっちにする？"
+  npc_18_2: # reconstructed
+    en: "The Japan schedule is for Japanese players, World is for everyone else. You can switch in the client."
+    ja: "Japanは日本のみんな向け、Worldは世界のみんな向け。クライアントで切りかえられるよ。"
+  npc_2_1: # Dororin; reconstructed
     en: "Keep your voice down. A rumor is worth following, even when it leads nowhere."
     ja: "声をひそめて。うわさは、どこへ続くか分からなくても追ってみるものさ。"
   npc_2_2: # reconstructed
-    en: "Have you heard any rumors today? I prefer to listen before I speak."
-    ja: "今日は何かうわさを聞いた？ぼくは話すより聞く方が好きなんだ。"
-  npc_30_1: # reconstructed, not an original quotation
+    en: "I sneak everywhere, yet I never found where the town's name was hidden."
+    ja: "どこにでも忍びこむぼくでも、街の名前のかくし場所は見つからないんだ。"
+  npc_5_1: # Ghost; reconstructed
+    en: "...Do you remember... what this town was called...?"
+    ja: "……この街の……名前を……おぼえて……いる……？"
+  npc_5_2: # reconstructed
+    en: "..."
+    ja: "……"
+  npc_7_1: # Gorou; reconstructed
+    en: "I like walking around town. You never know whom you might meet."
+    ja: "街を散歩するのが好きなんだ。だれに会えるか楽しみだね。"
+  npc_7_2: # reconstructed
+    en: "Every street sign here is blank. Strange, isn't it?"
+    ja: "この街の看板には名前がないんだ。ふしぎだよね。"
+  npc_8_1: # Samson; reconstructed
+    en: "Train every day and you will be strong enough to carry any rumor home!"
+    ja: "毎日きたえれば、どんなうわさでも持ち帰れるぞ！"
+  npc_9_1: # Gozen Reiji; reconstructed
+    en: "A name is a kind of key. Whoever took ours must have wanted a door opened."
+    ja: "名前は鍵のようなものだ。盗んだ者は、どこかの扉を開けたかったのだろう。"
+  npc_10_1: # Tamotsu Sekishita; reconstructed
+    en: "Welcome! I run the computer shop. Otakuman? Never heard of him."
+    ja: "いらっしゃい！パソコン屋の店長です。オタクマン？知らないなあ。"
+  npc_11_1: # Mr. Arai; reconstructed
+    en: "Good day! The town looks clean today, but its name is still missing."
+    ja: "こんにちは！今日も街はきれいだけど、名前はまだ見つからないね。"
+  npc_12_1: # Rinzo Charikawa; reconstructed
+    en: "My granddaughter Suzu keeps asking me what the town was called. I wish I knew."
+    ja: "孫のすずに街の昔の名前を聞かれるんだが、思い出せなくてな。"
+  npc_13_1: # Star Rarawo; reconstructed
+    en: "When the stars come out, the town feels like it is about to remember something."
+    ja: "星が出ると、街が何かを思い出しそうな気がするの。"
+  npc_14_1: # Manbei; reconstructed
+    en: "Hah! I may be old, but you will never keep up with me!"
+    ja: "わっはっは！年はとっても、まだまだ負けんぞ！"
+  npc_14_2: # reconstructed
+    en: "I have lived here longer than anyone, and even I cannot recall the town's name."
+    ja: "わしはだれよりも長くここに住んでおるが、街の名前は思い出せんのじゃ。"
+  npc_15_1: # Kenichi; reconstructed
+    en: "After school we play detectives. Today's case: the stolen name!"
+    ja: "放課後は探偵ごっこ。今日の事件は、盗まれた名前だ！"
+  npc_16_1: # Youta; reconstructed
+    en: "Did you get a new game from the broadcast? Let me see!"
+    ja: "放送で新しいゲームをもらった？見せて見せて！"
+  npc_19_1: # Reiko; reconstructed
+    en: "Have you checked the news wall today? There might be a clue."
+    ja: "今日のかべ新聞は見た？手がかりがあるかもね。"
+  npc_20_1: # Marina; reconstructed
+    en: "I wonder what will be broadcast next. Shall we check the station?"
+    ja: "次は何が放送されるのかな。放送局を見に行こうか。"
+  npc_21_1: # Akane; reconstructed
+    en: "Every day brings something different to this town."
+    ja: "この街では毎日何か新しいことがあるね。"
+  npc_22_1: # Mako; reconstructed
+    en: "Have you visited the Game Museum lately?"
+    ja: "最近ゲーム博物館に行った？"
+  npc_23_1: # Midori; reconstructed
+    en: "I write down every rumor I hear. My notebook is almost full!"
+    ja: "聞いたうわさは全部メモしてるの。もうすぐノートがいっぱい！"
+  npc_24_1: # Suzu Charikawa; reconstructed
+    en: "Grandpa Rinzo says the town had a lovely name once. Nobody remembers it now."
+    ja: "林蔵おじいちゃんは、昔はすてきな名前だったって。でも今はだれもおぼえてないの。"
+  npc_25_1: # Ms. Sera; reconstructed
+    en: "Convenience Center, anytime, anywhere! I am just on my break."
+    ja: "いつでもどこでもコンビニビル！今はちょっと休けい中なの。"
+  npc_26_1: # Secretary Akiko; reconstructed
+    en: "The doctor's schedule is confidential. So is mine."
+    ja: "博士の予定は秘密です。わたしの予定も、ですけど。"
+  npc_27_1: # Tomoko Shirase; reconstructed
+    en: "A town without a name feels like a letter without an address."
+    ja: "名前のない街って、あて名のない手紙みたいね。"
+  npc_28_1: # Yuka Tsutsumi; reconstructed
+    en: "Someone told me the rumors here number more than a thousand. Is that true?"
+    ja: "この街のうわさは千個以上あるって聞いたけど、本当？"
+  npc_29_1: # Ina Sanda; reconstructed
+    en: "I collect old maps. Every one of them has the town's name scratched out."
+    ja: "古い地図を集めているの。でも、どれも街の名前だけ消されているのよ。"
+  npc_30_1: # Fortuneteller Miki; reconstructed
     en: "The stars cannot tell me who stole our name. Perhaps the townspeople can."
     ja: "街の名前を盗んだ人は星にも分からないわ。街の人に聞いてみたら？"
   npc_30_2: # reconstructed
     en: "A fortune is only a hint. You must decide where to look next."
     ja: "占いはヒントにすぎないわ。次にどこを探すかは自分で決めてね。"
+  npc_31_1: # Asaji Kayo; reconstructed
+    en: "The fountain changes with the seasons. Maybe the name changed with them."
+    ja: "噴水は季節で変わるでしょ。名前もいっしょに変わったのかしら。"
+  npc_32_1: # Kimono Girl; reconstructed
+    en: "The seasons change, but this town still has no name."
+    ja: "季節は変わっても、この街にはまだ名前がないのね。"
+  npc_32_2: # reconstructed
+    en: "Have you noticed how the fountain changes with the seasons?"
+    ja: "噴水が季節とともに変わるのに気づいた？"
+  npc_33_1: # Ikebe; reconstructed
+    en: "Ask me anything about the townspeople. About the name, though... nobody knows."
+    ja: "街の人のことなら何でも聞いて。でも名前のことは……だれも知らないの。"
+  npc_33_2: # reconstructed
+    en: "They say Tell hides something at home. Do not say I told you!"
+    ja: "テルさんは家に何かかくしてるんだって。わたしが言ったってないしょよ！"
+  npc_34_1: # Ms. Ochiyo; reconstructed
+    en: "In my day we greeted each other by the town's name. I miss that."
+    ja: "昔はみんな街の名前であいさつしたものよ。なつかしいねえ。"
+  npc_35_1: # Old Woman; reconstructed
+    en: "Take your time, young one. Rumors keep, like pickles."
+    ja: "あわてなさんな。うわさは漬物みたいに、ねかせるほどいいのさ。"
+  npc_36_1: # Tell; reconstructed
+    en: "My house? Nothing in there! Nothing at all!"
+    ja: "わたしの家？何もないわよ！ぜーんぜん！"
+  npc_37_1: # Sachiko; reconstructed
+    en: "If you discover something about our town, tell me next time."
+    ja: "街のことが何か分かったら、今度教えてね。"
+  npc_38_1: # Akiko; reconstructed
+    en: "The town has more stories than we know."
+    ja: "この街にはまだ知らない話がたくさんあるね。"
+  npc_39_1: # Rocky; reconstructed
+    en: "Woof!"
+    ja: "ワン！"
+  npc_40_1: # Jitsu Hyoue; reconstructed
+    en: "Meow!"
+    ja: "ニャー！"
+  npc_41_1: # Quack; reconstructed
+    en: "Quack!"
+    ja: "ガーガー！"
+  npc_42_1: # TeeVee; reconstructed
+    en: "I am the doctor's best assistant. Wide TeeVee? Just a wider screen."
+    ja: "博士の一番の助手はぼくさ。ワイド君？画面が広いだけだよ。"
+  npc_43_1: # Wide TeeVee; reconstructed
+    en: "A wider screen sees more of the town. TeeVee would never notice the clues I see."
+    ja: "画面が広いと街がよく見えるんだ。テレビ君には手がかりは見つけられないね。"
   welcome:
     en: "Welcome to reStella View! One station. One sky. One community."
     it: "Benvenuto su reStella View! Una stazione. Un cielo. Una community."

@@ -310,3 +310,29 @@ func TestPrepareAdvancesDirectoryRevision(t *testing.T) {
 		}
 	}
 }
+
+func TestResidentsSpeakTheStationLinesAndUnknownIDsRaiseNoFlag(t *testing.T) {
+	now := time.Date(2026, 12, 21, 12, 0, 0, 0, time.UTC) // even 2-hour block: line index = now/7200 % n
+	d := &station.Data{Now: now, Variant: "jp", SlotIDs: []string{"main"},
+		Station: station.Station{Slots: []station.Slot{{ID: "main", Name: "Main", BuildingID: 2}},
+			Dialogue: map[string]map[string]string{"welcome": {"en": "W"},
+				"npc_40_1": {"en": "cat one", "ja": "ねこ一"}, "npc_40_2": {"en": "cat two", "ja": "ねこ二"}}},
+		Town: []station.TownState{{Start: "2026-12-21T12:00:00Z", End: "2026-12-21T14:00:00Z", NPCs: []int{40, 44, 33}}}}
+	b, err := Build(d, scan.NewIndex(""), t.TempDir(), "en", time.UTC)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !b.TownNPC[40] || !b.TownNPC[33] || b.TownNPC[44] {
+		t.Fatalf("flags 40/33/44 = %v/%v/%v, want true/true/false (44 is a script trigger)", b.TownNPC[40], b.TownNPC[33], b.TownNPC[44])
+	}
+	msgs := map[byte]string{}
+	for _, f := range b.Folders {
+		if f.Type == 1 {
+			msgs[f.ID] = f.Message
+		}
+	}
+	want := []string{"ねこ一", "ねこ二"}[int(now.Unix()/7200)%2]
+	if msgs[40] != want || msgs[33] != "こんにちは！" || len(msgs) != 2 {
+		t.Fatalf("resident folders %q, want 40=%q, 33 fallback, no 44", msgs, want)
+	}
+}
