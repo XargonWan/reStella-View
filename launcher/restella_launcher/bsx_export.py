@@ -115,14 +115,25 @@ class File(Channel):
 
 
 @dataclass
+class Item:
+    file_id: int
+    name: str
+    desc: str
+    usage: str
+    price: int
+    oneuse: bool = False
+
+
+@dataclass
 class Folder:
     name: str
     message: str
     type: int = 0               # 0 building, 1 NPC
     id: int = 0
     mugshot: int = 16
-    purpose: int = 0            # 0 files, 1 shop (not exported here)
+    purpose: int = 0            # 0 files, 1 shop
     files: list = field(default_factory=list)
+    items: list[Item] = field(default_factory=list)
 
 
 @dataclass
@@ -182,6 +193,17 @@ def _fixed(b: bytes, n: int) -> bytes:
     return (b[:n] + b"\x00" * n)[:n]
 
 
+def _item_entry(i: Item) -> bytes:
+    if not 0 <= i.price <= 999999999999:
+        raise ExportError('item price exceeds 12 digits')
+    def safe(b, n):
+        return _fixed(b[:n].decode('cp932', errors='ignore').encode('cp932'), n)
+    return (bytes([i.file_id, 0]) + safe(sjis(i.name), 20) + b'\x00\x79'
+            + safe(sjis_nonl(i.desc), 36) + b'\x00'
+            + safe(sjis(dialogue(i.usage, 70)), 70) + b'\x00'
+            + f'{i.price:012d}'.encode('ascii') + bytes([not i.oneuse]) + bytes(26))
+
+
 def _file_entry(f: File, data_size: int) -> bytearray:
     c = bytearray([f.file_id, 0])
     c += _fixed(sjis(f.name), 20) + b"\x00"
@@ -216,14 +238,18 @@ def export(channels: list[Channel], out_dir: Path, export_id: int = 0) -> list[P
         if isinstance(ch, Directory):
             c = bytearray([export_id, len(ch.folders) & 0xFF, 0, 0, 0])
             for fo in ch.folders:
-                if len(fo.files) >= 256:
+                if (fo.purpose == 1 and fo.files) or (fo.purpose != 1 and fo.items):
+                    raise ExportError('folder mixes shop and download entries')
+                if len(fo.files) + len(fo.items) >= 256:
                     raise ExportError(f"folder {fo.name!r} has more than 255 files")
-                c += bytes([0, len(fo.files)])
+                c += bytes([0, len(fo.files) + len(fo.items)])
                 c += _fixed(sjis(fo.name), 20) + b"\x00"
                 msg = sjis(dialogue(fo.message, 254))
                 c.append(len(msg) + 1); c += msg; c.append(0)
                 c.append((fo.purpose | (fo.type << 1)) & 0xFF); c.append(fo.id & 0xFF)
                 c += bytes([0, 0, fo.mugshot & 0xFF, 0, 0, 0])
+                for item in fo.items:
+                    c += _item_entry(item)
                 for f in fo.files:
                     raw = Path(f.path).read_bytes()
                     off = find_bs_header(raw)
