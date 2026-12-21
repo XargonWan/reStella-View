@@ -99,6 +99,10 @@ func Build(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Loc
 			nextProg++
 			nextID++
 		}
+		// Event Plaza is advertised only when a downloadable event is available.
+		if sl.ID == "event_plaza" && len(fo.Files) == 0 {
+			continue
+		}
 		b.Folders = append(b.Folders, fo)
 	}
 	// Satebo speaks through the original welcome channel, not a street NPC ID.
