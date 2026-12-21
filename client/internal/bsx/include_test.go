@@ -39,6 +39,16 @@ func TestIncludeChain(t *testing.T) {
 			t.Fatalf("missing chain pointer %x", pointer)
 		}
 	}
+	channelMap, err := os.ReadFile(filepath.Join(dir, "BSX0124-0.bin"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i, program := range []byte{0, 1, 4, 5, 3, 2} {
+		offset := 16 + i*13
+		if len(channelMap) < offset+3 || channelMap[offset+1] != 0 || channelMap[offset+2] != program {
+			t.Fatalf("unexpected channel order at index %d", i)
+		}
+	}
 	for _, name := range []string{"BSX0125-0.bin", "BSX0126-0.bin"} {
 		raw, err := os.ReadFile(filepath.Join(dir, name))
 		if err != nil || len(raw) < 10 || !bytes.Equal(raw[10:], payload) {
