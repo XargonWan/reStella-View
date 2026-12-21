@@ -77,7 +77,7 @@ def cmd_validate(root: Path, _a) -> int:
                 print(f"ERROR {exc}"); bad += 1; continue
             for prob in g.check_schedule(doc, catalog):
                 print(f"ERROR {vid}/{p.name}: {prob}"); bad += 1
-            if vid in ("world", "jp") and parse_end(doc) > datetime.now(timezone.utc):
+            if vid in ("world", "jp") and station.get("slots") and parse_end(doc) > datetime.now(timezone.utc):
                 for prob in g.coverage_problems(doc, catalog, 2 if vid == "world" else 1):
                     print(f"ERROR {vid}/{p.name}: {prob}"); bad += 1
             if vid == base:
