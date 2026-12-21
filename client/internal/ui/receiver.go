@@ -18,8 +18,9 @@ type offeredRow struct {
 // Returns the height used.
 func (g *Game) drawReceiver(dst *ebiten.Image, x, y, w float64, maxRows int) float64 {
 	g.mu.Lock()
-	rows, at := g.offered, g.offeredAt
+	rows, at, key := g.offered, g.offeredAt, g.offeredKey
 	g.mu.Unlock()
+	changed := !at.IsZero() && key != broadcastKey(g.snapshot())
 	rowH := 22.0
 	n := len(rows)
 	if n > maxRows {
@@ -40,7 +41,11 @@ func (g *Game) drawReceiver(dst *ebiten.Image, x, y, w float64, maxRows int) flo
 		drawText(dst, wrapOne(message, w-20, 13), x+10, y+34, 13, colMuted, false)
 		return h + 6
 	}
-	drawText(dst, fmt.Sprintf("Offered at %s (what was on air). Reset to refresh.", at.Format("15:04")), x+10, y+30, 12, colMuted, false)
+	message := fmt.Sprintf("Offered at %s. Reset to refresh.", at.Format("15:04"))
+	if changed {
+		message = "Broadcast changed. Save your game before resetting."
+	}
+	drawText(dst, wrapOne(message, w-20, 12), x+10, y+30, 12, colMuted, false)
 	yy := y + 52
 	for i := 0; i < n; i++ {
 		r := rows[i]
