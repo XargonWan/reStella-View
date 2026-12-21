@@ -36,6 +36,9 @@ func main() {
 	at := flag.String("at", "", "pretend it is this UTC time (2006-01-02T15:04)")
 	packIn := flag.String("pack", "", "start from a copy of this Memory Pack image instead of a blank one")
 	townDir := flag.String("town", "", "use this ready-made town folder (BS-X Town.sfc + BSX*.bin, e.g. from the SatellaWave harness) instead of building one")
+	base := flag.String("base", config.DefaultBaseURL, "station API (URL or a local build/site/api/v1 folder)")
+	lang := flag.String("lang", "en", "client language (ja selects the Japan schedule in auto)")
+	npcs := flag.String("npcs", "", "force these resident IDs (comma separated) into the town instead of the scheduled ones")
 	flag.Parse()
 	now := time.Now().UTC()
 	if *at != "" {
@@ -50,20 +53,34 @@ func main() {
 		runCore(*core, *system, filepath.Join(*townDir, "BS-X Town.sfc"), *keys, *shots, *out, *frames, *packIn)
 		return
 	}
-	d, err := station.LoadWith(config.DefaultBaseURL, now, true, station.Options{Lang: "en", SystemDir: *system})
+	d, err := station.LoadWith(*base, now, true, station.Options{Lang: *lang, SystemDir: *system})
 	if err != nil {
 		fmt.Println("station:", err)
 		os.Exit(2)
 	}
+	if *npcs != "" {
+		st := d.CurrentTown()
+		st.Start, st.End = now.Add(-time.Hour).Format(time.RFC3339), now.Add(time.Hour).Format(time.RFC3339)
+		st.NPCs = nil
+		for _, v := range strings.Split(*npcs, ",") {
+			if n, err := strconv.Atoi(strings.TrimSpace(v)); err == nil {
+				st.NPCs = append(st.NPCs, n)
+			}
+		}
+		d.Town = []station.TownState{st}
+	}
 	ix := scan.NewIndex("")
 	ix.Scan([]string{*roms})
-	path, err := town.Prepare(d, ix, *system, "en")
+	path, err := town.Prepare(d, ix, *system, *lang)
 	if err != nil {
 		fmt.Println("prepare:", err)
 		os.Exit(2)
 	}
-	b, _ := town.Build(d, ix, *system, "en", time.Local)
+	b, _ := town.Build(d, ix, *system, *lang, time.Local)
 	for _, fo := range b.Folders {
+		if fo.Type == 1 {
+			fmt.Printf("  npc %-3d %-18s %q\n", fo.ID, fo.Name, fo.Message)
+		}
 		for _, f := range fo.Files {
 			fmt.Printf("  %-18s %-22s %02d-%02d %02d:%02d-%02d:%02d athome=%v\n", fo.Name, f.Name, f.Month, f.Day, f.StartH, f.StartM, f.EndH, f.EndM, f.AtHome)
 		}
