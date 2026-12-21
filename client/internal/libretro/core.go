@@ -6,10 +6,12 @@
 package libretro
 
 import (
+	"bytes"
 	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"sync"
 	"unsafe"
@@ -58,6 +60,17 @@ const (
 	envGetCoreOptsVer   = 52
 
 	memorySaveRAM = 0
+	// memoryBSXPack is RETRO_MEMORY_SNES_BSX_PACK ((7 << 8) | SAVE_RAM): the BS-X Memory Pack flash,
+	// exposed by the RetroXR/snes9x fork only (non-NULL when the BS-X is running).
+	memoryBSXPack = 7<<8 | memorySaveRAM
+	// gameTypeBSX is RETRO_GAME_TYPE_BSX (subsystem "bsx": BS-X Shell + Memory Pack).
+	gameTypeBSX = 0x101 | 0x1000
+
+	// PackSize is the size of a BS-X Memory Pack (8 Mbit flash).
+	PackSize = 0x100000
+
+	// packSaveEvery is how often the pack is flushed while running (frames, ~30 s).
+	packSaveEvery = 30 * 60
 
 	pixelFormat0RGB1555 = 0
 	pixelFormatXRGB8888 = 1
@@ -96,6 +109,7 @@ type Core struct {
 
 	fnRun, fnDeinit, fnUnloadGame func()
 	fnLoadGame                    func(*gameInfo) uintptr
+	fnLoadSpecial                 func(uint32, *gameInfo, uintptr) uintptr
 	fnGetAV                       func(*AVInfo)
 	fnGetSysInfo                  func(*sysInfo)
 	fnMemSize                     func(uint32) uintptr
@@ -115,6 +129,10 @@ type Core struct {
 	keep   [][]byte // keeps C strings alive
 	srmPth string
 	loaded bool
+
+	packPth   string // Memory Pack file (BS-X subsystem load only)
+	packSaved []byte // what is on disk, so unchanged packs are not rewritten
+	frames    int
 }
 
 var current *Core // libretro callbacks are plain C functions, so one active core at a time
@@ -137,7 +155,7 @@ func Open(path, systemDir, saveDir string) (*Core, error) {
 		name string
 	}{
 		{&c.fnRun, "retro_run"}, {&c.fnDeinit, "retro_deinit"}, {&c.fnUnloadGame, "retro_unload_game"},
-		{&c.fnLoadGame, "retro_load_game"}, {&c.fnGetAV, "retro_get_system_av_info"}, {&c.fnGetSysInfo, "retro_get_system_info"},
+		{&c.fnLoadGame, "retro_load_game"}, {&c.fnLoadSpecial, "retro_load_game_special"}, {&c.fnGetAV, "retro_get_system_av_info"}, {&c.fnGetSysInfo, "retro_get_system_info"},
 		{&c.fnMemSize, "retro_get_memory_size"}, {&c.fnMemData, "retro_get_memory_data"},
 		{&setEnv, "retro_set_environment"}, {&setVideo, "retro_set_video_refresh"}, {&setAudio, "retro_set_audio_sample"},
 		{&setAudioBatch, "retro_set_audio_sample_batch"}, {&setPoll, "retro_set_input_poll"}, {&setInput, "retro_set_input_state"},
@@ -185,8 +203,89 @@ func (c *Core) Load(contentPath string) error {
 	return nil
 }
 
-// Run executes one frame.
-func (c *Core) Run() { c.fnRun() }
+// LoadBSX starts the BS-X through the "bsx" subsystem: shell + Memory Pack. The pack file (PackSize
+// bytes) is created blank (0xFF) when missing; the core then exposes the live flash as memory region
+// 0x700, which is restored from the file after the load and saved on Close and periodically. The shell
+// must sit in the folder holding the broadcast files (the core takes the content folder from it).
+// SRAM (.srm) is kept alongside, so pack and SRAM stay consistent.
+func (c *Core) LoadBSX(shellPath, packPath string) error {
+	shell, err := os.ReadFile(shellPath)
+	if err != nil {
+		return err
+	}
+	pack, err := os.ReadFile(packPath)
+	if err != nil || len(pack) != PackSize {
+		pack = blankPack()
+		if err := os.MkdirAll(filepath.Dir(packPath), 0o755); err != nil {
+			return err
+		}
+		if err := atomicWrite(packPath, pack); err != nil {
+			return err
+		}
+	}
+	sp := append([]byte(shellPath), 0)
+	pp := append([]byte(packPath), 0)
+	c.keep = append(c.keep, sp, shell, pp, pack)
+	infos := make([]gameInfo, 2)
+	infos[0] = gameInfo{path: &sp[0], data: unsafe.Pointer(&shell[0]), size: uintptr(len(shell))}
+	infos[1] = gameInfo{path: &pp[0], data: unsafe.Pointer(&pack[0]), size: uintptr(len(pack))}
+	if c.fnLoadSpecial(gameTypeBSX, &infos[0], 2)&0xff == 0 {
+		return errors.New("the core refused the BS-X subsystem load (needs the RetroXR snes9x core)")
+	}
+	c.fnGetAV(&c.AV)
+	c.loaded = true
+	base := strings.TrimSuffix(filepath.Base(shellPath), filepath.Ext(shellPath))
+	if c.SaveDir != "" {
+		c.srmPth = filepath.Join(c.SaveDir, base+".srm")
+		c.loadSRAM()
+	}
+	if mem := c.region(memoryBSXPack); mem != nil && len(mem) == len(pack) {
+		copy(mem, pack)
+		c.packPth = packPath
+		c.packSaved = append([]byte(nil), pack...)
+	}
+	return nil
+}
+
+// blankPack is erased flash (0xFF) PLUS a valid BS header at the LoROM offset. Plain 0xFF is not enough:
+// Snes9x only treats the second content as a Memory Pack (Settings.BS) when is_bsx() accepts its header,
+// and a 0xFF bank byte is not valid. Values as formatted by RetroXR (measured from real packs).
+func blankPack() []byte {
+	const hdr = 0x7FC0
+	b := make([]byte, PackSize)
+	for i := range b {
+		b[i] = 0xFF
+	}
+	title := []byte("MEMORY PACK")
+	for i := 0; i < 16; i++ {
+		b[hdr+i] = ' '
+		if i < len(title) {
+			b[hdr+i] = title[i]
+		}
+	}
+	b[hdr+0x10] = 0xFF // block allocation
+	b[hdr+0x15] = 0x80 // map mode
+	b[hdr+0x16] = 0xFF // type
+	b[hdr+0x17] = 0xFF // rom size
+	b[hdr+0x18] = 0x20 // bank
+	b[hdr+0x1A] = 0x33 // fixed value
+	return b
+}
+
+// HasPack reports whether the Memory Pack is being persisted (fork core, subsystem load).
+func (c *Core) HasPack() bool { return c.packPth != "" }
+
+// Run executes one frame; the Memory Pack is flushed every ~30 s when it changed.
+func (c *Core) Run() {
+	c.fnRun()
+	if c.packPth != "" {
+		if c.frames++; c.frames >= packSaveEvery {
+			c.frames = 0
+			c.saveSRAM() // keep SRAM and pack in step, or the BS-X reports a corrupted pack
+			c.savePack()
+		}
+	}
+}
 
 // SetAudioSink receives interleaved stereo int16 samples at AV.SampleRate (called from inside Run).
 func (c *Core) SetAudioSink(f func([]int16)) { c.audio = f }
@@ -211,6 +310,7 @@ func (c *Core) Frame() (Frame, uint64) {
 func (c *Core) Close() {
 	if c.loaded {
 		c.saveSRAM()
+		c.savePack()
 		c.fnUnloadGame()
 		c.loaded = false
 	}
@@ -218,14 +318,16 @@ func (c *Core) Close() {
 	current = nil
 }
 
-func (c *Core) sram() []byte {
-	n := c.fnMemSize(memorySaveRAM)
-	p := c.fnMemData(memorySaveRAM)
+func (c *Core) region(id uint32) []byte {
+	n := c.fnMemSize(id)
+	p := c.fnMemData(id)
 	if n == 0 || p == 0 {
 		return nil
 	}
 	return unsafe.Slice((*byte)(unsafe.Pointer(p)), n)
 }
+
+func (c *Core) sram() []byte { return c.region(memorySaveRAM) }
 
 func (c *Core) loadSRAM() {
 	if mem := c.sram(); mem != nil {
@@ -243,10 +345,29 @@ func (c *Core) saveSRAM() {
 	if err := os.MkdirAll(filepath.Dir(c.srmPth), 0o755); err != nil {
 		return
 	}
-	tmp := c.srmPth + ".tmp"
-	if os.WriteFile(tmp, mem, 0o644) == nil {
-		_ = os.Rename(tmp, c.srmPth)
+	_ = atomicWrite(c.srmPth, mem)
+}
+
+func (c *Core) savePack() {
+	mem := c.region(memoryBSXPack)
+	if mem == nil || c.packPth == "" || bytes.Equal(mem, c.packSaved) {
+		return
 	}
+	if atomicWrite(c.packPth, mem) == nil {
+		c.packSaved = append(c.packSaved[:0], mem...)
+	}
+}
+
+// atomicWrite writes tmp then renames. Windows rename never overwrites, so the destination goes first.
+func atomicWrite(path string, data []byte) error {
+	tmp := path + ".tmp"
+	if err := os.WriteFile(tmp, data, 0o644); err != nil {
+		return err
+	}
+	if runtime.GOOS == "windows" {
+		_ = os.Remove(path)
+	}
+	return os.Rename(tmp, path)
 }
 
 // ---- callbacks (plain functions: libretro has no user data pointer) ----

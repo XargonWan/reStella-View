@@ -30,7 +30,7 @@ There is no server, database or container to run: the "station" is a set of file
 ## Design decisions
 Decision records are in `docs/decisions/`:
 * **0001** static, deterministic scheduler (seed = sha256(week | catalog version | config hash)); published weeks are immutable except for explicit `override: true` events.
-* **0002** no new emulator core: use Libretro Snes9x; it is not bundled because of its non-commercial license; the client downloads it from libretro's buildbot on request or uses one you already have.
+* **0002** no new emulator core: use Libretro Snes9x; it is not bundled because of its non-commercial license; the client downloads the RetroXR/snes9x fork from GitHub releases on request or uses one you already have.
 * **0003** compliance artifacts (notices, SBOM plan).
 
 ## Privacy and safety model

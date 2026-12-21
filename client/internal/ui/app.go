@@ -12,6 +12,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -343,7 +344,19 @@ func (g *Game) startCore(content, title, slot string, e *station.Entry) {
 	}
 	g.ring.setRate(32040)
 	c.SetAudioSink(g.ring.push)
-	if err := c.Load(content); err != nil {
+	if title == townTitle {
+		// BS-X: shell + persistent Memory Pack through the "bsx" subsystem (RetroXR snes9x core).
+		pack := strings.TrimSuffix(content, filepath.Ext(content)) + ".bs"
+		pack = filepath.Join(config.Sub("saves"), filepath.Base(pack))
+		err = c.LoadBSX(content, pack)
+		if err != nil {
+			// A core without the subsystem (stock build): plain load, no pack persistence.
+			err = c.Load(content)
+		}
+	} else {
+		err = c.Load(content)
+	}
+	if err != nil {
 		c.Close()
 		g.say("%v", err)
 		return

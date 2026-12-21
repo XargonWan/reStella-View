@@ -199,7 +199,7 @@ jobs:
             echo '* Android: `restella-view-android-arm64.apk` (enable "install unknown apps")'
             echo '* Python launcher / headless CLI for RetroXR and RetroDECK: `restella-launcher.pyz`'
             echo
-            echo "No ROMs, BIOS or emulator core are included. The client installs the Snes9x Libretro core from libretro's official buildbot on request and uses only files you provide. Checksums: \`SHA256SUMS.txt\`. Docs: https://github.com/XargonWan/reStella-View/tree/main/client#readme"
+            echo "No ROMs, BIOS or emulator core are included. The client installs the RetroXR/snes9x Libretro core from its GitHub releases on request and uses only files you provide. Checksums: \`SHA256SUMS.txt\`. Docs: https://github.com/XargonWan/reStella-View/tree/main/client#readme"
             echo
             echo "## Changes"
             git log "$range" --no-merges --format='* %s' -- client launcher scripts/build_launcher.sh .github/workflows/release.yml

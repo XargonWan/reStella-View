@@ -2,6 +2,7 @@ package libretro
 
 import (
 	"os"
+	"path/filepath"
 	"testing"
 )
 
@@ -38,5 +39,46 @@ func TestRealCoreRunsFrames(t *testing.T) {
 	}
 	if c.AV.SampleRate < 30000 {
 		t.Fatalf("sample rate %v", c.AV.SampleRate)
+	}
+}
+
+// Two sessions with the RetroXR/snes9x core: a byte written into the Memory Pack must survive a restart.
+//
+//	RESTELLA_TEST_CORE=... RESTELLA_TEST_SYSTEM=/dir/with/BS-X.bin RESTELLA_TEST_BSX_SHELL=/path/BS-X.bin go test ./internal/libretro
+func TestBSXPackPersists(t *testing.T) {
+	core, sys, shell := os.Getenv("RESTELLA_TEST_CORE"), os.Getenv("RESTELLA_TEST_SYSTEM"), os.Getenv("RESTELLA_TEST_BSX_SHELL")
+	if core == "" || shell == "" {
+		t.Skip("no local fork core / BS-X shell configured")
+	}
+	saves := t.TempDir()
+	pack := filepath.Join(saves, "t.bs")
+	run := func(write bool) byte {
+		c, err := Open(core, sys, saves)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer c.Close()
+		if err := c.LoadBSX(shell, pack); err != nil {
+			t.Fatal(err)
+		}
+		if !c.HasPack() {
+			t.Fatal("core does not expose the Memory Pack (not the RetroXR fork?)")
+		}
+		for i := 0; i < 120; i++ {
+			c.Run()
+		}
+		mem := c.region(memoryBSXPack)
+		if write {
+			mem[0x80000] = 0x5A
+			return 0
+		}
+		return mem[0x80000]
+	}
+	run(true)
+	if st, err := os.Stat(pack); err != nil || st.Size() != PackSize {
+		t.Fatalf("pack file: %v %v", st, err)
+	}
+	if got := run(false); got != 0x5A {
+		t.Fatalf("pack byte after restart = %#x, want 0x5a", got)
 	}
 }
