@@ -247,7 +247,8 @@ def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=N
         if npc in residents:
             name, en, ja = residents[npc]
             lines = ja if jp else en
-            directory.folders.append(bx.Folder(name=name, message=_cut(_festive_line(lines[shift % len(lines)], npc, state, jp), 254), type=1, id=npc))
+            line = (station.get("dialogue") or {}).get(f"npc_{npc}", {}).get("ja" if jp else "en") or lines[shift % len(lines)]
+            directory.folders.append(bx.Folder(name=name, message=_cut(_festive_line(line, npc, state, jp), 254), type=1, id=npc))
     return [welcome, town, directory, time_bsx, time_game]
 
 
