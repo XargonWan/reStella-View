@@ -48,3 +48,86 @@ def to_xml(channels: list[bx.Channel]) -> str:
 
 def _esc(s: str) -> str:
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def from_xml(xml: str) -> list[bx.Channel]:
+    """Parse supported repository snapshots without opening any referenced files.
+
+    Reject unsupported structures rather than silently losing native fields.
+    Paths remain untrusted metadata until explicitly resolved by the caller.
+    """
+    import xml.etree.ElementTree as ET
+
+    if "<!DOCTYPE" in xml.upper() or "<!ENTITY" in xml.upper():
+        raise ValueError("DTD and entities are not supported")
+    root = ET.fromstring(xml)
+    if root.tag != "bsx" or root.attrib != {"version": "0.1"}:
+        raise ValueError("Unsupported repository format")
+
+    def fields(node, names):
+        if set(node.attrib) != set(names.split()):
+            raise ValueError(f"Unsupported attributes on {node.tag}")
+        return node.attrib
+
+    def head(a):
+        parts = [int(x) for x in a["broadcast"].split(".")]
+        if len(parts) != 4 or any(not 0 <= x <= 255 for x in parts):
+            raise ValueError("Invalid broadcast number")
+        return dict(service=parts[0]*256+parts[1], program=parts[2]*256+parts[3],
+                    name=a["name"], lci=int(a["lci"], 16), timeout=int(a["timeout"]))
+
+    def boolean(value):
+        if value.lower() not in ("true", "false"):
+            raise ValueError("Invalid boolean")
+        return value.lower() == "true"
+
+    def clock(value):
+        h, m = map(int, value.split(":"))
+        if not (0 <= h < 24 and 0 <= m < 60):
+            raise ValueError("Invalid time")
+        return h, m
+
+    result = []
+    for node in root:
+        if node.tag != "channel" or len(node) != 1:
+            raise ValueError("Unsupported channel structure")
+        a = fields(node, "name broadcast lci timeout type")
+        h = head(a)
+        child = node[0]
+        kind = int(a["type"])
+        if kind == bx.TYPE_MESSAGE and child.tag == "message" and not len(child) and not child.attrib:
+            result.append(bx.Message(**h, text=child.text or ""))
+        elif kind == bx.TYPE_TOWN and child.tag == "town" and not len(child):
+            t = fields(child, "apu radio npc fountain season")
+            if len(t["npc"]) != 64 or set(t["npc"]) - {"0", "1"}:
+                raise ValueError("Invalid NPC flags")
+            result.append(bx.Town(**h, apu=int(t["apu"]), radio=int(t["radio"]),
+                                  npc=[x == "1" for x in t["npc"]], fountain=int(t["fountain"]), season=int(t["season"])))
+        elif kind == bx.TYPE_DIRECTORY and child.tag == "directory" and not child.attrib:
+            directory = bx.Directory(**h)
+            for folder in child:
+                if folder.tag != "folder":
+                    raise ValueError("Unsupported directory entry")
+                v = fields(folder, "name message purpose type id mugshot")
+                fo = bx.Folder(name=v["name"], message=v["message"], purpose=int(v["purpose"]),
+                               type=int(v["type"]), id=int(v["id"]), mugshot=int(v["mugshot"]))
+                if fo.purpose not in (0, 1):
+                    raise ValueError("Unsupported folder purpose")
+                for entry in folder:
+                    if entry.tag != "file" or len(entry):
+                        raise ValueError("Unsupported file entry")
+                    e = fields(entry, "name id broadcast lci timeout type description usage price oneuse path autostart destination home streamed month day starttime endtime")
+                    if int(e["type"]) != bx.TYPE_FILE:
+                        raise ValueError("Unsupported file type")
+                    if fo.purpose == 1:
+                        fo.items.append(bx.Item(int(e["id"]), e["name"], e["description"], e["usage"], int(e["price"]), boolean(e["oneuse"])))
+                    else:
+                        fo.files.append(bx.File(**head(e), file_id=int(e["id"]), desc=e["description"], path=e["path"],
+                                                autostart=int(e["autostart"]), dest=int(e["destination"]), month=int(e["month"]),
+                                                day=int(e["day"]), start=clock(e["starttime"]), end=clock(e["endtime"]),
+                                                at_home=boolean(e["home"]), streamed=boolean(e["streamed"])))
+                directory.folders.append(fo)
+            result.append(directory)
+        else:
+            raise ValueError(f"Unsupported channel type {kind}: {child.tag}")
+    return result
