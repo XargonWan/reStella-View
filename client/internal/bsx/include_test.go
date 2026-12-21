@@ -19,8 +19,8 @@ func TestIncludeChain(t *testing.T) {
 	parent := &File{Channel: Channel{Service: 1, Program: 3, LCI: 0x123, Type: 5}, ID: 8, Path: path, Includes: []*File{first, second}}
 	b := &Broadcast{
 		Welcome: Channel{Service: 1, LCI: 0x120, Type: 1},
-		Town: Channel{Service: 1, Program: 1, LCI: 0x121, Type: 2},
-		Dir: Channel{Service: 1, Program: 2, LCI: 0x122, Type: 3},
+		Town:    Channel{Service: 1, Program: 1, LCI: 0x121, Type: 2},
+		Dir:     Channel{Service: 1, Program: 2, LCI: 0x122, Type: 3},
 		Folders: []*Folder{{Name: "Games", Files: []*File{parent}}},
 	}
 	if _, err := Export(b, dir); err != nil {
