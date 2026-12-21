@@ -128,7 +128,12 @@ def cmd_generate(root: Path, args) -> int:
     for vid, d in _all_dirs(root, station):
         if vid and vid != base and (args.refresh_fallback or not (d / "fallback.json").exists()):
             _dump(d / "fallback.json", _localised(station, catalog, json.loads(fb.read_text()), vid)); print(f"wrote {vid}/fallback.json")
-    for wk in _weeks(args, station):
+    weeks = set(_weeks(args, station))
+    if not args.week:
+        # Reconcile every still-active published week, including the current week.
+        weeks.update(p.stem for p in base_dir.glob("????-W??.json")
+                     if parse_end(json.loads(p.read_text())) > datetime.now(timezone.utc))
+    for wk in sorted(weeks):
         path = base_dir / f"{wk}.json"
         if path.exists() and not args.regenerate:
             print(f"{wk}: already published, left untouched")
