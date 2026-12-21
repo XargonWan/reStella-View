@@ -309,7 +309,15 @@ func (g *Game) drawSlotCard(dst *ebiten.Image, d *station.Data, i int, id string
 			if res.Status == resolve.Unsupported {
 				label = "Station break" // interludes and placeholders carry no game
 			}
-			drawText(dst, label, r.x+8, r.y+60, 13, statusColor(res.Status), true)
+			c := statusColor(res.Status)
+			if res.Status == resolve.Ready {
+				if m.LoadMode == "rom" {
+					label, c = "Standalone only", colOrange
+				} else {
+					label = "BS-X files ready"
+				}
+			}
+			drawText(dst, label, r.x+8, r.y+60, 13, c, true)
 		}
 		left := cur.End.Sub(d.Now)
 		drawText(dst, fmtClock(left), r.x+r.w-8-textWidth(fmtClock(left), 13, false), r.y+60, 13, colMuted, false)
