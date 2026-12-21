@@ -38,3 +38,15 @@ def test_editor_preserves_extensions():
     assert root.find(".//script").get("filePath") == "/not/read.bin"
     with pytest.raises(ValueError):
         from_xml(saved)
+
+
+def test_include_roundtrip(tmp_path):
+    included = bx.File(1, 4, "Included", 0x125, file_id=9, path="/not/read.bin")
+    parent = bx.File(1, 3, "Main", 0x123, file_id=8, includes=[included])
+    channels = [bx.Directory(1, 2, "Directory", 0x122,
+                             folders=[bx.Folder("Games", "Play", files=[parent])])]
+    assert from_xml(to_xml(channels)) == channels
+    out = tmp_path / "output"
+    with pytest.raises(bx.ExportError, match="include-file"):
+        bx.export(channels, out)
+    assert not out.exists()
