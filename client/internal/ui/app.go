@@ -85,6 +85,7 @@ type Game struct {
 	}
 	offered      []offeredRow // what the BS-X was handed when the town last started
 	offeredAt    time.Time
+	offeredKey   string
 	afterRefresh func()    // test hook: called when a refresh has finished
 	resetArmed   time.Time // first press of Reset; the second within resetConfirm restarts
 
@@ -273,6 +274,21 @@ func (g *Game) tuneIn(slot string) {
 	g.startCore(path, e.Title, slot, e)
 }
 
+// broadcastKey tracks the active schedule independently of the network refresh interval.
+func broadcastKey(d *station.Data) string {
+	if d == nil {
+		return ""
+	}
+	var key strings.Builder
+	fmt.Fprintf(&key, "%q;", d.Variant)
+	for _, slot := range d.SlotIDs {
+		if e := d.Current(slot, d.Now); e != nil {
+			fmt.Fprintf(&key, "%q:%q:%d:%d;", slot, e.ContentID, e.Start.Unix(), e.End.Unix())
+		}
+	}
+	return key.String()
+}
+
 func (g *Game) enterTown() {
 	d := g.snapshot()
 	if d == nil {
@@ -292,6 +308,7 @@ func (g *Game) enterTown() {
 	}
 	g.mu.Lock()
 	g.offered, g.offeredAt = rows, time.Now()
+	g.offeredKey = broadcastKey(d)
 	g.mu.Unlock()
 	g.startCore(path, townTitle, "", nil)
 }
