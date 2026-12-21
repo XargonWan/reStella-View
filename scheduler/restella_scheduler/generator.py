@@ -316,6 +316,10 @@ def _fill(fl: _Filler, filler_item: dict, a: datetime, b: datetime) -> list[dict
     while cur < b:
         dp, seg_end = daypart_at(fl.dps, cur)
         seg_b = min(b, seg_end)
+        # Only the broadcast station observes exclusive radio/SoundLink windows.
+        # Ordinary games in other buildings may continue across those boundaries.
+        if fl.slot != fl.default_slot and fl.st.get("slots"):
+            seg_b = b
         m = fl.pick(cur, seg_b - cur, dp)
         if m is None:
             extra = {"daypart": dp["id"]} if dp else {}
