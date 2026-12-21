@@ -176,6 +176,7 @@ type Folder struct {
 }
 
 type Broadcast struct {
+	ExportID byte // shared revision of town status and directory
 	Welcome      Channel
 	WelcomeTx    string
 	Town         Channel
@@ -312,7 +313,7 @@ func Export(b *Broadcast, dir string) (int, error) {
 		return written, errors.New("too many include files or folders")
 	}
 	// directory
-	d := []byte{0, byte(folderCount), 0, 0, 0}
+	d := []byte{b.ExportID, byte(folderCount), 0, 0, 0}
 	for _, fo := range b.Folders {
 		if (fo.Purpose == 1 && len(fo.Files) > 0) || (fo.Purpose != 1 && len(fo.Items) > 0) {
 			return written, fmt.Errorf("folder %q mixes shop and download entries", fo.Name)
@@ -426,7 +427,7 @@ func Export(b *Broadcast, dir string) (int, error) {
 		return written, err
 	}
 	// town status (id 0, no NPC flags)
-	t := []byte{0, 0, 0, 0, 0, 0, 0, b.TownRadio<<6 | b.TownApu<<4, 0}
+	t := []byte{0, b.ExportID, b.ExportID, 0, 0, 0, 0, b.TownRadio<<6 | b.TownApu<<4, 0}
 	for x := 0; x < 8; x++ {
 		var flag byte
 		for y := 0; y < 8; y++ {
