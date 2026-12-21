@@ -11,3 +11,7 @@ None established by the current audit. Do not treat unimplemented reStella funct
 The Python repository XML reader and writer cover message, town and directory snapshots including ordinary files and shop items. Strict parsing intentionally rejects unsupported structures. Native upstream-generated fixtures, custom channels and expansion entries still require audit. Import into the published calendar, path-to-hash resolution, temporal sidecars and approval workflow are not implemented. Synthetic round-trip tests are not evidence of compatibility with the actual SatellaWave application.
 
 Upstream reference: tools/satellawave (pinned submodule).
+
+## Upstream features confirmed by source audit
+
+At revision 52910801677b4c9a370989187adf763df2a4b8cf, [Program.cs, SaveBSXRepository](https://github.com/LuigiBlood/sat_wave/blob/52910801677b4c9a370989187adf763df2a4b8cf/SatellaWave/SatellaWave/Program.cs) serializes nested include files, Event Plaza palette, map, animation frames and tiles, graphics, tileset, collision and doors, EventScript fileType/filePath, and Patch channels. These are reStella gaps, not upstream feature requests. The current building-15 programme folder is not equivalent to the Event Plaza expansion. Preserve these XML structures in editorial workflows before implementing their native binary exporters. Do not execute imported scripts or read referenced files automatically.
