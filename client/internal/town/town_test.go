@@ -272,3 +272,37 @@ func TestNativeBroadcastAcrossBuildings(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestPrepareAdvancesDirectoryRevision(t *testing.T) {
+	t.Setenv("RESTELLA_DATA_DIR", t.TempDir())
+	sys := t.TempDir()
+	if err := os.WriteFile(filepath.Join(sys, "BS-X.bin"), make([]byte, 1024), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	d := &station.Data{Now: time.Date(2026, 12, 21, 12, 0, 0, 0, time.UTC)}
+	for _, want := range []byte{1, 2, 3} {
+		path, b, err := PrepareBroadcast(d, scan.NewIndex(""), sys, "en")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if b.ExportID != want {
+			t.Fatalf("revision = %d, want %d", b.ExportID, want)
+		}
+		for _, tc := range []struct {
+			lci    uint16
+			offset int
+		}{
+			{b.Dir.LCI, 10},
+			{b.Town.LCI, 11},
+			{b.Town.LCI, 12},
+		} {
+			raw, err := os.ReadFile(filepath.Join(filepath.Dir(path), fmt.Sprintf("BSX%04X-0.bin", tc.lci)))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(raw) <= tc.offset || raw[tc.offset] != want {
+				t.Fatalf("LCI %04X offset %d: revision mismatch", tc.lci, tc.offset)
+			}
+		}
+	}
+}
