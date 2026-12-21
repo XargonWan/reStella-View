@@ -231,24 +231,20 @@ def _series_entries(doc, sid="series_demo"):
 def test_series_parts_are_consecutive_in_order(data):
     s, c, e = data
     c = _with_series(c)
-    seen_parts = []
-    for wk in ("2026-W40", "2026-W41", "2026-W42", "2026-W43"):
+    active = []
+    for i in range(40, 48):
+        wk = f"2026-W{i}"
         doc, _ = g.generate_week(s, c, e, wk)
         assert g.check_schedule(doc, c) == []
         L.validate(doc, "schedule", wk)
         ser = _series_entries(doc)
         if not ser:
-            seen_parts.append(None); continue
-        parts = [x["series"]["part"] for x in ser]
-        assert parts == sorted(parts) and len(set(parts)) == len(parts)
-        for a, b in zip(ser, ser[1:]):                  # back to back, no gap
-            assert a["end"] == b["start"]
-        seen_parts.append(parts)
-    active = [p for p in seen_parts if p]
-    assert len(active) == 2 and active[0] == [1, 2] and active[1] == [3, 4]      # progression across weeks
-    # arc: two weeks on, two weeks off, consecutive weeks
-    idx = [i for i, p in enumerate(seen_parts) if p]
-    assert idx[1] - idx[0] == 1
+            continue
+        parts = {x["series"]["part"] for x in ser}
+        assert len(parts) == 1
+        assert all(g.parse_utc(x["start"]).weekday() != 0 for x in ser)
+        active.append(parts.pop())
+    assert sorted(active) == [1, 2, 3, 4]
 
 
 def test_series_parts_never_air_outside_their_block(data):
@@ -381,18 +377,16 @@ def test_filler_in_windows_uses_dayparts_say(data):
     assert all(x["say"] == "interlude" for x in enc)
 
 
-def test_daypart_series_one_part_per_day_consecutive(data):
+def test_daypart_series_repeats_same_episode_six_days(data):
     s, c, e = data
     st, c = _dp_station(s), _dp_catalog(c)
     for wk in ("2026-W40", "2026-W41"):
         doc, _ = g.generate_week(st, c, [], wk)
         ser = [x for x in doc["entries"] if x["source"] == "series"]
         if ser:
-            days = [x["start"][:10] for x in ser]
-            assert len(set(days)) == len(days) and all(_hm(x["start"]) == "09:00" for x in ser)   # same window, one per day
-            d = [datetime.fromisoformat(x.replace("Z", "+00:00")).date().toordinal() for x in days]
-            assert d == list(range(d[0], d[0] + len(d)))                                            # consecutive days
-            assert [x["series"]["part"] for x in ser] == sorted(x["series"]["part"] for x in ser)
+            assert len({x["series"]["part"] for x in ser}) == 1
+            assert len({x["start"][:10] for x in ser}) == 6
+            assert all(_hm(x["start"]) in ("09:00", "21:00") for x in ser)
 
 
 def test_dayparts_validation(data):
