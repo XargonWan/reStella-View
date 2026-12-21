@@ -293,7 +293,6 @@ func Export(b *Broadcast, dir string) (int, error) {
 	folderCount := len(b.Folders)
 	for _, fo := range b.Folders {
 		for _, f := range fo.Files {
-			allFiles = append(allFiles, f)
 			for _, child := range f.Includes {
 				if child == nil || len(child.Includes) > 0 {
 					return written, errors.New("invalid nested include chain")
@@ -304,6 +303,7 @@ func Export(b *Broadcast, dir string) (int, error) {
 				includeCount += len(f.Includes)
 				allFiles = append(allFiles, f.Includes...)
 			}
+			allFiles = append(allFiles, f)
 		}
 	}
 	if includeCount > 0 {
