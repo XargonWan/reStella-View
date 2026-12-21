@@ -4,6 +4,7 @@ package town
 
 import (
 	"errors"
+	"strconv"
 	"os"
 	"path/filepath"
 	"time"
@@ -143,7 +144,15 @@ func Build(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Loc
 			if jp {
 				lines = person.ja
 			}
-			b.Folders = append(b.Folders, &bsx.Folder{Name: person.name, Message: bsx.Cut(festiveLine(lines[shift%len(lines)], id, d.Now, jp), 254), Type: 1, ID: byte(id), Mugshot: 16})
+			line := lines[shift%len(lines)]
+			language := "en"
+			if jp {
+				language = "ja"
+			}
+			if override := d.Station.Dialogue["npc_"+strconv.Itoa(id)][language]; override != "" {
+				line = override
+			}
+			b.Folders = append(b.Folders, &bsx.Folder{Name: person.name, Message: bsx.Cut(festiveLine(line, id, d.Now, jp), 254), Type: 1, ID: byte(id), Mugshot: 16})
 		}
 	}
 	return b, nil
