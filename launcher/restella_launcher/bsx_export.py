@@ -205,8 +205,8 @@ def _item_entry(i: Item) -> bytes:
             + f'{i.price:012d}'.encode('ascii') + bytes([not i.oneuse]) + bytes(26))
 
 
-def _file_entry(f: File, data_size: int) -> bytearray:
-    c = bytearray([f.file_id, 0])
+def _file_entry(f: File, data_size: int, next_file: File | None = None, included: bool = False) -> bytearray:
+    c = bytearray([1 if included else f.file_id, 0])
     c += _fixed(sjis(f.name), 20) + b"\x00"
     d = sjis(dialogue(f.desc, 254))
     c.append(len(d) + 1); c += d; c.append(0)
@@ -221,14 +221,18 @@ def _file_entry(f: File, data_size: int) -> bytearray:
     c.append(((sh << 3) | (sm >> 3)) & 0xFF)
     c.append(((sm << 5) | eh) & 0xFF)
     c.append((em << 2) & 0xFF)
-    c += bytes([0, 0, 0, 0, 0, 0])     # no include files
+    if next_file is not None:
+        c += next_file.service.to_bytes(2, "big") + next_file.program.to_bytes(2, "big")
+    else:
+        c += bytes(4)
+    c += bytes(2)
     return c
 
 
 def export(channels: list[Channel], out_dir: Path, export_id: int = 0) -> list[Path]:
     """Write all BSX files for `channels` into out_dir; returns the written paths."""
-    if any(f.includes for ch in channels if isinstance(ch, Directory) for fo in ch.folders for f in fo.files):
-        raise ExportError('Native include-file export is not implemented')
+    if any(i.includes for ch in channels if isinstance(ch, Directory) for fo in ch.folders for f in fo.files for i in f.includes):
+        raise ExportError('Nested include-file chains are unsupported')
     out_dir.mkdir(parents=True, exist_ok=True)
     written: list[Path] = []
     files: list[File] = []
@@ -239,7 +243,11 @@ def export(channels: list[Channel], out_dir: Path, export_id: int = 0) -> list[P
                 files += fo.files
     for ch in channels:
         if isinstance(ch, Directory):
-            c = bytearray([export_id, len(ch.folders) & 0xFF, 0, 0, 0])
+            chains = [f.includes for fo in ch.folders for f in fo.files if f.includes]
+            count = sum(map(len, chains))
+            if count > 255 or len(ch.folders) + bool(count) > 255:
+                raise ExportError('Too many include files or folders')
+            c = bytearray([export_id, len(ch.folders) + bool(count), 0, 0, 0])
             for fo in ch.folders:
                 if (fo.purpose == 1 and fo.files) or (fo.purpose != 1 and fo.items):
                     raise ExportError('folder mixes shop and download entries')
@@ -277,7 +285,20 @@ def export(channels: list[Channel], out_dir: Path, export_id: int = 0) -> list[P
                         arr[o + 6] = 0xFF; arr[o + 7] = 0xFF; arr[o + 0x0A] = 0xFF
                     written += save_channel_file(bytes(arr), f.lci, out_dir)
                     file_ids.append(f.file_id)
-                    c += _file_entry(f, size)
+                    c += _file_entry(f, size, f.includes[0] if f.includes else None)
+            if count:
+                c += bytes([0, count]) + _fixed(b'Include', 20) + b'\x00'
+                c += bytes([14]) + b'Include Files\x00'
+                c += bytes([4, 0x15, 0, 0, 16, 0, 0, 0])
+                for chain in chains:
+                    for index, included in enumerate(chain):
+                        raw = Path(included.path).read_bytes()
+                        limits = {1: 0x80000, 2: 0x100000, 3: 0x80000}
+                        if len(raw) > limits.get(included.dest, 0xFFFFFF):
+                            raise ExportError('Include file exceeds destination capacity')
+                        written += save_channel_file(raw, included.lci, out_dir)
+                        following = chain[index + 1] if index + 1 < len(chain) else None
+                        c += _file_entry(included, len(raw), following, included=True)
             c.append(0)                                        # no expansion entries
             if len(c) > 0x4000:
                 raise ExportError("directory too big (max 16 KiB); reduce files or text")
@@ -305,7 +326,9 @@ def export(channels: list[Channel], out_dir: Path, export_id: int = 0) -> list[P
     for ch in channels:
         if isinstance(ch, Directory):
             for fo in ch.folders:
-                ordered += fo.files
+                for f in fo.files:
+                    ordered.append(f)
+                    ordered.extend(f.includes)
         ordered.append(ch)
     services: list[int] = []
     for ch in ordered:
