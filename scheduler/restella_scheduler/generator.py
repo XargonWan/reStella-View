@@ -395,9 +395,18 @@ def _slot_rng(seed: str, slot: str, first: bool) -> random.Random:
     return random.Random(int(seed, 16) if first else int(hashlib.sha256(f"{seed}|{slot}".encode()).hexdigest(), 16))
 
 
+def _schedule_config(station: dict) -> dict:
+    """Resident dialogue is presentation metadata, not a scheduling input."""
+    config = dict(station)
+    if "dialogue" in config:
+        config["dialogue"] = {key: value for key, value in config["dialogue"].items()
+                              if not key.startswith("npc_")}
+    return config
+
+
 def generate_week(station: dict, catalog: dict, events: list[dict], week_id: str) -> tuple[dict, list[str]]:
     lo, hi = week_bounds(week_id)
-    cv, ch = catalog_version(catalog), canonical_hash(station)
+    cv, ch = catalog_version(catalog), canonical_hash(_schedule_config(station))
     seed = make_seed(week_id, cv, ch)
     filler_item = catalog[station["filler_content"]]
     slots = [s["id"] for s in slots_of(station)]
@@ -464,7 +473,7 @@ def generate_week(station: dict, catalog: dict, events: list[dict], week_id: str
 def generate_fallback(station: dict, catalog: dict) -> dict:
     """A 7-day loop per slot built only from fallback_eligible items, anchored at a fixed Monday."""
     lo, hi = REFERENCE_MONDAY, REFERENCE_MONDAY + timedelta(days=7)
-    cv, ch = catalog_version(catalog), canonical_hash(station)
+    cv, ch = catalog_version(catalog), canonical_hash(_schedule_config(station))
     seed = make_seed("fallback", cv, ch)
     slots = [s["id"] for s in slots_of(station)]
     entries: list[dict] = []
