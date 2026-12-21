@@ -47,6 +47,12 @@ def test_include_roundtrip(tmp_path):
                              folders=[bx.Folder("Games", "Play", files=[parent])])]
     assert from_xml(to_xml(channels)) == channels
     out = tmp_path / "output"
-    with pytest.raises(bx.ExportError, match="include-file"):
-        bx.export(channels, out)
-    assert not out.exists()
+    payload = tmp_path / "payload.bin"
+    payload.write_bytes(b"synthetic")
+    parent.path = included.path = str(payload)
+    bx.export(channels, out)
+    directory = (out / "BSX0122-0.bin").read_bytes()[10:]
+    assert directory[1] == 2
+    assert b"Include Files\x00" in directory
+    assert bytes([0, 1, 0, 4, 0, 0]) in directory
+    assert (out / "BSX0125-0.bin").read_bytes()[10:] == b"synthetic"
