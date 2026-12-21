@@ -407,6 +407,10 @@ func (g *Game) startCore(content, title, slot string, e *station.Entry) {
 		g.say("Running: %s (this core cannot keep the Memory Pack)", title)
 		return
 	}
+	if c.PackRepaired != "" {
+		g.say("Running: %s. The Memory Pack was damaged (an interrupted download) and was replaced; the old one is kept as %s", title, filepath.Base(c.PackRepaired))
+		return
+	}
 	g.say("Running: %s", title)
 }
 

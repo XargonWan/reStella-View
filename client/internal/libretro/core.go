@@ -14,6 +14,7 @@ import (
 	"runtime"
 	"strings"
 	"sync"
+	"time"
 	"unsafe"
 
 	"github.com/ebitengine/purego"
@@ -130,9 +131,12 @@ type Core struct {
 	srmPth string
 	loaded bool
 
-	packPth   string // Memory Pack file (BS-X subsystem load only)
-	packSaved []byte // what is on disk, so unchanged packs are not rewritten
-	frames    int
+	packPth string // Memory Pack file (BS-X subsystem load only)
+
+	// PackRepaired is the backup path of a Memory Pack whose header was unusable and was replaced by a blank one.
+	PackRepaired string
+	packSaved    []byte // what is on disk, so unchanged packs are not rewritten
+	frames       int
 }
 
 var current *Core // libretro callbacks are plain C functions, so one active core at a time
@@ -214,6 +218,15 @@ func (c *Core) LoadBSX(shellPath, packPath string) error {
 		return err
 	}
 	pack, err := os.ReadFile(packPath)
+	if err == nil && len(pack) == PackSize && !PackUsable(pack) {
+		// The pack has no header the BIOS accepts (an interrupted download erased it). The BIOS would stop at
+		// "Error 08, Memory pack not correctly inserted" on every start. Keep the old file aside, start blank.
+		backup := fmt.Sprintf("%s.corrupt-%d", packPath, time.Now().Unix())
+		if os.Rename(packPath, backup) == nil {
+			c.PackRepaired = backup
+			err = errors.New("pack replaced")
+		}
+	}
 	if err != nil || len(pack) != PackSize {
 		pack = blankPack()
 		if err := os.MkdirAll(filepath.Dir(packPath), 0o755); err != nil {
@@ -280,6 +293,25 @@ func blankPack() []byte {
 	b[hdr+0x18] = 0x20 // bank
 	b[hdr+0x1A] = 0x33 // fixed value
 	return b
+}
+
+// PackUsable reports whether the BIOS will accept pack as an inserted Memory Pack: Snes9x (bsx.c is_bsx) needs a valid
+// BS header at the LoROM (0x7FC0) or HiROM (0xFFC0) offset. A pack whose header block was erased and never rewritten
+// (a download cut short) fails this and makes the BS-X stop at Error 08 at every start.
+func PackUsable(pack []byte) bool {
+	if len(pack) != PackSize {
+		return false
+	}
+	return isBSXHeader(pack[0x7FC0:]) || isBSXHeader(pack[0xFFC0:])
+}
+
+func isBSXHeader(p []byte) bool {
+	validBank := func(b byte) bool { return b == 32 || b == 33 || b == 48 || b == 49 }
+	if !((p[26] == 0x33 || p[26] == 0xFF) && (p[21] == 0 || p[21]&131 == 128) && validBank(p[24])) {
+		return false
+	}
+	m := p[22] // as the C code: int arithmetic, so a size nibble of 0 passes too
+	return (m == 0xFF && p[23] == 0xFF) || (m&0xF == 0 && int(m>>4)-1 < 12)
 }
 
 // HasPack reports whether the Memory Pack is being persisted (fork core, subsystem load).

@@ -82,3 +82,60 @@ func TestBSXPackPersists(t *testing.T) {
 		t.Fatalf("pack byte after restart = %#x, want 0x5a", got)
 	}
 }
+
+func TestPackUsableMatchesWhatTheBIOSAccepts(t *testing.T) {
+	if !PackUsable(blankPack()) {
+		t.Fatal("the blank pack the client creates must be usable")
+	}
+	erased := make([]byte, PackSize)
+	for i := range erased {
+		erased[i] = 0xFF
+	}
+	if PackUsable(erased) {
+		t.Fatal("a pack with its header block erased gives Error 08 in the BIOS (checked with the real BIOS)")
+	}
+	if PackUsable(make([]byte, 100)) {
+		t.Fatal("wrong size")
+	}
+	hi := make([]byte, PackSize)
+	copy(hi[0xFFC0:], blankPack()[0x7FC0:0x7FC0+0x20])
+	if !PackUsable(hi) {
+		t.Fatal("a HiROM header counts too")
+	}
+}
+
+func TestLoadBSXSetsAsideAPackWithoutHeader(t *testing.T) {
+	core, sys, shell := os.Getenv("RESTELLA_TEST_CORE"), os.Getenv("RESTELLA_TEST_SYSTEM"), os.Getenv("RESTELLA_TEST_BSX_SHELL")
+	if core == "" || shell == "" {
+		t.Skip("no local fork core / BS-X shell configured")
+	}
+	saves := t.TempDir()
+	pack := filepath.Join(saves, "t.bs")
+	bad := make([]byte, PackSize)
+	for i := range bad {
+		bad[i] = 0xFF
+	}
+	bad[0x8000] = 0x42 // stands for a half-written program
+	if err := os.WriteFile(pack, bad, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	c, err := Open(core, sys, saves)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer c.Close()
+	if err := c.LoadBSX(shell, pack); err != nil {
+		t.Fatal(err)
+	}
+	if c.PackRepaired == "" {
+		t.Fatal("the unusable pack was not set aside")
+	}
+	kept, err := os.ReadFile(c.PackRepaired)
+	if err != nil || kept[0x8000] != 0x42 {
+		t.Fatal("the old pack must be kept, not deleted")
+	}
+	now, _ := os.ReadFile(pack)
+	if !PackUsable(now) {
+		t.Fatal("the new pack must be usable")
+	}
+}
