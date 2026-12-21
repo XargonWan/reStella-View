@@ -1,0 +1,14 @@
+/home/xargon/gits/restella-view-bds/tools/sw-harness/obj/Release/net10.0/SwHarness.GeneratedMSBuildEditorConfig.editorconfig
+/home/xargon/gits/restella-view-bds/tools/sw-harness/obj/Release/net10.0/SwHarness.csproj.CoreCompileInputs.cache
+/home/xargon/gits/restella-view-bds/tools/sw-harness/obj/Release/net10.0/SwHarness.sourcelink.json
+/tmp/swh/SwHarness
+/tmp/swh/SwHarness.deps.json
+/tmp/swh/SwHarness.runtimeconfig.json
+/tmp/swh/SwHarness.dll
+/tmp/swh/SwHarness.pdb
+/home/xargon/gits/restella-view-bds/tools/sw-harness/obj/Release/net10.0/SwHarness.dll
+/home/xargon/gits/restella-view-bds/tools/sw-harness/obj/Release/net10.0/refint/SwHarness.dll
+/home/xargon/gits/restella-view-bds/tools/sw-harness/obj/Release/net10.0/SwHarness.pdb
+/home/xargon/gits/restella-view-bds/tools/sw-harness/obj/Release/net10.0/SwHarness.genruntimeconfig.cache
+/home/xargon/gits/restella-view-bds/tools/sw-harness/obj/Release/net10.0/ref/SwHarness.dll
+/home/xargon/gits/restella-view-bds/tools/sw-harness/obj/Release/net10.0/SwHarness.csproj.Up2Date

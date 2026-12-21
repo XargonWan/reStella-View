@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Headless build of the REAL SatellaWave Program.cs/ChannelClass.cs (git submodule tools/satellawave)
+       with stubs for the WinForms types. Produces golden BS-X broadcast files from a SatellaWave XML. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <StartupObject>SwHarness.Entry</StartupObject>
+    <NoWarn>CS0168;CS0219;CS0162;CS0414;CS0649;CS8981;CS0108;CS0114;CS0659;CS0661</NoWarn>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../satellawave/SatellaWave/SatellaWave/Program.cs" />
+    <Compile Include="../satellawave/SatellaWave/SatellaWave/ChannelClass.cs" />
+    <Compile Include="Stubs.cs" />
+  </ItemGroup>
+</Project>
