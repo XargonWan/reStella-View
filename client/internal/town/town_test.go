@@ -279,7 +279,7 @@ func TestPrepareAdvancesDirectoryRevision(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(sys, "BS-X.bin"), make([]byte, 1024), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	d := &station.Data{Now: time.Date(2026, 12, 21, 12, 0, 0, 0, time.UTC)}
+	d := &station.Data{Now: time.Date(2026, 12, 21, 12, 0, 0, 0, time.UTC), SlotIDs: []string{"a"}, Station: station.Station{Slots: []station.Slot{{ID: "a", Name: "A", BuildingID: 2}}}}
 	for _, want := range []byte{1, 2, 3} {
 		path, b, err := PrepareBroadcast(d, scan.NewIndex(""), sys, "en")
 		if err != nil {
