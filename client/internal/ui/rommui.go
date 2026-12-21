@@ -60,12 +60,14 @@ func (g *Game) pairRomm(base, code string) {
 		tok, err := c.Pair(code)
 		g.mu.Lock()
 		g.busy = ""
+		if err == nil {
+			g.cfg.RommURL, g.cfg.RommToken = c.Base, tok
+		}
 		g.mu.Unlock()
 		if err != nil {
 			g.say("RomM: %v", err)
 			return
 		}
-		g.cfg.RommURL, g.cfg.RommToken = c.Base, tok
 		_ = g.cfg.Save()
 		g.say("RomM connected: %s", c.Base)
 	}()

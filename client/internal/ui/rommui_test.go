@@ -104,11 +104,15 @@ func TestPairingPromptFlowStoresTheTokenAndKeepsConfigPrivate(t *testing.T) {
 	g := &Game{ix: scan.NewIndex(""), cfg: config.Load()}
 	g.pairRomm(srv.URL, "MXWT-SDZE")
 	deadline := time.Now().Add(5 * time.Second)
-	for time.Now().Before(deadline) && g.cfg.RommToken == "" {
+	token := func() string { g.mu.Lock(); defer g.mu.Unlock(); return g.cfg.RommToken }
+	for time.Now().Before(deadline) && token() == "" {
 		time.Sleep(20 * time.Millisecond)
 	}
 	if g.cfg.RommToken != "rmm_new" || g.cfg.RommURL != srv.URL {
 		t.Fatalf("%+v", g.cfg)
+	}
+	for time.Now().Before(deadline) && config.Load().RommToken == "" { // Save runs just after the token is set
+		time.Sleep(20 * time.Millisecond)
 	}
 	if c := config.Load(); c.RommToken != "rmm_new" {
 		t.Fatal("the token must be saved")
