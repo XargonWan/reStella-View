@@ -39,3 +39,21 @@ func TestResetButtonDoesNotCoverTheMenuButtonInAnyLayout(t *testing.T) {
 	}
 	compact = false
 }
+
+func TestRunningClickRoutesResetAndMenu(t *testing.T) {
+	g := &Game{}
+	now := time.Date(2026, 12, 21, 20, 0, 0, 0, time.UTC)
+	r, m := g.resetBtn(), g.menuBtn()
+	if g.clickRunning(int(r.x)+2, int(r.y)+2, now) {
+		t.Fatal("Reset must not leave the game")
+	}
+	if g.resetArmed.IsZero() {
+		t.Fatal("the first press on Reset must arm it (it was ignored: the button was not wired to any click)")
+	}
+	if !g.clickRunning(int(m.x)+2, int(m.y)+2, now) {
+		t.Fatal("Menu leaves the game")
+	}
+	if g.clickRunning(5, 500, now) {
+		t.Fatal("a press elsewhere does nothing")
+	}
+}

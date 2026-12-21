@@ -500,7 +500,7 @@ func (g *Game) Update() error {
 	if g.mode == modeRunning && g.core != nil {
 		g.pollGameInput()
 		g.core.Run()
-		if inpututil.IsKeyJustPressed(ebiten.KeyEscape) || g.clickedBack() {
+		if inpututil.IsKeyJustPressed(ebiten.KeyEscape) || g.runningClick() {
 			g.stopCore()
 		}
 		return nil
@@ -522,9 +522,24 @@ func (g *Game) pressed() (int, int, bool) {
 	return 0, 0, false
 }
 
-func (g *Game) clickedBack() bool {
-	if x, y, ok := g.pressed(); ok {
-		return g.menuBtn().contains(x, y)
+// runningClick handles a press while a game runs: Reset arms, then restarts on the second press (the restart replaces
+// the core, so nothing else may touch it afterwards); Menu asks to leave. It reports whether to leave.
+func (g *Game) runningClick() bool {
+	x, y, ok := g.pressed()
+	if !ok {
+		return false
+	}
+	return g.clickRunning(x, y, time.Now())
+}
+
+func (g *Game) clickRunning(x, y int, now time.Time) (leave bool) {
+	switch {
+	case g.resetBtn().contains(x, y):
+		if g.resetPress(now) {
+			g.resetCore()
+		}
+	case g.menuBtn().contains(x, y):
+		return true
 	}
 	return false
 }
