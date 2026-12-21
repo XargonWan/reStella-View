@@ -14,12 +14,21 @@ def inspect(path):
     items = []
     for i in range(count):
         entry = data[0x26 + i*4:0x2a + i*4]
-        items.append({"type": entry[0], "pointer": f"{int.from_bytes(entry[1:], 'little'):06X}"})
+        pointer = int.from_bytes(entry[1:], "little")
+        cards = {0x88C2B8: 5, 0x88C347: 4, 0x88C3D6: 3, 0x88C465: 2, 0x88C4F4: 1}
+        item = {"type": entry[0], "storage": {0: "ROM", 1: "RAM"}.get(entry[0], "unknown"),
+                "pointer": f"{pointer:06X}"}
+        if entry[0] == 0 and pointer in cards:
+            item["telephone_calls"] = cards[pointer]
+        items.append(item)
     counters = {name: int.from_bytes(data[offset:offset+2], "little")
                 for name, offset in (("sprint_shoes", 0x95c), ("telephone_cards", 0x960),
                                      ("transfer_devices", 0x962), ("fishing_rods", 0x964),
                                      ("club_cards", 0x966))}
-    return {"money_raw": data[0x1e:0x24].hex(), "items": items, "counters": counters}
+    return {"money_raw": data[0x1e:0x24].hex(), "items": items, "counters": counters,
+            "mr_money_flags": {str(amount): data[0x970+i] for i, amount in enumerate((500, 1000, 5000))},
+            "telephone_calls_raw": int.from_bytes(data[0x95e:0x960], "little"),
+            "sprint_time_raw": int.from_bytes(data[0x95a:0x95c], "little")}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
