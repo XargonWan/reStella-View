@@ -15,3 +15,7 @@ Upstream reference: tools/satellawave (pinned submodule).
 ## Upstream features confirmed by source audit
 
 At revision 52910801677b4c9a370989187adf763df2a4b8cf, [Program.cs, SaveBSXRepository](https://github.com/LuigiBlood/sat_wave/blob/52910801677b4c9a370989187adf763df2a4b8cf/SatellaWave/SatellaWave/Program.cs) serializes nested include files, Event Plaza palette, map, animation frames and tiles, graphics, tileset, collision and doors, EventScript fileType/filePath, and Patch channels. These are reStella gaps, not upstream feature requests. The current building-15 programme folder is not equivalent to the Event Plaza expansion. Preserve these XML structures in editorial workflows before implementing their native binary exporters. Do not execute imported scripts or read referenced files automatically.
+
+## Include files: implementation notes
+
+Upstream Program.cs ExportBSX counts nested files separately, increments the directory folder count when includes exist, and emits a dedicated "Include" folder with purpose/type byte 0x04. XML nests each include file under its parent download file. Do not model includes as independently scheduled programmes. Native port must reproduce parent references, hidden folder records, channel map and payload export in both clients; verify against upstream binary fixtures before enabling. The editorial XML tree already preserves these nested elements; the strict native importer must continue rejecting them until the native exporter is implemented.
