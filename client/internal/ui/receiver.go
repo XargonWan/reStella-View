@@ -33,14 +33,18 @@ func (g *Game) drawReceiver(dst *ebiten.Image, x, y, w float64, maxRows int) flo
 	strokeRect(dst, x, y, w, h, colLine)
 	drawText(dst, "BS-X RECEIVER", x+10, y+8, 14, colGold, true)
 	if len(rows) == 0 {
-		drawText(dst, "Start BS-X to see what it is offered.", x+10, y+34, 13, colMuted, false)
+		message := "Start BS-X to see what it is offered."
+		if !at.IsZero() {
+			message = "No native programmes exported at " + at.Format("15:04") + ". Reset to refresh."
+		}
+		drawText(dst, wrapOne(message, w-20, 13), x+10, y+34, 13, colMuted, false)
 		return h + 6
 	}
 	drawText(dst, fmt.Sprintf("Offered at %s (what was on air). Reset to refresh.", at.Format("15:04")), x+10, y+30, 12, colMuted, false)
 	yy := y + 52
 	for i := 0; i < n; i++ {
 		r := rows[i]
-		if l := wrap(r.title, 13, w-96, false, 1); len(l) > 0 {
+		if l := wrap(r.building+": "+r.title, 13, w-96, false, 1); len(l) > 0 {
 			drawText(dst, l[0], x+10, yy, 13, colFG, false)
 		}
 		drawText(dst, "to "+r.until, x+w-72, yy, 13, colMuted, false)
