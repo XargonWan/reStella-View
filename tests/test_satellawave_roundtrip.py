@@ -56,3 +56,6 @@ def test_include_roundtrip(tmp_path):
     assert b"Include Files\x00" in directory
     assert bytes([0, 1, 0, 4, 0, 0]) in directory
     assert (out / "BSX0125-0.bin").read_bytes()[10:] == b"synthetic"
+    channel_map = (out / "BSX0124-0.bin").read_bytes()
+    assert [int.from_bytes(channel_map[i+1:i+3], "big")
+            for i in range(16, 16+3*13, 13)] == [4, 3, 2]
