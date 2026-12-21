@@ -5,7 +5,7 @@ the left bezel shows what is on air in every BS-X building (with its readiness a
 
 It does not contain an emulator: it hosts the existing **Snes9x Libretro core** (no new core, see ADR 0002) through the libretro C ABI
 (dlopen via purego, no cgo). The core is not bundled either: **Install core** downloads the RetroXR/snes9x build (GitHub releases; it persists the BS-X Memory Pack), or the client uses a core you already have
-(RetroArch, RetroDECK folders are searched; `RESTELLA_CORE` overrides).
+(RetroArch/RetroDECK cores are NOT used: stock Snes9x cannot keep the BS-X Memory Pack; `RESTELLA_CORE`/`core_path` override explicitly).
 
 ## Releases
 Every push to `main` that touches `client/` or `launcher/` publishes a release: the pipeline computes the version from the conventional commit messages since the last tag (`feat` bumps the minor, `type!:` or `BREAKING CHANGE` the major, anything else the patch), builds all platforms, creates the tag and the GitHub release. Nobody tags by hand.

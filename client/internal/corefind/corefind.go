@@ -61,28 +61,22 @@ func DownloadURL() string {
 	return ""
 }
 
-// Find returns the first usable core: configured path, the app's cores folder, then well-known RetroArch folders.
+// sourceMark is written beside the core Install downloads. Only a core carrying it is taken from the app
+// folder, so a stock Snes9x left there by an older version (no Memory Pack) is ignored and reinstalled.
+const sourceMark = "retroxr-snes9x"
+
+// Find returns the core to use: the one the user configured explicitly (config core_path / RESTELLA_CORE),
+// else the RetroXR/snes9x build installed in the app's cores folder. Stock Snes9x cores found in
+// RetroArch/RetroDECK/system folders are deliberately NOT used: they cannot keep the BS-X Memory Pack and
+// give "no signal" on a subsystem load. (Revisit once the fix is merged upstream.)
 func Find(configured string) string {
-	cands := []string{configured, filepath.Join(config.DataDir(), "cores", coreFileName())}
-	home, _ := os.UserHomeDir()
-	switch runtime.GOOS {
-	case "linux":
-		cands = append(cands,
-			filepath.Join(home, ".config/retroarch/cores/snes9x_libretro.so"),
-			filepath.Join(home, "retrodeck/cores/snes9x_libretro.so"),
-			"/usr/lib64/libretro/snes9x_libretro.so", "/usr/lib/libretro/snes9x_libretro.so", "/usr/lib/x86_64-linux-gnu/libretro/snes9x_libretro.so")
-	case "windows":
-		if a := os.Getenv("APPDATA"); a != "" {
-			cands = append(cands, filepath.Join(a, "RetroArch", "cores", "snes9x_libretro.dll"))
-		}
-		cands = append(cands, `C:\RetroArch-Win64\cores\snes9x_libretro.dll`)
+	if st, err := os.Stat(configured); configured != "" && err == nil && !st.IsDir() {
+		return configured
 	}
-	for _, c := range cands {
-		if c == "" {
-			continue
-		}
-		if st, err := os.Stat(c); err == nil && !st.IsDir() {
-			return c
+	p := filepath.Join(config.DataDir(), "cores", coreFileName())
+	if st, err := os.Stat(p); err == nil && !st.IsDir() {
+		if b, err := os.ReadFile(p + ".source"); err == nil && strings.TrimSpace(string(b)) == sourceMark {
+			return p
 		}
 	}
 	return ""
@@ -142,6 +136,9 @@ func Install() (path, sum string, err error) {
 		_ = os.Remove(path) // rename does not overwrite on Windows
 	}
 	if err := os.Rename(path+".tmp", path); err != nil {
+		return "", "", err
+	}
+	if err := os.WriteFile(path+".source", []byte(sourceMark+"\n"), 0o644); err != nil {
 		return "", "", err
 	}
 	h := sha256.Sum256(data)
