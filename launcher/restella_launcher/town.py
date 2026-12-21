@@ -75,6 +75,9 @@ def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=N
             end = (e.hour, e.minute) if e.date() == s.date() else (23, 59)     # no cross-midnight windows
             size = len(open(path, "rb").read())
             line = entry_line(station, r, m, lang)["text"]
+            portrait = m.get("mugshot")
+            if not folder.files and type(portrait) is int and 0 <= portrait <= 16:
+                folder.mugshot = portrait
             folder.files.append(bx.File(
                 0x0103, next_program << 8, _cut(r["title"], 20), lci(), file_id=next_id, desc=_cut(line, 254), path=path,
                 autostart=1, at_home=not _soundlink(m), dest=1 if size <= 0x80000 else 2, month=s.month, day=s.day, start=(s.hour, s.minute), end=end))
