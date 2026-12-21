@@ -176,3 +176,51 @@ func TestOnlyWhatIsOnAirNowIsOfferedToTheBSX(t *testing.T) {
 		t.Fatalf("the BS-X was offered %v; only what is on air may be (a programme two hours ahead was received and played)", got)
 	}
 }
+
+func TestEventPlazaOnlyAdvertisedWithReadyBroadcast(t *testing.T) {
+	t.Setenv("RESTELLA_DATA_DIR", t.TempDir())
+	dir, sys := t.TempDir(), t.TempDir()
+	rom := make([]byte, 0x40000)
+	rom[13] = 7
+	if err := os.WriteFile(filepath.Join(dir, "event.sfc"), rom, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(sys, "BS-X.bin"), make([]byte, 1024), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	sum := sha256.Sum256(rom)
+	m := station.Manifest{ID: "event", Title: "Event", LoadMode: "bsx_rom", Files: []station.File{{Role: "rom", Name: "event.sfc", SHA256: hex.EncodeToString(sum[:]), Source: "user_provided"}}}
+	m.Core.ID = "snes9x"
+	now := time.Date(2026, 12, 21, 12, 0, 0, 0, time.UTC)
+	d := &station.Data{Now: now, SlotIDs: []string{"event_plaza"}, Station: station.Station{Slots: []station.Slot{{ID: "event_plaza", Name: "Event Plaza", BuildingID: 15}}},
+		Catalog: map[string]station.Manifest{"event": m},
+		Entries: []station.Entry{{ID: "1", Slot: "event_plaza", ContentID: "event", Title: "Event", Start: now, End: now.Add(time.Hour)}}}
+	ix := scan.NewIndex("")
+	ix.Scan([]string{dir})
+	for _, tc := range []struct {
+		name string
+		at   time.Time
+		want bool
+	}{
+		{"before", now.Add(-time.Minute), false},
+		{"during", now, true},
+		{"after", now.Add(time.Hour), false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			d.Now = tc.at
+			b, err := Build(d, ix, sys, "en", time.UTC)
+			if err != nil {
+				t.Fatal(err)
+			}
+			found := false
+			for _, f := range b.Folders {
+				if f.Type == 0 && f.ID == 15 {
+					found = true
+				}
+			}
+			if found != tc.want {
+				t.Fatalf("Event Plaza present=%v, want %v", found, tc.want)
+			}
+		})
+	}
+}
