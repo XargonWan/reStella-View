@@ -70,7 +70,7 @@ game-written balance in a second session: see the verification runs.)
 | # | Mechanism | Native? | Protocol needed | Save risk | BIOS testing needed | Verdict |
 |---|---|---|---|---|---|---|
 | A | Games paying GIGA (finding 1) | yes, the game's own code | none: air the title through the town (`bsx_rom`/SoundLink path), the core must map BS-X SRAM while the game runs | low: the game writes the BIOS's own format incl. checksum; only risk is a core that does not save SRAM after a game | play one title, compare money before/after with `inspect_bsx_sram.py`, reload | **feasible now**, test first |
-| B | Mr. Money | yes | town status NPC flag on the scheduled day (SatellaWave `npc_flags`, already exported) | none (BIOS writes it) | find the flag bit, talk to him, check +500G and `$0970` | **verified** (flags 56/57/58); needs only scheduling (client roster change) |
+| B | Mr. Money | yes | town status NPC flag on the scheduled day (SatellaWave `npc_flags`, already exported) | none (BIOS writes it) | find the flag bit, talk to him, check +500G and `$0970` | **verified** (flags 56/57/58); scheduled once a week per amount (event table), verified via the real town export |
 | C | Fishing + Fisher Take | yes | his NPC flag; a shop or ROM sale of the rod | none | buy rod (blocked on shops), fish, sell | **feasible after shops**; rod sale is unknown (see items page) |
 | D | Score passwords to prizes | historical, off-line | custom: client-side password decoder + leaderboard | none if only displayed | decode passwords (encoding unknown) | **research**; any GIGA payout would be custom |
 | E | Client bridge crediting GIGA | no | client writes SRAM `$001E` + checksum + backup | high: corrupt save, Error on boot; forbidden in production by current rules | full checksum model of banks `$10-$12` | **not planned**; only as an explicit, opt-in, labelled-custom experiment on copies |
@@ -129,10 +129,18 @@ Identify their NPC flag ids (SatellaWave NPC list + probe runs), add them to tow
 editorial choices (historical days unknown), with a cap so Mr. Money's three gifts are spread out.
 Accept when: talking to him in a probe run sets `$0970` and adds 500G on a copy; the schedule
 validates; the editorial choice is written in the NPC docs.
-Status: the probe half is **done** (flags 56-58, see finding 2). Scheduling is blocked on the
-clients: `town.Build` (Go) and the launcher raise only ids in `Residents`/`RESIDENTS`, which stop
-at 43, so a scheduled 56 would be dropped. Because the BIOS re-arms his gift whenever the flag
-drops, the "cap" must be the schedule itself (e.g. one appearance per week per amount).
+Status: **scheduled and verified through the real town export** (December 2026). The event table
+`town.Events`/`EVENTS` lets the clients raise 46/56/57/58 without a folder; the generator places each
+Mr. Money amount once a week in one 2-hour block (rule in Original-town-story.md). Probe runs with the
+World W52 schedule from `build/site` (no `-npcs`/`-flags`, chained `-srm/-keep` copies, `-watch`):
+- 12-25 08:30 UTC (block with 56): +500G (5000 -> 5500), `$0970` = 1 at frame 4172.
+- same block, next session (09:10): no payment, `$0970` stays 1.
+- 10:30 (no Mr. Money): `$0970` cleared at frame 832, no money change.
+- 12-23 02:30 (block with 58): +5000G (5500 -> 10500), `$0972` = 1.
+- 12-26 06:30 (block with 57, guide MIO): the scripted walk did not reach him (no payment in 6 walk
+  variants); with the same flags but Otakuman as guide (`-npcs 6,36,24,33,57`) the same walk got +1000G.
+  The walk recipe depends on the guide near the start, not on the schedule.
+Fisher Take is scheduled but still not found in town (three more walks north/east of the start).
 
 ### Phase 4 - shops (depends on the items page)
 Run the broadcast-item experiment; then publish one **custom** shop folder whose items are text-only

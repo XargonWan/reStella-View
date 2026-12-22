@@ -94,10 +94,17 @@ Go client and the Python launcher both read those lines, and one line is shown p
   her school uniform (id 18) on JST weekdays 08-16 and in her idol outfit (id 17) otherwise. Satebo speaks only
   through the welcome channel.
 - **Left out**: 0 (coconut), 3 and 4 (Bakusho Mondai, real performers we will not put words in the mouth of),
-  44-45 (custom script triggers: raising them replaces the whole town screen in the BIOS), 46 (Fisher Take), 47-55
-  (gameplay flags) and 56-58 (Mr. Money). Fisher Take and Mr. Money change the player's money: they belong to the
-  GIGA earning work, not to the dialogue rotation. The clients never raise a flag for an id missing from their
-  resident table.
+  44-45 (custom script triggers: raising them replaces the whole town screen in the BIOS) and 47-55 (gameplay
+  flags). The clients never raise a flag for an id missing from their resident or event table.
+- **Event people (our editorial schedule, historical days unknown)**: Mr. Money (flags 56/57/58 = 500/1000/5000G)
+  and Fisher Take (46) are raised from a separate event table (`town.Events` / `EVENTS`), flag only, no dialogue
+  folder: the BIOS runs them itself. Because the BIOS re-arms Mr. Money's gift every time a town status without his
+  flag arrives, he would pay again on each appearance, so the schedule is the cap: each amount appears ONCE a week,
+  for one 2-hour block, on three different days, chosen from the week seed (`generator.event_blocks`). Japan: blocks
+  inside 10-22 JST; World: any block, the same UTC instant for every player. Maximum gift per week: 6500G. Fisher
+  Take fishes at dawn and dusk: four 2-hour blocks a week inside 04-08 or 16-20 JST (World: any block). An event
+  person takes the last resident place, so a block still raises at most five people. Published weeks keep the
+  town they were generated with (jp 2026-W52 has no event people; World W52 was re-derived and has them).
 - Seasonal greetings (Christmas, New Year, Halloween, Tanabata, 12-31, Saint Lucy) are ours.
 
 ## Verified in the real BIOS
