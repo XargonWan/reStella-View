@@ -251,7 +251,11 @@ def cmd_town(a, cfg: Config) -> int:
     except bsx_export.ExportError as exc:
         print(f"export failed: {exc}", file=sys.stderr); return E_NOT_READY
     content = os.path.join(out, "BS-X Town.sfc")
-    shutil.copyfile(bios, content)                      # BIOS as content: the core boots the BS-X town
+    data = open(bios, "rb").read()                       # BIOS as content: the core boots the BS-X town
+    if cfg.bios_patches:                                 # in-memory text fixes; the user's BS-X.bin is never written
+        from . import bios_patch
+        data, _ = bios_patch.apply(data)
+    open(content, "wb").write(data)
     if a.xml:
         open(a.xml, "w", encoding="utf-8").write(satellawave.to_xml(channels))
         # Local only (holds private paths): lets `restella sw-import` map the edited XML back to the schedule.

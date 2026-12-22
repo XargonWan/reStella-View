@@ -1,0 +1,15 @@
+{
+  "comment": "Small IPS patches the clients apply IN MEMORY to the copy of the user's own BS-X BIOS they boot, only when its SHA-256 equals target_sha256. Each patch holds only text written by this project (never BIOS data). See docs/wiki/BIOS-patches.md.",
+  "patches": [
+    {
+      "id": "bsx-en-drmfree-viewnow",
+      "file": "bsx-en-drmfree-viewnow.ips",
+      "target_name": "BS-X (En) (DRM-Free)",
+      "target_sha256": "35a2a8620c63019bde530c24603431e851185248a93d1b92e23fb5f8c869a88e",
+      "result_sha256": "73292ca18a003cc0cc91ee17284cee16c4bc135e4b073fcfdf04b5f3f65a8a49",
+      "patch_sha256": "f0f021dda9adc97dfb871945db75c1fb35b6cf5d2daf048d5c39d2708f40e8c8",
+      "description": "Translates the dialog the fan translation left in Japanese after a download inside a building ('すぐにご覧になりますか？ はい / いいえ') to 'View it now? Yes / No'.",
+      "generator": "tools/bios-patches/make_bsx_en_viewnow.py"
+    }
+  ]
+}
