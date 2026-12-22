@@ -11,6 +11,7 @@ from pathlib import Path
 from . import generator as g
 from . import loader as L
 from . import plaza as P
+from . import textbox as T
 from . import variants as V
 
 
@@ -66,6 +67,9 @@ def cmd_validate(root: Path, _a) -> int:
         plazas = P.check_plazas(root, events, seasonal)
     except L.DataError as exc:
         print(f"ERROR {exc}"); bad += 1; plazas = 0
+    # Every greeting, idle line and description must fit the BIOS box that shows it (no paging on the town map).
+    for prob in T.problems(station):
+        print(f"ERROR station.yml {prob}"); bad += 1
     files = 0
     base = _base_variant(station)
     base_docs: dict[str, dict] = {}

@@ -65,7 +65,7 @@ slots:
     host: stella
     description: "St.GIGA's own building: SoundLink games and station productions."
     greeting:
-      en: "Welcome to the Broadcast Station! SoundLink games start at the top of the SoundLink hour."
+      en: "Broadcast Station! SoundLink games start on the hour."
       it: "Benvenuto alla Broadcast Station! I giochi SoundLink iniziano all'ora del SoundLink."
       ja: "ほうそうきょくへようこそ！サウンドリンクゲームは、じかんになったらはじまるよ。"
   - id: news_wall
@@ -86,17 +86,17 @@ slots:
     # A workaround until the magazines are translated: docs/wiki/Town-buildings.md.
     idle:
       en:
-        - "NEWS STAND - On air now: {on_air}. The magazines are only in Japanese for now; translations are welcome!"
-        - "TOWN RUMOURS - Someone saw lights in the Robot Tower again. Dr. Hiroshi says it is only a test... On air: {on_air}."
-        - "STATION NEWS - New buildings are open: Bagpotamia Temple, Police Box, Girls School and more. On air now: {on_air}."
-        - "TOWN HISTORY - They say this town once had a name. Collect every rumour and maybe it will come back. On air: {on_air}."
-        - "PROGRAMME GUIDE - SoundLink hour 09:00 UTC, encores at 08:00 and 16:00 UTC. Right now: {on_air}."
+        - "NEWS STAND - Magazines in Japanese only. On air: {on_air}."
+        - "RUMOURS - Lights in the Robot Tower again! On air: {on_air}."
+        - "STATION NEWS - New buildings open! On air: {on_air}."
+        - "HISTORY - This town once had a name. On air: {on_air}."
+        - "GUIDE - SoundLink 09:00 UTC. Now: {on_air}."
       ja:
         - "かべ新聞ニュース：いま放送中は {on_air}。"
-        - "街のウワサ：ロボットビルにまた明かりがついていたらしい。ヒロシ博士は実験だって…。放送中：{on_air}。"
-        - "局よりお知らせ：バグポタミア神殿、交番、早乙女学園などが開館しました。放送中：{on_air}。"
-        - "街の歴史年表：この街にはむかし名前があったという。ウワサを全部集めれば…。放送中：{on_air}。"
-        - "番組紹介：サウンドリンクは毎日18時（日本時間）。いま放送中：{on_air}。"
+        - "街のウワサ：ロボットビルにまた明かりが。放送中：{on_air}。"
+        - "局より：新しい建物が開館！放送中：{on_air}。"
+        - "街の歴史：むかし街には名前が。放送中：{on_air}。"
+        - "番組紹介：サウンドリンクは18時。放送中：{on_air}。"
   - id: game_factory
     name: Game Factory
     kind: building
@@ -190,11 +190,11 @@ slots:
     # exist: docs/wiki/Town-buildings.md.
     idle:
       en:
-        - "FLOOR GUIDE - 3F cassette add-ons: new horses, scenarios and units, all for the games you already own. Today on air: {on_air}."
-        - "SALE NOTICE - Bring your cartridge, take home new data. Our clerk says the add-on shelves restock soon. On air: {on_air}."
+        - "FLOOR GUIDE - 3F: cassette add-ons. On air: {on_air}."
+        - "SALE - Bring your cartridge for new data! On air: {on_air}."
       ja:
-        - "フロア案内：3階はカセット用追加データ売り場。いま放送中：{on_air}。"
-        - "お知らせ：カセットを持ってきてね。追加データの棚はもうすぐ入荷予定。放送中：{on_air}。"
+        - "フロア案内：3階は追加データ。放送中：{on_air}。"
+        - "お知らせ：カセットを持ってきてね。放送中：{on_air}。"
   - id: girls_school
     name: Girls School
     kind: building
@@ -203,7 +203,7 @@ slots:
     host: stella
     description: "Saotome Girls School: a second room of Super Famicom classics, as in the 1995-97 timetables."
     greeting:
-      en: "Saotome Girls School: after-school classics. Boys are welcome to receive, just this once!"
+      en: "Saotome Girls School: after-school classics. Boys may receive too!"
       ja: "早乙女学園：放課後の名作ゲームをどうぞ。受信だけなら男の子もOK！"
   - id: abacus_building
     name: Abacus Building
@@ -220,11 +220,11 @@ slots:
     # exist: docs/wiki/Town-buildings.md.
     idle:
       en:
-        - "WAIWAI CHECK - Quiz teaser: how many buildings in this town have a door? Count them, then check back. On air: {on_air}."
-        - "SATELLA Q - Manbei's abacus says: one question a day keeps the brain awake. Next quiz soon! On air: {on_air}."
+        - "WAIWAI CHECK - How many doors in town? On air: {on_air}."
+        - "SATELLA Q - Next quiz soon! On air: {on_air}."
       ja:
-        - "ワイワイチェック予告：この街でドアのある建物はいくつ？数えてみてね。放送中：{on_air}。"
-        - "サテラQ：マンベエのそろばん曰く、一日一問で頭がさえる。次のクイズをお楽しみに！放送中：{on_air}。"
+        - "ワイワイチェック：ドアはいくつ？放送中：{on_air}。"
+        - "サテラQ：次のクイズをお楽しみに！放送中：{on_air}。"
   - id: robot_tower
     name: Robot Tower
     kind: building
@@ -233,18 +233,18 @@ slots:
     host: stella
     description: "Dr. Hiroshi's tower (1995-96: Jigsaw Kids, Yuki no Waiwai Kids, Houkago no Ousama magazines)."
     greeting:
-      en: "Robot Tower: functions restored! Dr. Hiroshi's robots hand out today's kids' programmes."
+      en: "Robot Tower: restored! Dr. Hiroshi's robots hand out kids' programmes."
       ja: "ロボットビル：機能回復！ヒロシ博士のロボットが番組をくばっているぞ。"
     # Idle lines (reconstructed, written by reStella View, not quotations): shown only while nothing airs here,
     # which in World is always (its titles are Japanese-only). Workaround until translations or English content
     # exist: docs/wiki/Town-buildings.md.
     idle:
       en:
-        - "ROBOT TOWER - Kids' corner is recharging. Dr. Hiroshi's robots hum quietly. Meanwhile on air: {on_air}."
-        - "AFTER-SCHOOL RADIO - The talk magazine studio is dark tonight. Leave a postcard, the robots read them all. On air: {on_air}."
+        - "ROBOT TOWER - Kids' corner recharging. On air: {on_air}."
+        - "AFTER-SCHOOL RADIO - Studio dark tonight. On air: {on_air}."
       ja:
-        - "ロボットビル：キッズコーナーは充電中。ヒロシ博士のロボットが静かにうなっている。放送中：{on_air}。"
-        - "放課後ラジオ：今夜のスタジオはお休み。はがきを置いていってね、ロボットが全部読むよ。放送中：{on_air}。"
+        - "ロボットビル：キッズコーナーは充電中。放送中：{on_air}。"
+        - "放課後ラジオ：今夜はお休み。放送中：{on_air}。"
   - id: tofu_hall
     name: Tofu Hall
     kind: building
@@ -260,11 +260,11 @@ slots:
     # exist: docs/wiki/Town-buildings.md.
     idle:
       en:
-        - "SILICON CHOUNAIKAI - Neighbourhood meeting notes: paint the hall? Still white. Fix the fountain? Done. On air: {on_air}."
-        - "TALK HALL - Tonight's topic: what should this town be called? Write it down, the hall is listening. On air: {on_air}."
+        - "CHOUNAIKAI - Fountain fixed, hall still white. On air: {on_air}."
+        - "TALK HALL - Topic: a name for the town. On air: {on_air}."
       ja:
-        - "シリコン町内会：会議メモ。ビルを塗る？まだ真っ白。噴水の修理？完了！放送中：{on_air}。"
-        - "トークホール：今夜の議題はこの街の名前。考えておいてね、ホールは聞いてるよ。放送中：{on_air}。"
+        - "町内会：噴水は修理完了！放送中：{on_air}。"
+        - "トークホール：議題は街の名前。放送中：{on_air}。"
   - id: burger_shop
     name: Burger Shop
     kind: building
@@ -280,11 +280,11 @@ slots:
     # exist: docs/wiki/Town-buildings.md.
     idle:
       en:
-        - "GE-MU NO TSUBO - Today's game tip: when a level feels impossible, take a burger break and try again. On air: {on_air}."
-        - "BURGER SHOP - Order a set, get a game chat for free. Our corner is on break; the fries are not. On air: {on_air}."
+        - "GAME TIP - Stuck? Burger break, then retry! On air: {on_air}."
+        - "BURGER SHOP - The corner is on break. On air: {on_air}."
       ja:
-        - "ゲームのツボ：今日のコツ。むずかしい面はバーガーで一休みしてから再挑戦！放送中：{on_air}。"
-        - "バーガーショップ：セットを頼むとゲームのおしゃべり付き。コーナーは休憩中、ポテトは営業中。放送中：{on_air}。"
+        - "ゲームのツボ：一休みして再挑戦！放送中：{on_air}。"
+        - "バーガーショップ：コーナーは休憩中。放送中：{on_air}。"
   - id: private_house
     name: Private House
     kind: building
@@ -300,11 +300,11 @@ slots:
     # exist: docs/wiki/Town-buildings.md.
     idle:
       en:
-        - "PRIVATE HOUSE - The casino table is covered tonight. Tell says the cards come back on Thursday. On air: {on_air}."
-        - "PRIVATE HOUSE - Dice on the shelf, chips in a jar. Knock again later. Meanwhile on air: {on_air}."
+        - "PRIVATE HOUSE - Casino closed tonight. On air: {on_air}."
+        - "PRIVATE HOUSE - Knock again later. On air: {on_air}."
       ja:
-        - "民家：今夜のカジノテーブルは布をかぶっている。テルいわく、カードは木曜日に戻るって。放送中：{on_air}。"
-        - "民家：棚にはサイコロ、びんにはチップ。また後でノックしてね。放送中：{on_air}。"
+        - "民家：今夜のカジノはお休み。放送中：{on_air}。"
+        - "民家：また後でノックしてね。放送中：{on_air}。"
 
 # Ordinary messages come from these templates (no external AI). Placeholders:
 # {title} {event_title}. Entries reference a template by key (`say`).
@@ -314,14 +314,14 @@ dialogue:
   # columns, mid-word, so keep it to one line of <= 24). All ours (custom), not original broadcast items; the
   # BIOS adds the real ROM items itself (docs/wiki/Native-economy-research.md).
   shop_b8_greeting:
-    en: "Convenience Center, open late! Tickets, fishing rods, phone cards and transfer devices. And our town postcard!"
+    en: "Convenience Center! Tickets, rods, phone cards, transfer devices, postcards."
     ja: "コンビニセンターへようこそ！切符、釣りざお、テレカ、転送装置。街の絵はがきもどうぞ！"
   shop_b8_item:
     en: "Town Postcard"
     ja: "街の絵はがき"
   shop_b8_desc:
     en: "A postcard of the town."
-    ja: "よみがえった街の絵はがき"
+    ja: "街の絵はがき"
   shop_b8_usage:
     en: "Greetings from reStella View! The town is on the air again."
     ja: "reStella Viewより。街の放送が帰ってきました！"
@@ -333,7 +333,7 @@ dialogue:
     ja: "貝がらのお守り"
   shop_b6_desc:
     en: "A shell from the beach."
-    ja: "街の浜辺でひろった貝がら"
+    ja: "浜辺の貝がら"
   shop_b6_usage:
     en: "You hear the sea... and a faint satellite signal."
     ja: "波の音…そしてかすかな衛星の信号。"
@@ -345,7 +345,7 @@ dialogue:
     ja: "さびたアンテナ"
   shop_b20_desc:
     en: "Found in the sewers."
-    ja: "下水道でひろったアンテナ"
+    ja: "下水道のアンテナ"
   shop_b20_usage:
     en: "You wave it around. Static... then a far-off broadcast."
     ja: "ふってみた。ザーッ…遠くの放送が聞こえる。"
@@ -550,13 +550,13 @@ dialogue:
     it: "Sei sintonizzato su reStella View. Alla prossima trasmissione!"
     ja: "reStella Viewをごらんです。つぎの放送でまたね！"
   radio_hour:
-    en: "Radio hour: no downloads now, the broadcast station is on the air with talk and music."
+    en: "Radio hour: talk and music, no downloads now."
     it: "Ora radio: niente download adesso, la stazione trasmette parlato e musica."
-    ja: "ラジオのじかん：いまは ダウンロードおやすみ。おはなしと おんがくをどうぞ。"
+    ja: "ラジオのじかん：おはなしとおんがくをどうぞ。"
   soundlink_window:
     en: "SoundLink hour! Everyone plays the same game at the same time."
     it: "L'ora SoundLink! Tutti giocano allo stesso gioco nello stesso momento."
-    ja: "サウンドリンクのじかん！みんなで おなじゲームを いっしょに あそぼう。"
+    ja: "サウンドリンク！みんなでいっしょにあそぼう。"
   soundlink_replay:
     en: "SoundLink encore: {title}. Play it again!"
     it: "Bis SoundLink: {title}. Rigioca!"
