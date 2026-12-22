@@ -116,3 +116,57 @@ per line incl. the indent). No line-start rule for Japanese punctuation (kinsoku
 Verified in the real BIOS (probe screenshots, English BIOS, World and `-lang ja`): Transfer Device map texts
 (Tofu Hall, News Wall, Broadcast Station) and Dr. Hiroshi's line in English and Japanese show a one-character gap
 from the border, with no word split across lines.
+
+## Event tent (BS Zelda, 1995)
+
+**What it is.** The red-and-white striped tent with flags on the grassy lot near the start is the *BS Zelda no
+Densetsu* event tent, built on the **Event Plaza (building 15)** for that broadcast only. Source: the Satellaview
+blog *Satebo* (ameblo.jp/satebo, entries 12715280454, 12712174976, 12716878222), from the author's own 1995 play:
+
+- BS Zelda was set as "an event in the tent on the Event Plaza"; the hero is the player's BS-X avatar, not Link.
+- From about 18 Jul 1995 residents talked about "something on the plaza"; from 1 to 4 Aug the tent was built
+  **step by step, one stage per day**, before the first episode (Sun 6 Aug, 18:00 JST). An organiser NPC, the
+  *Event man* (イベント屋), stood in front of it on broadcast days and talked from inside it otherwise
+  (next episode time, hints, "do you have six Triforce pieces?").
+- After the 4th week the tent was dismantled and a leftover NPC, Omiki-san, showed score and password. For the
+  September and later reruns (Map 1 and Map 2, five runs in all) the tent went up in 2 days, then in 1 day, and
+  was drawn in each season's colours.
+- The event was unique: no other SoundLink game got a tent or the Event man.
+- Prizes: the week-4 score gave a password to mail in; first run: top 50 plus 50 by lottery won a **Memory Pack**.
+  After the game, GIGA money by score, and a **secret membership card** (秘密の会員証) for collecting the whole
+  Triforce. In the same weeks the Private House read "secret club, opening soon", so the card was probably the key
+  to that house. Not checked in the BIOS: the card's item id, and whether the house really opens with it.
+
+**Plaza graphics or a BIOS built-in?** Most likely broadcast Event Plaza data, but this is inferred, not proven
+in the BIOS. Reasons: the tent changed from day to day and from season to season, and the BIOS draws the plaza
+from a broadcast tilemap and tileset (SatellaWave `EventPlaza`, our `bsx/plaza.go`, see
+[Event-Plaza-upstream-plan](Event-Plaza-upstream-plan)). No built-in tent was found: none is in SatellaWave's
+building or flag lists, and with no plaza file the lot is the empty square (seen in probe runs). The Event man and
+Omiki were probably plaza event *scripts* or folder NPCs; scripts are still research only.
+
+**"This will use all your memory, is that all right?"** is the BIOS warning for a destination-2 download (the
+file fills the whole Memory Pack). See Extended-Broadcast. The BIOS shows it by itself; it does not depend on
+the building.
+
+**Where the user saw it.** The captioned footage ("By submitting this password players were eligible to receive a
+memory pack through a lottery", "I even gave them a secret Membership Card by completing a full Triforce. Can you
+do it?") is not our town. It is the intro of the fan **MSU-1 English pack *BS Zelda no Densetsu - Map 1***
+(catalogue `tr_bs_zelda_no_densetsu_map_1`). The pack plays a "[BS Zelda Map 1] Transmitting" screen, then a
+video with burned-in English captions taken from 1995 recordings. Checked with `client/cmd/smoke` on the real
+core: frame 1500 shows "Transmitting", frame 12000 "The Legend of Zelda was released in 1986...", frame 20000
+"Please wait and listen to the voiceover broadcast...". The captions are video frames, not text: `strings` and a
+relative-encoding search of the `.smc` find nothing. We did not screenshot the exact frames with the tent and the
+hall. The hall (red star carpet, beast skeleton, purple-robed figure, torches) is probably the inside of the tent
+from that recording, with the BS-X avatar and residents at the bottom. Whether it was a plaza room or part of the
+downloaded game is not proven.
+
+**Proposal (not implemented; town.go/station.yml belong to the town owner):**
+1. Draw our own tent plaza with `tools/plaza` (red/white stripes, pennants, cream door; own palette, no Nintendo
+   tiles, `reconstructed: true`), say `station/plazas/zelda_tent.xml`.
+2. Attach it with the existing event `plaza` field to the windows of the BS Zelda programmes
+   (`bs_zelda_*` and their `tr_*` translations, Map 1/2 and Ancient Stone Tablets) in the Event Plaza slot. Add
+   2-3 "under construction" stages for the days before a premiere, then the full tent, like 1995.
+3. Event Plaza folder text: an Event man greeting with the next episode time (`{on_air}`), marked reconstructed.
+   After the last episode, an Omiki-style line for one day.
+4. Optional, later: the secret membership card, only once its item id and the Private House unlock are found in
+   the BIOS (`probe -shop`, SRAM item list). Until then, do not promise it.
