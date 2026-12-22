@@ -146,6 +146,7 @@ type Data struct {
 	Variant       string    // "world" | "jp"; "" for a station without variants
 	VariantReason string    // forced | language | bios | default | legacy
 	Variants      []string  // what the station offers
+	Climate       string    // northern | southern | tropical: picks the town season (ResolveClimate), never sent anywhere
 	Bios          *BiosInfo // the known BIOS found in the system folder (nil = none or unknown hash)
 	Plazas        []Plaza   // Event Plaza buildings on air now or within plazaLookahead (plaza/index.json)
 }
@@ -288,6 +289,11 @@ func LoadWith(base string, now time.Time, refresh bool, opt Options) (*Data, err
 		d.Variant, d.VariantReason = v, why
 		prefix = "schedules/" + v + "/"
 	}
+	zone := opt.Zone
+	if zone == "" {
+		zone = LocalZone()
+	}
+	d.Climate = ResolveClimate(opt.Climate, d.Variant, zone)
 	for _, s := range d.Station.Slots {
 		d.SlotIDs = append(d.SlotIDs, s.ID)
 	}
@@ -344,7 +350,6 @@ func (d *Data) loadFallback(base, prefix string, refresh bool) error {
 			z = baseT.Add(z.Sub(anchor) + time.Duration(k)*loop)
 			state.Start, state.End = a.Format(tsFmt), z.Format(tsFmt)
 			state.Fountain = byte(a.Month())
-			state.Season = byte(1 + int(a.Month())%12/3)
 			d.Town = append(d.Town, state)
 		}
 	}
@@ -411,14 +416,21 @@ func (d *Data) CharacterName(id string) string {
 	return id
 }
 
+// CurrentTown is the town status on air now. The season is always chosen here, on the client, from the player's
+// climate (the published one is global): Japan by the JST month, the others by the local month.
 func (d *Data) CurrentTown() TownState {
+	month := d.Now.In(time.Local).Month()
+	if d.Variant == "jp" {
+		month = d.Now.In(time.FixedZone("JST", 9*3600)).Month()
+	}
 	for _, s := range d.Town {
 		a, e1 := time.Parse(tsFmt, s.Start)
 		z, e2 := time.Parse(tsFmt, s.End)
 		if e1 == nil && e2 == nil && !d.Now.Before(a) && d.Now.Before(z) {
+			s.Season = SeasonFor(month, d.Climate)
 			return s
 		}
 	}
 	m := int(d.Now.UTC().Month())
-	return TownState{Fountain: byte(m), Season: byte(1 + m%12/3), NPCs: []int{1, 6}}
+	return TownState{Fountain: byte(m), Season: SeasonFor(month, d.Climate), NPCs: []int{1, 6}}
 }

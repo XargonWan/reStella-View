@@ -23,6 +23,8 @@ type Options struct {
 	Setting   string
 	Lang      string // the user's language (config), "" = unknown
 	SystemDir string // where to look for the BS-X BIOS
+	Climate   string // town seasons: auto (OS timezone) | northern | southern | tropical (see season.go)
+	Zone      string // IANA zone for the auto climate; "" = LocalZone()
 }
 
 // SystemLanguage is the two-letter language of the environment, "" when unknown.

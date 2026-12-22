@@ -58,6 +58,9 @@ type Config struct {
 	NoUpdateCheck bool     `json:"no_update_check"`
 	// ScheduleVariant: "auto" (Japan if the language or the BS-X BIOS is Japanese, else World), "world" or "jp".
 	ScheduleVariant string `json:"schedule_variant"`
+	// Climate picks the town seasons for the World schedule: "auto" (from the OS timezone, read locally), "northern",
+	// "southern" or "tropical" (no snow). Never sent anywhere.
+	Climate string `json:"climate"`
 	// RomM: the user's own server and the client API token obtained by pairing (a secret: config.json is 0600).
 	RommURL   string `json:"romm_url"`
 	RommToken string `json:"romm_token"`
@@ -91,6 +94,12 @@ func Load() Config {
 	}
 	if c.ScheduleVariant != "world" && c.ScheduleVariant != "jp" {
 		c.ScheduleVariant = "auto"
+	}
+	if v := os.Getenv("RESTELLA_CLIMATE"); v != "" {
+		c.Climate = v
+	}
+	if c.Climate != "northern" && c.Climate != "southern" && c.Climate != "tropical" {
+		c.Climate = "auto"
 	}
 	return c
 }
