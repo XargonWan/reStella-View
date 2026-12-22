@@ -1,0 +1,94 @@
+# Town buildings: what each one aired, and what reStella View airs there
+
+The BS-X town has 21 places a broadcast folder can name (SatellaWave building ids 0-20). Until now reStella
+View used six. This page records what the original service (1995-2000) did with every building, how sure we
+are, and what each building airs now. Everything marked **ours** is an editorial choice of reStella View.
+
+## Sources
+
+| Key | Source | What it gives |
+|---|---|---|
+| **KB** | Satella View Archive, "kabe shinbun" daily guide transcriptions, `satella.kirara.st/kabe/index.php?date=YYYYMMDD` | Day timetables 1995-06-04 .. 1997-03-31, each programme followed by its building in 《》. Sampled every 3rd day (638 pages, 223 with a guide); counts below are rows in that sample. Fan transcription: the site warns entries may be incomplete or estimated. |
+| **FT** | *Famicom Tsushin*, 27 June 1995, p.137, and *Super Famicom Hoso Kanzen Guide* p.9, quoted on god-bird.net `research/satellaview.html` | One-line role of each building in 1995. |
+| **ST** | *Monthly Satellaview Tsushin* No. 9 (Feb 1996), Super Famicom Hour programme guide (archive.org scan, OCR) | Which radio show + magazine aired from which building. |
+| **GB** | god-bird.net `research/satellaprograms.html` (from Famimaga/Famitsu) | Magazine list and contents. |
+| **GL** | glitterberri.com "Interface and Town" (BIOS text) | What each building says when nothing is broadcast. |
+| **PS** | Project Satellaview town map (`project.satellaview.org/games/bsx-map.html`) | Descriptions (Tamotsu's computer shop, Manbei's traditional shop, ...). |
+| **MK** | sound.jp/mikarin `bag.html` (fan audio archive) | Satella Q (Mar 1998) and BS Super Mario Collection (1997-98) listed under Bagpotamia Temple. |
+
+Confidence: **high** = a timetable names the building for that title or series many times; **medium** = few
+rows or a series match rather than the exact title; **low** = only a one-line description; **none** = nothing
+found, the role is ours.
+
+## Per building
+
+| Id | Building | What the original aired (sources) | Confidence | reStella View now |
+|---|---|---|---|---|
+| 0 | Robot Tower ロボットビル | 1995: "Sunday Bakabon" talk block (FT); Houkago no Ousama radio magazines (Bakushow Mondai, Matsumoto Rika & Mieno Hitomi, 16-17 JST, ST, KB); *Jigsaw Kids* (Uchida Yuki) and *Yuki no Waiwai Kids* (Feb-Mar 1996) as games (KB 194 rows). PS: where Dr. Hiroshi works. BIOS idle text: "Function has ceased" (GL). | high | slot `robot_tower`: *Waiwai Check 3-21 + Yuki no Waiwai Kids*. Greeting ours. |
+| 1 | News Wall かべ新聞社 | Town news (FT); NABA-chan music magazine, Satespo, Kabe Shinbun News (KB 406); GB: Machi Neta Magazine (residents' talk), Kabe Shinbun News (programme guide, events), History Timeline (town rumours). | high | unchanged (magazines) + **news stand fallback** (below). |
+| 2 | Broadcast Station 放送局 | St.GIGA (FT); Media Strawberry, Akamatsu's DAYS, Machi Magazine, classics (KB 2830). | high | unchanged. |
+| 3 | Burger Shop バーガーショップ | "Also a kind of item shop" (FT); *Yuuki Nae no GE-MU no Tsubo* (116), UP TO BOY (49), *Dokidoki Penguin Kazoku* (3) (KB). | high | slot `burger_shop`: *GE-MU no Tsubo*, *Konae-chan no Dokidoki Penguin Kazoku*. No item shop: the BIOS has no ROM item list for building 3 (Native-economy-research). |
+| 4 | Police Box 交番 | From Oct 1996: *Special Tee Shot* (181), *Yoshi no Panepon BS* (98), *Dr. Mario BS* (28), event notices and a results magazine (KB). FT: "ask for help, often on patrol". | high | slot `police_box`: *Special Tee Shot*, *Yoshi no Panepon BS*, *Dr. Mario*. |
+| 5 | Calculator Building 電卓ビル | Hudson: UNDAKE30 radio (Mon 17:30, ST) and *Same Game* releases (KB 734, e.g. Mario version 77). PS: computer shop of Tamotsu. | high | slot `calculator_building`: *UNDAKE30 Same Game Daisakusen Mario Version*. |
+| 6 | Beach House 海の家 (shop) | Bait shop (GL items); also Ijuin Hikaru's radio magazine and *Penguin Kazoku* (KB 127). | high | not a slot: left to the shop work (items.json). Programmes noted only. |
+| 7 | Stadium 競技場 | Sports tournaments (FT); KB 335. | high | unchanged. |
+| 8 | Convenience Center コンビニビル (shop) | Item shop (FT, GL). No programme in KB. | high (shop) | not a slot (shop). |
+| 9 | Saotome Girls School 早乙女学園 | Classic SFC games in rotation (KB 1546: Formation Soccer, Wild Guns, F-Zero, Triforce, Lemmings, Dokapon IV, Darius Force, Sonic Blast Man, ...); *Suteki ni Kataomoi* (Hosokawa Fumie) radio, Thu 17:00 (ST). | high | slot `girls_school`: 11 classics seen there (list in `station/buildings.yml`). Which classics move is ours: the same titles also rotated through other buildings. |
+| 10 | Game Factory ゲーム工場 | Tamori's Picross lessons (FT); classics (KB 5368). | high | unchanged. |
+| 11 | Department Store デパート | "Pricier items" (FT); in KB (6037 rows) add-on data for compatible cassettes: Derby Stallion 96 stallion data, RPG Tsukuru 2 scenarios, SD Gundam G Next unit/map data, Same Game piece editor/data, Tenpai replays, Bass Fishing magazine, Ongaku Tsukuru scores. | high | slot `department_store`: SD Gundam G Next unit & map data, two Same Game character packs (data, no games). |
+| 12 | Game Museum ゲーム博物館 | "Everything about games" (FT); classics, Enix/Game Tora radio (ST, KB 4343). | high | unchanged (minus the classics moved to Girls School). |
+| 13 | Abacus Building そろばんビル | *Waiwai Check* (70), *Satella Q* (58), Tamori's *Sunday Seminar* radio, Sun 16-17 (ST, KB 132). PS: Manbei's traditional shop. | high | slot `abacus_building`: *Waiwai Check 3-7*. |
+| 14 | Tofu Hall とうふビル | "Still under construction, all white" (FT); *Bakushow Mondai no Silicon Chounaikai* (121), Lily Franky theatre (203), Kiiteru Land (KB 361). | high | slot `tofu_hall`: both *Silicon Chounaikai* magazines. |
+| 15 | Event Plaza イベント広場 | Periodic events (FT). | high | unchanged. |
+| 16 | Bagpotamia Temple バグポタミア神殿 | "Very mysterious" (FT). In KB (955 + 112 as "Bogpotamia"): *Wario no Mori* and its event versions (101), *Panel de Pon* event versions (68), BS Monopoly cups (31; the Green Cup "at Bagpotamia Temple" in the 1996-01-30 news), Square Magazine (Tue 17:30, ST), and reruns of SoundLink series (Dragon Quest, Shiren, Marvelous, Spriggan, F-Zero GP, Mario USA, Onigashima). MK: *Satella Q* 1998, *BS Super Mario Collection*. | high | slot `bagpotamia_temple`: *Wario no Mori Futatabi*, *Panel de Pon Event '98*, *Monopoly 2 BS* Red and Yellow Cup. SoundLink reruns are **not** moved: SoundLink stays in its exclusive windows at the Broadcast Station/Stadium. |
+| 17 | Celebrity House アイドルの家 | MIO's house (PS); *Asu ni Nareba* (Yuuki Nae) radio, Fri 17:00 (ST); 2 KB rows (Uchida Yuki, Jun 1995). Locked in the idle BIOS (GL). | medium | not used: none of its shows is in the catalogue. Stays locked. |
+| 18 | Private House 民家 | Tell's house (PS); *Casino Nichibutsu* (Mon-Sun editions, Oct 1995 - Mar 1997, KB 314). Locked in the idle BIOS (GL). | high (Casino); medium for our title | slot `private_house`: *Casino Bar Mokuyoubi* = Nichibutsu's Thursday casino (first aired 1 Oct 1995), matched by publisher, weekday and date, not by an exact title in KB. |
+| 19 | Telephone Booth 電話ブース | Uses Telephone Cards (GL). No programme. | high | not a slot. |
+| 20 | Sewerage (shop) | Item shop (traced in the BIOS, Native-economy-research). No programme. | high | not a slot. |
+
+Also in KB: temporary event buildings (BS Fuuraijin no Shukuba, Spriggan Kessenjou, Marvelous team tent,
+SimCity building, Utsugi detective office, Kataribe no Koya, Ihatovo theatre, Boardwalk Hotel, ...): those are
+Event Plaza buildings of their events, not ids 0-20.
+
+Not found in any source: a programme in the Convenience Center, Sewerage or Telephone Booth, or a Robot Tower
+programme after March 1996. No source found for 1997-2000 building use beyond MK.
+
+## How it is wired
+
+- `station/station.yml`: one slot per used building (`building_id`, greeting en/ja within 254 Shift-JIS bytes,
+  mugshot). Greetings and mugshots of the new slots are **ours**.
+- `station/buildings.yml`: content id -> slot, with the evidence per line. The loader applies it over the
+  importer's keyword rule; the catalog files are unchanged. Unknown ids fail `restella validate`.
+- Published weeks are never rewritten: the Japan week already published keeps its six buildings; the new
+  buildings appear in Japan from the next generated week. World weeks still running are re-derived (revision +1),
+  so World shows them at once. Buildings whose titles are Japanese-only (Robot Tower, Tofu Hall, Burger Shop,
+  Abacus, Department Store, Private House) are empty in World, like the News Wall.
+- Verified with the real BS-X BIOS (`client/cmd/probe`, English DRM-free dump, World, 2026-12-22 11:05 UTC):
+  the home *Receive Program* list offers *Wario no Mori - Futatabi* (Bagpotamia Temple), *Dr. Mario* (Police
+  Box), *Undake 30 Same Game* (Calculator Building) and *Kikikai-kai* (Girls School). That list shows titles
+  only, not the building. With the Transfer Device (SRAM `$0962` = 1, poked on a disposable save) the X-button
+  town map names each building and shows its folder message: Tofu Hall and Robot Tower (building id 0) show
+  our greetings. Entering each building on foot was not done (no scripted walk reaches them).
+
+## News Wall news stand (workaround)
+
+In World the News Wall had nothing: all its magazines are Japanese-only and filtered out, while the residents
+send players there. Until the magazines are translated and included, the News Wall shows a **news stand**
+instead of its greeting whenever it has nothing on air (slot field `idle`, rotated every 2 hours; Go
+`town.idleMessage`, Python `town.idle_message`). Its lines are **reconstructed, written by reStella View**: they
+paraphrase the kinds of content the original News Wall carried (GB) - *Machi Neta Magazine* (residents' talk ->
+town rumours), *Kabe Shinbun News* (programme guide and events -> station news, programme guide) and the
+*History Timeline* (rumours about the stolen name) - and fill `{on_air}` with up to three titles the other
+buildings air now. No line quotes an original magazine. In Japan, when a real issue is on air, the folder
+keeps its normal greeting and lists the issue.
+
+Verified in the real BIOS: the Transfer Device map shows the News Wall with "TOWN HISTORY - They say this town
+once had a name. Collect every rumour and maybe it will ..." (World, English).
+
+Remove the workaround when translated magazines exist: they will then air in World like any translation,
+and the stand only shows in the gaps.
+
+Protocol: `slots[].idle` is a new optional station field (schema `station.schema.json`); a client that ignores
+it keeps showing the greeting. The RetroXR client must port `idleMessage` (same rotation and `{on_air}` rule).
+Test kit: `probe -poke FRAME:sHEX=VAL` writes the BS-X SRAM (e.g. `1990:s962=1` gives the Transfer Device on a
+disposable save), then `X` opens the town map.

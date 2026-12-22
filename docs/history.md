@@ -19,12 +19,14 @@ reStella View models the original service where it is documented and says so whe
 | Stadium (競技場) | sports-game tournaments | `stadium` |
 | Game Museum (ゲーム博物館) | "everything about games" | `game_museum` |
 | Event Plaza (イベント広場) | periodic events; new buildings appeared for events | `event_plaza` |
-| Robot Tower (ロボットビル) | aired *Sunday Bakabon* (not in our catalogue) | not used |
-| Abacus, Calculator, Tofu Hall, Bagpotamia Temple, Celebrity House, Private House, My House, Girls School, Telephone Booth, Train Station, Troublesome Tree, Onion Fountain | NPC/story/flavour or unknown (Abacus: unknown); item shops (Burger Shop, Department Store, Convenience Center, Beach House) | not used |
+| Robot Tower (ロボットビル) | aired *Sunday Bakabon*; timetables: Jigsaw Kids, Waiwai Kids | `robot_tower` |
+| Bagpotamia Temple, Police Box, Calculator Building, Department Store, Girls School, Abacus Building, Tofu Hall, Burger Shop, Private House | see [Town buildings](wiki/Town-buildings.md) (1995-97 timetables) | one slot each |
+| Celebrity House, My House, Telephone Booth, Train Station, Troublesome Tree, Onion Fountain; item shops Beach House, Convenience Center, Sewerage | NPC/story/flavour or shops | not used |
 
 Assigning an individual title to a building is **editorial** (rules in `scripts/import_romset.py`): magazines to the News Wall,
 SoundLink games to the Broadcast Station (tournaments to the Stadium), puzzle and creation games to the Game Factory, sports games to the Stadium,
-classic Super Famicom titles and data packs to the Game Museum, seasonal specials to the Event Plaza. The sources do not record which exact title sat in which building.
+classic Super Famicom titles and data packs to the Game Museum, seasonal specials to the Event Plaza. The sources do not record which exact title sat in which building, except where the 1995-97 daily timetables name it: those
+placements override the importer rule through `station/buildings.yml` (see docs/wiki/Town-buildings.md).
 
 ## Pacing we copy
 * A day: data broadcast 12:00-16:00 and 19:00-26:00 JST; audio block 16:00-19:00 JST (the *Super Famicom Hour*). JST = UTC+9, so in UTC:
