@@ -218,3 +218,22 @@ func TestSwapNeverReusesTheHeldRevision(t *testing.T) {
 		t.Fatalf("rev %d repeats the held one (err %v)", g.Revision, err)
 	}
 }
+
+// The revision is one byte and wraps 255 -> 0. The real BIOS takes the new list after a wrap (it compares for
+// inequality, not order: liveswap -rev1 255, docs/wiki/Native-reception-acceptance.md), so 0 is a valid next revision.
+func TestSwapWrapsTheRevisionFrom255To0(t *testing.T) {
+	src, cache := t.TempDir(), t.TempDir()
+	dir, revPath := filepath.Join(cache, "town"), filepath.Join(cache, "town-revision")
+	_ = os.WriteFile(revPath, []byte{254}, 0o644)
+	g, _, err := Swap(broadcast(rom(t, src, "a.bs", 0x11), "Game A", 10), dir, nil, revPath)
+	if err != nil || g.Revision != 255 {
+		t.Fatalf("rev %d err %v", g.Revision, err)
+	}
+	g, changed, err := Swap(broadcast(filepath.Join(src, "a.bs"), "Game A", 11), dir, nil, revPath)
+	if err != nil || !changed || g.Revision != 0 || Current(dir).Revision != 0 {
+		t.Fatalf("after 255: rev %d (held %d) changed %v err %v, want 0", g.Revision, Current(dir).Revision, changed, err)
+	}
+	if b, _ := os.ReadFile(revPath); len(b) != 1 || b[0] != 0 {
+		t.Fatalf("revision file %v, want [0]", b)
+	}
+}
