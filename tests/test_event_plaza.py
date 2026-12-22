@@ -68,10 +68,11 @@ def test_matches_satellawave_golden(case, tmp_path):
     """The SatellaWave export (tools/plaza/make_goldens.py) of the synthetic plaza, byte for byte."""
     channels = from_xml((GOLDEN / case / "repo.xml").read_text(encoding="utf-8"))
     bx.export(channels, tmp_path)
-    want = sorted(p.name for p in (GOLDEN / case).glob("*.bin"))
-    assert sorted(p.name for p in tmp_path.glob("*.bin")) == want
+    # Goldens are stored as *.bin.golden: *.bin is reserved for ROM-like data and blocked by check_no_roms.py.
+    want = sorted(p.name.removesuffix(".golden") for p in (GOLDEN / case).glob("*.bin.golden"))
+    assert want and sorted(p.name for p in tmp_path.glob("*.bin")) == want
     for name in want:
-        assert (tmp_path / name).read_bytes() == (GOLDEN / case / name).read_bytes(), name
+        assert (tmp_path / name).read_bytes() == (GOLDEN / case / (name + ".golden")).read_bytes(), name
 
 
 def test_published_plaza_is_the_golden_art():

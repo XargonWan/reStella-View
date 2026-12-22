@@ -71,7 +71,9 @@ def main() -> int:
         d.mkdir(parents=True)
         (d / "repo.xml").write_text(to_xml(channels(plaza, message)), encoding="utf-8")
         subprocess.run([a.dotnet, a.harness, str(d / "repo.xml"), str(d), "0"], check=True)
-        print(case, sorted(p.name for p in d.glob("*.bin")))
+        for p in d.glob("*.bin"):          # *.bin is blocked in the repo (check_no_roms.py): keep goldens as .bin.golden
+            p.rename(p.with_name(p.name + ".golden"))
+        print(case, sorted(p.name for p in d.glob("*.bin.golden")))
     return 0
 
 

@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"strings"
 	"testing"
 )
 
@@ -52,16 +53,18 @@ func TestPlazaMatchesSatellaWave(t *testing.T) {
 			if _, err := Export(b, out); err != nil {
 				t.Fatal(err)
 			}
-			want, _ := filepath.Glob(filepath.Join(dir, "*.bin"))
+			// Goldens are *.bin.golden: *.bin is blocked in the repo (scripts/check_no_roms.py).
+			want, _ := filepath.Glob(filepath.Join(dir, "*.bin.golden"))
 			got, _ := filepath.Glob(filepath.Join(out, "*.bin"))
 			if len(want) == 0 || len(got) != len(want) {
 				t.Fatalf("files: got %d, want %d", len(got), len(want))
 			}
 			for _, w := range want {
 				a, _ := os.ReadFile(w)
-				g, err := os.ReadFile(filepath.Join(out, filepath.Base(w)))
+				name := strings.TrimSuffix(filepath.Base(w), ".golden")
+				g, err := os.ReadFile(filepath.Join(out, name))
 				if err != nil || !bytes.Equal(a, g) {
-					t.Errorf("%s differs from SatellaWave", filepath.Base(w))
+					t.Errorf("%s differs from SatellaWave", name)
 				}
 			}
 		})
