@@ -136,6 +136,15 @@ type File struct {
 	EndH, EndM       byte
 	AtHome, Streamed bool
 	Includes         []*File
+	Marker           *Marker `json:",omitempty"` // Extended Broadcast selection marker: content generated, Path unused
+}
+
+// content is the file's data as broadcast in directory revision rev.
+func (f *File) content(rev byte) ([]byte, error) {
+	if f.Marker != nil {
+		return MarkerROM(rev, f.Marker.Token, f.Marker.Colour), nil
+	}
+	return os.ReadFile(f.Path)
 }
 
 type Item struct {
@@ -337,7 +346,7 @@ func Export(b *Broadcast, dir string) (int, error) {
 			d = append(d, entry...)
 		}
 		for _, f := range fo.Files {
-			raw, err := os.ReadFile(f.Path)
+			raw, err := f.content(b.ExportID)
 			if err != nil {
 				return written, err
 			}
