@@ -67,6 +67,8 @@ def check_plazas(root: Path, events: list[dict], seasonal: list[dict]) -> int:
     for r in seasonal:
         if "plaza" in r:
             check_plaza(root, r["plaza"], f"seasonal {r['id']}"); n += 1
+    for r in load_airings(root):
+        check_plaza(root, r["plaza"], f"plaza airing {r['id']}"); n += 1
     return n
 
 
@@ -102,3 +104,67 @@ def event_refs(events: list[dict], seasonal: list[dict], years: set[int]) -> dic
             for y in years:
                 refs[f"{r['id']}_{y}"] = {"title": r["title"], "plaza": r["plaza"]}
     return refs
+
+
+def load_airings(root: Path) -> list[dict]:
+    """station/plazas/airings.yml: plazas shown while matching programmes air (see the file header)."""
+    import yaml
+    p = root / "station" / "plazas" / "airings.yml"
+    rules = (yaml.safe_load(p.read_text(encoding="utf-8")) or []) if p.is_file() else []
+    for r in rules:
+        where = f"plaza airing {r.get('id')}"
+        if not isinstance(r, dict) or set(r) - {"id", "title", "content_prefixes", "slots", "message", "plaza"}:
+            raise DataError(f"{where}: unknown fields")
+        if not r.get("content_prefixes") or not r.get("slots") or not isinstance(r.get("plaza"), dict):
+            raise DataError(f"{where}: content_prefixes, slots and plaza are required")
+        if r["plaza"].get("reconstructed") is not True:
+            raise DataError(f"{where}: plaza must be reconstructed: true")
+        msg = r.get("message", {})
+        if set(msg) - {"en", "ja"} or any("{next}" not in v for v in msg.values()):
+            raise DataError(f"{where}: message needs en/ja lines with {{next}}")
+    return rules
+
+
+def _cut(spans: list[list[datetime]], blocked: list[tuple[datetime, datetime]]) -> list[list[datetime]]:
+    for bs, be in blocked:
+        out = []
+        for s, e in spans:
+            if e <= bs or s >= be:
+                out.append([s, e]); continue
+            if s < bs:
+                out.append([s, bs])
+            if e > be:
+                out.append([be, e])
+        spans = out
+    return spans
+
+
+def airing_windows(schedule_docs: list[dict], rules: list[dict], blocked: list[dict]) -> list[dict]:
+    """Windows of the airing plazas, cut around the event plaza windows (events take precedence)."""
+    cut = [(parse_utc(w["start"]), parse_utc(w["end"])) for w in blocked]
+    out = []
+    for r in rules:
+        spans: list[list[datetime]] = []
+        for s, e in sorted((parse_utc(x["start"]), parse_utc(x["end"])) for doc in schedule_docs
+                           for x in doc.get("entries", [])
+                           if x.get("slot") in r["slots"] and x.get("content_id", "").startswith(tuple(r["content_prefixes"]))):
+            if spans and s <= spans[-1][1]:
+                spans[-1][1] = max(spans[-1][1], e)
+            else:
+                spans.append([s, e])
+        spans = _cut(spans, cut)
+        for i, (s, e) in enumerate(spans):
+            w = {"id": r["plaza"]["id"], "event_id": f"{r['id']}_{s:%Y%m%dT%H%M}", "title": r["title"],
+                 "start": fmt_utc(s), "end": fmt_utc(e), "sha256": r["plaza"]["sha256"],
+                 "url": f"plaza/{r['plaza']['id']}.xml", "reconstructed": True, "credit": r["plaza"].get("credit", "")}
+            if r.get("message") and i + 1 < len(spans):
+                w["message"] = dict(r["message"])
+                w["next"] = fmt_utc(spans[i + 1][0])
+            out.append(w)
+    return out
+
+
+def all_windows(schedule_docs: list[dict], events: list[dict], seasonal: list[dict], airings: list[dict],
+                years: set[int]) -> list[dict]:
+    ev = plaza_windows(schedule_docs, event_refs(events, seasonal, years))
+    return sorted(ev + airing_windows(schedule_docs, airings, ev), key=lambda w: (w["start"], w["event_id"]))

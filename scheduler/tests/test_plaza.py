@@ -67,3 +67,33 @@ def test_schema_requires_reconstructed_label():
     L.validate([rule], "seasonal", "seasonal.yml")
     with pytest.raises(L.DataError):
         L.validate([{**rule, "plaza": {**ref(), "reconstructed": False}}], "seasonal", "seasonal.yml")
+
+
+def test_airing_windows_merge_and_yield_to_event_plazas():
+    e = lambda s, t, slot="game_museum", cid="bs_zelda_x": {"start": s, "end": t, "slot": slot, "content_id": cid,
+                                                            "source": "auto"}
+    docs = [{"entries": [
+        e("2026-12-24T17:00:00Z", "2026-12-24T17:20:00Z"), e("2026-12-24T17:20:00Z", "2026-12-24T18:30:00Z",
+                                                            "broadcast_station", "tr_bs_zelda_y"),
+        e("2026-12-24T21:00:00Z", "2026-12-24T23:00:00Z"),
+        e("2026-12-25T10:00:00Z", "2026-12-25T11:00:00Z", "stadium"),           # slot not in the rule
+        e("2026-12-25T12:00:00Z", "2026-12-25T13:00:00Z", cid="bs_f_zero"),      # other programme
+        {"start": "2026-12-24T18:00:00Z", "end": "2026-12-24T22:00:00Z", "slot": "event_plaza",
+         "content_id": "bs_bs_zelda_1", "source": "event", "event_id": "xmas_2026"},
+    ]}]
+    rule = {"id": "tent", "title": "Tent", "content_prefixes": ["bs_zelda", "tr_bs_zelda"],
+            "slots": ["game_museum", "broadcast_station"], "message": {"en": "Next: {next}."},
+            "plaza": {**ref(), "id": "tent"}}
+    ws = P.all_windows(docs, [], [{"id": "xmas", "title": "Xmas", "plaza": ref()}], [rule], {2026})
+    got = [(w["id"], w["start"][11:16], w["end"][11:16], w.get("next", "")[11:16]) for w in ws]
+    assert got == [("tent", "17:00", "18:00", "22:00"), ("restella_fest", "18:00", "22:00", ""),
+                   ("tent", "22:00", "23:00", "")]
+    L.validate({"protocol_version": 1, "plazas": ws}, "plaza-index", "index")
+
+
+def test_published_airings_reference_a_valid_plaza():
+    rules = P.load_airings(REPO)
+    assert [r["id"] for r in rules] == ["bs_zelda_tent"]
+    for r in rules:
+        P.check_plaza(REPO, r["plaza"], r["id"])
+        assert r["plaza"]["reconstructed"] is True and "Spriters Resource" in r["plaza"]["credit"]

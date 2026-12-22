@@ -1,0 +1,19 @@
+# Event Plaza buildings shown while a programme airs (not tied to an event). Each rule gives a plaza to the windows of
+# the base (jp) timeline whose entry airs one of `content_prefixes` in one of `slots`; adjacent or overlapping entries
+# merge into one window. World airs the translation of the same programme at the same time, so its windows match.
+# Precedence: a plaza attached to an event (seasonal.yml / events, e.g. the Christmas reStella Fest) always wins: the
+# airing windows are cut around every event plaza window, so two plazas never overlap.
+# `message` is the organiser's line for the Event Plaza folder; {next} = start of the next window (clients format it
+# in local time). Reconstructed text, ours.
+- id: bs_zelda_tent
+  title: BS Zelda event tent
+  content_prefixes: [bs_zelda, bs_bs_zelda, tr_bs_zelda]
+  slots: [game_museum, broadcast_station]
+  message:
+    en: "Organiser: welcome to the BS Zelda tent, hero! Next episode: {next}."
+    ja: "かかりいん：BSゼルダのテントへようこそ！つぎの放送は{next}からだよ。"
+  plaza:     # fan-made recreation art, tools/plaza/make_bs_zelda_tent.py (source PNG not in the repo)
+    id: bs_zelda_tent
+    sha256: 1335d5d9a871b4a66c81eb0154ece54ee312dab00688e32b7681bb187dd12a54
+    reconstructed: true
+    credit: "Fan-made recreation from The Spriters Resource (author not stated): https://www.spriters-resource.com/snes/bszelda/asset/159496/ (retrieved 2026-12-22)"

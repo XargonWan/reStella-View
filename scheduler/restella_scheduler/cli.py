@@ -269,7 +269,7 @@ def cmd_build(root: Path, args) -> int:
     base_dir = dict(_all_dirs(root, station)).get(base)
     docs = [json.loads(p.read_text()) for p in sorted(base_dir.glob("*.json")) if p.name not in ("index.json", "fallback.json")]
     years = {int(w[:4]) + k for w in weeks for k in (-1, 0)}
-    windows = P.plaza_windows(docs, P.event_refs(events, seasonal, years))
+    windows = P.all_windows(docs, events, seasonal, P.load_airings(root), years)
     for w in windows:
         (api / "plaza").mkdir(parents=True, exist_ok=True)
         shutil.copy(P.plaza_path(root, w["id"]), api / "plaza" / f"{w['id']}.xml")
