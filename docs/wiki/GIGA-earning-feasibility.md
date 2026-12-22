@@ -61,8 +61,10 @@ credited in-town GIGA. The password encodings are unknown.
 
 ### 4. Unknowns
 
-Amounts paid by each game (Mario: score x 1000, verified; Monopoly prize not reached); whether more titles credit G (bank-relative code, compressed code,
-titles not in the local set); Fisher Take's location and prices; how ROM items were put on sale. (The BIOS accepted a
+Amounts paid by each game (Mario: score x 1000, verified with a poked score; Monopoly: prize tables
+decoded, prize screen not reached); whether more titles credit G (bank-relative code, compressed code,
+titles not in the local set); Fisher Take's location and prices. (How ROM items were put on sale is now traced: see the items
+page.) (The BIOS accepted a
 game-written balance in a second session: see the verification runs.)
 
 ## Feasibility per mechanism
@@ -71,7 +73,7 @@ game-written balance in a second session: see the verification runs.)
 |---|---|---|---|---|---|---|
 | A | Games paying GIGA (finding 1) | yes, the game's own code | none: air the title through the town (`bsx_rom`/SoundLink path), the core must map BS-X SRAM while the game runs | low: the game writes the BIOS's own format incl. checksum; only risk is a core that does not save SRAM after a game | play one title, compare money before/after with `inspect_bsx_sram.py`, reload | **feasible now**, test first |
 | B | Mr. Money | yes | town status NPC flag on the scheduled day (SatellaWave `npc_flags`, already exported) | none (BIOS writes it) | find the flag bit, talk to him, check +500G and `$0970` | **verified** (flags 56/57/58); scheduled once a week per amount (event table), verified via the real town export |
-| C | Fishing + Fisher Take | yes | his NPC flag; a shop or ROM sale of the rod | none | buy rod (blocked on shops), fish, sell | **feasible after shops**; rod sale is unknown (see items page) |
+| C | Fishing + Fisher Take | yes | his NPC flag; a Convenience Center shop folder (building 8, >= 1 broadcast item) sells the ROM rod | none | buy rod, fish, sell | **feasible after shops**; rod sale traced in the BIOS (items page), not yet bought in a run |
 | D | Score passwords to prizes | historical, off-line | custom: client-side password decoder + leaderboard | none if only displayed | decode passwords (encoding unknown) | **research**; any GIGA payout would be custom |
 | E | Client bridge crediting GIGA | no | client writes SRAM `$001E` + checksum + backup | high: corrupt save, Error on boot; forbidden in production by current rules | full checksum model of banks `$10-$12` | **not planned**; only as an explicit, opt-in, labelled-custom experiment on copies |
 | F | Broadcast "gift" by script expansion | maybe | SatellaWave script expansion bytes | unknown | needs a decoded historical script | **research only**, no invented bytecode |
@@ -95,8 +97,20 @@ fixed offset to choose the minute.
 
 | Title | What ran | Result | Status |
 |---|---|---|---|
-| BS Super Mario USA Power Challenge 1 (SoundLink) | download, launch, play to the end of the broadcast | The game ends from the **clock**: it reads the broadcast minute into `$7F:FFFF` (the core takes it from the host local time) and at minute >= 53 (`0x35`) shows the end screen and runs the payout routine `$80:A64B`: money += `$195C` x 1000, clamp, both banks, checksum. With the scripted play the score `$195C` was 0, so it paid 0G. With the score set to 7 by `-poke` just before the end, the game itself credited **+7000G** (5000 -> 12000); a second session booted into the town with no error and kept 12000G. | **credit path verified** (amount = in-game score x 1000); a real non-zero score by play is not verified |
+| BS Super Mario USA Power Challenge 1 (SoundLink) | download, launch, play to the end of the broadcast | The game ends from the **clock**: it reads the broadcast minute into `$7F:FFFF` (the core takes it from the host local time) and at minute >= 53 (`0x35`) shows the end screen and runs the payout routine `$80:A64B`: money += `$195C` x 1000, clamp, both banks, checksum. With the scripted play the score `$195C` was 0, so it paid 0G. With the score set to 7 by `-poke` just before the end, the game itself credited **+7000G** (5000 -> 12000); a second session booted into the town with no error and kept 12000G. | **credit path verified** (amount = in-game score x 1000); a real non-zero score by play is not verified (not retried in the December 22 session: no scripted route earns points) |
 | Monopoly 2 BS Red Cup | download, launch, ~15 min of scripted play | The game **took 1000G** at the start of the cup (5000 -> 4000, written by the game, frame 16934). The credit code (`CLC; ADC $0169`) was not reached: the scripted player went bankrupt in a mortgage menu. | debit verified, **credit not verified** |
+
+Monopoly prize, decoded from the ROM (Red Cup, not run; December 2026 trace): money changes go
+through `$81:FADA` (credit) and `$81:FB19` (debit), both called with A = player index and acting only
+for player 0 (the BS-X owner); the amount is in `$0169`. Three amount tables are read by index:
+`$81:FA6C` -> 500, 500, 1000, 2500, 5000, 5000G; `$81:FA87` -> 5000, 5000, 10000, 25000, 50000,
+50000G; `$81:FAA2` -> 1000, 1000, 2000, 5000, 10000, 10000G. The prize is paid at `$86:8D17`: index
+= byte table `$86:8CA4` (`ff ff 00 01 02 03 04 05`) at `$0599`; if the result byte `$016D` is 0 the
+amount comes from `$81:FA87`, if it is 1 from `$81:FAA2`, if it is 2 or more nothing is paid. Which
+table set the observed 1000G fee, what `$0599` and the results 0/1 mean (likely 1st/2nd place) is
+not verified, so the net gain of a cup is unknown. Five other callers of `$81:FADA` in bank `$87`
+only call it with a non-zero value, so it returns at once (no credit). A played or poked run to the
+prize screen was not done (no scripted route through a whole cup was found).
 
 Consequences:
 - A SoundLink game pays only when the host clock passes minute 53 of the hour while it runs.
@@ -143,9 +157,10 @@ World W52 schedule from `build/site` (no `-npcs`/`-flags`, chained `-srm/-keep` 
 Fisher Take is scheduled but still not found in town (three more walks north/east of the start).
 
 ### Phase 4 - shops (depends on the items page)
-Run the broadcast-item experiment; then publish one **custom** shop folder whose items are text-only
-souvenirs, priced so that Phase 1-3 income can buy them. ROM items (rod, shoes) only after the sale
-mechanism is traced.
+Broadcast-item experiment done and the ROM sale mechanism traced (December 2026, items page): ROM
+items appear by themselves in a shop folder exported for their seller (Convenience Center 8, Beach
+House 6, Sewerage 20, Dr. Hiroshi NPC 1). Next: export those seller folders with one **custom**
+text-only souvenir each (a building shop with 0 items opens nothing); proposal on the items page.
 Accept when: the acceptance criteria on the items page pass.
 
 ### Phase 5 - optional custom extensions (each needs a user decision)

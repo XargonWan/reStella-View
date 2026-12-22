@@ -36,12 +36,12 @@ and mirrored in `station/town/items.json` (`status: research_only`, every `broad
 | Convenience Center | Express / Regular Ticket | 3000G / 1000G | the station |
 | Convenience Center | Bus / Taxi / Rental Car Ticket | 1000G / 2000G / 2000G | in front of the Onion fountain |
 | Beach shop | Whale / Dolphin / Ricefish Bait | 3000G / 2000G / 1000G | the beach |
-| (no shop known) | Name / Frame / Color / Arrow Frog | free | name, window frame, colours, cursor |
-| (no shop known) | Genderbender セイテン缶, Male / Female Symbol | 10000G, 100000G each | "wonder what will happen" |
-| (no shop known) | Select Club Card 入館証 | 50000G | "where can that be used?" |
+| Sewerage (verified: BIOS list `$88:C17D`) | Genderbender セイテン缶, Male / Female Symbol | 10000G, 100000G each | "wonder what will happen" |
+| Sewerage (verified: BIOS list `$88:C17D`) | Select Club Card 入館証 | 50000G | "where can that be used?" |
+| (no shop list in the BIOS) | Name / Frame / Color / Arrow Frog | free | name, window frame, colours, cursor |
 
-Unknown: who sold the frogs, symbols and club card; the Soap Shoes effect; which items any given
-historical day offered. Those shop assignments stay `null`.
+The seller column is now confirmed by the BIOS shop lists (see below). Unknown: how the frogs were
+obtained; the Soap Shoes effect; which shops any given historical day opened.
 
 ## Save layout of money and inventory
 
@@ -72,11 +72,67 @@ port `client/internal/bsx/export.go` `itemEntry`, test `shop_test.go`):
 - There is **no field naming a ROM item pointer or an effect**: a broadcast item carries only text,
   price and the one-use flag.
 
-Inference (not yet run on a BIOS): a bought broadcast item becomes a RAM entry (`TT = 01`) with its
-data copied into `$006A`; using it shows the activation message and removes it if one-use; nothing
-else happens. Native effects (dash, travel, calls, fishing) belong to ROM items and no known
-broadcast field selects one, so `broadcast_id` stays `null`. How the convenience store and
-Dr. Hiroshi offered ROM items (BIOS code per building/NPC, or a script expansion) is unknown.
+## How ROM items are put on sale (verified, December 2026)
+
+BIOS `BS-X (En) (DRM-Free).bin` (SHA-256 `35a2a862...a88e`), traced by disassembly and checked in
+the real BIOS with `client/cmd/probe -shop` (core retroxr-snes9x `1.63 dd3c80a`, disposable SRAM/pack).
+
+**ROM items are never broadcast.** The BIOS adds them itself when the player opens a broadcast
+shop folder whose kind and ID name one of the four ROM sellers. The ROM records have the same layout
+as a broadcast item without the ID/check header and the 26 trailing zeros (name 20+1, `0x79`,
+description, activation message, 12 price digits, not-one-use byte: 143 = `0x8F` bytes), so the shop
+screen treats both alike.
+
+Code path (addresses in the BIOS):
+- `$99:DE08` (talking to an NPC / entering a building with a folder): `$077C` = folder entry count,
+  `$077E` = folder type byte (bit 0 shop, bit 1 NPC), `$0780` = folder pointer, `$077A` = `$19AE`
+  (the ID of the building or person). A shop with **0 entries opens nothing**, except Dr. Hiroshi:
+  `$99:DF24` turns an empty folder for him (unless it is a plain NPC dialogue folder, type byte 2)
+  into a built-in shop (text at `$99:DF61`), so an empty shop folder is enough for his shoes.
+- `$88:BB23` picks the ROM list: NPC folder with ID 1 (Dr. Hiroshi) -> `$88:C176`; building folder
+  with ID 6 -> `$88:C16C`, ID 8 -> `$88:C153`, ID 20 -> `$88:C17D`; any other ID -> none.
+  Each list is a count byte plus 24-bit pointers:
+
+| List | Seller (SatellaWave id) | Items |
+|---|---|---|
+| `$88:C153` | building 8 Convenience Center | Transfer Device, Telephone Card (5), Fishing Rod, Express / Regular / Bus / Taxi / Rental Car Ticket |
+| `$88:C16C` | building 6 Beach House | Whale, Dolphin, Ricefish Bait |
+| `$88:C176` | NPC 1 Dr. Hiroshi | Sprint Shoes, Soap Shoes |
+| `$88:C17D` | building 20 Sewerage | Genderbender, Male Symbol, Female Symbol, Select Club Card |
+
+- `$88:BE99` copies the ROM list into the menu table `$7E:865E` (4 bytes: `00` + pointer);
+  `$88:BECA` appends the folder's broadcast items as `01` + pointer, up to **10 entries in total**
+  (so a Convenience Center folder has room for 2 broadcast items, Beach House 7, Sewerage 6,
+  Dr. Hiroshi 8: the same limits SatellaWave's editor enforces).
+- `$88:BF7F` (purchase): a broadcast item (`TT = 01`) is copied (0x8E bytes) into the first free
+  0x8F slot of the custom item area `$10:506A-$595A` and the inventory entry points there. A ROM
+  item (`TT = 00`) stores its ROM pointer and then, by **pointer comparison**, bumps the counters:
+  Transfer Device `$0962`, Telephone Card `$0960` (+ calls `$095E` = 4 when it was 0), Fishing Rod
+  `$0964`, Sprint Shoes `$095C` and dash time `$095A` = 250, Select Club Card `$0966`. The use/discard
+  routine (`$88:DD4A`) makes the same pointer comparisons only for `TT = 00`.
+
+Consequences:
+- A broadcast item **cannot** carry a ROM effect: the effect is selected by the ROM pointer and only
+  for `TT = 00`; name, ID and text of a broadcast item are ignored (verified below).
+- The 1995-2000 service sold the rod, shoes, tickets and cards simply by airing a shop folder for
+  the seller (the 4 sellers are the SatellaWave buildings marked "(Shop)" plus Dr. Hiroshi). Which
+  days each shop was open historically is unknown.
+- New in this trace: the Genderbender, the symbols and the Select Club Card were sold in the
+  **Sewerage** (building 20), previously "no shop known".
+
+Real-BIOS runs (save "AAA", 5000G; recipe: A every 120 to 1900, `2600:RIGHT/400`, `3050:A` talks to
+Otakuman, `3350:A` opens the shop, `3750:A`, `3950:A` buys the first entry; `-watch` prints money,
+item count, entries and counters `$095A-$0967`):
+
+| Run | Setup | Result |
+|---|---|---|
+| broadcast item named like a ROM item | `-npcs 6 -shop "npc:6:Fishing Rod=100"` | menu lists only "Fishing Rod 100G"; buying: 5000 -> 4900, item entry `01 6a 50 10` (RAM copy at `$10:506A`), rod counter `$0964` stays 0. **The name does not select the ROM item.** |
+| ROM list | same folder, `-poke 3250:19AE=1` (the ID of the person being talked to set to Dr. Hiroshi's while the shop message is shown: a test shortcut instead of walking to him; the folder is still a real broadcast NPC shop) | menu: Sprint Shoes 3000G, Soap Shoes 3000G, then the broadcast item; buying the first: 5000 -> 2000, entry `00 dd c8 88` (ROM `$88:C8DD`), `$095A` = `0xFA`, `$095C` = 1 |
+| persistence | second session from that SRAM/pack | boots into town without an error; money 2000 and the shoes entry kept |
+
+Not run: the building shops (6/8/20: no scripted walk reaches them; same code path, by reading),
+Dr. Hiroshi's empty-folder shop, the dash effect itself, buying a Telephone Card / Fishing Rod
+(counters by reading only), the Japanese BIOS (only the English DRM-free dump was traced).
 
 ## Experiments (disposable copies only)
 
@@ -92,16 +148,35 @@ distribute BIOS or ROM data. Fast loop: `client/cmd/probe -town DIR -pack COPY`.
    activation message; one-use removes it.
 5. Reload in a second session: item and money persist, no checksum error.
 6. Repeat on the Japanese and the English-patched BIOS separately.
-7. Trace a ROM item sale (convenience store) in a debugger with the BS-X memory map to find what
-   selects the ROM record; then repeat with Sprint Shoes (dash and expiry) and a Telephone Card.
+7. ~~Trace a ROM item sale~~ done (section above); still to run: a building shop reached by walking,
+   a Telephone Card and a Fishing Rod purchase, the dash effect.
+
+## Proposed shop export (not implemented)
+
+A proposal for the owner of `client/internal/town/town.go` and `launcher/town.py`; nothing here
+is wired in yet.
+
+- Add the ROM sellers to the town data (e.g. `station/town/shops.json`, or a `shops` list in the
+  town state): `{kind: building, id: 8}` Convenience Center, `{building, 6}` Beach House,
+  `{building, 20}` Sewerage, `{npc, 1}` Dr. Hiroshi, each with a time window like the resident
+  NPCs.
+- `town.Build`: for each seller open now, append a `bsx.Folder{Type: kind, ID: id, Purpose: 1,
+  Name, Message, Items}`. Building shops need **at least one** broadcast item or the BIOS opens
+  nothing: export one custom text-only souvenir (labelled custom), staying within the free slots
+  (Convenience 2, Beach 7, Sewerage 6, Dr. Hiroshi 8). Dr. Hiroshi works with zero items, but his
+  folder is an NPC folder, so also raise his town-status NPC flag (1) or nobody can talk to him.
+- Never export ROM items as broadcast items (they would be inert copies), and never write SRAM.
+- Tests: a Go test that a scheduled seller produces a folder with `Purpose 1`, the right type/ID and
+  at most 10 minus the ROM-list size items; a probe run per seller (Dr. Hiroshi first, recipe above).
 
 ## Acceptance criteria
 
 - A shop goes into the published broadcast only after steps 3-5 pass on a real BIOS, with the run
-  named in the commit or here.
+  named in the commit or here. (Steps 3-5 passed for an NPC shop on the English BIOS.)
 - Broadcast items are labelled **custom** in the station data unless name, price and text come from a
   documented historical broadcast (none is known today).
-- ROM items stay disabled until the purchase-to-ROM mapping is traced; unknown IDs stay `null`.
+- ROM items are sold only through their seller's shop folder; `broadcast_id` stays `null` because no
+  broadcast item can become a ROM item.
 - The production client never writes the SRAM. Script expansions are a separate research track: no
   invented opcodes, no unverified bytecode.
 
