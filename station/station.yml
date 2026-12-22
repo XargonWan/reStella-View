@@ -59,6 +59,9 @@ dayparts:
 slots:
   - id: broadcast_station
     name: Broadcast Station
+    short: # used where the {on_air} pointer names this building
+      en: "Station"
+      ja: "放送局"
     kind: building
     building_id: 2
     mugshot: 8 # DJ; editorial
@@ -70,6 +73,9 @@ slots:
       ja: "ほうそうきょくへようこそ！サウンドリンクゲームは、じかんになったらはじまるよ。"
   - id: news_wall
     name: News Wall
+    short: # used where the {on_air} pointer names this building
+      en: "News Wall"
+      ja: "かべ新聞社"
     kind: building
     building_id: 1
     mugshot: 11 # editorial
@@ -86,19 +92,20 @@ slots:
     # A workaround until the magazines are translated: docs/wiki/Town-buildings.md.
     idle:
       en:
-        - "NEWS STAND - Magazines in Japanese only. On air: {on_air}."
-        - "RUMOURS - Lights in the Robot Tower again! On air: {on_air}."
-        - "STATION NEWS - New buildings open! On air: {on_air}."
-        - "HISTORY - This town once had a name. On air: {on_air}."
-        - "GUIDE - SoundLink 09:00 UTC. Now: {on_air}."
+        - "News Wall: no issue now. {on_air}"
+        - "News Wall: no issue now. Rumour: Robot Tower lit! {on_air}"
+        - "News Wall: no issue now. News: new buildings open! {on_air}"
+        - "News Wall: no issue now. SoundLink at 09:00 UTC. {on_air}"
       ja:
-        - "かべ新聞ニュース：いま放送中は {on_air}。"
-        - "街のウワサ：ロボットビルにまた明かりが。放送中：{on_air}。"
-        - "局より：新しい建物が開館！放送中：{on_air}。"
-        - "街の歴史：むかし街には名前が。放送中：{on_air}。"
-        - "番組紹介：サウンドリンクは18時。放送中：{on_air}。"
+        - "かべ新聞社：いまは放送なし。{on_air}"
+        - "かべ新聞社：いまは放送なし。ウワサ：ロボットビルに明かり！{on_air}"
+        - "かべ新聞社：いまは放送なし。局より：新しい建物が開館！{on_air}"
+        - "かべ新聞社：いまは放送なし。サウンドリンクは18時。{on_air}"
   - id: game_factory
     name: Game Factory
+    short: # used where the {on_air} pointer names this building
+      en: "Factory"
+      ja: "ゲーム工場"
     kind: building
     building_id: 10
     mugshot: 13 # editorial
@@ -110,6 +117,9 @@ slots:
       ja: "ゲームこうじょう：パズルや、ゲームづくりのソフトがならんでるよ。"
   - id: stadium
     name: Stadium
+    short: # used where the {on_air} pointer names this building
+      en: "Stadium"
+      ja: "競技場"
     kind: building
     building_id: 7
     mugshot: 14 # robot; documented for Spriggan Powered
@@ -121,6 +131,9 @@ slots:
       ja: "きょうぎじょう：スポーツやレースのたいかいだよ。がんばってね！"
   - id: game_museum
     name: Game Museum
+    short: # used where the {on_air} pointer names this building
+      en: "Museum"
+      ja: "博物館"
     kind: building
     building_id: 12
     mugshot: 9 # butler; editorial
@@ -132,6 +145,9 @@ slots:
       ja: "ゲームはくぶつかん：なつかしいゲームと、しりょうがそろってるよ。"
   - id: event_plaza
     name: Event Plaza
+    short: # used where the {on_air} pointer names this building
+      en: "Plaza"
+      ja: "イベント広場"
     kind: building
     building_id: 15
     mugshot: 10 # schoolgirl; editorial
@@ -147,6 +163,9 @@ slots:
   # docs/wiki/Town-buildings.md. Mugshots and greetings are ours.
   - id: bagpotamia_temple
     name: Bagpotamia Temple
+    short: # used where the {on_air} pointer names this building
+      en: "Temple"
+      ja: "神殿"
     kind: building
     building_id: 16
     mugshot: 16
@@ -157,6 +176,9 @@ slots:
       ja: "バグポタミア神殿：イベント版や大会、再放送がまつられているナゾの神殿だよ。"
   - id: police_box
     name: Police Box
+    short: # used where the {on_air} pointer names this building
+      en: "Police Box"
+      ja: "交番"
     kind: building
     building_id: 4
     mugshot: 16
@@ -167,6 +189,9 @@ slots:
       ja: "交番：パトロールのあいまに、イベントゲームと成績をおしらせしています。"
   - id: calculator_building
     name: Calculator Building
+    short: # used where the {on_air} pointer names this building
+      en: "Calculator"
+      ja: "電卓ビル"
     kind: building
     building_id: 5
     mugshot: 16
@@ -177,6 +202,9 @@ slots:
       ja: "電卓ビル：ハドソンのフロアだよ。さめがめをどうぞ。"
   - id: department_store
     name: Department Store
+    short: # used where the {on_air} pointer names this building
+      en: "Dept. Store"
+      ja: "デパート"
     kind: building
     building_id: 11
     mugshot: 16
@@ -190,13 +218,16 @@ slots:
     # exist: docs/wiki/Town-buildings.md.
     idle:
       en:
-        - "FLOOR GUIDE - 3F: cassette add-ons. On air: {on_air}."
-        - "SALE - Bring your cartridge for new data! On air: {on_air}."
+        - "Dept. Store: no programme now. {on_air}"
+        - "Dept. Store: no add-on data now. {on_air}"
       ja:
-        - "フロア案内：3階は追加データ。放送中：{on_air}。"
-        - "お知らせ：カセットを持ってきてね。放送中：{on_air}。"
+        - "デパート：いまは放送なし。{on_air}"
+        - "デパート：いまは追加データなし。{on_air}"
   - id: girls_school
     name: Girls School
+    short: # used where the {on_air} pointer names this building
+      en: "School"
+      ja: "学園"
     kind: building
     building_id: 9
     mugshot: 10 # schoolgirl; editorial
@@ -207,6 +238,9 @@ slots:
       ja: "早乙女学園：放課後の名作ゲームをどうぞ。受信だけなら男の子もOK！"
   - id: abacus_building
     name: Abacus Building
+    short: # used where the {on_air} pointer names this building
+      en: "Abacus"
+      ja: "そろばんビル"
     kind: building
     building_id: 13
     mugshot: 16
@@ -220,13 +254,16 @@ slots:
     # exist: docs/wiki/Town-buildings.md.
     idle:
       en:
-        - "WAIWAI CHECK - How many doors in town? On air: {on_air}."
-        - "SATELLA Q - Next quiz soon! On air: {on_air}."
+        - "Abacus Building: no programme now. {on_air}"
+        - "Abacus Building: no quiz now. {on_air}"
       ja:
-        - "ワイワイチェック：ドアはいくつ？放送中：{on_air}。"
-        - "サテラQ：次のクイズをお楽しみに！放送中：{on_air}。"
+        - "そろばんビル：いまは放送なし。{on_air}"
+        - "そろばんビル：いまはクイズなし。{on_air}"
   - id: robot_tower
     name: Robot Tower
+    short: # used where the {on_air} pointer names this building
+      en: "Robot Tower"
+      ja: "ロボットビル"
     kind: building
     building_id: 0
     mugshot: 14 # robot; editorial
@@ -240,13 +277,16 @@ slots:
     # exist: docs/wiki/Town-buildings.md.
     idle:
       en:
-        - "ROBOT TOWER - Kids' corner recharging. On air: {on_air}."
-        - "AFTER-SCHOOL RADIO - Studio dark tonight. On air: {on_air}."
+        - "Robot Tower: no programme now. {on_air}"
+        - "Robot Tower: no kids' programme now. {on_air}"
       ja:
-        - "ロボットビル：キッズコーナーは充電中。放送中：{on_air}。"
-        - "放課後ラジオ：今夜はお休み。放送中：{on_air}。"
+        - "ロボットビル：いまは放送なし。{on_air}"
+        - "ロボットビル：いまはキッズ番組なし。{on_air}"
   - id: tofu_hall
     name: Tofu Hall
+    short: # used where the {on_air} pointer names this building
+      en: "Tofu Hall"
+      ja: "とうふビル"
     kind: building
     building_id: 14
     mugshot: 16
@@ -260,13 +300,16 @@ slots:
     # exist: docs/wiki/Town-buildings.md.
     idle:
       en:
-        - "CHOUNAIKAI - Fountain fixed, hall still white. On air: {on_air}."
-        - "TALK HALL - Topic: a name for the town. On air: {on_air}."
+        - "Tofu Hall: no programme now. {on_air}"
+        - "Tofu Hall: no talk show now. {on_air}"
       ja:
-        - "町内会：噴水は修理完了！放送中：{on_air}。"
-        - "トークホール：議題は街の名前。放送中：{on_air}。"
+        - "とうふビル：いまは放送なし。{on_air}"
+        - "とうふビル：いまはトーク番組なし。{on_air}"
   - id: burger_shop
     name: Burger Shop
+    short: # used where the {on_air} pointer names this building
+      en: "Burger Shop"
+      ja: "バーガー店"
     kind: building
     building_id: 3
     mugshot: 16
@@ -280,13 +323,16 @@ slots:
     # exist: docs/wiki/Town-buildings.md.
     idle:
       en:
-        - "GAME TIP - Stuck? Burger break, then retry! On air: {on_air}."
-        - "BURGER SHOP - The corner is on break. On air: {on_air}."
+        - "Burger Shop: no programme now. {on_air}"
+        - "Burger Shop: the corner is on break. {on_air}"
       ja:
-        - "ゲームのツボ：一休みして再挑戦！放送中：{on_air}。"
-        - "バーガーショップ：コーナーは休憩中。放送中：{on_air}。"
+        - "バーガー店：いまは放送なし。{on_air}"
+        - "バーガー店：コーナーは休憩中。{on_air}"
   - id: private_house
     name: Private House
+    short: # used where the {on_air} pointer names this building
+      en: "House"
+      ja: "民家"
     kind: building
     building_id: 18
     mugshot: 16
@@ -300,11 +346,11 @@ slots:
     # exist: docs/wiki/Town-buildings.md.
     idle:
       en:
-        - "PRIVATE HOUSE - Casino closed tonight. On air: {on_air}."
-        - "PRIVATE HOUSE - Knock again later. On air: {on_air}."
+        - "Private House: no programme now. {on_air}"
+        - "Private House: no card games tonight. {on_air}"
       ja:
-        - "民家：今夜のカジノはお休み。放送中：{on_air}。"
-        - "民家：また後でノックしてね。放送中：{on_air}。"
+        - "民家：いまは放送なし。{on_air}"
+        - "民家：今夜はカードゲームなし。{on_air}"
 
 # Ordinary messages come from these templates (no external AI). Placeholders:
 # {title} {event_title}. Entries reference a template by key (`say`).

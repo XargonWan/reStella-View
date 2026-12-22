@@ -99,6 +99,16 @@ real BIOS (the News Wall path above is the same code).
 
 Protocol: `slots[].idle` is a new optional station field (schema `station.schema.json`); a client that ignores
 it keeps showing the greeting. The RetroXR client must port `idleMessage` (same rotation and `{on_air}` rule).
+
+Every idle line first says plainly that this building has no programme now ("Robot Tower: no programme now."),
+then `{on_air}` points elsewhere and names the building: "Try Panel de Pon at the Temple." (two titles, each
+with its building, when they fit the door box; else one, its title elided with "..."), or "Nothing is on air
+anywhere now." Japanese: 「パネルでポンは神殿で放送中！」 / 「いまはどこも放送していません。」. Buildings are named
+by the optional slot field `short` (per language, falls back to `name`). `restella validate` checks each idle
+line with an elided title at the longest short name and with the "nothing on air" sentence. Verified in the
+real BIOS (Transfer Device map, 2026-12-22): Robot Tower shows "Robot Tower: no programme now. Try BS Super
+Mario Collection - Dai-3-shuu at the Station." (World) and 「ロボットビル：いまは放送なし。Dokapon Gaiden - Honoo no
+Auditionは放送局で放送中！」 (Japan).
 Test kit: `probe -poke FRAME:sHEX=VAL` writes the BS-X SRAM (e.g. `1990:s962=1` gives the Transfer Device on a
 disposable save), then `X` opens the town map.
 
