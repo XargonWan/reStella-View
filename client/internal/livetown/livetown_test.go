@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime"
 	"sort"
 	"strings"
 	"testing"
@@ -102,6 +103,20 @@ func TestSwapReplacesTheWholeGenerationWithTheNextRevision(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer held.Close()
+	if runtime.GOOS == "windows" {
+		// Windows refuses to rename a folder holding an open file (Wine allows it): a failed swap must leave
+		// generation A running untouched (the client then falls back to Reset). Then the core lets go and it is retried.
+		before := listing(t, dir)
+		if _, _, err := Swap(broadcast(filepath.Join(src, "b.bs"), "Game B", 16), dir, bios, revPath); err != nil {
+			after := listing(t, dir)
+			if len(after) != len(before) || Current(dir).Revision != 7 {
+				t.Fatalf("running generation changed after a failed swap: %v", err)
+			}
+		} else {
+			t.Skip("this Windows (Wine) renamed over an open file; the rest is covered on Linux")
+		}
+		held.Close()
+	}
 
 	g, changed, err := Swap(b, dir, bios, revPath)
 	if err != nil || !changed {
