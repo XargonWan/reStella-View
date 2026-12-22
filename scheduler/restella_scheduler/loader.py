@@ -64,16 +64,24 @@ def load_catalog(root: Path) -> dict[str, dict]:
     items: dict[str, dict] = {}
     editorial = root / "station" / "language-independent.yml"
     independent = set(_read(editorial)["language_independent"]) if editorial.exists() else set()
+    # Editorial building map (station/buildings.yml): which building a title airs in, from the historical
+    # timetables where known. It overrides the importer's keyword rule at load time; files on disk stay as imported.
+    bmap = root / "station" / "buildings.yml"
+    buildings = ((_read(bmap) or {}).get("assign") or {}) if bmap.exists() else {}
     for p in sorted((root / "station" / "catalog").rglob("*.json")):
         m = _read(p)
         if m["id"] in independent:
             m["languages"] = sorted(set(m.get("languages", ["ja"])) | {"any"})
+        if m["id"] in buildings:
+            m.setdefault("scheduling", {})["slot"] = buildings[m["id"]]
         validate(m, "manifest", str(p.relative_to(root)))
         if m["id"] in items:
             raise DataError(f"duplicate content id {m['id']!r} ({p})")
         items[m["id"]] = m
     if independent - items.keys():
         raise DataError(f"Unknown language-independent IDs: {sorted(independent - items.keys())}")
+    if set(buildings) - items.keys():
+        raise DataError(f"buildings.yml: unknown content IDs: {sorted(set(buildings) - items.keys())}")
     return items
 
 
@@ -107,6 +115,10 @@ def check_station(station: dict, catalog: dict[str, dict]) -> None:
         for lang, text in s.get("greeting", {}).items():
             if _sjis_len(text) > 254:
                 raise DataError(f"slot {s['id']}: greeting[{lang}] longer than 254 Shift-JIS bytes")
+        for lang, lines in s.get("idle", {}).items():
+            for text in lines:
+                if _sjis_len(text) > 254:
+                    raise DataError(f"slot {s['id']}: idle[{lang}] line longer than 254 Shift-JIS bytes: {text[:30]!r}")
     for key, texts in station.get("dialogue", {}).items():
         for lang, text in texts.items():
             if key == "welcome" and _sjis_len(text) > 99:

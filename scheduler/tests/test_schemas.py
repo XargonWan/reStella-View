@@ -38,3 +38,18 @@ def test_bad_hash_and_unknown_field_rejected(data):
 def test_event_schema():
     with pytest.raises(L.DataError):
         L.validate({"id": "x1", "title": "t", "start": "2026-01-01", "duration_minutes": 5, "content": ["a1"]}, "event", "t")
+
+
+def test_buildings_map_moves_titles_and_rejects_unknown_ids(tmp_path):
+    import shutil
+    from pathlib import Path
+    import pytest
+    from restella_scheduler import loader as L
+    root = tmp_path
+    shutil.copytree(Path(__file__).parent / "fixtures" / "station", root / "station")
+    some = sorted(L.load_catalog(root))[0]
+    (root / "station" / "buildings.yml").write_text(f"assign:\n  {some}: elsewhere\n")
+    assert L.load_catalog(root)[some]["scheduling"]["slot"] == "elsewhere"
+    (root / "station" / "buildings.yml").write_text("assign:\n  no_such_title: elsewhere\n")
+    with pytest.raises(L.DataError):
+        L.load_catalog(root)
