@@ -102,7 +102,24 @@ def idle_message(slot: dict, rows: list[dict], lang: str, default_slot: str, now
         if len(titles) == 3:
             break
     sep, none = ("、", "ステーションの合間の番組") if lang == "ja" else (", ", "the station interlude")
-    return line.replace("{on_air}", sep.join(titles) if titles else none)
+    # The door box shows 3 lines and never pages: keep as many titles as fit, else shorten the first one.
+    def ok(on):
+        return bx.fits(line.replace("{on_air}", on), bx.LINE_WIDTH, bx.BOX_LINES)
+    on = none
+    for k in range(len(titles), 0, -1):
+        j = sep.join(titles[:k])
+        if ok(j) or k == 1:
+            on = j if ok(j) else (bx.elide(j, ok) or j)
+            break
+    return line.replace("{on_air}", on)
+
+
+def fit_desc(line: str, title: str) -> str:
+    """Shorten the title inside a description until it fits the 25x3 box beside the mugshot (Go town.FitDesc)."""
+    if not title or title not in line:
+        return line
+    t = bx.elide(title, lambda v: bx.fits(line.replace(title, v, 1), bx.DESC_WIDTH, bx.BOX_LINES))
+    return line.replace(title, t, 1) if t else line
 
 def end_clock(s: datetime, e: datetime) -> tuple:
     """End time written in a file's window (mirror of Go town.EndClock). A window crossing local midnight keeps its real
@@ -162,7 +179,7 @@ def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=N
             if not folder.files and type(portrait) is int and 0 <= portrait <= 16:
                 folder.mugshot = portrait
             folder.files.append(bx.File(
-                0x0103, next_program << 8, _cut(r["title"], 20), lci(), file_id=next_id, desc=_cut(line, 254), path=path,
+                0x0103, next_program << 8, _cut(r["title"], 20), lci(), file_id=next_id, desc=_cut(fit_desc(line, r["title"]), 254), path=path,
                 autostart=1, at_home=not _soundlink(m), dest=bx.destination(size), month=s.month, day=s.day, start=(s.hour, s.minute), end=end))
             next_program += 1; next_id += 1
         # Match the Go client: advertise the Event Plaza only with a download or a reconstructed building on air.
@@ -208,13 +225,17 @@ def _apply_margin(welcome, directory) -> None:
     """Mirror of Go town.applyMargin: pre-wrap and indent every text so it does not touch the BIOS box border."""
     welcome.text = bx.margin(welcome.text, 99)
     for fo in directory.folders:
-        fo.message = bx.margin(fo.message, 254)
+        if fo.type == 0:
+            fo.name = bx.center_name(fo.name)
+            fo.message = bx.margin_box(fo.message, 254, bx.LINE_WIDTH, bx.BOX_LINES)
+        else:
+            fo.message = bx.margin(fo.message, 254)
         for f in fo.files:
-            f.desc = bx.margin(f.desc, 254)
+            f.desc = bx.margin_box(f.desc, 254, bx.DESC_WIDTH, bx.BOX_LINES)
         for it in fo.items:
             if it.desc:
                 ind = bx.margin_indent(it.desc)
-                it.desc = ind + _cut(it.desc, 36 - len(bx.sjis(ind)))
+                it.desc = ind + _cut(it.desc, bx.DESC_WIDTH - len(bx.sjis(ind)))
 
 
 def _festive_line(line, npc, state, jp):

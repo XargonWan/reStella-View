@@ -23,34 +23,100 @@ def sjis_nonl(text: str) -> bytes:
     return text.replace("\r\n", " ").replace("\n", " ").replace("\r", " ").encode("cp932", errors="replace")
 
 
-LINE_WIDTH = 32   # BS-X dialogue box width in Shift-JIS cells (3 lines per page; measured with the real BIOS)
+# Text box geometry of the BS-X BIOS in Shift-JIS cells, measured with the real BIOS (mirror of the Go constants in
+# client/internal/bsx/export.go, which document each box): building message in the door box 32x3 with no paging
+# (a person's dialogue is 32 wide and pages), file description beside the mugshot 25x3, folder name label 20.
+LINE_WIDTH = 32
+DESC_WIDTH = 25
+NAME_WIDTH = 20
+BOX_LINES = 3
 
 
 def dialogue(text: str, limit: int) -> str:
     """Wrap words at 32 Shift-JIS cells and enforce the encoded byte budget. Leading spaces of a paragraph (ASCII or
     full-width, e.g. a margin indent) are kept and count toward the width. Mirror of Go bsx.Dialogue."""
-    return _wrap(text, limit, "", True)
+    return _wrap(text, limit, "", True, LINE_WIDTH)
+
+
+def _wide(text: str) -> bool:
+    return any(len(sjis(ch)) > 1 for ch in text)
 
 
 def margin_indent(text: str) -> str:
     """Full-width space for text with Japanese glyphs, else one space (Go bsx.MarginIndent)."""
-    return "\u3000" if any(len(sjis(ch)) > 1 for ch in text) else " "
+    return "\u3000" if _wide(text) else " "
 
 
 def margin(text: str, limit: int) -> str:
     """Wrap like dialogue() and start every line with margin_indent(text): the BIOS boxes have no inner padding."""
+    return margin_box(text, limit, LINE_WIDTH, 0)
+
+
+def margin_box(text: str, limit: int, width: int, lines: int) -> str:
+    """margin() for a box `width` columns wide showing `lines` lines (0 = pages); overflow is cut at the last whole
+    word that fits and ends with an ellipsis (Go bsx.MarginBox)."""
     if not text.strip():
         return ""
-    return _wrap(text, limit, margin_indent(text), False)
+    ind = margin_indent(text)
+    out = _wrap(text, limit, ind, False, width)
+    ls = out.split("\n")
+    if lines <= 0 or len(ls) <= lines:
+        return out
+    ls = ls[:lines]
+    last = ls[-1][len(ind):] if ls[-1].startswith(ind) else ls[-1]
+    ls[-1] = ind + _shorten(last, lambda v: len(sjis(ind + v)) <= width, True)
+    return "\n".join(ls)
 
 
-def _wrap(text: str, limit: int, indent: str, keep_leading: bool) -> str:
+def _squeeze(text: str) -> str:
+    return "".join(ch for ch in text if ch not in " \u3000\n\r\t")
+
+
+def fits(text: str, width: int, lines: int) -> bool:
+    """Whether margin_box() shows all of text in a width x lines box (Go bsx.Fits)."""
+    if not text.strip():
+        return True
+    out = _wrap(text, 1 << 20, margin_indent(text), False, width)
+    return (out.count("\n") < lines and _squeeze(out) == _squeeze(text)
+            and all(len(sjis(line)) <= width for line in out.split("\n")))
+
+
+def elide(value: str, ok) -> str:
+    """Shorten value a whole word at a time (a glyph at a time for Japanese) plus an ellipsis until ok accepts it;
+    value itself when ok accepts it, "" when nothing does (Go bsx.Elide)."""
+    return value if ok(value) else _shorten(value, ok, False)
+
+
+def _shorten(value: str, ok, whole: bool) -> str:
+    ell = "\u2026" if _wide(value) else "..."
+    if whole and ok(value + ell):
+        return value + ell
+    v = value
+    while v:
+        i = v.rfind(" ")
+        if i > 0 and not _wide(v[i:]):
+            v = v[:i]
+        else:
+            v = v[:-1]
+        v = v.rstrip(" ,:;-\u3000\u3001")
+        if v and ok(v + ell):
+            return v + ell
+    return ""
+
+
+def center_name(name: str) -> str:
+    """Leading spaces that centre a folder name in its 20-column label (Go bsx.CenterName)."""
+    n = len(sjis(name))
+    return name if n >= NAME_WIDTH - 1 else " " * ((NAME_WIDTH - n) // 2) + name
+
+
+def _wrap(text: str, limit: int, indent: str, keep_leading: bool, width: int) -> str:
     out, line, fresh = "", "", True
     def add(token, space):
         nonlocal out, line, fresh
         sep = ""
         if not fresh:
-            if len(sjis(line)) + len(sjis(token)) + (1 if space else 0) > LINE_WIDTH:
+            if len(sjis(line)) + len(sjis(token)) + (1 if space else 0) > width:
                 sep = "\n" + indent
             elif space:
                 sep = " "
@@ -85,7 +151,7 @@ def _wrap(text: str, limit: int, indent: str, keep_leading: bool) -> str:
                     space = False
                 else:
                     token += ch
-            if token and (len(sjis(token)) > LINE_WIDTH or not add(token, space)):
+            if token and (len(sjis(token)) > width or not add(token, space)):
                 return out
     return out
 

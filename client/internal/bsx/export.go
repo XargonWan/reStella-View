@@ -66,35 +66,137 @@ func Cut(s string, n int) string {
 // Dialogue wraps Latin words and Japanese glyphs before encoding. CR costs one byte. Leading spaces of a paragraph
 // (ASCII or full-width, e.g. a Margin indent) are kept and count toward the line width.
 func Dialogue(s string, limit int) string {
-	return wrap(s, limit, "", true)
+	return wrap(s, limit, "", true, LineWidth)
 }
 
-// LineWidth is the BS-X dialogue box width in Shift-JIS cells (3 lines per page; measured with the real BIOS).
-const LineWidth = 32
+// Text box geometry of the BS-X BIOS in Shift-JIS cells (one cell per byte), measured with the real BIOS (English
+// DRM-free dump) by client/cmd/probe -ruler/-ruler-desc/-ruler-name screenshots:
+//   - LineWidth: a building's folder message, in the door box on the town map (Enter/Leave) and in the Transfer
+//     Device box: 32 columns, BoxLines lines and NO paging (the rest is never shown); a person's dialogue box is as
+//     wide but pages with A. The BIOS word-wraps this box itself.
+//   - DescWidth: a file description, in the box beside the mugshot inside a building: 25 columns, hard-wrapped
+//     mid-word by the BIOS, BoxLines lines a page (A pages, but A on the last page answers the receive prompt, so the
+//     town keeps a description to one page).
+//   - NameWidth: the folder name label at the top of a building's inside screen: 20 columns, drawn from the left
+//     border with no padding.
+const (
+	LineWidth = 32
+	DescWidth = 25
+	NameWidth = 20
+	BoxLines  = 3
+)
 
 // MarginIndent is the indent Margin puts before every line: a full-width space for text with Japanese glyphs, else
 // one ASCII space. The BIOS text boxes have no inner padding, so the indent detaches the text from the border.
 func MarginIndent(s string) string {
-	for _, r := range s {
-		if len(SJIS(string(r))) > 1 {
-			return "\u3000"
-		}
+	if wide(s) {
+		return "\u3000"
 	}
 	return " "
 }
 
-// Margin wraps s like Dialogue and starts every line with MarginIndent(s), all within limit Shift-JIS bytes.
+func wide(s string) bool {
+	for _, r := range s {
+		if len(SJIS(string(r))) > 1 {
+			return true
+		}
+	}
+	return false
+}
+
+// Margin wraps s like Dialogue at LineWidth and starts every line with MarginIndent(s), within limit Shift-JIS bytes.
 func Margin(s string, limit int) string {
+	return MarginBox(s, limit, LineWidth, 0)
+}
+
+// MarginBox is Margin for a box width columns wide that shows lines lines (0 = no line limit, the box pages). Text
+// that would overflow the last line is cut at the last whole word that fits and ends with an ellipsis, never broken
+// mid-word.
+func MarginBox(s string, limit, width, lines int) string {
 	if strings.TrimSpace(s) == "" {
 		return ""
 	}
-	return wrap(s, limit, MarginIndent(s), false)
+	ind := MarginIndent(s)
+	out := wrap(s, limit, ind, false, width)
+	ls := strings.Split(out, "\n")
+	if lines <= 0 || len(ls) <= lines {
+		return out
+	}
+	ls = ls[:lines]
+	last := strings.TrimPrefix(ls[lines-1], ind)
+	last = shorten(last, func(v string) bool { return len(SJIS(ind+v)) <= width }, true)
+	ls[lines-1] = ind + last
+	return strings.Join(ls, "\n")
 }
 
-// wrap breaks s at LineWidth cells. indent starts every line; with keepLeading each paragraph's own leading
+// Fits reports whether MarginBox would show all of s in a box width columns wide and lines lines high.
+func Fits(s string, width, lines int) bool {
+	if strings.TrimSpace(s) == "" {
+		return true
+	}
+	out := wrap(s, 1<<20, MarginIndent(s), false, width)
+	if strings.Count(out, "\n") >= lines || squeeze(out) != squeeze(s) {
+		return false
+	}
+	for _, line := range strings.Split(out, "\n") {
+		if len(SJIS(line)) > width {
+			return false // a Latin word longer than the box, glued to Japanese text
+		}
+	}
+	return true
+}
+
+func squeeze(s string) string {
+	return strings.Join(strings.FieldsFunc(s, func(r rune) bool { return r == ' ' || r == '\u3000' || r == '\n' || r == '\r' || r == '\t' }), "")
+}
+
+// Elide shortens v from the end, a whole word at a time (a glyph at a time for Japanese), and appends an ellipsis
+// ("..." or the full-width "\u2026" for Japanese) until ok accepts it. v itself is returned when ok accepts it, ""
+// when nothing does.
+func Elide(v string, ok func(string) bool) string {
+	if ok(v) {
+		return v
+	}
+	return shorten(v, ok, false)
+}
+
+// shorten is Elide without the unchanged v; whole also tries all of v with the ellipsis first.
+func shorten(v string, ok func(string) bool, whole bool) string {
+	ell := "..."
+	if wide(v) {
+		ell = "\u2026"
+	}
+	if whole && ok(v+ell) {
+		return v + ell
+	}
+	for v != "" {
+		if i := strings.LastIndex(v, " "); i > 0 && !wide(v[i:]) {
+			v = v[:i]
+		} else {
+			r := []rune(v)
+			v = string(r[:len(r)-1])
+		}
+		v = strings.TrimRight(v, " ,:;-\u3000\u3001")
+		if v != "" && ok(v+ell) {
+			return v + ell
+		}
+	}
+	return ""
+}
+
+// CenterName pads a folder name with leading spaces so it sits in the middle of the NameWidth label (the BIOS draws
+// it from the left border).
+func CenterName(name string) string {
+	n := len(SJIS(name))
+	if n >= NameWidth-1 {
+		return name
+	}
+	return strings.Repeat(" ", (NameWidth-n)/2) + name
+}
+
+// wrap breaks s at width cells. indent starts every line; with keepLeading each paragraph's own leading
 // whitespace is its indent instead.
-func wrap(s string, limit int, indent string, keepLeading bool) string {
-	const width = LineWidth
+func wrap(s string, limit int, indent string, keepLeading bool, width int) string {
 	out, line := "", ""
 	fresh := true // only the indent so far on this line
 	add := func(token string, space bool) bool {

@@ -102,18 +102,40 @@ it keeps showing the greeting. The RetroXR client must port `idleMessage` (same 
 Test kit: `probe -poke FRAME:sHEX=VAL` writes the BS-X SRAM (e.g. `1990:s962=1` gives the Transfer Device on a
 disposable save), then `X` opens the town map.
 
-## Text margin (all generated texts)
+## Text margin and box sizes (all generated texts)
 
-The BIOS text boxes have no inner padding, so text used to touch the left border. Every text the town writes
-(welcome, folder greetings and idle lines, resident lines, shop greetings, file descriptions) is now pre-wrapped
-at 32 Shift-JIS cells and each line starts with one space (a full-width space for Japanese): Go `bsx.Margin` /
-`town.applyMargin`, Python `bsx_export.margin` / `town._apply_margin`, same output (`margin_test.go`,
-`test_margin.py`). The indent counts toward the 254/99-byte limits. Item descriptions are a single line in a
-25-column box: indent only, keep them under 24 columns. `Dialogue` keeps a paragraph's leading spaces, so the
-exporter passes a pre-wrapped text unchanged; Japanese glyphs no longer reserve a phantom space cell (16 glyphs
-per line incl. the indent). No line-start rule for Japanese punctuation (kinsoku) yet.
+The BIOS text boxes have no inner padding, so text used to touch the left border. Every text the town writes is
+pre-wrapped for the box that shows it and each line starts with one space (a full-width space for Japanese). Box
+sizes measured in the real BIOS (English DRM-free dump, `client/cmd/probe -ruler/-ruler-desc/-ruler-name` with raw
+ruler texts, then screenshots):
 
-Verified in the real BIOS (probe screenshots, English BIOS, World and `-lang ja`): Transfer Device map texts
+| Box | Shows | Columns | Lines | Paging |
+|---|---|---|---|---|
+| Door box on the town map (Enter/Leave), Transfer Device box | a building's greeting / idle line, a shop greeting | 32 (BIOS word-wraps) | 3 | **none**: line 4+ is never shown |
+| Person dialogue | resident lines | 32 | 3 a page | A |
+| Box beside the mugshot inside a building | a file description ("Now on air: ...") | 25 (BIOS hard-wraps mid-word) | 3 a page | A, but A on the last page answers "Receive program?" |
+| Name label inside a building | folder name | 20 | 1 | - |
+| Shop item description | souvenir desc | 25 | 1 | - |
+
+The map label (e.g. "Girls School") is the BIOS's own text; the label inside the building is our folder name,
+drawn from the left border, so building names are centred in its 20 columns (`bsx.CenterName`).
+
+Go `bsx.MarginBox(text, limit, width, lines)` / `town.applyMargin`, Python `bsx_export.margin_box` /
+`town._apply_margin` (same output, `margin_test.go` / `test_margin.py`): building messages 32x3, descriptions 25x3
+(kept to one page), resident lines 32 wide with no line limit. Text that still overflows ends at the last whole word
+that fits plus an ellipsis, never a broken word. Placeholders are shortened at runtime before that: a long title in a
+description is cut word by word with "..." until the description fits (`town.FitDesc` / `fit_desc`), `{on_air}` keeps
+as many titles as fit and else shortens the first one (`idleMessage` / `idle_message`). `restella validate` fails when
+a greeting, idle line, shop greeting/description or description template does not fit its box with the shortest
+placeholder value (`scheduler/restella_scheduler/textbox.py`). The indent counts toward the 254/99-byte limits.
+Japanese uses the same cell counts (a glyph = 2 cells); the boxes were measured with the English BIOS, which draws
+Japanese text too, but no Japanese BIOS dump was available to re-measure. No kinsoku rule for Japanese punctuation.
+
+Verified after the fix (probe screenshots, English BIOS, World): Girls School greeting in 3 indented lines on the map;
+inside Bagpotamia Temple "Now on air: Undake 30 / Same Game Daisakusen - / Mario Version!" and a 60-character test
+title shown as "... Edition Volume...!", all indented, no broken word; building name centred.
+
+Earlier check (before the per-box widths): Transfer Device map texts
 (Tofu Hall, News Wall, Broadcast Station) and Dr. Hiroshi's line in English and Japanese show a one-character gap
 from the border, with no word split across lines.
 

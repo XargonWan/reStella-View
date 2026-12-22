@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/XargonWan/reStella-View/client/internal/bsx"
@@ -112,7 +113,7 @@ func BuildWith(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time
 				// small marker whose start proves the player chose it; the client then launches the game.
 				f := &bsx.File{
 					Channel: bsx.Channel{Service: 0x0103, Program: nextProg << 8, Name: bsx.Cut(e.Title, 20), LCI: lci(), Timeout: 10, Type: bsx.TypeFile},
-					ID:      nextID, Desc: bsx.Cut(line, 254), Autostart: 1, Dest: 3, AtHome: true,
+					ID:      nextID, Desc: bsx.Cut(FitDesc(line, e.Title), 254), Autostart: 1, Dest: 3, AtHome: true,
 					Month: byte(st.Month()), Day: byte(st.Day()), StartH: byte(st.Hour()), StartM: byte(st.Minute()), EndH: byte(eh), EndM: byte(em),
 					Marker: &bsx.Marker{ContentID: e.ContentID, Token: bsx.MarkerToken(e.ContentID, e.Start.Unix()), Colour: MarkerColour},
 				}
@@ -128,7 +129,7 @@ func BuildWith(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time
 			dest := bsx.Destination(r.Files[0].Size)
 			f := &bsx.File{
 				Channel: bsx.Channel{Service: 0x0103, Program: nextProg << 8, Name: bsx.Cut(e.Title, 20), LCI: lci(), Timeout: 10, Type: bsx.TypeFile},
-				ID:      nextID, Desc: bsx.Cut(line, 254), Path: path, Autostart: 1, Dest: dest, AtHome: !m.SoundLink(),
+				ID:      nextID, Desc: bsx.Cut(FitDesc(line, e.Title), 254), Path: path, Autostart: 1, Dest: dest, AtHome: !m.SoundLink(),
 				Month: byte(st.Month()), Day: byte(st.Day()), StartH: byte(st.Hour()), StartM: byte(st.Minute()), EndH: byte(eh), EndM: byte(em),
 			}
 			if len(fo.Files) == 0 && m.Mugshot != nil && *m.Mugshot >= 0 && *m.Mugshot <= 16 {
@@ -217,22 +218,44 @@ func BuildWith(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time
 	return b, nil
 }
 
-// applyMargin pre-wraps every text the town writes and indents each line (bsx.Margin), so it does not touch the
-// left border of the BIOS boxes. Item descriptions are one line in a 25-column box: indent only.
+// applyMargin pre-wraps every text the town writes for the BIOS box that shows it (bsx box geometry) and indents each
+// line (bsx.Margin), so it does not touch the left border: a building's message in the 32x3 door box (no paging), a
+// person's dialogue at 32 columns (A pages), a file description in the 25x3 box beside the mugshot, building names
+// centred in their 20-column label. Item descriptions are one line of the 25-column box: indent only.
 func applyMargin(b *bsx.Broadcast) {
 	b.WelcomeTx = bsx.Margin(b.WelcomeTx, 99)
 	for _, fo := range b.Folders {
-		fo.Message = bsx.Margin(fo.Message, 254)
+		if fo.Type == 0 {
+			fo.Name = bsx.CenterName(fo.Name)
+			fo.Message = bsx.MarginBox(fo.Message, 254, bsx.LineWidth, bsx.BoxLines)
+		} else {
+			fo.Message = bsx.Margin(fo.Message, 254)
+		}
 		for _, f := range fo.Files {
-			f.Desc = bsx.Margin(f.Desc, 254)
+			f.Desc = bsx.MarginBox(f.Desc, 254, bsx.DescWidth, bsx.BoxLines)
 		}
 		for i := range fo.Items {
 			if it := &fo.Items[i]; it.Desc != "" {
 				ind := bsx.MarginIndent(it.Desc)
-				it.Desc = ind + bsx.Cut(it.Desc, 36-len(bsx.SJIS(ind)))
+				it.Desc = ind + bsx.Cut(it.Desc, bsx.DescWidth-len(bsx.SJIS(ind)))
 			}
 		}
 	}
+}
+
+// FitDesc shortens the programme title inside a description (whole words, then an ellipsis) until the description
+// fits the 25x3 box beside the mugshot. Same rule as fit_desc in the Python launcher.
+func FitDesc(line, title string) string {
+	if title == "" || !strings.Contains(line, title) {
+		return line
+	}
+	t := bsx.Elide(title, func(v string) bool {
+		return bsx.Fits(strings.Replace(line, title, v, 1), bsx.DescWidth, bsx.BoxLines)
+	})
+	if t == "" {
+		return line
+	}
+	return strings.Replace(line, title, t, 1)
 }
 
 // EndClock is the end time written in a file's broadcast window. A window crossing local midnight keeps its real
