@@ -25,8 +25,10 @@ type Slot struct {
 	Mugshot    int               `json:"mugshot"`
 	Host       string            `json:"host"`
 	Greeting   map[string]string `json:"greeting"`
+	// Short is the building's short name per language for the {on_air} pointer ("Try X at the Temple").
+	Short map[string]string `json:"short"`
 	// Idle replaces the greeting while the building has nothing to receive (rotated every 2 hours, {on_air} = what
-	// the other buildings air now). The News Wall uses it in World, where its Japanese magazines are filtered out.
+	// the other buildings air now and where). The News Wall uses it in World, where its Japanese magazines are filtered out.
 	Idle map[string][]string `json:"idle"`
 }
 

@@ -81,37 +81,70 @@ def _tm(iso: str, tz) -> datetime:
     return parse_utc(iso).astimezone(tz)
 
 
-def idle_message(slot: dict, rows: list[dict], lang: str, default_slot: str, now=None) -> str:
+# {on_air} pointer sentences: one title, two titles (each with the building airing it), nothing on air anywhere.
+# Same strings as onAirText in the Go client; restella validate checks the idle lines with them.
+ON_AIR = {
+    "en": ("Try {t1} at the {b1}.", "Try {t1} at the {b1} or {t2} at the {b2}.", "Nothing is on air anywhere now."),
+    "ja": ("{t1}は{b1}で放送中！", "{t1}は{b1}、{t2}は{b2}で放送中！", "いまはどこも放送していません。"),
+}
+
+
+def short_name(slot: dict, lang: str) -> str:
+    """The name the {on_air} pointer gives a building: its `short` name in lang, else its full name."""
+    return (slot.get("short") or {}).get(lang) or slot.get("name", "")
+
+
+def on_air_text(lang: str, titles: list[str], places: list[str]) -> str:
+    if not titles:
+        return ON_AIR[lang][2]
+    out = ON_AIR[lang][len(titles) - 1].replace("{t1}", titles[0]).replace("{b1}", places[0])
+    if len(titles) > 1:
+        out = out.replace("{t2}", titles[1]).replace("{b2}", places[1])
+    return out
+
+
+def idle_message(slot: dict, rows: list[dict], lang: str, default_slot: str, now=None, slots=None) -> str:
     """The text a building shows while nothing is on air in it (same rule as idleMessage in the Go client):
-    one of the slot's `idle` lines, rotated every 2 hours, {on_air} = up to three titles the other buildings air now."""
+    one of the slot's `idle` lines, rotated every 2 hours (each first says this building has no programme now),
+    {on_air} = a pointer naming up to two titles other buildings air now and where, or saying nothing airs anywhere.
+    slots = the station's slots (for the building names); without it only the slot itself is known."""
     idle = slot.get("idle") or {}
     lines = idle.get(lang) or idle.get("en") or []
     if not idle.get(lang):
         lang = "en"
     if not lines:
         return ""
+    if lang not in ON_AIR:
+        lang = "en"
     now = now or datetime.now(timezone.utc)
     line = lines[int(now.timestamp() // 7200) % len(lines)]
     if "{on_air}" not in line:
         return line
+    known = {s["id"]: s for s in (slots or [slot])}
     titles: list[str] = []
-    for r in rows:
-        if r.get("source") == "filler" or (r.get("slot") or default_slot) == slot["id"] or not r.get("on_air", True):
+    places: list[str] = []
+    used: set[str] = set()
+    for r in rows:  # at most one title per building, in schedule order
+        sid = r.get("slot") or default_slot
+        if r.get("source") == "filler" or sid == slot["id"] or sid not in known or not r.get("on_air", True):
             continue
-        if r["title"] not in titles:
-            titles.append(r["title"])
-        if len(titles) == 3:
+        if r["title"] in titles or sid in used:
+            continue
+        used.add(sid)
+        titles.append(r["title"])
+        places.append(short_name(known[sid], lang))
+        if len(titles) == 2:
             break
-    sep, none = ("、", "ステーションの合間の番組") if lang == "ja" else (", ", "the station interlude")
-    # The door box shows 3 lines and never pages: keep as many titles as fit, else shorten the first one.
-    def ok(on):
+
+    def ok(on):  # the door box shows 3 lines and never pages
         return bx.fits(line.replace("{on_air}", on), bx.LINE_WIDTH, bx.BOX_LINES)
-    on = none
-    for k in range(len(titles), 0, -1):
-        j = sep.join(titles[:k])
-        if ok(j) or k == 1:
-            on = j if ok(j) else (bx.elide(j, ok) or j)
-            break
+    if len(titles) == 2 and not ok(on_air_text(lang, titles, places)):
+        titles, places = titles[:1], places[:1]
+    on = on_air_text(lang, titles, places)
+    if len(titles) == 1 and not ok(on):
+        t = bx.elide(titles[0], lambda t: ok(on_air_text(lang, [t], places)))
+        if t:
+            on = on_air_text(lang, [t], places)
     return line.replace("{on_air}", on)
 
 
@@ -227,7 +260,7 @@ def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=N
             continue
         if sl["id"] == "event_plaza" and not folder.files and plaza_message:
             folder.message = plaza_message
-        elif not folder.files and (idle := idle_message(sl, rows, lang, default_slot)):
+        elif not folder.files and (idle := idle_message(sl, rows, lang, default_slot, slots=slots)):
             folder.message = _cut(idle, 254)
         directory.folders.append(folder)
     if plaza and directory.folders:

@@ -12,6 +12,7 @@ from __future__ import annotations
 import re
 
 from restella_launcher import bsx_export as bx
+from restella_launcher import town
 
 LANGUAGES = ("en", "ja")
 # Dialogue keys that are not programme descriptions.
@@ -35,8 +36,17 @@ def problems(station: dict) -> list[str]:
     for sl in station.get("slots") or []:
         for lang in LANGUAGES:
             check(f"slots/{sl['id']}/greeting/{lang}", (sl.get("greeting") or {}).get(lang, ""), bx.LINE_WIDTH, bx.BOX_LINES)
+            # {on_air} at its shortest runtime forms: one elided title at the longest building name, or nothing on air.
+            names = [town.short_name(o, lang) for o in station["slots"] if o["id"] != sl["id"]] or ["A"]
+            longest = max(names, key=len)
+            lang_on = lang if lang in town.ON_AIR else "en"
+            forms = (town.on_air_text(lang_on, ["A..."], [longest]), town.on_air_text(lang_on, [], []))
             for i, line in enumerate((sl.get("idle") or {}).get(lang) or []):
-                check(f"slots/{sl['id']}/idle/{lang}[{i}]", line, bx.LINE_WIDTH, bx.BOX_LINES)
+                for on in forms:  # report a line once even when both forms overflow
+                    n = len(out)
+                    check(f"slots/{sl['id']}/idle/{lang}[{i}]", line.replace("{on_air}", on), bx.LINE_WIDTH, bx.BOX_LINES)
+                    if len(out) > n:
+                        break
     for key, texts in (station.get("dialogue") or {}).items():
         for lang in LANGUAGES:
             text = (texts or {}).get(lang, "")

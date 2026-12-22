@@ -504,15 +504,52 @@ def test_town_carries_the_plaza_only_while_its_event_is_on_air(env, capsys):
         assert (b"reStella Fest" in (out / f"BSX{directory.lci:04X}-0.bin").read_bytes()) is want
 
 
-def test_empty_building_shows_its_idle_line_with_what_airs_elsewhere():
+def _idle_fixture():
+    """Mirror of idleFixture in client/internal/town/idle_test.go (same slots, rows and expected lines)."""
+    slots = [{"id": "robot", "name": "Robot Tower", "short": {"en": "Robot Tower", "ja": "ロボットビル"},
+              "idle": {"en": ["Robot Tower: no programme now. {on_air}"], "ja": ["ロボットビル：いまは放送なし。{on_air}"]}},
+             {"id": "temple", "name": "Bagpotamia Temple", "short": {"en": "Temple", "ja": "神殿"}},
+             {"id": "stadium", "name": "Stadium"}]
+    rows = [{"slot": "temple", "title": "Panel de Pon - Event '98", "on_air": True},
+            {"slot": "temple", "title": "Second at temple", "on_air": True},
+            {"slot": "stadium", "title": "Interlude", "on_air": True, "source": "filler"},
+            {"slot": "robot", "title": "Own", "on_air": True},
+            {"slot": "stadium", "title": "Later", "on_air": False},
+            {"slot": "stadium", "title": "Excitebike", "on_air": True}]
+    return slots, rows
+
+
+IDLE_CASES = [  # (lang, rows kept, title of the first row, expected line)
+    ("en", 6, None, "Robot Tower: no programme now. Try Panel de Pon - Event '98 at the Temple."),
+    ("en", 6, "Tetris", "Robot Tower: no programme now. Try Tetris at the Temple or Excitebike at the Stadium."),
+    ("en", 0, None, "Robot Tower: no programme now. Nothing is on air anywhere now."),
+    ("ja", 1, None, "ロボットビル：いまは放送なし。Panel de Pon - Event '98は神殿で放送中！"),
+    ("ja", 6, "Tetris", "ロボットビル：いまは放送なし。Tetrisは神殿、ExcitebikeはStadiumで放送中！"),
+    ("ja", 0, None, "ロボットビル：いまは放送なし。いまはどこも放送していません。"),
+]
+
+
+@pytest.mark.parametrize("lang,n,first,want", IDLE_CASES)
+def test_empty_building_says_no_programme_here_and_where_to_go(lang, n, first, want):
     from restella_launcher import town as T
-    slot = {"id": "news", "idle": {"en": ["NEWS STAND - On air now: {on_air}."]}}
-    rows = [{"slot": "games", "title": "Wild Guns", "on_air": True},
-            {"slot": "games", "title": "Interlude", "on_air": True, "source": "filler"},
-            {"slot": "news", "title": "Own", "on_air": True},
-            {"slot": "games", "title": "Later", "on_air": False}]
-    assert T.idle_message(slot, rows, "ja", "games") == "NEWS STAND - On air now: Wild Guns."
-    assert T.idle_message({"id": "x"}, rows, "en", "games") == ""
+    slots, rows = _idle_fixture()
+    rows = rows[:n]
+    if first:
+        rows[0] = dict(rows[0], title=first)
+    assert T.idle_message(slots[0], rows, lang, "temple", slots=slots) == want
+    assert T.idle_message({"id": "x"}, rows, "en", "temple", slots=slots) == ""
+
+
+def test_idle_pointer_elides_a_long_title_but_keeps_the_building():
+    from restella_launcher import town as T
+    slots, _ = _idle_fixture()
+    got = T.idle_message(slots[0], [{"slot": "temple", "title": "Very " * 20 + "Long", "on_air": True}], "en", "temple", slots=slots)
+    assert got.endswith("... at the Temple.") and bx_fits(got)
+
+
+def bx_fits(text):
+    from restella_launcher import bsx_export as bx
+    return bx.fits(text, bx.LINE_WIDTH, bx.BOX_LINES)
 
 def test_end_clock_keeps_cross_midnight_end():
     tz = timezone(timedelta(hours=1))

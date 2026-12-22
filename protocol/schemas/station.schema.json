@@ -104,9 +104,19 @@
               "pattern": "^[a-z]{2}$"
             }
           },
+          "short": {
+            "type": "object",
+            "description": "Short building name per language, used by the {on_air} pointer of other buildings' idle lines (falls back to name).",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "pattern": "^[a-z]{2}$"
+            }
+          },
           "idle": {
             "type": "object",
-            "description": "Lines shown instead of the greeting while the building has nothing on air (rotated every 2 h; {on_air} = titles on air in the other buildings).",
+            "description": "Lines shown instead of the greeting while the building has nothing on air (rotated every 2 h; {on_air} = a sentence naming up to two titles on air now and the building airing each, or saying nothing airs anywhere).",
             "additionalProperties": {
               "type": "array",
               "minItems": 1,
