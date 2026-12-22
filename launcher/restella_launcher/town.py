@@ -233,7 +233,7 @@ def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=N
     if plaza and directory.folders:
         directory.plazas.append(plaza.strip())
     jp = variant == "jp" if variant else lang == "ja"
-    welcome.text = _cut("reStella Viewへようこそ！みんなでサテラビューを復活させるオープンソースプロジェクトだよ！" if jp else "Welcome to reStella View! An open, community-driven revival of the original Satellaview.", 99)
+    welcome.text = _cut("reStella Viewに接続しました！みんなで復活させるサテラビューだよ！" if jp else "You are connected to reStella View: the community Satellaview revival.", 99)
     shift = int(parse_utc(state["start"]).timestamp() // 7200) if state.get("start") else 0
     dialogue = station.get("dialogue") or {}
     language = "ja" if jp else "en"

@@ -179,9 +179,9 @@ func BuildWith(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time
 	jp := d.Variant == "jp"
 	shift := int(d.Now.Unix() / 7200)
 	if jp {
-		b.WelcomeTx = bsx.Cut("reStella Viewへようこそ！みんなでサテラビューを復活させるオープンソースプロジェクトだよ！", 99)
+		b.WelcomeTx = bsx.Cut("reStella Viewに接続しました！みんなで復活させるサテラビューだよ！", 99)
 	} else {
-		b.WelcomeTx = bsx.Cut("Welcome to reStella View! An open, community-driven revival of the original Satellaview.", 99)
+		b.WelcomeTx = bsx.Cut("You are connected to reStella View: the community Satellaview revival.", 99)
 	}
 	language := "en"
 	if jp {
