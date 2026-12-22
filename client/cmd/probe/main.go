@@ -49,6 +49,8 @@ func main() {
 	poke := flag.String("poke", "", "TEST ONLY: write WRAM bytes at a frame, frame:HEXOFFSET=HEXVALUE,... (e.g. to give a game a non-zero score before it pays GIGA); frame:sHEXOFFSET=HEXVALUE writes the BS-X SRAM instead")
 	keep := flag.String("keep", "", "write the final Memory Pack (probe.bs) and SRAM (probe.srm) to this folder")
 	shop := flag.String("shop", "", "TEST ONLY: add a broadcast shop folder, KIND:ID:Name=price;Name=price (KIND building|npc, ID SatellaWave building/people index), replacing any folder of that kind and id")
+	extended := flag.Bool("extended", false, "list standalone games as Extended Broadcast markers and stop at the first marker that starts (see extended.go)")
+	launch := flag.Int("launch", 0, "with -extended: run the chosen standalone game for this many frames, then boot the town again")
 	flag.Parse()
 	saveIn, saveOut, watchMoney = *srmIn, *keep, *watch
 	for _, v := range strings.Split(*poke, ",") {
@@ -95,7 +97,7 @@ func main() {
 	}
 	ix := scan.NewIndex("")
 	ix.Scan([]string{*roms})
-	path, built, err := town.PrepareBroadcast(d, ix, *system, *lang)
+	path, built, err := town.PrepareBroadcastWith(d, ix, *system, *lang, town.Options{Extended: *extended})
 	if err != nil {
 		fmt.Println("prepare:", err)
 		os.Exit(2)
@@ -134,13 +136,17 @@ func main() {
 			os.Exit(2)
 		}
 	}
-	b, _ := town.Build(d, ix, *system, *lang, time.Local)
+	b := built
 	for _, fo := range b.Folders {
 		if fo.Type == 1 {
 			fmt.Printf("  npc %-3d %-18s %q\n", fo.ID, fo.Name, fo.Message)
 		}
 		for _, f := range fo.Files {
-			fmt.Printf("  %-18s %-22s %02d-%02d %02d:%02d-%02d:%02d athome=%v\n", fo.Name, f.Name, f.Month, f.Day, f.StartH, f.StartM, f.EndH, f.EndM, f.AtHome)
+			marker := ""
+			if f.Marker != nil {
+				marker = " marker=" + f.Marker.ContentID
+			}
+			fmt.Printf("  %-18s %-22s %02d-%02d %02d:%02d-%02d:%02d athome=%v%s\n", fo.Name, f.Name, f.Month, f.Day, f.StartH, f.StartM, f.EndH, f.EndM, f.AtHome, marker)
 		}
 	}
 	if p := d.PlazaOnAir(d.Now); p != nil {
@@ -148,7 +154,14 @@ func main() {
 	} else {
 		fmt.Println("  no plaza on air")
 	}
+	if *extended {
+		afterFrame = extendedHook(built)
+		if *launch > 0 && saveOut == "" {
+			saveOut, _ = os.MkdirTemp("", "probe-keep") // the return to town boots from what this session saves
+		}
+	}
 	runCore(*core, *system, path, *keys, *shots, *out, *frames, *packIn)
+	launchChosen(d, ix, *core, *system, *lang, *out, *launch)
 }
 
 // shopFolder parses -shop KIND:ID:Name=price;Name=price into a shop folder (purpose 1).
@@ -304,6 +317,9 @@ func runCore(core, system, path, keys, shots, out string, frames int, packIn str
 			}
 		}
 		c.Run()
+		if afterFrame != nil && afterFrame(c, i) {
+			break
+		}
 		if len(peekAt) > 0 {
 			if wr := c.Region(2); wr != nil {
 				for _, a := range peekAt {
