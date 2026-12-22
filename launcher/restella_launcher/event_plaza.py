@@ -28,7 +28,8 @@ def encode_plaza(node, chunk_offset: int) -> bytes:
     if len(tileset) % 8 or len(collision) < len(tileset) // 8:
         raise ExportError("Invalid Event Plaza tileset/collision dimensions")
     name = sjis(node.attrib["name"])
-    out = bytearray(name[:16].decode("shift_jis", errors="ignore").encode("shift_jis").ljust(16, b"\x00") + b"\x00")
+    # SatellaWave copies the first 16 Shift-JIS bytes as they are (a cut double-byte character included).
+    out = bytearray(name[:16].ljust(16, b"\x00") + b"\x00")
     out += words([(palette[i] * 31 // 255) | ((palette[i+1] * 31 // 255) << 5) |
                   ((palette[i+2] * 31 // 255) << 10) for i in range(0, 48, 3)])
     out += words([int(tilemap[i*4:i*4+4], 16) | (0x8000 if doors[i] == "1" else 0)

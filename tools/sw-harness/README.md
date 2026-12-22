@@ -13,3 +13,5 @@ diff -r sw py                                           # only message word-wrap
 ```
 
 The same folder can be run in the real BIOS: `client/cmd/probe -town sw ...` (needs `BS-X Town.sfc` next to the files).
+
+Event Plaza goldens (`client/internal/bsx/testdata/plaza/`) come from this harness: `uv run python tools/plaza/make_goldens.py`.

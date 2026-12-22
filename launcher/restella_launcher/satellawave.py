@@ -115,6 +115,9 @@ def from_xml(xml: str) -> list[bx.Channel]:
 
     result = []
     for node in root:
+        if node.tag == "channel" and not len(node) and node.get("type") == str(bx.TYPE_NONE):
+            result.append(bx.Channel(**head(fields(node, "name broadcast lci timeout type"))))   # time channels
+            continue
         if node.tag != "channel" or len(node) != 1:
             raise ValueError("Unsupported channel structure")
         a = fields(node, "name broadcast lci timeout type")

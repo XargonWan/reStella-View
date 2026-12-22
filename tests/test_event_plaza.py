@@ -1,3 +1,5 @@
+import pytest
+from pathlib import Path
 import base64
 import struct
 import xml.etree.ElementTree as ET
@@ -56,3 +58,28 @@ def test_animation_pointer():
     pointer, duration = struct.unpack_from("<HH", payload, 111)
     assert duration == 2
     assert payload[pointer:pointer+10] == bytes.fromhex("06000d000100ffff0080")
+
+
+GOLDEN = Path(__file__).resolve().parents[1] / "client/internal/bsx/testdata/plaza"
+
+
+@pytest.mark.parametrize("case", ["basic", "padded", "still"])
+def test_matches_satellawave_golden(case, tmp_path):
+    """The SatellaWave export (tools/plaza/make_goldens.py) of the synthetic plaza, byte for byte."""
+    channels = from_xml((GOLDEN / case / "repo.xml").read_text(encoding="utf-8"))
+    bx.export(channels, tmp_path)
+    want = sorted(p.name for p in (GOLDEN / case).glob("*.bin"))
+    assert sorted(p.name for p in tmp_path.glob("*.bin")) == want
+    for name in want:
+        assert (tmp_path / name).read_bytes() == (GOLDEN / case / name).read_bytes(), name
+
+
+def test_published_plaza_is_the_golden_art():
+    station = Path(__file__).resolve().parents[1] / "station/plazas/restella_fest.xml"
+    assert station.read_bytes() == (GOLDEN / "plaza.xml").read_bytes()
+
+
+def test_name_cut_like_satellawave():
+    node = fixture()
+    node.set("name", "aリステラ・フェスティバル")
+    assert encode_plaza(node, 0)[:17] == bx.sjis("aリステラ・フェスティバル")[:16] + b"\x00"
