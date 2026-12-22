@@ -48,6 +48,7 @@ func main() {
 	peek := flag.String("peek", "", "print the frame and value whenever these WRAM bytes change (hex offsets into the 128 KiB WRAM, comma separated; 1FFFF = $7F:FFFF)")
 	poke := flag.String("poke", "", "TEST ONLY: write WRAM bytes at a frame, frame:HEXOFFSET=HEXVALUE,... (e.g. to give a game a non-zero score before it pays GIGA)")
 	keep := flag.String("keep", "", "write the final Memory Pack (probe.bs) and SRAM (probe.srm) to this folder")
+	shop := flag.String("shop", "", "TEST ONLY: add a broadcast shop folder, KIND:ID:Name=price;Name=price (KIND building|npc, ID SatellaWave building/people index), replacing any folder of that kind and id")
 	flag.Parse()
 	saveIn, saveOut, watchMoney = *srmIn, *keep, *watch
 	for _, v := range strings.Split(*poke, ",") {
@@ -102,7 +103,25 @@ func main() {
 			built.TownNPC[n] = true
 		}
 	}
-	if *allHome || *rawFlags != "" {
+	if *shop != "" {
+		fo, err := shopFolder(*shop)
+		if err != nil {
+			fmt.Println("shop:", err)
+			os.Exit(2)
+		}
+		kept := built.Folders[:0]
+		for _, f := range built.Folders {
+			if f.Type != fo.Type || f.ID != fo.ID {
+				kept = append(kept, f)
+			}
+		}
+		built.Folders = append(kept, fo)
+		if fo.Type == 1 {
+			built.TownNPC[fo.ID] = true
+		}
+		fmt.Printf("  shop %s id %d with %d broadcast items\n", map[byte]string{0: "building", 1: "npc"}[fo.Type], fo.ID, len(fo.Items))
+	}
+	if *allHome || *rawFlags != "" || *shop != "" {
 		for _, fo := range built.Folders {
 			for i := range fo.Files {
 				fo.Files[i].AtHome = fo.Files[i].AtHome || *allHome
@@ -128,6 +147,30 @@ func main() {
 		fmt.Println("  no plaza on air")
 	}
 	runCore(*core, *system, path, *keys, *shots, *out, *frames, *packIn)
+}
+
+// shopFolder parses -shop KIND:ID:Name=price;Name=price into a shop folder (purpose 1).
+func shopFolder(spec string) (*bsx.Folder, error) {
+	p := strings.SplitN(spec, ":", 3)
+	if len(p) < 2 || (p[0] != "building" && p[0] != "npc") {
+		return nil, fmt.Errorf("want KIND:ID[:items], KIND building or npc: %q", spec)
+	}
+	id, err := strconv.Atoi(p[1])
+	if err != nil || id < 0 || id > 63 {
+		return nil, fmt.Errorf("bad id %q", p[1])
+	}
+	fo := &bsx.Folder{Name: "Probe Shop", Message: "Probe shop.", Purpose: 1, ID: byte(id)}
+	if p[0] == "npc" {
+		fo.Type = 1
+	}
+	if len(p) == 3 {
+		for n, it := range strings.Split(p[2], ";") {
+			name, price, _ := strings.Cut(it, "=")
+			v, _ := strconv.ParseUint(price, 10, 64)
+			fo.Items = append(fo.Items, bsx.Item{ID: byte(200 + n), Name: name, Desc: "Probe item.", Usage: "Probe item used.", Price: v})
+		}
+	}
+	return fo, nil
 }
 
 // dumpMem saves the core's WRAM/VRAM next to each screenshot (-dump).
@@ -265,14 +308,18 @@ func runCore(core, system, path, keys, shots, out string, frames int, packIn str
 		}
 		if watchMoney {
 			if sr := c.Region(0); len(sr) >= 0x974 {
-				cur := string(sr[0x1E:0x24]) + string(sr[0x970:0x974])
+				cur := string(sr[0x1E:0x24]) + string(sr[0x970:0x974]) + string(sr[0x24:0x26]) + string(sr[0x95A:0x968])
 				if cur != lastWatch {
 					lastWatch = cur
 					m := uint64(0)
 					for k := 5; k >= 0; k-- {
 						m = m<<8 | uint64(sr[0x1E+k])
 					}
-					fmt.Printf("frame %d money %d flags970 % x\n", i, m, sr[0x970:0x974])
+					n := int(sr[0x24])
+					if n > 17 {
+						n = 17
+					}
+					fmt.Printf("frame %d money %d flags970 % x items %d [% x] counters95A % x\n", i, m, sr[0x970:0x974], sr[0x24], sr[0x26:0x26+4*n], sr[0x95A:0x968])
 				}
 			}
 		}
