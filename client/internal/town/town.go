@@ -164,10 +164,36 @@ func BuildWith(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time
 	if jp {
 		language = "ja"
 	}
+	shops := shopFolders(d, language, &nextID)
+	shopNPC := map[int]bool{}
+	for _, fo := range shops {
+		if fo.Type == 1 {
+			shopNPC[int(fo.ID)] = true
+			if !b.TownNPC[fo.ID] {
+				// SatellaWave allows five ordinary flags at once: the shopkeeper replaces the last resident.
+				raised := 0
+				for _, on := range b.TownNPC {
+					if on {
+						raised++
+					}
+				}
+				if raised >= 5 {
+					for i := len(state.NPCs) - 1; i >= 0; i-- {
+						if _, ok := Residents[state.NPCs[i]]; ok && b.TownNPC[state.NPCs[i]] {
+							b.TownNPC[state.NPCs[i]] = false
+							break
+						}
+					}
+				}
+				b.TownNPC[fo.ID] = true
+			}
+		}
+	}
+	b.Folders = append(b.Folders, shops...)
 	for _, id := range state.NPCs {
 		name, ok := Residents[id]
-		if !ok {
-			continue // never raise a flag the town has no person for (44/45 are script triggers)
+		if !ok || !b.TownNPC[id] || shopNPC[id] {
+			continue // never raise a flag the town has no person for (44/45 are script triggers); a shopkeeper sells
 		}
 		// Lines live in the station's dialogue (npc_<id>_<n>), shared with the Python launcher; one per 2 hours.
 		key := "npc_" + strconv.Itoa(id)
@@ -215,6 +241,65 @@ var Residents = map[int]string{
 // Events names the event people the schedule may raise without a dialogue folder: the BIOS runs them itself (Mr.
 // Money pays 500/1000/5000G for 56/57/58, Fisher Take 46 buys fish). Keep equal to EVENTS in the Python launcher.
 var Events = map[int]string{46: "Fisher Take", 56: "Mr. Money", 57: "Mr. Money", 58: "Mr. Money"}
+
+// Shop is one of the four ROM item sellers the BS-X BIOS knows (docs/wiki/Native-economy-research.md): the BIOS adds
+// its ROM items itself when the directory carries a shop folder (purpose 1) of that kind and ID. Open hours (JST,
+// From <= hour < To, wrapping past midnight) are editorial (ours): no source says when each shop aired.
+type Shop struct {
+	Key      string // station dialogue keys shop_<Key>_{greeting,item,desc,usage}
+	NPC      bool   // a person (folder type 1, town flag raised) instead of a building
+	ID       byte   // SatellaWave building or person id
+	Name     string
+	From, To int
+}
+
+// Shops: building 8 Convenience Center, 6 Beach House, 20 Sewerage, person 1 Dr. Hiroshi. Keep equal to SHOPS in
+// launcher/town.py.
+var Shops = []Shop{
+	{Key: "b8", ID: 8, Name: "Convenience Center", From: 6, To: 24},
+	{Key: "b6", ID: 6, Name: "Beach House", From: 9, To: 19},
+	{Key: "b20", ID: 20, Name: "Sewerage", From: 21, To: 3},
+	{Key: "p1", NPC: true, ID: 1, Name: "Dr. Hiroshi", From: 13, To: 18},
+}
+
+// SouvenirPrice is the price of each shop's text-only souvenir (ours).
+const SouvenirPrice = 100
+
+// Open reports whether the shop is open at t (hours in JST, like the town residents).
+func (s Shop) Open(t time.Time) bool {
+	h := t.UTC().Add(9 * time.Hour).Hour()
+	if s.From < s.To {
+		return s.From <= h && h < s.To
+	}
+	return h >= s.From || h < s.To
+}
+
+// shopFolders are the shop folders open at now, each with one souvenir broadcast item (text only, ours). ROM items are
+// never broadcast: the BIOS lists them itself for these sellers, and a broadcast copy would be an inert RAM item.
+func shopFolders(d *station.Data, language string, nextID *byte) []*bsx.Folder {
+	text := func(key, part string) string {
+		v := d.Station.Dialogue["shop_"+key+"_"+part]
+		if v[language] != "" {
+			return v[language]
+		}
+		return v["en"]
+	}
+	var out []*bsx.Folder
+	for _, s := range Shops {
+		if !s.Open(d.Now) || text(s.Key, "item") == "" {
+			continue
+		}
+		fo := &bsx.Folder{Name: s.Name, Message: bsx.Cut(text(s.Key, "greeting"), 254), ID: s.ID, Purpose: 1, Mugshot: 16}
+		if s.NPC {
+			fo.Type = 1
+		}
+		fo.Items = []bsx.Item{{ID: *nextID, Name: bsx.Cut(text(s.Key, "item"), 20), Desc: bsx.Cut(text(s.Key, "desc"), 36),
+			Usage: text(s.Key, "usage"), Price: SouvenirPrice}}
+		*nextID++
+		out = append(out, fo)
+	}
+	return out
+}
 
 // Prepare exports the broadcast to a cache folder and copies the BS-X BIOS next to it as the content to boot.
 // Returns the content path (BS-X Town.sfc).

@@ -151,10 +151,36 @@ distribute BIOS or ROM data. Fast loop: `client/cmd/probe -town DIR -pack COPY`.
 7. ~~Trace a ROM item sale~~ done (section above); still to run: a building shop reached by walking,
    a Telephone Card and a Fishing Rod purchase, the dash effect.
 
-## Proposed shop export (not implemented)
+## Shop export (implemented, December 2026)
 
-A proposal for the owner of `client/internal/town/town.go` and `launcher/town.py`; nothing here
-is wired in yet.
+`town.Build` (Go, `town.Shops`) and `town.build` (Python, `SHOPS`) export a shop folder (purpose 1) for each ROM
+seller while it is open, and both write the same directory bytes (`client/internal/town/shop_test.go` and
+`launcher/tests/test_shops.py` share one SHA-256). Open hours are **ours** (editorial, JST, like the residents):
+
+| Seller | Folder | Open (JST) | Souvenir (custom, 100G, text only) |
+|---|---|---|---|
+| Convenience Center | building 8 | 06-24 | Town Postcard / 街の絵はがき |
+| Beach House | building 6 | 09-19 | Seashell Charm / 貝がらのお守り |
+| Sewerage | building 20 | 21-03 | Rusty Antenna / さびたアンテナ |
+| Dr. Hiroshi | person 1 (flag 1 raised, replaces the last resident if five are up; no plain dialogue folder) | 13-18 | Lab Notes / 研究ノート |
+
+Texts live in `station/station.yml` dialogue `shop_<key>_{greeting,item,desc,usage}` (validated against 20/36/70
+Shift-JIS bytes). ROM items are never broadcast and the client never writes SRAM. The BIOS wraps an item
+description at 25 columns mid-word, so souvenir descriptions stay on one line. The shops are not part of the
+schedule protocol (no new field): a RetroXR port must copy the table and the window rule.
+
+Real-BIOS runs (`client/cmd/probe -base build/site/api/v1`, English BIOS, core v0.18.0 `1.63 dd3c80a`, disposable
+save "AAA" 5000G, Transfer Device poked `1990:s962=1`, `X` map, `A` go, `UP` enter):
+
+| Seller | Route | Result |
+|---|---|---|
+| Convenience Center (`-at 2026-12-22T05:00`) | map RIGHT x3, DOWN x2 | folder greeting shown at the door; list: Transfer Device 5000G, Telephone Card (5) 1000G, Fishing Rod 3000G, ... Rental Car Ticket 2000G, **Town Postcard 100G**; bought the Telephone Card: 5000 -> 4000, entry `00 b8 c2 88`, cards counter 1, calls 4 |
+| Beach House (same time) | map DOWN x3, RIGHT | list Whale / Dolphin / Ricefish Bait, **Seashell Charm 100G**; bought Dolphin Bait: 5000 -> 3000, entry `00 8a ca 88` |
+| Beach House at 01:00 JST | same | "We are closed at the moment." (window respected) |
+| Dr. Hiroshi (`-npcs 39`, 14:00 JST) | map DOWN x2, LEFT (Robot Tower), `RIGHT/2`, `A`: he stands beside the tower | our greeting, then list Sprint Shoes 3000G, Soap Shoes 3000G, **Lab Notes 100G**; bought Sprint Shoes: 5000 -> 2000, entry `00 dd c8 88`, dash time `$095A` = `0xFA` |
+| Sewerage | not reached | building 20 is not on the Transfer Device map (the map index 20 is the Train Station cursor, whose text is the BIOS's own) and no walk to it was found; folder bytes covered by the parity test only. **Unverified in the BIOS.** |
+
+## Original proposal (kept for reference)
 
 - Add the ROM sellers to the town data (e.g. `station/town/shops.json`, or a `shops` list in the
   town state): `{kind: building, id: 8}` Convenience Center, `{building, 6}` Beach House,

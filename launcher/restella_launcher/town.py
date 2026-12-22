@@ -43,6 +43,38 @@ RESIDENTS = {
 # Event people raised without a folder (the BIOS runs them); keep equal to town.Events in the Go client.
 EVENTS = {46: "Fisher Take", 56: "Mr. Money", 57: "Mr. Money", 58: "Mr. Money"}
 
+# ROM item sellers (keep equal to town.Shops in the Go client): key for the shop_<key>_* dialogue, NPC (folder type 1,
+# flag raised) or building, SatellaWave id, name, open hours JST [from, to) wrapping past midnight (editorial, ours).
+SHOPS = [
+    ("b8", False, 8, "Convenience Center", 6, 24),
+    ("b6", False, 6, "Beach House", 9, 19),
+    ("b20", False, 20, "Sewerage", 21, 3),
+    ("p1", True, 1, "Dr. Hiroshi", 13, 18),
+]
+SOUVENIR_PRICE = 100
+
+
+def shop_open(frm: int, to: int, now: datetime) -> bool:
+    from datetime import timedelta
+    h = (now.astimezone(timezone.utc) + timedelta(hours=9)).hour
+    return frm <= h < to if frm < to else h >= frm or h < to
+
+
+def shop_folders(dialogue: dict, language: str, now: datetime, next_id: int) -> tuple[list, int]:
+    """Shop folders open now, each with one text-only souvenir (ours); the BIOS adds the ROM items itself."""
+    def text(key, part):
+        v = dialogue.get(f"shop_{key}_{part}", {})
+        return v.get(language) or v.get("en", "")
+    out = []
+    for key, npc, sid, name, frm, to in SHOPS:
+        if not shop_open(frm, to, now) or not text(key, "item"):
+            continue
+        item = bx.Item(next_id, _cut(text(key, "item"), 20), _cut(text(key, "desc"), 36), text(key, "usage"), SOUVENIR_PRICE)
+        next_id += 1
+        out.append(bx.Folder(name=name, message=_cut(text(key, "greeting"), 254), type=1 if npc else 0, id=sid, purpose=1,
+                             items=[item]))
+    return out, next_id
+
 
 def _tm(iso: str, tz) -> datetime:
     return parse_utc(iso).astimezone(tz)
@@ -82,7 +114,7 @@ def end_clock(s: datetime, e: datetime) -> tuple:
 
 
 def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=None, town_state=None, variant=None,
-          plaza: str | None = None) -> list[bx.Channel]:
+          plaza: str | None = None, now: datetime | None = None) -> list[bx.Channel]:
     """plaza: the verified <eventplaza> XML of the event on air now (Station.plaza_on_air), or None."""
     """`rows` come from cli._rows (entries + requirements). Only READY entries become downloadable files."""
     used: set[int] = set()
@@ -146,8 +178,20 @@ def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=N
     shift = int(parse_utc(state["start"]).timestamp() // 7200) if state.get("start") else 0
     dialogue = station.get("dialogue") or {}
     language = "ja" if jp else "en"
+    shops, next_id = shop_folders(dialogue, language, now or datetime.now(timezone.utc), next_id)
+    shop_npc = {fo.id for fo in shops if fo.type == 1}
+    for sid in shop_npc:
+        if not town.npc[sid]:
+            # SatellaWave allows five ordinary flags at once: the shopkeeper replaces the last resident.
+            if sum(town.npc) >= 5:
+                for npc in reversed(state.get("npcs", [])):
+                    if npc in RESIDENTS and town.npc[npc]:
+                        town.npc[npc] = False
+                        break
+            town.npc[sid] = True
+    directory.folders.extend(shops)
     for npc in state.get("npcs", []):
-        if npc not in RESIDENTS:
+        if npc not in RESIDENTS or not town.npc[npc] or npc in shop_npc:
             continue
         # Lines live in the station's dialogue (npc_<id>_<n>), shared with the Go client; one per 2 hours.
         lines = []

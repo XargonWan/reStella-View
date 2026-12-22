@@ -123,6 +123,10 @@ def check_station(station: dict, catalog: dict[str, dict]) -> None:
         for lang, text in texts.items():
             if key == "welcome" and _sjis_len(text) > 99:
                 raise DataError(f"dialogue.welcome[{lang}] longer than 99 Shift-JIS bytes")
+            # shop souvenir fields (bsx item record: name 20, description 36, usage 70 bytes)
+            limit = {"item": 20, "desc": 36, "usage": 70}.get(key.rsplit("_", 1)[-1]) if key.startswith("shop_") else None
+            if limit and _sjis_len(text) > limit:
+                raise DataError(f"dialogue.{key}[{lang}] longer than {limit} Shift-JIS bytes")
     dps = {d["id"]: d for d in station.get("dayparts", [])}
     groups = {d.get("group") or d["id"] for d in dps.values()}
     for d in dps.values():

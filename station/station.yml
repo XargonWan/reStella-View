@@ -249,6 +249,58 @@ slots:
 # Ordinary messages come from these templates (no external AI). Placeholders:
 # {title} {event_title}. Entries reference a template by key (`say`).
 dialogue:
+  # Shop folders (Go town.Shops / Python SHOPS): greeting shown when the shop opens, one text-only souvenir per shop
+  # (item <= 20, desc <= 36, usage <= 70 Shift-JIS bytes; the BIOS wraps a description at 25
+  # columns, mid-word, so keep it to one line of <= 24). All ours (custom), not original broadcast items; the
+  # BIOS adds the real ROM items itself (docs/wiki/Native-economy-research.md).
+  shop_b8_greeting:
+    en: "Convenience Center, open late! Tickets, fishing rods, phone cards and transfer devices. And our town postcard!"
+    ja: "コンビニセンターへようこそ！切符、釣りざお、テレカ、転送装置。街の絵はがきもどうぞ！"
+  shop_b8_item:
+    en: "Town Postcard"
+    ja: "街の絵はがき"
+  shop_b8_desc:
+    en: "A postcard of the town."
+    ja: "よみがえった街の絵はがき"
+  shop_b8_usage:
+    en: "Greetings from reStella View! The town is on the air again."
+    ja: "reStella Viewより。街の放送が帰ってきました！"
+  shop_b6_greeting:
+    en: "Beach House! Bait for whales, dolphins and ricefish. Take a seashell home, too."
+    ja: "海の家だよ！クジラ、イルカ、メダカのエサ。貝がらのおみやげもあるよ。"
+  shop_b6_item:
+    en: "Seashell Charm"
+    ja: "貝がらのお守り"
+  shop_b6_desc:
+    en: "A shell from the beach."
+    ja: "街の浜辺でひろった貝がら"
+  shop_b6_usage:
+    en: "You hear the sea... and a faint satellite signal."
+    ja: "波の音…そしてかすかな衛星の信号。"
+  shop_b20_greeting:
+    en: "Psst... down here we sell what nobody sells upstairs. Do not ask where it comes from."
+    ja: "シーッ…ここでは上では売ってない物を売ってるのさ。どこから来たかは聞くなよ。"
+  shop_b20_item:
+    en: "Rusty Antenna"
+    ja: "さびたアンテナ"
+  shop_b20_desc:
+    en: "Found in the sewers."
+    ja: "下水道でひろったアンテナ"
+  shop_b20_usage:
+    en: "You wave it around. Static... then a far-off broadcast."
+    ja: "ふってみた。ザーッ…遠くの放送が聞こえる。"
+  shop_p1_greeting:
+    en: "Dr. Hiroshi's lab sale! My shoes make you run like a satellite signal. Science!"
+    ja: "ヒロシ博士の研究所セールじゃ！ワシのクツをはけば電波のように走れるぞ！"
+  shop_p1_item:
+    en: "Lab Notes"
+    ja: "研究ノート"
+  shop_p1_desc:
+    en: "Notes on the revival."
+    ja: "博士の復活研究ノート"
+  shop_p1_usage:
+    en: "The notes say: satellite restored by volunteers. Remarkable!"
+    ja: "メモ：衛星はボランティアの手で復活。すばらしい！"
   # Resident lines: npc_<BS-X person id>_<n>, rotated every 2 hours. All of them are written by reStella View
   # (classification: reconstructed), not original BS-X quotations; see docs/wiki/Original-town-story.md.
   npc_1_1: # Dr. Hiroshi; reconstructed
