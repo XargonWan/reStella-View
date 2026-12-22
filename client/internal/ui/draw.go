@@ -72,6 +72,7 @@ func fmtClock(d time.Duration) string {
 }
 
 func (g *Game) Draw(dst *ebiten.Image) {
+	defer perfDraw(time.Now())
 	defer g.debugShot(dst)
 	g.arrange()
 	dst.Fill(colBG)
@@ -179,11 +180,24 @@ func (g *Game) drawTop(dst *ebiten.Image, d *station.Data) {
 		rr := g.resetBtn()
 		fillRect(dst, rr.x, rr.y, rr.w, rr.h, colPanel2)
 		edge, lab := colMuted, "Reset"
+		if g.townBtnShown() && !compact {
+			lab = "Reset game"
+		}
 		if g.resetIsArmed() {
 			edge, lab = colOrange, "Sure?"
 		}
 		strokeRect(dst, rr.x, rr.y, rr.w, rr.h, edge)
 		drawText(dst, lab, rr.x+rr.w/2-textWidth(lab, 17, true)/2, rr.y+rr.h/2-10, 17, edge, true)
+		if g.townBtnShown() {
+			tb := g.townBtn()
+			fillRect(dst, tb.x, tb.y, tb.w, tb.h, colPanel2)
+			strokeRect(dst, tb.x, tb.y, tb.w, tb.h, colGold)
+			tl := "To town"
+			if compact {
+				tl = "Town"
+			}
+			drawText(dst, tl, tb.x+tb.w/2-textWidth(tl, 17, true)/2, tb.y+tb.h/2-10, 17, colGold, true)
+		}
 		r := g.menuBtn()
 		fillRect(dst, r.x, r.y, r.w, r.h, colPanel2)
 		strokeRect(dst, r.x, r.y, r.w, r.h, colGold)
@@ -304,7 +318,7 @@ func (g *Game) drawSlotCard(dst *ebiten.Image, d *station.Data, i int, id string
 			drawText(dst, ln, r.x+8, r.y+24+float64(j)*18, 15, colFG, false)
 		}
 		if m, ok := d.Catalog[cur.ContentID]; ok {
-			res := resolve.Check(m, g.ix, g.systemDir())
+			res := g.cardCheck(m, time.Now())
 			label := res.Status.String()
 			if res.Status == resolve.Unsupported {
 				label = "Station break" // interludes and placeholders carry no game
@@ -312,7 +326,7 @@ func (g *Game) drawSlotCard(dst *ebiten.Image, d *station.Data, i int, id string
 			c := statusColor(res.Status)
 			if res.Status == resolve.Ready {
 				if m.LoadMode == "rom" {
-					label, c = "Standalone only", colOrange
+					label, c = standaloneLabel(g.townOptions().Extended), colOrange
 				} else {
 					label = "BS-X files ready"
 				}
@@ -643,4 +657,35 @@ func (g *Game) touchPadVisible() bool {
 		return false
 	}
 	return len(ebiten.AppendGamepadIDs(nil)) == 0
+}
+
+// cardCheckTTL: slot cards are drawn every frame (also beside a running game); resolve.Check stats every MSU-1
+// companion (17 files for BS Zelda), which on a FUSE/NTFS drive costs ~1 ms with spikes over 5 ms per card while the
+// core streams its tracks from the same drive. The card only needs to be roughly current.
+const cardCheckTTL = 2 * time.Second
+
+type cardCheck struct {
+	res resolve.Result
+	at  time.Time
+}
+
+func (g *Game) cardCheck(m station.Manifest, now time.Time) resolve.Result {
+	if c, ok := g.cardChecks[m.ID]; ok && now.Sub(c.at) < cardCheckTTL {
+		return c.res
+	}
+	if g.cardChecks == nil {
+		g.cardChecks = map[string]cardCheck{}
+	}
+	r := resolve.Check(m, g.ix, g.systemDir())
+	g.cardChecks[m.ID] = cardCheck{r, now}
+	return r
+}
+
+// standaloneLabel is the card status of a ready load_mode "rom" game (translation, MSU-1 pack): with the Extended
+// Broadcast bridge its marker is in the building, so it starts from the town too; without it only a tap starts it.
+func standaloneLabel(extended bool) string {
+	if extended {
+		return "In town or tap"
+	}
+	return "Standalone only"
 }

@@ -89,6 +89,14 @@ func (g *Game) resetBtn() rect {
 	return rect{W - 190 - 130, 8, 120, 40}
 }
 
+// townBtn is left of Reset; it exists only while a standalone game runs (townBtnShown).
+func (g *Game) townBtn() rect {
+	if compact {
+		return rect{W - 98 - 74 - 74, 6, 66, 28}
+	}
+	return rect{W - 190 - 130 - 130, 8, 120, 40}
+}
+
 func (g *Game) menuBtn() rect {
 	if compact {
 		return rect{W - 98, 6, 90, 28}

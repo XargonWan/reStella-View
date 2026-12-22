@@ -17,7 +17,7 @@ var version = "dev"
 
 func main() {
 	showVersion := flag.Bool("version", false, "print the version and exit")
-	autostart := flag.String("autostart", "", "start automatically: town | now")
+	autostart := flag.String("autostart", "", "start automatically: town | now | content:<catalog id>")
 	fullscreen := flag.Bool("fullscreen", false, "start fullscreen")
 	check := flag.Bool("check-update", false, "check for a newer release, print the result and exit")
 	install := flag.Bool("install-update", false, "install the newer release (Windows exe / AppImage) and exit")

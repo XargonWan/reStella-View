@@ -91,11 +91,12 @@ type Game struct {
 	offered      []offeredRow   // what the BS-X was handed when the town last started
 	offeredAt    time.Time
 	offeredKey   string
-	liveBusy     bool       // live.go: a broadcast update is being exported
-	liveTried    string     // live.go: schedule key of the last live update started (not retried on failure)
-	townMu       sync.Mutex // one writer of the town folder at a time (enterTown vs a live update)
-	afterRefresh func()     // test hook: called when a refresh has finished
-	resetArmed   time.Time  // first press of Reset; the second within resetConfirm restarts
+	liveBusy     bool                 // live.go: a broadcast update is being exported
+	liveTried    string               // live.go: schedule key of the last live update started (not retried on failure)
+	townMu       sync.Mutex           // one writer of the town folder at a time (enterTown vs a live update)
+	afterRefresh func()               // test hook: called when a refresh has finished
+	resetArmed   time.Time            // first press of Reset; the second within resetConfirm restarts
+	cardChecks   map[string]cardCheck // draw.go: resolve.Check per content, reused for cardCheckTTL
 
 	core     *libretro.Core
 	ring     *ring
@@ -492,6 +493,7 @@ func (g *Game) openDataFolder() {
 // ---- ebiten ----
 
 func (g *Game) Update() error {
+	defer perfUpdate(time.Now())
 	if g.shotDone {
 		return ebiten.Termination
 	}
@@ -510,6 +512,8 @@ func (g *Game) Update() error {
 			g.autostart = ""
 			if a == "town" {
 				g.enterTown()
+			} else if id, ok := strings.CutPrefix(a, "content:"); ok {
+				g.launchExtended(id) // a standalone game by catalog id, as if chosen in town (debug/testing)
 			} else {
 				g.tuneIn(d.SlotIDs[g.sel%len(d.SlotIDs)])
 			}
@@ -561,10 +565,22 @@ func (g *Game) clickRunning(x, y int, now time.Time) (leave bool) {
 		if g.resetPress(now) {
 			g.resetCore()
 		}
+	case g.townBtnShown() && g.townBtn().contains(x, y):
+		g.backToTown()
 	case g.menuBtn().contains(x, y):
 		return true
 	}
 	return false
+}
+
+// townBtnShown: a standalone game is running, so "back to the town" is its own button (Reset restarts the game,
+// like the console's reset; the town Reset rebuilds the broadcast).
+func (g *Game) townBtnShown() bool { return g.mode == modeRunning && !g.playing.town }
+
+// backToTown closes the running game (Close saves its SRAM) and enters a town rebuilt from the current schedule.
+func (g *Game) backToTown() {
+	g.stopCore()
+	g.enterTown()
 }
 
 func (g *Game) updateMenu() {
