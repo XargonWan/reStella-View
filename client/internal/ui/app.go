@@ -179,13 +179,20 @@ func (g *Game) refresh(network bool) bool {
 		g.mu.Lock()
 		g.busy = ""
 		g.lastRefresh = time.Now()
-		if err != nil {
+		switch {
+		case err != nil && g.data != nil:
+			g.data.Offline = true // keep what was loaded: an error never empties the town
+		case err != nil:
 			g.message, g.messageT = "Schedule unavailable: "+err.Error(), time.Now()
-		} else {
+		default:
 			if !network && g.data != nil {
 				d.Offline = g.data.Offline // a reload that did not use the network says nothing new about it
 			}
-			g.data = d
+			if keepPrevious(g.data, d) {
+				g.data.Offline = true
+			} else {
+				g.data = d
+			}
 		}
 		g.mu.Unlock()
 		if err == nil {
@@ -196,6 +203,28 @@ func (g *Game) refresh(network bool) bool {
 		}
 	}()
 	return true
+}
+
+// keepPrevious: an offline load (from the cache, or a partial network set with no snapshot) that has fewer programmes
+// on air now than what is already loaded must not replace it: the town is rebuilt from the last good state, never
+// from a load that lost entries to a failure.
+func keepPrevious(prev, next *station.Data) bool {
+	if prev == nil || next == nil || !next.Offline {
+		return false
+	}
+	return onAir(next, next.Now) < onAir(prev, next.Now)
+}
+
+func onAir(d *station.Data, at time.Time) int {
+	n := 0
+	for _, e := range d.Entries {
+		if !e.Start.After(at) && at.Before(e.End) {
+			if _, ok := d.Catalog[e.ContentID]; ok {
+				n++
+			}
+		}
+	}
+	return n
 }
 
 const (
