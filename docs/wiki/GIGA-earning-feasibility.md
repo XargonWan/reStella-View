@@ -46,9 +46,12 @@ Sourced: Satellaview+ FAQ ("you can earn money from some games").
   So the schedule, not the save, decides how often he pays. Recipe (with a save, schedule NPC 6
   near the start): A every 120 to 1900, `2600:RIGHT/1300`, `3950:DOWN/60`, A every 15 frames.
 - **Fisher Take 釣りたけさん** at the pond pays for caught fish (NPC list; Satellaview+ FAQ "sell fish
-  to a man next to the pond"). Needs a Fishing Rod (3000G). Amounts unknown. His town-status flag
-  is **46** (SatellaWave checklist); raising it changed nothing in ten scripted walks around the
-  start area, so where he stands and his prices are still unverified.
+  to a man next to the pond"). Needs a Fishing Rod (3000G). His town-status flag is **46**
+  (SatellaWave checklist). What the BIOS code says (static reading of the user's BIOS, December 2026;
+  details in [Fisher Take in the BIOS](#fisher-take-in-the-bios)): he pays **500G**, **1000G** or
+  **10000G** per fish (by the order of the texts the 10000G line goes with the biggest fish, which breaks the rod), refuses a player
+  without a rod, and his conversation state is WRAM `$126A`, cleared whenever a town status lacks
+  flag 46 (like Mr. Money). He was still not seen on screen: see the section below.
 - Red Ball flag `$0973`: meaning unknown.
 
 ### 3. Score events paid real prizes, not GIGA (sourced)
@@ -154,7 +157,8 @@ World W52 schedule from `build/site` (no `-npcs`/`-flags`, chained `-srm/-keep` 
 - 12-26 06:30 (block with 57, guide MIO): the scripted walk did not reach him (no payment in 6 walk
   variants); with the same flags but Otakuman as guide (`-npcs 6,36,24,33,57`) the same walk got +1000G.
   The walk recipe depends on the guide near the start, not on the schedule.
-Fisher Take is scheduled but still not found in town (three more walks north/east of the start).
+Fisher Take is scheduled but still not seen in town (three more walks north/east of the start, then the pond
+walks and the BIOS reading in [Fisher Take in the BIOS](#fisher-take-in-the-bios)).
 
 ### Phase 4 - shops (depends on the items page)
 Broadcast-item experiment done and the ROM sale mechanism traced (December 2026, items page): ROM
@@ -181,3 +185,30 @@ never in CI): search each decompressed ROM for `[\x8f\x9f\xaf\xbf][\x1e-\x23]\x5
 - https://ja.wikipedia.org/wiki/サテラビュー (passwords, prizes, ギガ)
 - https://chronocompendium.com/wiki/index.php/Satellaview ; https://giantbomb.com/satellaview/60-98
 - god-bird.net, glitterberri.com/bs-x, the atwiki page and bsx.seesaa.net gave no usable text when checked (JS-only, 403 or no economy content).
+
+## Fisher Take in the BIOS
+
+Static reading of the user's BS-X BIOS (LoROM addresses; tiny disassembler in scratch) plus probe runs.
+
+- Flag test: `$81:A8B2` takes a person id in A and tests its bit in the town-status copy at `$7E:A226`
+  (`AND $7EA226,X` with the bit table at `$81:A8D5`); carry set = raised. The live flags land at WRAM `$9A48`
+  (flag 46 = `$9A4C` bit 6, verified with `-flags 46 -dump`: only `$9A4C`, `$A22B`, `$A32B` change).
+- `$81:A828` runs after each town status: `LDA #$002E; JSL $81A8B2; BCS +; clear low byte of $126A`. So without
+  flag 46 his state byte is reset, with it the byte is kept. The script callback at `$93:E86A` sets bit 0 of
+  `$126A` (`ORA #$0001`) after his conversation step; script data near `$93:E51A` also reads `$126A` with mask 2 (meaning not traced).
+- His texts at `$93:E6CF`..`$93:E845` (English BIOS):
+  - "You there! I'll buy the fish you'll [catch] in this pond"
+  - "You there! You can't go fishing without a fishing [rod]" (no rod)
+  - "That's too bad! It got away"
+  - "Oh! You caught a really good one! Let me buy it right now!"
+  - "Wow! You really caught the biggest one! Your fishing rod broke, but I'll buy it."
+  - "All right! You got 500G!" / "All right! You got 1000G!" / "All right! You got 10000G!"
+  The rod (3000G, Convenience Center ROM item) is lost on the 10000G fish (net +7000G on that catch); the text does
+  not say that the 500G/1000G catches break it.
+- Where: "in this pond" = the pond east of Bagpotamia Temple (pier, benches). Probe runs: Transfer Device to the
+  temple (`-poke 1990:s962=1`, `2000:X`, `UP` x3, `RIGHT`, `A`), then walking to the pier, along its north and
+  south shore, at ten times of day (12-21 19:30 to 12-22 17:30 UTC), each run once with and once without
+  `-flags 46`: the screenshots are **identical**, and the WRAM diff at the pier holds no new object. Either he
+  stands outside the part of the shore reached (the pier blocks the way east), or a condition not found yet
+  (season, time channel, an item) keeps him off. Position and spawn condition stay unverified; prices and
+  behaviour above come from the BIOS text and code, not from a conversation.
