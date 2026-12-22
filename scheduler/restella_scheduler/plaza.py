@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import xml.etree.ElementTree as ET
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 from restella_launcher.bsx_export import ExportError, sjis
@@ -113,7 +113,7 @@ def load_airings(root: Path) -> list[dict]:
     rules = (yaml.safe_load(p.read_text(encoding="utf-8")) or []) if p.is_file() else []
     for r in rules:
         where = f"plaza airing {r.get('id')}"
-        if not isinstance(r, dict) or set(r) - {"id", "title", "content_prefixes", "slots", "message", "plaza"}:
+        if not isinstance(r, dict) or set(r) - {"id", "title", "content_prefixes", "slots", "message", "construction", "after", "plaza"}:
             raise DataError(f"{where}: unknown fields")
         if not r.get("content_prefixes") or not r.get("slots") or not isinstance(r.get("plaza"), dict):
             raise DataError(f"{where}: content_prefixes, slots and plaza are required")
@@ -122,7 +122,13 @@ def load_airings(root: Path) -> list[dict]:
         msg = r.get("message", {})
         if set(msg) - {"en", "ja"} or any("{next}" not in v for v in msg.values()):
             raise DataError(f"{where}: message needs en/ja lines with {{next}}")
+        for k in ("construction", "after"):
+            if set(r.get(k, {})) - {"en", "ja"} or any("{" in v.replace("{next}", "") for v in r.get(k, {}).values()):
+                raise DataError(f"{where}: {k} needs en/ja lines ({{next}} is the only placeholder)")
     return rules
+
+
+RUN_GAP = timedelta(days=3)
 
 
 def _cut(spans: list[list[datetime]], blocked: list[tuple[datetime, datetime]]) -> list[list[datetime]]:
@@ -153,6 +159,13 @@ def airing_windows(schedule_docs: list[dict], rules: list[dict], blocked: list[d
             else:
                 spans.append([s, e])
         spans = _cut(spans, cut)
+        # A run = consecutive windows with gaps under RUN_GAP; its first start / last end drive the clients'
+        # construction line (2 days before) and after-run line (1 day after).
+        runs, k = [], 0
+        for i in range(len(spans)):
+            if i + 1 == len(spans) or spans[i + 1][0] - spans[i][1] > RUN_GAP:
+                runs += [(spans[k][0], spans[i][1])] * (i + 1 - k)
+                k = i + 1
         for i, (s, e) in enumerate(spans):
             w = {"id": r["plaza"]["id"], "event_id": f"{r['id']}_{s:%Y%m%dT%H%M}", "title": r["title"],
                  "start": fmt_utc(s), "end": fmt_utc(e), "sha256": r["plaza"]["sha256"],
@@ -160,6 +173,11 @@ def airing_windows(schedule_docs: list[dict], rules: list[dict], blocked: list[d
             if r.get("message") and i + 1 < len(spans):
                 w["message"] = dict(r["message"])
                 w["next"] = fmt_utc(spans[i + 1][0])
+            if r.get("construction") or r.get("after"):
+                w["run_start"], w["run_end"] = fmt_utc(runs[i][0]), fmt_utc(runs[i][1])
+                for k in ("construction", "after"):
+                    if r.get(k):
+                        w[k] = dict(r[k])
             out.append(w)
     return out
 

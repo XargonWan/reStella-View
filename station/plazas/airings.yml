@@ -12,6 +12,14 @@
   message:
     en: "Organiser: welcome to the BS Zelda tent, hero! Next episode: {next}."
     ja: "かかりいん：BSゼルダのテントへようこそ！つぎの放送は{next}からだよ。"
+  # Shown (without plaza graphics) in the 2 days before a run's first airing, {next} = that airing; and for one day
+  # after its last airing (St.GIGA's Omiki-style recap of scores and passwords). Reconstructed, ours.
+  construction:
+    en: "Organiser: a big tent is going up here! BS Zelda starts {next}."
+    ja: "かかりいん：ここに大きなテントをたてているよ！BSゼルダは{next}から！"
+  after:
+    en: "Organiser: thanks, heroes! Keep your score and password safe until the next run!"
+    ja: "かかりいん：ゆうしゃのみんな、ありがとう！スコアとパスワードはだいじにね！"
   plaza:     # fan-made recreation art, tools/plaza/make_bs_zelda_tent.py (source PNG not in the repo)
     id: bs_zelda_tent
     sha256: 1335d5d9a871b4a66c81eb0154ece54ee312dab00688e32b7681bb187dd12a54

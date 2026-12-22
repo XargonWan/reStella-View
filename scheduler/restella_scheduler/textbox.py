@@ -50,3 +50,20 @@ def problems(station: dict) -> list[str]:
                 continue
             check(f"dialogue/{key}/{lang}", text, bx.DESC_WIDTH, bx.BOX_LINES)
     return out
+
+
+# Longest form of the {next} time the clients write (town.NextClock / next_clock).
+LONGEST_NEXT = {"en": "Dec 31 23:59", "ja": "12/31 23:59"}
+
+
+def airing_problems(rules: list[dict]) -> list[str]:
+    """The organiser, construction and after-run lines of station/plazas/airings.yml go to the Event Plaza door box."""
+    out = []
+    for r in rules:
+        for k in ("message", "construction", "after"):
+            for lang, text in (r.get(k) or {}).items():
+                t = text.replace("{next}", LONGEST_NEXT.get(lang, LONGEST_NEXT["en"]))
+                if not bx.fits(t, bx.LINE_WIDTH, bx.BOX_LINES):
+                    shown = bx.margin_box(t, 254, bx.LINE_WIDTH, bx.BOX_LINES).replace("\n", " / ")
+                    out.append(f"plazas/airings/{r['id']}/{k}/{lang}: does not fit the door box, it would show: {shown!r}")
+    return out

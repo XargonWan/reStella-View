@@ -97,3 +97,23 @@ def test_published_airings_reference_a_valid_plaza():
     for r in rules:
         P.check_plaza(REPO, r["plaza"], r["id"])
         assert r["plaza"]["reconstructed"] is True and "Spriters Resource" in r["plaza"]["credit"]
+
+
+def test_airing_runs_split_on_long_gaps_and_carry_phase_lines():
+    e = lambda s, t: {"start": s, "end": t, "slot": "game_museum", "content_id": "bs_zelda_x", "source": "auto"}
+    docs = [{"entries": [e("2026-12-01T10:00:00Z", "2026-12-01T11:00:00Z"), e("2026-12-03T10:00:00Z", "2026-12-03T11:00:00Z"),
+                         e("2026-12-10T10:00:00Z", "2026-12-10T11:00:00Z")]}]  # 2-day gap = same run, 7-day gap = new run
+    rule = {"id": "tent", "title": "Tent", "content_prefixes": ["bs_zelda"], "slots": ["game_museum"],
+            "message": {"en": "Next: {next}."}, "construction": {"en": "Soon: {next}."}, "after": {"en": "Thanks!"},
+            "plaza": {**ref(), "id": "tent"}}
+    ws = P.all_windows(docs, [], [], [rule], {2026})
+    assert [(w["run_start"][5:10], w["run_end"][5:10]) for w in ws] == [("12-01", "12-03"), ("12-01", "12-03"), ("12-10", "12-10")]
+    assert ws[0]["construction"] == {"en": "Soon: {next}."} and ws[2]["after"] == {"en": "Thanks!"}
+    L.validate({"protocol_version": 1, "plazas": ws}, "plaza-index", "index")
+
+
+def test_published_airing_lines_fit_the_door_box():
+    from restella_scheduler import textbox as T
+    assert T.airing_problems(P.load_airings(REPO)) == []
+    long = {"id": "x", "message": {"en": "word " * 30 + "{next}"}}
+    assert T.airing_problems([long])

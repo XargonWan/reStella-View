@@ -70,6 +70,11 @@ def cmd_validate(root: Path, _a) -> int:
     # Every greeting, idle line and description must fit the BIOS box that shows it (no paging on the town map).
     for prob in T.problems(station):
         print(f"ERROR station.yml {prob}"); bad += 1
+    try:
+        for prob in T.airing_problems(P.load_airings(root)):
+            print(f"ERROR {prob}"); bad += 1
+    except L.DataError as exc:
+        print(f"ERROR {exc}"); bad += 1
     files = 0
     base = _base_variant(station)
     base_docs: dict[str, dict] = {}
