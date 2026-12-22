@@ -15,6 +15,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/XargonWan/reStella-View/client/internal/bsx"
 	"github.com/XargonWan/reStella-View/client/internal/config"
 	"github.com/XargonWan/reStella-View/client/internal/libretro"
 	"github.com/XargonWan/reStella-View/client/internal/scan"
@@ -29,7 +30,7 @@ func main() {
 	core := flag.String("core", "", "libretro core")
 	system := flag.String("system", "", "system dir with BS-X.bin")
 	roms := flag.String("roms", "", "folder with the Satellaview ROMs")
-	keys := flag.String("keys", "", "frame:BUTTON[/hold],... (a press is held 6 frames unless /hold says more)")
+	keys := flag.String("keys", "", "frame:BUTTON[/hold],... (a press is held 6 frames unless /hold says more); @FILE reads the list from a file")
 	shots := flag.String("shots", "", "frames to screenshot, comma separated")
 	out := flag.String("out", ".", "screenshot folder")
 	frames := flag.Int("frames", 1200, "frames to run")
@@ -38,8 +39,15 @@ func main() {
 	townDir := flag.String("town", "", "use this ready-made town folder (BS-X Town.sfc + BSX*.bin, e.g. from the SatellaWave harness) instead of building one")
 	base := flag.String("base", config.DefaultBaseURL, "station API (URL or a local build/site/api/v1 folder)")
 	lang := flag.String("lang", "en", "client language (ja selects the Japan schedule in auto)")
+	flag.BoolVar(&dumpMem, "dump", false, "also save WRAM and VRAM (f<frame>.wram/.vram) at every screenshot frame")
 	npcs := flag.String("npcs", "", "force these resident IDs (comma separated) into the town instead of the scheduled ones")
+	srmIn := flag.String("srm", "", "start from a copy of this 32 KiB BS-X SRAM (.srm) instead of a blank one")
+	watch := flag.Bool("watch", false, "print the frame and value whenever the BS-X SRAM money field ($10:501E, 6 bytes) or the Mr. Money flags change")
+	allHome := flag.Bool("athome", false, "list every exported file in the home Receive Program menu (also SoundLink ones), for scripted downloads")
+	rawFlags := flag.String("flags", "", "raise these raw town-status NPC/event flags (SatellaWave checklist index, 0-63, comma separated) without a resident folder, e.g. 46 Fisher Take, 56-58 Mr. Money")
+	keep := flag.String("keep", "", "write the final Memory Pack (probe.bs) and SRAM (probe.srm) to this folder")
 	flag.Parse()
+	saveIn, saveOut, watchMoney = *srmIn, *keep, *watch
 	now := time.Now().UTC()
 	if *at != "" {
 		t, err := time.Parse("2006-01-02T15:04", *at)
@@ -71,10 +79,26 @@ func main() {
 	}
 	ix := scan.NewIndex("")
 	ix.Scan([]string{*roms})
-	path, err := town.Prepare(d, ix, *system, *lang)
+	path, built, err := town.PrepareBroadcast(d, ix, *system, *lang)
 	if err != nil {
 		fmt.Println("prepare:", err)
 		os.Exit(2)
+	}
+	for _, v := range strings.Split(*rawFlags, ",") {
+		if n, err := strconv.Atoi(strings.TrimSpace(v)); err == nil && n >= 0 && n < 64 {
+			built.TownNPC[n] = true
+		}
+	}
+	if *allHome || *rawFlags != "" {
+		for _, fo := range built.Folders {
+			for i := range fo.Files {
+				fo.Files[i].AtHome = fo.Files[i].AtHome || *allHome
+			}
+		}
+		if _, err = bsx.Export(built, filepath.Dir(path)); err != nil {
+			fmt.Println("export:", err)
+			os.Exit(2)
+		}
 	}
 	b, _ := town.Build(d, ix, *system, *lang, time.Local)
 	for _, fo := range b.Folders {
@@ -85,8 +109,22 @@ func main() {
 			fmt.Printf("  %-18s %-22s %02d-%02d %02d:%02d-%02d:%02d athome=%v\n", fo.Name, f.Name, f.Month, f.Day, f.StartH, f.StartM, f.EndH, f.EndM, f.AtHome)
 		}
 	}
+	if p := d.PlazaOnAir(d.Now); p != nil {
+		fmt.Printf("  plaza %s (event %s, %s - %s, reconstructed) exported\n", p.ID, p.EventID, p.StartS, p.EndS)
+	} else {
+		fmt.Println("  no plaza on air")
+	}
 	runCore(*core, *system, path, *keys, *shots, *out, *frames, *packIn)
 }
+
+// dumpMem saves the core's WRAM/VRAM next to each screenshot (-dump).
+var dumpMem bool
+
+// saveIn/saveOut are the -srm and -keep flags.
+var saveIn, saveOut string
+
+// watchMoney is the -watch flag.
+var watchMoney bool
 
 func runCore(core, system, path, keys, shots, out string, frames int, packIn string) {
 	c, err := libretro.Open(core, system, os.TempDir())
@@ -94,9 +132,37 @@ func runCore(core, system, path, keys, shots, out string, frames int, packIn str
 		fmt.Println("open:", err)
 		os.Exit(2)
 	}
-	defer c.Close()
+	closed := false
+	defer func() {
+		if !closed {
+			c.Close()
+		}
+	}()
 	saves, _ := os.MkdirTemp("", "probe-saves")
 	defer os.RemoveAll(saves)
+	c.SaveDir = saves
+	base := strings.TrimSuffix(filepath.Base(path), filepath.Ext(path))
+	if saveIn != "" {
+		b, rerr := os.ReadFile(saveIn)
+		if rerr != nil {
+			fmt.Println("srm:", rerr)
+			os.Exit(2)
+		}
+		_ = os.WriteFile(filepath.Join(saves, base+".srm"), b, 0o644)
+	}
+	if saveOut != "" {
+		// Close saves SRAM and pack; copy them out afterwards (deferred calls run last-in first-out).
+		defer func() {
+			c.Close()
+			closed = true
+			_ = os.MkdirAll(saveOut, 0o755)
+			for src, dst := range map[string]string{"probe.bs": "probe.bs", base + ".srm": "probe.srm"} {
+				if b, rerr := os.ReadFile(filepath.Join(saves, src)); rerr == nil {
+					_ = os.WriteFile(filepath.Join(saveOut, dst), b, 0o644)
+				}
+			}
+		}()
+	}
 	if packIn != "" {
 		b, rerr := os.ReadFile(packIn)
 		if rerr != nil {
@@ -112,6 +178,14 @@ func runCore(core, system, path, keys, shots, out string, frames int, packIn str
 	if err != nil {
 		fmt.Println("load:", err)
 		os.Exit(3)
+	}
+	if strings.HasPrefix(keys, "@") { // @FILE: read the key list from a file (long scripted sessions)
+		b, rerr := os.ReadFile(keys[1:])
+		if rerr != nil {
+			fmt.Println("keys:", rerr)
+			os.Exit(2)
+		}
+		keys = strings.TrimSpace(string(b))
 	}
 	press := map[int]int{}
 	holdFor := map[int]int{}
@@ -139,6 +213,7 @@ func runCore(core, system, path, keys, shots, out string, frames int, packIn str
 		}
 	}
 	_ = os.MkdirAll(out, 0o755)
+	lastWatch := ""
 	held := map[int]int{} // button -> frame to release
 	for i := 0; i <= frames; i++ {
 		if b, ok := press[i]; ok {
@@ -152,6 +227,19 @@ func runCore(core, system, path, keys, shots, out string, frames int, packIn str
 			}
 		}
 		c.Run()
+		if watchMoney {
+			if sr := c.Region(0); len(sr) >= 0x974 {
+				cur := string(sr[0x1E:0x24]) + string(sr[0x970:0x974])
+				if cur != lastWatch {
+					lastWatch = cur
+					m := uint64(0)
+					for k := 5; k >= 0; k-- {
+						m = m<<8 | uint64(sr[0x1E+k])
+					}
+					fmt.Printf("frame %d money %d flags970 % x\n", i, m, sr[0x970:0x974])
+				}
+			}
+		}
 		if want[i] {
 			f, _ := c.Frame()
 			img := image.NewRGBA(image.Rect(0, 0, f.W, f.H))
@@ -159,6 +247,11 @@ func runCore(core, system, path, keys, shots, out string, frames int, packIn str
 			fh, _ := os.Create(filepath.Join(out, fmt.Sprintf("f%05d.png", i)))
 			_ = png.Encode(fh, img)
 			fh.Close()
+			if dumpMem {
+				for id, name := range map[uint32]string{2: "wram", 3: "vram"} {
+					_ = os.WriteFile(filepath.Join(out, fmt.Sprintf("f%05d.%s", i, name)), c.Region(id), 0o644)
+				}
+			}
 		}
 	}
 }

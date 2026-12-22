@@ -369,6 +369,9 @@ func (c *Core) region(id uint32) []byte {
 	return unsafe.Slice((*byte)(unsafe.Pointer(p)), n)
 }
 
+// Region exposes a libretro memory region (2 = system RAM, 3 = video RAM) for developer tools such as cmd/probe.
+func (c *Core) Region(id uint32) []byte { return c.region(id) }
+
 func (c *Core) sram() []byte { return c.region(memorySaveRAM) }
 
 func (c *Core) loadSRAM() {
