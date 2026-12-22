@@ -243,6 +243,18 @@
           "type": "string",
           "pattern": "^[0-9a-f]{64}$"
         },
+        "program_header": {
+          "type": "integer",
+          "minimum": 48,
+          "maximum": 16777168,
+          "description": "One programme of a combined Memory Pack dump: byte offset of its BS header in the content (copier header stripped). Clients hand that programme alone (the blocks its header bitmap allocates) to the BS-X. Manifests may share a ROM hash only with distinct selectors."
+        },
+        "program_blocks": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 255,
+          "description": "Overrides a stale header bitmap of a Memory Pack dump: the programme's 128 KiB blocks, bit i = block i (255 = the whole 1 MiB file). The lowest block must hold the programme's header."
+        },
         "sha1": {
           "type": "string",
           "pattern": "^[0-9a-f]{40}$"

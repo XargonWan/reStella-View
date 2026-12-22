@@ -243,6 +243,43 @@ def program_blocks(data: bytes, off: int) -> bytes | None:
     return b"".join(data[i * 0x20000:(i + 1) * 0x20000] for i in blocks)
 
 
+def select_program(data: bytes, off: int = 0, blocks: int = 0) -> bytes:
+    """One programme of a Memory Pack dump as a file of its own (Go bsx.SelectProgram, same rule).
+
+    Gathers the 128 KiB blocks of `blocks` (bit i = block i), or of the header bitmap when 0, in pack order; `off` is
+    the programme's BS header (0 = the first one find_bs_header sees). A manifest selects a second programme (e.g.
+    Bakushow Mondai at 0x67FB0 in the Tamori no Picross 8-13 dump) with files[].program_header, and overrides a stale
+    bitmap (Gekkan Coin Toss: 0x21 on a full 1 MiB programme) with files[].program_blocks; the copy's bitmap then names
+    its blocks contiguously. The lowest block must hold the header. Raises ExportError otherwise.
+    """
+    if not off:
+        off = find_bs_header(data)
+        if off == -1:
+            raise ExportError("no BS header in the file")
+    if off < 0 or off + 48 > len(data):
+        raise ExportError(f"program header {off:#x} lies outside the {len(data):#x}-byte file")
+    h = data[off:off + 48]
+    if h[0x2C] ^ h[0x2E] != 0xFF or h[0x2D] ^ h[0x2F] != 0xFF or h[0x2A] not in (0x33, 0xFF):
+        raise ExportError(f"no BS header at {off:#x}")
+    if not 0 <= blocks <= 0xFF:
+        raise ExportError(f"program_blocks {blocks:#x} is not a block bitmap")
+    bm = blocks
+    if not bm:
+        bm = h[0x20]
+        if not bm or h[0x21:0x24] != b"\x00\x00\x00":
+            raise ExportError(f"BS header at {off:#x} has no block bitmap")
+    sel = [i for i in range(8) if bm >> i & 1]
+    if (sel[-1] + 1) * 0x20000 > len(data):
+        raise ExportError(f"program block {sel[-1]} lies beyond the file")
+    if sel[0] != off >> 17:
+        raise ExportError(f"BS header at {off:#x} is not in the first program block {sel[0]}")
+    out = bytearray(b"".join(data[i * 0x20000:(i + 1) * 0x20000] for i in sel))
+    if blocks:
+        rel = off - sel[0] * 0x20000
+        out[rel + 0x20:rel + 0x24] = bytes([(1 << len(sel)) - 1, 0, 0, 0])
+    return bytes(out)
+
+
 def save_channel_file(data: bytes, lci: int, folder: Path) -> list[Path]:
     n = math.ceil(len(data) / 32768) or 1
     out = []

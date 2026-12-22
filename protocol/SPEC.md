@@ -35,6 +35,13 @@ Clients render `dialogue[say][lang]` (fallback `en`), replacing `{title}` and `{
  "files":[{"role":"rom","name":"Example (J).sfc","sha256":"<64 hex>","source":"user_provided"}]}
 ```
 
+### One programme of a Memory Pack dump (optional `files[]` fields)
+`program_header` (byte offset of a programme's BS header in the content, copier header stripped) selects one
+programme of a combined dump; `program_blocks` (1-255, bit i = 128 KiB block i) overrides a stale header bitmap. A
+client hands the BS-X that programme alone: the blocks of `program_blocks`, else of the header's bitmap, in pack
+order; the lowest block must hold the header, otherwise the file counts as missing. Several manifests may share a ROM
+hash when these selectors differ. Clients that ignore the fields keep their old behaviour (the first header found).
+
 ## Schedule variants (World, Japan)
 `schedules/index.json` lists variants: `{"default": "world", "variants": {"world": {"name", "languages", "weeks", "fallback"}, "jp": {...}}}`.
 A variant's files are `schedules/<variant>/<week>.json` and `schedules/<variant>/fallback.json`. The unprefixed

@@ -196,15 +196,17 @@ def check_references(station: dict, catalog: dict[str, dict], events: list[dict]
             raise DataError(f"{m['id']}: translation_of {orig!r} is itself a translation")
         if set(m.get("languages", ["ja"])) <= set(catalog[orig].get("languages", ["ja"])):
             raise DataError(f"{m['id']}: a translation must add a language the original does not have")
-    seen: dict[str, str] = {}
+    seen: dict[tuple[str, int, int], str] = {}
     for m in catalog.values():
         for f in m.get("files", []):
-            # Identity is the ROM. Companion files (MSU-1 audio, data) are legitimately shared between packs.
+            # Identity is the ROM. Companion files (MSU-1 audio, data) are legitimately shared between packs, and one
+            # combined Memory Pack dump backs one manifest per programme, told apart by program_header/program_blocks.
             if f.get("role", "rom") != "rom":
                 continue
-            if f["sha256"] in seen and seen[f["sha256"]] != m["id"]:
-                raise DataError(f"same file hash in {seen[f['sha256']]!r} and {m['id']!r}")
-            seen[f["sha256"]] = m["id"]
+            key = (f["sha256"], f.get("program_header", 0), f.get("program_blocks", 0))
+            if key in seen and seen[key] != m["id"]:
+                raise DataError(f"same file hash in {seen[key]!r} and {m['id']!r}")
+            seen[key] = m["id"]
     series: dict[str, list[int]] = {}
     for m in catalog.values():
         ep = m.get("scheduling", {}).get("episodic")

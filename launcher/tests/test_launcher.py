@@ -268,6 +268,73 @@ def test_program_blocks_keeps_contiguous_and_extracted_files():
     assert bx.program_blocks(_pack_dump()[:0x80000], 0xFFB0) is None   # block 7 not in the file
 
 
+def _combined_dump() -> bytes:
+    """_pack_dump() plus a second programme: LoROM header at 0x67FB0 allocating blocks 3-6. Same bytes as Go
+    combinedDump()."""
+    d = bytearray(_pack_dump())
+    h = 0x67FB0
+    d[h + 0x20:h + 0x24] = b"\x78\x00\x00\x00"
+    d[h + 0x2A] = 0x33
+    d[h + 0x2C:h + 0x30] = b"\x78\x56\x87\xa9"
+    return bytes(d)
+
+
+SECOND_PROGRAM_EXPORT_SHA256 = "11cb6d61016912786c1312386d68ec70fa4627ab47a4cc1f7aebcbdd3c7e7b10"  # also Go
+
+
+def test_select_program_gives_the_second_programme_alone(tmp_path):
+    p = bx.select_program(_combined_dump(), 0x67FB0)
+    assert len(p) == 0x80000 and [p[i * 0x20000 + 0x100] for i in range(4)] == [0x13, 0x14, 0x15, 0x16]
+    assert bx.find_bs_header(p) == 0x7FB0
+    rom = tmp_path / "prog.bs"; rom.write_bytes(p)
+    f = bx.File(0x0103, 0x0100, "Bakushow", 0x0123, path=str(rom), dest=bx.destination(len(p)))
+    d = bx.Directory(0x0101, 0x0006, "D", 0x0122, folders=[bx.Folder("F", "m", files=[f])])
+    out = tmp_path / "o"
+    bx.export([d], out)
+    data = b"".join((out / f"BSX0123-{i}.bin").read_bytes()[10:] for i in range(16))
+    assert hashlib.sha256(data).hexdigest() == SECOND_PROGRAM_EXPORT_SHA256
+
+
+def test_select_program_refuses_a_wrong_selector():
+    d = _combined_dump()
+    for off in (0x7FB0, len(d)):
+        with pytest.raises(bx.ExportError):
+            bx.select_program(d, off)
+    w = bytearray(d); w[0x67FD0] = 0x70               # blocks 4-6: the header's own block 3 is not allocated
+    with pytest.raises(bx.ExportError):
+        bx.select_program(bytes(w), 0x67FB0)
+    with pytest.raises(bx.ExportError):
+        bx.select_program(d[:0xC0000], 0x67FB0)
+    assert bx.select_program(d, 0xFFB0)
+
+
+def test_select_program_blocks_override_a_stale_bitmap():
+    p = bx.select_program(_pack_dump(), 0, 0xFF)                # Gekkan Coin Toss: 0x21 on a full 1 MiB programme
+    assert len(p) == 0x100000 and p[7 * 0x20000 + 0x100] == 0x17 and p[0xFFD0] == 0xFF
+    p = bx.select_program(_pack_dump(), 0, 0x05)
+    assert len(p) == 0x40000 and p[0x20100] == 0x12 and p[0xFFD0] == 0x03
+    with pytest.raises(bx.ExportError):
+        bx.select_program(_pack_dump(), 0, 0x06)              # leaves out the header's block
+
+
+def test_requirements_hand_out_the_selected_programme(tmp_path, monkeypatch):
+    from restella_launcher import resolve as rs
+    monkeypatch.setattr(rs, "cache_dir", lambda: tmp_path / "cache")
+    zp = tmp_path / "dump.zip"
+    with zipfile.ZipFile(zp, "w") as z:
+        z.writestr("dump.sfc", _combined_dump())
+    sha = hashlib.sha256(_combined_dump()).hexdigest()
+    m = {"id": "x", "title": "X", "core": {"id": "snes9x"}, "load_mode": "bsx_rom",
+         "files": [{"role": "rom", "name": "dump.sfc", "sha256": sha, "source": "user_provided", "program_header": 0x67FB0}]}
+    local = {sha: {"path": str(zp), "member": "dump.sfc"}}
+    r = rs.requirements(m, local, None, "")
+    assert r["status"] == rs.READY
+    p = rs.materialize(r["files"][0]).read_bytes()
+    assert len(p) == 0x80000 and p[0x100] == 0x13 and p[3 * 0x20000 + 0x100] == 0x16
+    m["files"][0]["program_header"] = 0x47FB0         # no header there
+    assert rs.requirements(m, local, None, "")["status"] == rs.MISSING_ROM
+
+
 def test_export_rejects_oversized_destination(tmp_path):
     rom = tmp_path / "big.sfc"; rom.write_bytes(bytes(0x180000))
     f = bx.File(0x0103, 0, "Big", 0x0127, path=str(rom), dest=1)

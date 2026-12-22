@@ -5,6 +5,7 @@ import os
 import zipfile
 from pathlib import Path
 
+from .bsx_export import ExportError, select_program
 from .config import Config, cache_dir
 from .data import FMT, parse_utc
 
@@ -27,6 +28,11 @@ def requirements(manifest: dict, local: dict[str, dict], cfg: Config, system_dir
             missing.append({"kind": "download", "name": f["name"]})   # authorised download: resolver, not yet implemented
             continue
         hit = local.get(f["sha256"])
+        if hit and (f.get("program_header") or f.get("program_blocks")):
+            try:                                          # one programme of a pack dump: it must be there
+                materialize({**f, "path": hit["path"], "member": hit["member"]})
+            except (ExportError, OSError, KeyError, zipfile.BadZipFile):
+                hit = None
         if hit:
             files.append({**f, "path": hit["path"], "member": hit["member"]})
         else:
@@ -47,7 +53,25 @@ def requirements(manifest: dict, local: dict[str, dict], cfg: Config, system_dir
 
 
 def materialize(file_info: dict) -> Path:
-    """Return a path the frontend can open. Zip members are extracted to the cache; originals are never modified."""
+    """Return a path the frontend can open. Zip members are extracted to the cache; originals are never modified.
+
+    A file with `program_header` / `program_blocks` (one programme of a Memory Pack dump) becomes that programme
+    alone, cached as content/<sha256>/program-<off>-<blocks>.bs: same rule as Go resolve.SelectProgram.
+    """
+    off, blocks = file_info.get("program_header") or 0, file_info.get("program_blocks") or 0
+    if off or blocks:
+        out = cache_dir() / "content" / file_info["sha256"] / f"program-{off:x}-{blocks:02x}.bs"
+        if not out.exists():
+            plain = {k: v for k, v in file_info.items() if k not in ("program_header", "program_blocks")}
+            data = materialize(plain).read_bytes()
+            if len(data) % 1024 == 512:
+                data = data[512:]                         # copier header: the offset counts in the content
+            prog = select_program(data, off, blocks)
+            out.parent.mkdir(parents=True, exist_ok=True)
+            tmp = out.with_suffix(".part")
+            tmp.write_bytes(prog)
+            tmp.replace(out)
+        return out
     if not file_info.get("member"):
         return Path(file_info["path"])
     safe = os.path.basename(file_info["member"].replace("\\", "/"))

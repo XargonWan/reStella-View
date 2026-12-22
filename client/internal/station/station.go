@@ -52,6 +52,11 @@ type File struct {
 	SHA1   string `json:"sha1"`
 	CRC32  string `json:"crc32"`
 	Source string `json:"source"`
+	// ProgramHeader selects one programme of a combined Memory Pack dump: the byte offset of its BS header in the
+	// content (0 = the whole file, as before). Several manifests may share a ROM hash with distinct selectors.
+	ProgramHeader int `json:"program_header,omitempty"`
+	// ProgramBlocks overrides the programme's 128 KiB blocks (bit i = block i) when the dump's header bitmap is stale.
+	ProgramBlocks int `json:"program_blocks,omitempty"`
 }
 
 type Manifest struct {

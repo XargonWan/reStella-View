@@ -314,6 +314,58 @@ func programBlocks(data []byte, off int) []byte {
 	return out
 }
 
+// SelectProgram returns one programme of a Memory Pack dump as its own file: the 128 KiB blocks of mask (bit i =
+// block i), or of the header bitmap when mask is 0, in pack order. off is the programme's BS header (0 = the first
+// one the header scan finds). A combined dump (Tamori no Picross 8-13 + Bakushow Mondai, header at 0x67FB0, bitmap
+// 0x78) carries a second programme the scan never reaches; manifests select it with files[].program_header. Some
+// dumps keep a stale bitmap (Gekkan Coin Toss: 0x21 on a full 1 MiB programme, Error 09 unless all 8 blocks are
+// sent); files[].program_blocks overrides it, and the copy's bitmap then names its blocks contiguously, so the
+// exporter sends them all. The lowest block must hold the header. Same rule as launcher bsx_export.select_program.
+func SelectProgram(data []byte, off int, mask byte) ([]byte, error) {
+	if off == 0 {
+		if off = findBSHeader(data); off == -1 {
+			return nil, errors.New("no BS header in the file")
+		}
+	}
+	if off < 0 || off+48 > len(data) {
+		return nil, fmt.Errorf("program header %#x lies outside the %#x-byte file", off, len(data))
+	}
+	h := data[off : off+48]
+	if h[0x2c]^h[0x2e] != 0xff || h[0x2d]^h[0x2f] != 0xff || (h[0x2a] != 0x33 && h[0x2a] != 0xff) {
+		return nil, fmt.Errorf("no BS header at %#x", off)
+	}
+	bm := mask
+	if bm == 0 {
+		bm = h[0x20]
+		if bm == 0 || h[0x21] != 0 || h[0x22] != 0 || h[0x23] != 0 {
+			return nil, fmt.Errorf("BS header at %#x has no block bitmap", off)
+		}
+	}
+	var out []byte
+	first := -1
+	for i := 0; i < 8; i++ {
+		if bm>>i&1 == 0 {
+			continue
+		}
+		if first == -1 {
+			first = i
+		}
+		if (i+1)*0x20000 > len(data) {
+			return nil, fmt.Errorf("program block %d lies beyond the file", i)
+		}
+		out = append(out, data[i*0x20000:(i+1)*0x20000]...)
+	}
+	if first != off>>17 {
+		return nil, fmt.Errorf("BS header at %#x is not in the first program block %d", off, first)
+	}
+	if mask != 0 {
+		rel := off - first*0x20000
+		out[rel+0x20] = byte(1<<bits.OnesCount8(mask) - 1)
+		out[rel+0x21], out[rel+0x22], out[rel+0x23] = 0, 0, 0
+	}
+	return out, nil
+}
+
 // SaveChannelFile writes data split in 32 KiB fragments BSX<LCI>-<n>.bin.
 func SaveChannelFile(data []byte, lci uint16, dir string) ([]string, error) {
 	n := (len(data) + 32767) / 32768

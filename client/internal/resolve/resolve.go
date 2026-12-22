@@ -6,11 +6,13 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"errors"
+	"fmt"
 	"io"
 	"os"
 	"path/filepath"
 	"strings"
 
+	"github.com/XargonWan/reStella-View/client/internal/bsx"
 	"github.com/XargonWan/reStella-View/client/internal/config"
 	"github.com/XargonWan/reStella-View/client/internal/scan"
 	"github.com/XargonWan/reStella-View/client/internal/station"
@@ -73,6 +75,14 @@ func Check(m station.Manifest, ix *scan.Index, systemDir string) Result {
 			continue // an MSU-1 companion: looked for beside the ROM below, never in the hash index
 		}
 		if h, ok := ix.Lookup(f.SHA256); ok {
+			if f.ProgramHeader > 0 || f.ProgramBlocks > 0 {
+				p, err := SelectProgram(h, f.ProgramHeader, f.ProgramBlocks)
+				if err != nil {
+					r.Missing = append(r.Missing, Missing{Kind: "rom", Title: m.Title, Region: m.Region, Revision: m.Revision, Name: f.Name, SHA256: f.SHA256, SHA1: f.SHA1, CRC32: f.CRC32})
+					continue
+				}
+				h = p
+			}
 			r.Files = append(r.Files, h)
 		} else {
 			r.Missing = append(r.Missing, Missing{Kind: "rom", Title: m.Title, Region: m.Region, Revision: m.Revision, Name: f.Name, SHA256: f.SHA256, SHA1: f.SHA1, CRC32: f.CRC32})
@@ -102,6 +112,44 @@ func hasKind(ms []Missing, k string) bool {
 		}
 	}
 	return false
+}
+
+// SelectProgram gives one programme of a Memory Pack dump (manifest files[].program_header / program_blocks, see
+// bsx.SelectProgram) as a file of its own in the cache (cache/content/<sha256>/program-<off>-<blocks>.bs), so the
+// town exports it like any single-programme ROM. Size is the programme's. Same rule as launcher resolve.materialize.
+func SelectProgram(h scan.Hit, off, blocks int) (scan.Hit, error) {
+	if blocks < 0 || blocks > 0xff {
+		return h, fmt.Errorf("program_blocks %#x is not a block bitmap", blocks)
+	}
+	out := filepath.Join(config.Sub("cache"), "content", h.SHA256, fmt.Sprintf("program-%x-%02x.bs", off, blocks))
+	if st, err := os.Stat(out); err == nil {
+		return scan.Hit{Path: out, SHA256: h.SHA256, SHA1: h.SHA1, CRC32: h.CRC32, Size: int(st.Size())}, nil
+	}
+	src, err := Materialize(h)
+	if err != nil {
+		return h, err
+	}
+	data, err := os.ReadFile(src)
+	if err != nil {
+		return h, err
+	}
+	if len(data)%1024 == 512 {
+		data = data[512:] // copier header: the offset counts in the content, as the hash does
+	}
+	prog, err := bsx.SelectProgram(data, off, byte(blocks))
+	if err != nil {
+		return h, err
+	}
+	if err := os.MkdirAll(filepath.Dir(out), 0o755); err != nil {
+		return h, err
+	}
+	if err := os.WriteFile(out+".part", prog, 0o644); err != nil {
+		return h, err
+	}
+	if err := os.Rename(out+".part", out); err != nil {
+		return h, err
+	}
+	return scan.Hit{Path: out, SHA256: h.SHA256, SHA1: h.SHA1, CRC32: h.CRC32, Size: len(prog)}, nil
 }
 
 // Materialize returns a file path the core can read. Zip members go to the cache (basename only, size capped,
