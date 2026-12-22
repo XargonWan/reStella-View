@@ -122,6 +122,7 @@ func (g *Game) drawTabBody(dst *ebiten.Image, d *station.Data, x0, w, y, btnW fl
 	case tabSettings:
 		y = g.drawSetup(dst, x0, w, y, btnW)
 		y = g.drawVariantRow(dst, d, x0, w, y+6, btnW)
+		y = g.drawClimateRow(dst, d, x0, w, y, btnW)
 		return g.drawRommRow(dst, x0, w, y, btnW)
 	case tabLibrary:
 		return g.drawLibrary(dst, d, x0, w, y)
@@ -184,6 +185,45 @@ func (g *Game) drawVariantRow(dst *ebiten.Image, d *station.Data, x0, w, y, btnW
 	})
 	y += float64(len(ls))*18 + 22
 	return y
+}
+
+var climateLabels = map[string]string{"auto": "Automatic", "northern": "Northern hemisphere", "southern": "Southern hemisphere", "tropical": "Tropical (no snow)"}
+
+func nextClimateSetting(s string) string {
+	return map[string]string{"auto": "northern", "northern": "southern", "southern": "tropical", "tropical": "auto"}[s]
+}
+
+// drawClimateRow: which hemisphere the town seasons follow (World only; Japan keeps Japan's seasons). Decided on this
+// device from the setting or the OS timezone; nothing is sent.
+func (g *Game) drawClimateRow(dst *ebiten.Image, d *station.Data, x0, w, y, btnW float64) float64 {
+	drawText(dst, "TOWN SEASONS", x0, y, 16, colGold, true)
+	y += 26
+	s := "Seasons: " + climateLabels[g.cfg.Climate]
+	if d != nil && d.Variant == "jp" {
+		s += " - Japan schedule uses Japan's seasons"
+	} else if d != nil && d.Climate != "" {
+		s += " - using " + climateLabels[d.Climate]
+	}
+	ls := wrap(s, 15, w-btnW-70, false, 3)
+	for i, ln := range ls {
+		drawText(dst, ln, x0+40, y+float64(i)*18, 15, colFG, false)
+	}
+	drawText(dst, "OK", x0, y, 15, colGreen, true)
+	r := rect{x0 + w - btnW, y - 4, btnW, 30}
+	fillRect(dst, r.x, r.y, r.w, r.h, colPanel2)
+	strokeRect(dst, r.x, r.y, r.w, r.h, colGold)
+	act := "Change: " + climateLabels[nextClimateSetting(g.cfg.Climate)]
+	drawText(dst, act, r.x+r.w/2-textWidth(act, 14, true)/2, r.y+6, 14, colGold, true)
+	g.addBtn(r, func() { g.cycleClimate() })
+	y += float64(len(ls))*18 + 22
+	return y
+}
+
+// cycleClimate saves the next climate setting and reloads (from the cache: the files do not change, only the season).
+func (g *Game) cycleClimate() {
+	g.cfg.Climate = nextClimateSetting(g.cfg.Climate)
+	_ = g.cfg.Save()
+	g.refreshWhenIdle(false)
 }
 
 type libRow struct {
