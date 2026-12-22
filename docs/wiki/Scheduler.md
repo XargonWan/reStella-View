@@ -55,6 +55,8 @@ timeline *localised* (`scheduler/restella_scheduler/variants.py`):
   (clients take the higher revision); a finished week is left as published.
 - A programme with no translation gets a block from the English pool: the catalog items with `languages` containing `en`
   (native English content and translations alike). Importing the user's fan-translation set (`scripts/import_translations.py`) took it from 4 to 26 programmes.
-- Overrides are applied to each variant file and re-localised.
+- Overrides are spliced into the base week; every other variant is then re-derived from that spliced base week. In
+  World the override is cut into the finished rotation (it is not a fixed event of the rotation, and its pool blocks
+  use their own RNG stream), so an override changes only its own window and building in every variant.
 
 Files: `station/schedules/jp/` (base) and `station/schedules/world/` (derived).
