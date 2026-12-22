@@ -42,6 +42,24 @@ in the same session. The two other titles in the same flow work, so this looks t
 1 MiB combined dump, `Tamori no Picross (8-13) + Bakushow Mondai no Houkago Ousama - Kayoubi`); not investigated
 further. A rerun with `~/gits/snes9x` (branch `fix/bsx-memory-pack`) was inconclusive (the scripted keys left the home).
 
+**Cause and fix.** The local file is a dump of a whole Memory Pack holding two programmes in the blocks the BIOS had
+allocated: the Picross header (HiROM, 0xFFC0) lists blocks `0x87` = 0, 1, 2, 7 at 0x7FD0 (0xFFD0), Bakushow sits in
+blocks 3-6 (`0x78`). The exporters, like SatellaWave (`Program.cs`: seek to the header's 64 KiB bank, read
+`0x20000 * BitCount`), read 512 KiB linearly and sent Bakushow's block 3 as Picross's fourth block; the BIOS stored it
+and refused it at launch. Reassembling blocks 0, 1, 2, 7 gives the standalone `(8-13) [b]` dump except 18 bytes
+(save area and header). Both exporters now gather a non-contiguous bitmap's blocks in pack order
+(`bsx.programBlocks` / `bsx_export.program_blocks`, parity test with a shared SHA-256); contiguous bitmaps and
+extracted files whose bitmap still names their old position (`0xF0` on a 512 KiB file) keep the linear read.
+SatellaWave's export of the same file (`tools/sw-harness`) is byte-identical to the old one, so here we deliberately
+differ from it. Real BIOS, same keys (`rx.sh`, `-at 2026-12-22T10:05`, disposable SRAM/pack): old exporter Error 09,
+new exporter -> Picross's own backup-RAM prompt ("タモリのピクロスでは、バックアップRAMをすべて使用します").
+
+Other local dumps with a non-contiguous bitmap (header scan of 203 zips: 154 contiguous, 38 with a non-simple bitmap,
+7 without a header): *Gekkan Coin Toss - Deck 1* (`0x21`), *Waiwai Check - 3-7 Gou* (`0xC3`), *Waiwai Check 3-21
+Saihousou + Yuki no Waiwai Kids 3-16 Ban* (`0x47`); fixed by the same rule, not launched in the BIOS. The second
+programme of a combined dump (Bakushow, Yuki no Waiwai Kids) is still not exported on its own: that would need a
+catalog entry per programme.
+
 ### 3. Expired broadcasts leave, new ones appear
 
 Boundary 10:20 UTC (11:20 CET). Export at `10:19`: Picross, Super Volley II, Cu-On-Pa, Wario, Dr. Mario, Undake
