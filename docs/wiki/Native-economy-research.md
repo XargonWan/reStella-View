@@ -155,17 +155,21 @@ distribute BIOS or ROM data. Fast loop: `client/cmd/probe -town DIR -pack COPY`.
 
 `town.Build` (Go, `town.Shops`) and `town.build` (Python, `SHOPS`) export a shop folder (purpose 1) for each ROM
 seller while it is open, and both write the same directory bytes (`client/internal/town/shop_test.go` and
-`launcher/tests/test_shops.py` share one SHA-256). Open hours are **ours** (editorial, JST, like the residents):
+`launcher/tests/test_shops.py` share one SHA-256). Open hours are **ours** (editorial, JST, like the residents) and
+apply to the **Japan** schedule only: World players live in every timezone (World ignores the residents' JST windows
+too), so in World every shop, Dr. Hiroshi included, is always open (`TestShopWindowsApplyToJapanOnly`). Verified in
+the real BIOS: a World town at 18:47 UTC (03:47 JST) opens the Convenience Center shop with the BIOS's ROM items
+(Transfer Device 5000G, Telephone Card (5) 1000G, Fishing Rod 3000G, ...).
 
 | Seller | Folder | Open (JST) | Souvenir (custom, 100G, text only) |
 |---|---|---|---|
-| Convenience Center | building 8 | 06-24 | Town Postcard / 街の絵はがき |
+| Convenience Center | building 8 | 00-24 (a convenience store) | Town Postcard / 街の絵はがき |
 | Beach House | building 6 | 09-19 | Seashell Charm / 貝がらのお守り |
 | Sewerage | building 20 | 21-03 | Rusty Antenna / さびたアンテナ |
 | Dr. Hiroshi | person 1 (flag 1 raised, replaces the last resident if five are up; no plain dialogue folder) | 13-18 | Lab Notes / 研究ノート |
 
 Texts live in `station/station.yml` dialogue `shop_<key>_{greeting,item,desc,usage}` (validated against 20/36/70
-Shift-JIS bytes). ROM items are never broadcast and the client never writes SRAM. The BIOS wraps an item
+Shift-JIS bytes; `restella validate` also checks that greetings fit the 32x3 door box and descriptions one 25-column line). ROM items are never broadcast and the client never writes SRAM. The BIOS wraps an item
 description at 25 columns mid-word, so souvenir descriptions stay on one line. The shops are not part of the
 schedule protocol (no new field): a RetroXR port must copy the table and the window rule.
 

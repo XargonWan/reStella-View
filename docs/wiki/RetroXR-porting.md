@@ -124,7 +124,8 @@ A pack without a header Snes9x's `is_bsx` accepts at 0x7FC0 or 0xFFC0 makes the 
 ## 11. Shop folders
 
 Shops are folders with purpose 1 for the four ROM item sellers the BIOS knows: building 8 Convenience Center
-(06-24 JST), 6 Beach House (09-19), 20 Sewerage (21-03), person 1 Dr. Hiroshi (13-18, folder type 1, flag raised).
+(00-24 JST), 6 Beach House (09-19), 20 Sewerage (21-03), person 1 Dr. Hiroshi (13-18, folder type 1, flag raised).
+The hours apply to the Japan schedule only; in World every shop (Dr. Hiroshi too) is always open.
 Each open shop carries ONE text-only souvenir item at 100G (`SouvenirPrice`), texts from station dialogue keys
 `shop_<key>_{greeting,item,desc,usage}`; the BIOS adds its ROM items by itself. Items are listed in the channel map
 like SatellaWave (commit `8fc96c7`, `TestNativeExportMatchesSatellaWave`). Python: `SHOPS`, `shop_folders`. Hours are
@@ -133,9 +134,11 @@ re-check [Native economy research](Native-economy-research).
 
 ## 12. Text margin
 
-Generated texts are pre-wrapped and indented one space per line (BIOS boxes have no padding), within the 254-byte
-Shift-JIS limit (`bsx.Margin`/`bsx.MarginIndent` in `bsx/export.go`, Python `bsx_export.margin`). Also in flux while this page was written: port the
-current `origin/main` version with its tests.
+Generated texts are pre-wrapped per BIOS box and indented one space per line (BIOS boxes have no padding), within the
+254-byte Shift-JIS limit: building messages 32x3 (door box, no paging), descriptions 25x3, resident lines 32 wide,
+building names centred in 20 columns, long titles elided with "..." (`bsx.MarginBox`, `bsx.Fits`, `bsx.Elide`,
+`bsx.CenterName`, `town.FitDesc`, `idleMessage`; Python `bsx_export.margin_box`/`fits`/`elide`/`center_name`,
+`town.fit_desc`). Box sizes and tests: [Town buildings](Town-buildings#text-margin-and-box-sizes-all-generated-texts).
 
 ## 13. Pack dumps: block gathering and programme selection
 

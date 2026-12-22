@@ -296,9 +296,10 @@ type Shop struct {
 }
 
 // Shops: building 8 Convenience Center, 6 Beach House, 20 Sewerage, person 1 Dr. Hiroshi. Keep equal to SHOPS in
-// launcher/town.py.
+// launcher/town.py. The hours apply to the Japan schedule only: World players live in every timezone, so in World
+// every shop is always open (like the residents, whose JST windows World ignores too).
 var Shops = []Shop{
-	{Key: "b8", ID: 8, Name: "Convenience Center", From: 6, To: 24},
+	{Key: "b8", ID: 8, Name: "Convenience Center", From: 0, To: 24}, // a convenience store: open around the clock
 	{Key: "b6", ID: 6, Name: "Beach House", From: 9, To: 19},
 	{Key: "b20", ID: 20, Name: "Sewerage", From: 21, To: 3},
 	{Key: "p1", NPC: true, ID: 1, Name: "Dr. Hiroshi", From: 13, To: 18},
@@ -316,7 +317,8 @@ func (s Shop) Open(t time.Time) bool {
 	return h >= s.From || h < s.To
 }
 
-// shopFolders are the shop folders open at now, each with one souvenir broadcast item (text only, ours). ROM items are
+// shopFolders are the shop folders open at now (always outside the Japan schedule, the only one with language "ja"),
+// each with one souvenir broadcast item (text only, ours). ROM items are
 // never broadcast: the BIOS lists them itself for these sellers, and a broadcast copy would be an inert RAM item.
 func shopFolders(d *station.Data, language string, nextID *byte) []*bsx.Folder {
 	text := func(key, part string) string {
@@ -328,7 +330,7 @@ func shopFolders(d *station.Data, language string, nextID *byte) []*bsx.Folder {
 	}
 	var out []*bsx.Folder
 	for _, s := range Shops {
-		if !s.Open(d.Now) || text(s.Key, "item") == "" {
+		if (language == "ja" && !s.Open(d.Now)) || text(s.Key, "item") == "" {
 			continue
 		}
 		fo := &bsx.Folder{Name: s.Name, Message: bsx.Cut(text(s.Key, "greeting"), 254), ID: s.ID, Purpose: 1, Mugshot: 16}

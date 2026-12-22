@@ -45,8 +45,9 @@ EVENTS = {46: "Fisher Take", 56: "Mr. Money", 57: "Mr. Money", 58: "Mr. Money"}
 
 # ROM item sellers (keep equal to town.Shops in the Go client): key for the shop_<key>_* dialogue, NPC (folder type 1,
 # flag raised) or building, SatellaWave id, name, open hours JST [from, to) wrapping past midnight (editorial, ours).
+# The hours apply to the Japan schedule only: in World (players in every timezone) every shop is always open.
 SHOPS = [
-    ("b8", False, 8, "Convenience Center", 6, 24),
+    ("b8", False, 8, "Convenience Center", 0, 24),  # a convenience store: open around the clock
     ("b6", False, 6, "Beach House", 9, 19),
     ("b20", False, 20, "Sewerage", 21, 3),
     ("p1", True, 1, "Dr. Hiroshi", 13, 18),
@@ -67,7 +68,7 @@ def shop_folders(dialogue: dict, language: str, now: datetime, next_id: int) -> 
         return v.get(language) or v.get("en", "")
     out = []
     for key, npc, sid, name, frm, to in SHOPS:
-        if not shop_open(frm, to, now) or not text(key, "item"):
+        if (language == "ja" and not shop_open(frm, to, now)) or not text(key, "item"):
             continue
         item = bx.Item(next_id, _cut(text(key, "item"), 20), _cut(text(key, "desc"), 36), text(key, "usage"), SOUVENIR_PRICE)
         next_id += 1

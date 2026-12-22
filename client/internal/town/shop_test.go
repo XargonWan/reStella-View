@@ -28,12 +28,55 @@ func shopData(now time.Time) *station.Data {
 		Town:    []station.TownState{{Start: now.Add(-time.Hour).Format(time.RFC3339), End: now.Add(time.Hour).Format(time.RFC3339), NPCs: []int{6, 11, 17, 27, 35}}}}
 }
 
-// ShopDirectorySHA is the SHA-256 of BSX0122-0.bin for shopData at 2026-12-22 05:00 UTC (14:00 JST), checked by the
+// ShopDirectorySHA is the SHA-256 of BSX0122-0.bin for shopData at 2026-12-22 05:00 UTC (World: every shop open), checked by the
 // Python test too.
-const ShopDirectorySHA = "f8e534b057caee7482ecdcbe47e16726dde506e3f11886cac4468186482f1da3"
+const ShopDirectorySHA = "2b131afc0b3a702287ab313bad0acdcf828d73b68b81c4aa4b5dbeb397441a1c"
 
-func TestShopsOpenInTheirWindowsWithOneSouvenir(t *testing.T) {
-	now := time.Date(2026, 12, 22, 5, 0, 0, 0, time.UTC) // 14:00 JST: Convenience, Beach, Dr. Hiroshi open; Sewerage closed
+// shopsAt lists the shop folders (type, id) a town built at now offers.
+func shopsAt(t *testing.T, now time.Time, variant string) map[[2]byte]*bsx.Folder {
+	d := shopData(now)
+	d.Variant = variant
+	b, err := Build(d, scan.NewIndex(""), t.TempDir(), "en", time.UTC)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := map[[2]byte]*bsx.Folder{}
+	for _, f := range b.Folders {
+		if f.Purpose == 1 {
+			got[[2]byte{f.Type, f.ID}] = f
+		}
+	}
+	return got
+}
+
+// Japan keeps the JST windows (the Convenience Center around the clock); World players live in every timezone, so
+// there every shop, Dr. Hiroshi too, is always open. Mirror: launcher/tests/test_shops.py.
+func TestShopWindowsApplyToJapanOnly(t *testing.T) {
+	jp := map[int][][2]byte{
+		5:  {{0, 8}, {0, 6}, {1, 1}}, // 14:00 JST
+		16: {{0, 8}, {0, 20}},        // 01:00 JST
+		19: {{0, 8}},                 // 04:00 JST
+	}
+	for h, want := range jp {
+		got := shopsAt(t, time.Date(2026, 12, 22, h, 0, 0, 0, time.UTC), "jp")
+		if len(got) != len(want) {
+			t.Fatalf("Japan %02d:00 UTC: %d shops, want %v", h, len(got), want)
+		}
+		for _, k := range want {
+			if got[k] == nil {
+				t.Fatalf("Japan %02d:00 UTC: shop %v closed", h, k)
+			}
+		}
+	}
+	for _, h := range []int{5, 16, 19} {
+		if got := shopsAt(t, time.Date(2026, 12, 22, h, 0, 0, 0, time.UTC), "world"); len(got) != 4 {
+			t.Fatalf("World %02d:00 UTC: %d shops, want all 4", h, len(got))
+		}
+	}
+}
+
+func TestShopsOpenWithOneSouvenir(t *testing.T) {
+	now := time.Date(2026, 12, 22, 5, 0, 0, 0, time.UTC) // World: all four shops
 	b, err := Build(shopData(now), scan.NewIndex(""), t.TempDir(), "en", time.UTC)
 	if err != nil {
 		t.Fatal(err)
@@ -44,14 +87,14 @@ func TestShopsOpenInTheirWindowsWithOneSouvenir(t *testing.T) {
 			got[[2]byte{f.Type, f.ID}] = f
 		}
 	}
-	for _, k := range [][2]byte{{0, 8}, {0, 6}, {1, 1}} {
+	for _, k := range [][2]byte{{0, 8}, {0, 6}, {0, 20}, {1, 1}} {
 		f := got[k]
 		if f == nil || len(f.Items) != 1 || len(f.Files) != 0 || f.Items[0].Price != SouvenirPrice {
 			t.Fatalf("shop %v: %+v", k, f)
 		}
 	}
-	if got[[2]byte{0, 20}] != nil || len(got) != 3 {
-		t.Fatalf("Sewerage must be closed at 14:00 JST: %d shops", len(got))
+	if got[[2]byte{0, 20}] == nil || len(got) != 4 {
+		t.Fatalf("World must open every shop: %d shops", len(got))
 	}
 	// Dr. Hiroshi's flag replaces the last resident (five flags at most), and he gets no plain dialogue folder.
 	if !b.TownNPC[1] || b.TownNPC[35] || !b.TownNPC[6] {
@@ -61,20 +104,6 @@ func TestShopsOpenInTheirWindowsWithOneSouvenir(t *testing.T) {
 		if f.Type == 1 && (f.ID == 35 || (f.ID == 1 && f.Purpose != 1)) {
 			t.Fatalf("unexpected person folder %d purpose %d", f.ID, f.Purpose)
 		}
-	}
-	// Night: only the Sewerage.
-	n := 0
-	night, _ := Build(shopData(time.Date(2026, 12, 22, 16, 0, 0, 0, time.UTC)), scan.NewIndex(""), t.TempDir(), "en", time.UTC)
-	for _, f := range night.Folders {
-		if f.Purpose == 1 {
-			n++
-			if f.ID != 20 {
-				t.Fatalf("shop %d open at 01:00 JST", f.ID)
-			}
-		}
-	}
-	if n != 1 {
-		t.Fatalf("%d shops at 01:00 JST, want the Sewerage", n)
 	}
 	b.ExportID = 1
 	out := t.TempDir()
