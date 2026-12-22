@@ -32,11 +32,23 @@ Sourced: Satellaview+ FAQ ("you can earn money from some games").
 
 ### 2. In-town NPC rewards (sourced, native)
 
-- **Mr. Money お金おじさん** gives 500, 1000 and 5000G once each (SRAM one-shot flags `$0970-$0972`;
-  SRAM map, project.satellaview.org NPC list). He appears only when the broadcast's town status
-  enables his NPC.
+- **Mr. Money お金おじさん** gives 500, 1000 and 5000G (SRAM flags `$0970-$0972`; SRAM map,
+  project.satellaview.org NPC list). He appears only when the broadcast's town status raises his
+  flag. **Verified in the real BIOS (probe, December 2026):** town-status flags **56 / 57 / 58**
+  (SatellaWave NPC checklist index, same bit layout as our exporter's `TownNPC`) each show him
+  walking the street east of the start; talking to him says "There, 500G for you!" and adds
+  500 / 1000 / 5000G, then sets `$0970` / `$0971` / `$0972` to 1 (frame trace: money first, flag 7
+  frames later). With all three raised, the first conversation paid 500G (further
+  conversations not tried). The flag is **not one-shot
+  forever**: as soon as a town status arrives that does not raise that flag, the BIOS clears its
+  byte (seen at frame ~830 of the next session), and the next time the flag is raised he pays
+  again (5500 -> 6000 on a copy). A session that raises the same flag again does not pay twice.
+  So the schedule, not the save, decides how often he pays. Recipe (with a save, schedule NPC 6
+  near the start): A every 120 to 1900, `2600:RIGHT/1300`, `3950:DOWN/60`, A every 15 frames.
 - **Fisher Take 釣りたけさん** at the pond pays for caught fish (NPC list; Satellaview+ FAQ "sell fish
-  to a man next to the pond"). Needs a Fishing Rod (3000G). Amounts unknown.
+  to a man next to the pond"). Needs a Fishing Rod (3000G). Amounts unknown. His town-status flag
+  is **46** (SatellaWave checklist); raising it changed nothing in ten scripted walks around the
+  start area, so where he stands and his prices are still unverified.
 - Red Ball flag `$0973`: meaning unknown.
 
 ### 3. Score events paid real prizes, not GIGA (sourced)
@@ -49,16 +61,16 @@ credited in-town GIGA. The password encodings are unknown.
 
 ### 4. Unknowns
 
-Amounts paid by each game; whether more titles credit G (bank-relative code, compressed code,
-titles not in the local set); Fisher Take's prices; how ROM items were put on sale; whether the
-BIOS itself re-verifies the checksum on boot after a game wrote money.
+Amounts paid by each game (Mario: score x 1000, verified; Monopoly prize not reached); whether more titles credit G (bank-relative code, compressed code,
+titles not in the local set); Fisher Take's location and prices; how ROM items were put on sale. (The BIOS accepted a
+game-written balance in a second session: see the verification runs.)
 
 ## Feasibility per mechanism
 
 | # | Mechanism | Native? | Protocol needed | Save risk | BIOS testing needed | Verdict |
 |---|---|---|---|---|---|---|
 | A | Games paying GIGA (finding 1) | yes, the game's own code | none: air the title through the town (`bsx_rom`/SoundLink path), the core must map BS-X SRAM while the game runs | low: the game writes the BIOS's own format incl. checksum; only risk is a core that does not save SRAM after a game | play one title, compare money before/after with `inspect_bsx_sram.py`, reload | **feasible now**, test first |
-| B | Mr. Money | yes | town status NPC flag on the scheduled day (SatellaWave `npc_flags`, already exported) | none (BIOS writes it) | find the flag bit, talk to him, check +500G and `$0970` | **feasible**, needs flag id |
+| B | Mr. Money | yes | town status NPC flag on the scheduled day (SatellaWave `npc_flags`, already exported) | none (BIOS writes it) | find the flag bit, talk to him, check +500G and `$0970` | **verified** (flags 56/57/58); needs only scheduling (client roster change) |
 | C | Fishing + Fisher Take | yes | his NPC flag; a shop or ROM sale of the rod | none | buy rod (blocked on shops), fish, sell | **feasible after shops**; rod sale is unknown (see items page) |
 | D | Score passwords to prizes | historical, off-line | custom: client-side password decoder + leaderboard | none if only displayed | decode passwords (encoding unknown) | **research**; any GIGA payout would be custom |
 | E | Client bridge crediting GIGA | no | client writes SRAM `$001E` + checksum + backup | high: corrupt save, Error on boot; forbidden in production by current rules | full checksum model of banks `$10-$12` | **not planned**; only as an explicit, opt-in, labelled-custom experiment on copies |
@@ -66,6 +78,36 @@ BIOS itself re-verifies the checksum on boot after a game wrote money.
 
 A static, global broadcast cannot pay one player: everything native (A, B, C) is per-save because
 the BIOS or the game does the writing. That is the reason A-C are the core of the plan.
+
+## Verification runs in the real BIOS (December 2026)
+
+All runs: `client/cmd/probe` with the real BIOS `BS-X (En) (DRM-Free).bin` (SHA-256
+`35a2a862...a88e`), core retroxr-snes9x v0.15.0 (`1.63 dd3c80a`), on disposable copies of a pack
+and SRAM made by a first probe session (player "AAA", 5000G). Money is read with `-watch` (frame
+and value whenever `$001E` or `$0970-$0973` changes) and compared with `scripts/inspect_bsx_sram.py`.
+Download and launch are scripted through the home menu (*Receive Program*, then *Load Stored
+Data*); `-athome` lists SoundLink files there too. Key recipe with an existing save, the
+programme first in the list: A every 120 frames to 5000, UP at 5100-5400, A every 60 to 6000,
+`6400:DOWN/8,6500:DOWN/8,6600:A/8` (Receive Program), `6800:A/8,7000:A/8` (select, confirm
+overwrite), download done by ~9900, `10200:A/8` (back), `10600:A/8,10900:A/8,11200:A/8` (Load
+Stored Data, pick, run). SoundLink games read the host clock: run probe under `TZ=` set to a
+fixed offset to choose the minute.
+
+| Title | What ran | Result | Status |
+|---|---|---|---|
+| BS Super Mario USA Power Challenge 1 (SoundLink) | download, launch, play to the end of the broadcast | The game ends from the **clock**: it reads the broadcast minute into `$7F:FFFF` (the core takes it from the host local time) and at minute >= 53 (`0x35`) shows the end screen and runs the payout routine `$80:A64B`: money += `$195C` x 1000, clamp, both banks, checksum. With the scripted play the score `$195C` was 0, so it paid 0G. With the score set to 7 by `-poke` just before the end, the game itself credited **+7000G** (5000 -> 12000); a second session booted into the town with no error and kept 12000G. | **credit path verified** (amount = in-game score x 1000); a real non-zero score by play is not verified |
+| Monopoly 2 BS Red Cup | download, launch, ~15 min of scripted play | The game **took 1000G** at the start of the cup (5000 -> 4000, written by the game, frame 16934). The credit code (`CLC; ADC $0169`) was not reached: the scripted player went bankrupt in a mortgage menu. | debit verified, **credit not verified** |
+
+Consequences:
+- A SoundLink game pays only when the host clock passes minute 53 of the hour while it runs.
+  reStella airs them in 10-60 min windows at arbitrary minutes and the BIOS does not enforce the
+  window, so a player who starts one at :20 and plays to :53 is paid. To make the payout reachable
+  inside the aired window, SoundLink payers should air in windows that contain minute 53 (an
+  editorial schedule rule; not implemented).
+- Monopoly charges a fee, so it is not a net "earn" until its prize is seen.
+- No catalog flag was added: the manifest schema is closed and owned by the protocol, and only
+  the Mario credit path (not a played score) is verified. Proposed field: `pays_giga` with the
+  evidence above.
 
 ## Plan
 
@@ -87,6 +129,10 @@ Identify their NPC flag ids (SatellaWave NPC list + probe runs), add them to tow
 editorial choices (historical days unknown), with a cap so Mr. Money's three gifts are spread out.
 Accept when: talking to him in a probe run sets `$0970` and adds 500G on a copy; the schedule
 validates; the editorial choice is written in the NPC docs.
+Status: the probe half is **done** (flags 56-58, see finding 2). Scheduling is blocked on the
+clients: `town.Build` (Go) and the launcher raise only ids in `Residents`/`RESIDENTS`, which stop
+at 43, so a scheduled 56 would be dropped. Because the BIOS re-arms his gift whenever the flag
+drops, the "cap" must be the schedule itself (e.g. one appearance per week per amount).
 
 ### Phase 4 - shops (depends on the items page)
 Run the broadcast-item experiment; then publish one **custom** shop folder whose items are text-only

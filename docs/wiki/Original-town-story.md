@@ -111,10 +111,13 @@ the user's BS-X BIOS (English patch) and a 20:00 JST town:
 - **Talking**: the cat (40) shows the folder message we broadcast. A test string replaced "Meow!", so the BIOS takes
   the folder text. A 110-character English line wraps on word boundaries, three lines per page, and pages with A.
   The Japanese line renders in Shift-JIS with no garbled glyphs, and Japanese breaks inside words as usual.
-- **Not verified**: talking to a human resident. With scripted keys the player stood next to Tomoko Shirase (27)
-  and to the walking resident raised by 35, pressing A from several sides, and no dialogue opened. Mugshot 0
-  instead of 16 changed nothing. It is unknown whether humans need another approach or another folder field.
-  Their lines are unit-tested only (Shift-JIS size with a greeting in front, rotation, Go/Python parity).
+- **Talking to a human resident: verified** (December 2026) with Otakuman (6), both from the scheduled town and
+  forced with `-npcs 6`: the player walks into him (`2600:RIGHT/400` after A every 120 frames to 1900, with an
+  existing save) and ONE A at 3050 opens our folder text in full (Japanese, 3 lines, A to close). The folder
+  fields are the same as for the cat (type 1, purpose 0, no files, mugshot 16), so no field was missing. The earlier
+  failure was the approach: humans walk, the player must be adjacent and facing them, and pressing A every ~20
+  frames re-opens the box on its first characters, which looks like a stuck dialogue. Press A once and wait.
+  Tomoko Shirase (27) and resident 35 were not re-tested.
 - The new hours take effect in weeks generated from now on. A published Japan week is never rewritten, and the
   unfinished World week was re-derived.
 

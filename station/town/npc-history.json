@@ -1,6 +1,6 @@
 {
   "status": "research_only",
-  "notes": "IDs are decimal. Historical appearance windows are unknown; null is not an all-day schedule. Character descriptions are paraphrases, not original dialogue. IDs 46 and 56 require client and BIOS verification before activation.",
+  "notes": "IDs are decimal. Historical appearance windows are unknown; null is not an all-day schedule. Character descriptions are paraphrases, not original dialogue. ID 56 (and 57/58) verified in the real BIOS; 46 is a flag id only. Flags 46-58 are town events, not resident folders: the clients' Residents roster does not raise them.",
   "residents": [
     {
       "id": 1,
@@ -70,7 +70,12 @@
       "dialogue": [],
       "sources": [
         "https://project.satellaview.org/games/bsx-npcs.html"
-      ]
+      ],
+      "verification": {
+        "status": "talk_verified_real_bios",
+        "date": "2026-12-22",
+        "note": "Our folder message is shown in full when the player is adjacent, faces him and presses A once."
+      }
     },
     {
       "id": 7,
@@ -450,17 +455,34 @@
       "dialogue": [],
       "sources": [
         "https://project.satellaview.org/games/bsx-npcs.html"
-      ]
+      ],
+      "verification": {
+        "status": "flag_id_only",
+        "flag": 46,
+        "note": "SatellaWave checklist index 46; not seen in ten scripted walks near the start; location and prices unverified."
+      }
     },
     {
       "id": 56,
       "name": "Mr. Money",
-      "description": "Sometimes gives money.",
+      "description": "Gives 500/1000/5000G. Town-status flags 56/57/58 (one per amount).",
       "appearance": null,
       "dialogue": [],
       "sources": [
         "https://project.satellaview.org/games/bsx-npcs.html"
-      ]
+      ],
+      "verification": {
+        "status": "verified_real_bios",
+        "date": "2026-12-22",
+        "method": "client/cmd/probe -flags 56|57|58 on disposable save copies; see docs/wiki/GIGA-earning-feasibility.md",
+        "flags": {
+          "56": 500,
+          "57": 1000,
+          "58": 5000
+        },
+        "sram": "$0970/$0971/$0972 set to 1 after the gift; cleared by the BIOS when a town status arrives without that flag, so he pays again at his next appearance",
+        "dialogue_en_bios": "There, 500G for you!"
+      }
     }
   ],
   "mascots": [

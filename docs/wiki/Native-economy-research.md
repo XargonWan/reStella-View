@@ -53,7 +53,9 @@ Sourced (SRAM map), partly verified:
 - `$0024` item count (max 17), `$0026` 17 entries of 4 bytes `TT AAAAAA` (`TT` 00 = ROM item,
   01 = RAM item, `AAAAAA` 24-bit pointer), `$006A` 0x8F0 bytes of custom (RAM) item data.
 - `$095A-$0967` counters (sprint time, shoes, calls, cards, transfer devices, rods, club cards).
-- `$0970-$0972` one-shot flags "got 500/1000/5000G from Mr. Money", `$0973` "got Red Ball".
+- `$0970-$0972` flags "got 500/1000/5000G from Mr. Money" (**verified**: set by the BIOS right
+  after his gift, cleared again whenever a town status arrives without that NPC flag, so they guard
+  one gift per appearance, not one per save; see the GIGA page), `$0973` "got Red Ball".
 - `$0002/$0004` checksum of banks `$10-$12`; banks `$13-$15` back up `$10-$12`.
 
 `scripts/inspect_bsx_sram.py` reads these fields from a copy of a 32 KiB SRAM; it never writes.
