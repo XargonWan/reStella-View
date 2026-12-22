@@ -184,7 +184,8 @@ Port: when the user's `BS-X.bin` SHA-256 equals `target_sha256`, apply the `.ips
 optional truncation) to the bytes written as the booted content (`BS-X Town.sfc`, also on a live swap), check the
 result against `result_sha256` (and the patch against `patch_sha256`), else boot the bytes unchanged. Never write the
 user's own file. A Settings toggle, default on, turns it off. First patch: `bsx-en-drmfree-viewnow` (BS-X (En)
-(DRM-Free) `35a2a862...a88e` -> `73292ca1...8a49`, the leftover "View it now? Yes / No" dialog). Go:
+(DRM-Free) `35a2a862...a88e` -> `a9f32dab...705d`: the leftover "View it now? Yes / No" dialog and the Sprint/Soap
+Shoes item descriptions the translation left as "?????"; three records, port the IPS as a whole). Go:
 `internal/biospatch`, `town.BootBIOS`, config `no_bios_patches`; Python: `bios_patch.py`, config `bios_patches`.
 Tests: `TestApplyIPS*`, `TestApplyOnlyToMatchingHash`, `TestBootBIOSPatchesOnlyMatchingHash`,
 `TestBIOSPatchButtonTogglesSetting`. Details: [BIOS patches](BIOS-patches).

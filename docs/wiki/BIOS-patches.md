@@ -24,8 +24,8 @@ repository.
 | | |
 |---|---|
 | Target | BS-X (En) (DRM-Free), SHA-256 `35a2a8620c63019bde530c24603431e851185248a93d1b92e23fb5f8c869a88e` |
-| Result | `73292ca18a003cc0cc91ee17284cee16c4bc135e4b073fcfdf04b5f3f65a8a49` |
-| Patch | 59 bytes, one record at file offset `0x42C48` (LoROM `$88:AC48`), 46 bytes |
+| Result | `a9f32dab3f705097c60e3dc16b6851ff4e3caa92b869263f79325ef9e6a1705d` |
+| Patch | 141 bytes, three records: `0x42C48` (LoROM `$88:AC48`, 46 bytes), `0x448F3` and `0x44982` (36 bytes each); 118 bytes at most change |
 | Generator | `tools/bios-patches/make_bsx_en_viewnow.py` (reads no BIOS) |
 
 **What it fixes.** After a download inside a building (Receive program? -> Yes -> download), the translated BIOS asked
@@ -45,6 +45,26 @@ both choices work: Yes -> "Now loading program..." -> the F-Zero title screen (n
 The Python launcher's `town` command writes a content copy with the result hash and leaves `BS-X.bin` unchanged.
 Probe recipe (fresh named save, `-poke 1990:s962=1`): A every 120 to 1500, `2000:X/8,2150:RIGHT/8,2300:A/8,2700:UP/30,3000:A/8`,
 A at 3500, 3900, 4300, 4700, 5100, 5500 (dialog on screen from ~7500), then A (Yes) or RIGHT + A (No).
+
+**Second fix in the same patch: Dr. Hiroshi's item descriptions.** Bought Sprint Shoes showed `?????` as their
+description in the shop and in the inventory (Y, item list, Use/Drop). ROM items are records in the BIOS (name 20+1,
+`0x79`, description 36+1, use message 70+1, price, one-use byte; lists in [Native economy research](Native-economy-research)).
+A dump of all 17 ROM item records (Convenience Center 8, Beach House 3 baits, Sewerage 4, Dr. Hiroshi 2) shows English
+descriptions in every record except **Sprint Shoes** (`$88:C8DD`) and **Soap Shoes** (`$88:C96C`): their description
+is five `F0 43` placeholder characters followed by full-width spaces, which the translation's font draws as `?`. It is
+not a broken pointer: the names and use messages beside it are translated, only the description was never filled in
+(whether the Japanese original also showed a mystery `？？？？？` is unknown: no Japanese dump here). Our records
+overwrite the description field (record + 22) with `Hold B to dash a while.` and `Keeps your feet fresh.` (plain ASCII
+like the other descriptions), ended with `0x00` up to 36 bytes; the BIOS's own terminator at +36 stays. Both are at most
+25 columns so they stay on one line in the shop box beside the mugshot (25 columns, wraps) and in the inventory box.
+
+Verified with the real BIOS (probe through the Go client path, 22 December 2026; save with 5000G, `-npcs 6 -shop
+"npc:6:Lab Notes=100" -poke 3250:19AE=1` as in Native-economy-research, Otakuman recipe, then `3600:DOWN,3750:UP` to show
+both shop entries, buy the first, `B` x3, `5300:Y`): unpatched the shop and the inventory show `?????`; patched the shop
+shows "Hold B to dash a while." / "Keeps your feet fresh." and the inventory (Sprint Shoes, Use/Drop) "Hold B to dash a
+while.". The booted copy had the result hash above. The other 15 descriptions were read from the BIOS data only (the
+building shops cannot be reached by scripted keys); the Bus Ticket description fills all 37 bytes with spaces and has
+no terminator of its own (the next field's `0x00` ends it), not checked on screen.
 
 ## Other Japanese strings left in this BIOS (not patched)
 

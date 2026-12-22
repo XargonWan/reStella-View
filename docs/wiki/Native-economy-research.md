@@ -28,8 +28,8 @@ and mirrored in `station/town/items.json` (`status: research_only`, every `broad
 
 | Seller (sourced) | Item | Price | Where it is used (in-game text) |
 |---|---|---|---|
-| Dr. Hiroshi's shop | Sprint Shoes ダッシュシューズ | 3000G | ??? (B-button dash, timed: SRAM `$095A` remaining time) |
-| Dr. Hiroshi's shop | Soap Shoes | 3000G | ??? |
+| Dr. Hiroshi's shop | Sprint Shoes ダッシュシューズ | 3000G | "?????" in this BIOS, "Hold B to dash a while." with our [BIOS patch](BIOS-patches) (B-button dash, timed: SRAM `$095A` remaining time) |
+| Dr. Hiroshi's shop | Soap Shoes | 3000G | "?????" in this BIOS, "Keeps your feet fresh." with our [BIOS patch](BIOS-patches) |
 | Convenience Center | Transfer Device 転送装置 | 5000G | X button in town |
 | Convenience Center | Telephone Card テレホンカード | 1000G | telephone booth (5 calls; one ROM record per remaining count) |
 | Convenience Center | Fishing Rod 釣りざお | 3000G | the pond |
