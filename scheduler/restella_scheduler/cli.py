@@ -281,11 +281,16 @@ def main(argv: list[str] | None = None) -> int:
     gp.add_argument("--regenerate", action="store_true", help="Rewrite selected published weeks during development")
     op = sub.add_parser("apply-overrides"); op.add_argument("--week")
     bp = sub.add_parser("build"); bp.add_argument("--out", default="dist")
+    ip = sub.add_parser("sw-import", help="preview (and with --apply write) override events from an edited SatellaWave XML")
+    ip.add_argument("xml"); ip.add_argument("--sidecar", help="default: <xml>.restella.json written by restella-launcher town --xml")
+    ip.add_argument("--apply", action="store_true", help="write station/events after confirmation")
+    ip.add_argument("--yes", action="store_true", help="confirm without the prompt (after reading a preview)")
     args = ap.parse_args(argv)
     root = Path(args.root).resolve()
+    from . import sw_import
     try:
         fn = {"validate": cmd_validate, "generate": cmd_generate,
-              "apply-overrides": cmd_overrides, "build": cmd_build}[args.cmd]
+              "apply-overrides": cmd_overrides, "build": cmd_build, "sw-import": sw_import.main}[args.cmd]
         return fn(root, args)
     except (L.DataError, g.ScheduleError) as exc:
         print(f"ERROR: {exc}", file=sys.stderr)

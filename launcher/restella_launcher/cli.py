@@ -254,9 +254,15 @@ def cmd_town(a, cfg: Config) -> int:
     shutil.copyfile(bios, content)                      # BIOS as content: the core boots the BS-X town
     if a.xml:
         open(a.xml, "w", encoding="utf-8").write(satellawave.to_xml(channels))
+        # Local only (holds private paths): lets `restella sw-import` map the edited XML back to the schedule.
+        now = _dt.now().astimezone()
+        side = satellawave.build_sidecar(channels, rows, st.station, st.variant, int(now.utcoffset().total_seconds() // 60),
+                                         now.astimezone(__import__("datetime").timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+        open(a.xml + ".restella.json", "w", encoding="utf-8").write(json.dumps(side, indent=2, ensure_ascii=False) + "\n")
     folders = {f.name: [x.name for x in f.files] for ch in channels if hasattr(ch, "folders") for f in ch.folders}
     info = {"content_path": content, "sat_dir": out, "system_dir": sd, "core_path": a.core or cfg.core_path or None,
-            "files_written": len(written), "folders": folders, "xml": a.xml}
+            "files_written": len(written), "folders": folders, "xml": a.xml,
+            "sidecar": a.xml + ".restella.json" if a.xml else None}
     if a.launch:
         cmd = _command(a, cfg, info)
         if a.dry_run:
