@@ -118,6 +118,11 @@ func Build(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Loc
 		if sl.ID == "event_plaza" && len(fo.Files) == 0 && plaza == nil {
 			continue
 		}
+		if len(fo.Files) == 0 {
+			if msg := idleMessage(d, sl, lang); msg != "" {
+				fo.Message = bsx.Cut(msg, 254)
+			}
+		}
 		b.Folders = append(b.Folders, fo)
 	}
 	if plaza != nil && len(b.Folders) > 0 {

@@ -398,3 +398,14 @@ def test_town_carries_the_plaza_only_while_its_event_is_on_air(env, capsys):
         out = env["tmp"] / f"out{want}"
         bx.export(town.build(slots, st.catalog, [], "en", tz=timezone.utc, plaza=plaza), out)
         assert (b"reStella Fest" in (out / f"BSX{directory.lci:04X}-0.bin").read_bytes()) is want
+
+
+def test_empty_building_shows_its_idle_line_with_what_airs_elsewhere():
+    from restella_launcher import town as T
+    slot = {"id": "news", "idle": {"en": ["NEWS STAND - On air now: {on_air}."]}}
+    rows = [{"slot": "games", "title": "Wild Guns", "on_air": True},
+            {"slot": "games", "title": "Interlude", "on_air": True, "source": "filler"},
+            {"slot": "news", "title": "Own", "on_air": True},
+            {"slot": "games", "title": "Later", "on_air": False}]
+    assert T.idle_message(slot, rows, "ja", "games") == "NEWS STAND - On air now: Wild Guns."
+    assert T.idle_message({"id": "x"}, rows, "en", "games") == ""

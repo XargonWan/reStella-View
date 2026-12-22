@@ -25,6 +25,9 @@ type Slot struct {
 	Mugshot    int               `json:"mugshot"`
 	Host       string            `json:"host"`
 	Greeting   map[string]string `json:"greeting"`
+	// Idle replaces the greeting while the building has nothing to receive (rotated every 2 hours, {on_air} = what
+	// the other buildings air now). The News Wall uses it in World, where its Japanese magazines are filtered out.
+	Idle map[string][]string `json:"idle"`
 }
 
 type Character struct {

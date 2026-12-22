@@ -4,7 +4,7 @@ and for the SatellaWave repository XML.
 """
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timezone
 
 from . import bsx_export as bx
 from .data import parse_utc
@@ -46,6 +46,31 @@ EVENTS = {46: "Fisher Take", 56: "Mr. Money", 57: "Mr. Money", 58: "Mr. Money"}
 
 def _tm(iso: str, tz) -> datetime:
     return parse_utc(iso).astimezone(tz)
+
+
+def idle_message(slot: dict, rows: list[dict], lang: str, default_slot: str, now=None) -> str:
+    """The text a building shows while nothing is on air in it (same rule as idleMessage in the Go client):
+    one of the slot's `idle` lines, rotated every 2 hours, {on_air} = up to three titles the other buildings air now."""
+    idle = slot.get("idle") or {}
+    lines = idle.get(lang) or idle.get("en") or []
+    if not idle.get(lang):
+        lang = "en"
+    if not lines:
+        return ""
+    now = now or datetime.now(timezone.utc)
+    line = lines[int(now.timestamp() // 7200) % len(lines)]
+    if "{on_air}" not in line:
+        return line
+    titles: list[str] = []
+    for r in rows:
+        if r.get("source") == "filler" or (r.get("slot") or default_slot) == slot["id"] or not r.get("on_air", True):
+            continue
+        if r["title"] not in titles:
+            titles.append(r["title"])
+        if len(titles) == 3:
+            break
+    sep, none = ("、", "ステーションの合間の番組") if lang == "ja" else (", ", "the station interlude")
+    return line.replace("{on_air}", sep.join(titles) if titles else none)
 
 
 def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=None, town_state=None, variant=None,
@@ -103,6 +128,8 @@ def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=N
         # Match the Go client: advertise the Event Plaza only with a download or a reconstructed building on air.
         if sl["id"] == "event_plaza" and not folder.files and not plaza:
             continue
+        if not folder.files and (idle := idle_message(sl, rows, lang, default_slot)):
+            folder.message = _cut(idle, 254)
         directory.folders.append(folder)
     if plaza and directory.folders:
         directory.plazas.append(plaza.strip())
