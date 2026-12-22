@@ -170,6 +170,18 @@ Two exporter/resolver rules for 1 MiB Memory Pack dumps (protocol schema: two op
   blocks 0,1,4,5): unresolved, and its second programme (3-14, header 0x27FB0 in a block its bitmap 0x3C does not
   name) has no manifest. See [Native reception acceptance](Native-reception-acceptance).
 
+## 14. BIOS text patches (in memory)
+
+`station/bios-patches/patches.json` lists small IPS patches (only our own English text) for known English BIOS dumps.
+Port: when the user's `BS-X.bin` SHA-256 equals `target_sha256`, apply the `.ips` (plain IPS: records, RLE records,
+optional truncation) to the bytes written as the booted content (`BS-X Town.sfc`, also on a live swap), check the
+result against `result_sha256` (and the patch against `patch_sha256`), else boot the bytes unchanged. Never write the
+user's own file. A Settings toggle, default on, turns it off. First patch: `bsx-en-drmfree-viewnow` (BS-X (En)
+(DRM-Free) `35a2a862...a88e` -> `73292ca1...8a49`, the leftover "View it now? Yes / No" dialog). Go:
+`internal/biospatch`, `town.BootBIOS`, config `no_bios_patches`; Python: `bios_patch.py`, config `bios_patches`.
+Tests: `TestApplyIPS*`, `TestApplyOnlyToMatchingHash`, `TestBootBIOSPatchesOnlyMatchingHash`,
+`TestBIOSPatchButtonTogglesSetting`. Details: [BIOS patches](BIOS-patches).
+
 ## Not to port
 
 The SatellaWave XML interop (`satellawave.*`, `sw-import`) and the scheduler are station-side. Anything in
