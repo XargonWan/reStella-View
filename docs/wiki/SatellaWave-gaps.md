@@ -14,7 +14,7 @@ Upstream reference: tools/satellawave (pinned submodule).
 
 ## Upstream features confirmed by source audit
 
-At revision 52910801677b4c9a370989187adf763df2a4b8cf, [Program.cs, SaveBSXRepository](https://github.com/LuigiBlood/sat_wave/blob/52910801677b4c9a370989187adf763df2a4b8cf/SatellaWave/SatellaWave/Program.cs) serializes nested include files, Event Plaza palette, map, animation frames and tiles, graphics, tileset, collision and doors, EventScript fileType/filePath, and Patch channels. These are reStella gaps, not upstream feature requests. The current building-15 programme folder is not equivalent to the Event Plaza expansion. Preserve these XML structures in editorial workflows before implementing their native binary exporters. Do not execute imported scripts or read referenced files automatically.
+At revision 52910801677b4c9a370989187adf763df2a4b8cf, [Program.cs, SaveBSXRepository](https://github.com/LuigiBlood/sat_wave/blob/52910801677b4c9a370989187adf763df2a4b8cf/SatellaWave/SatellaWave/Program.cs) serializes nested include files, Event Plaza palette, map, animation frames and tiles, graphics, tileset, collision and doors, EventScript fileType/filePath, and Patch channels. These are reStella gaps, not upstream feature requests. The Event Plaza expansion is now exported byte-identically by Python and Go and published by the station (see [Event Plaza upstream plan](Event-Plaza-upstream-plan)); scripts and patches are still gaps. Preserve these XML structures in editorial workflows before implementing their native binary exporters. Do not execute imported scripts or read referenced files automatically.
 
 ## Include files: implementation notes
 

@@ -66,3 +66,16 @@ Open a [pull request](https://github.com/XargonWan/reStella-View/pulls) with the
 Never attach ROMs, BIOS files, Memory Packs, copyrighted audio, generated broadcast binaries or XML containing private local paths. Share metadata and hashes only, or explicitly authorised material under its applicable licence. See the [copyright policy](https://github.com/XargonWan/reStella-View/blob/main/docs/copyright.md).
 
 You can also volunteer to curate regular programming, research historical schedules, review translations and design seasonal events. Tell us which role interests you!
+
+## Event Plaza building
+An event or seasonal rule can show a reconstructed Event Plaza building while it airs:
+
+```yaml
+plaza:
+  id: restella_fest          # station/plazas/restella_fest.xml (original art only)
+  sha256: "<sha256 of the file>"
+  reconstructed: true
+  credit: Who drew it
+```
+`restella validate` checks the hash and that it encodes like SatellaWave; see
+[Event Plaza upstream plan](Event-Plaza-upstream-plan).

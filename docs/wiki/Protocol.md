@@ -80,3 +80,14 @@ A manifest may define its own `dialogue: { character, text: { en: ... } }`, whic
 
 ## Reference implementation
 [`docs/examples/minimal_client.py`](https://github.com/XargonWan/reStella-View/blob/main/docs/examples/minimal_client.py) is a ~130 line stdlib client implementing all of the above. See [Build your own client](Build-your-own-client).
+
+## Event Plaza buildings
+`plaza/index.json` lists reconstructed Event Plaza buildings with their on-air windows; `plaza/<id>.xml` is the
+building (a SatellaWave `<eventplaza>` element). Verify the SHA-256, export it only inside its window. Full rules,
+evidence and the porting list: [Event Plaza upstream plan](Event-Plaza-upstream-plan).
+
+## Changelog
+- **2026-12 - Event Plaza.** New optional `plaza/index.json`, `plaza/<id>.xml` and a `plaza` reference
+  (`{id, sha256, reconstructed: true, credit}`) on events and seasonal rules. `protocol_version` stays 1 (additive,
+  optional). Downstream: the Go client and the launcher implement it; **RetroXR must port** the encoder
+  (goldens in `client/internal/bsx/testdata/plaza/`), the hash-checked fetch and the window rule.
