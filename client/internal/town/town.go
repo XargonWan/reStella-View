@@ -23,6 +23,22 @@ const FirstProgram = 1
 
 // Build assembles the broadcast for the entries on air now and next, per building.
 func Build(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Location) (*bsx.Broadcast, error) {
+	return BuildWith(d, ix, systemDir, lang, tz, Options{})
+}
+
+// Options are the client capabilities that change what the town offers.
+type Options struct {
+	// Extended lists standalone games (load_mode "rom") inside their building as Extended Broadcast markers
+	// (bsx.Marker). Only for a client whose core runs the BS-X with a Memory Pack and exposes WRAM, so it can see the
+	// marker run; otherwise those games stay reachable only from the client's own building card.
+	Extended bool
+}
+
+// MarkerColour is the screen colour (BGR555, deep blue) a marker shows while the client takes over.
+const MarkerColour = 0x5000
+
+// BuildWith is Build with client options.
+func BuildWith(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Location, opt Options) (*bsx.Broadcast, error) {
 	used := map[uint16]bool{}
 	lci := func() uint16 { v := bsx.NextLCI(used); used[v] = true; return v }
 	b := &bsx.Broadcast{
@@ -81,20 +97,34 @@ func Build(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Loc
 			if !ok {
 				continue
 			}
-			if m.LoadMode == "rom" {
-				continue // a game that runs by itself is not BS data: it has no place in the town
+			if m.LoadMode == "rom" && !opt.Extended {
+				continue // a game that runs by itself is not BS data: without the bridge it has no place in the town
 			}
 			r := resolve.Check(m, ix, systemDir)
 			if r.Status != resolve.Ready || len(r.Files) == 0 {
+				continue
+			}
+			st, en := e.Start.In(tz), e.End.In(tz)
+			eh, em := EndClock(st, en)
+			_, line := d.Line(&e, lang)
+			if m.LoadMode == "rom" {
+				// Extended Broadcast: never the game itself (a translation or MSU-1 pack is no BS download), but a
+				// small marker whose start proves the player chose it; the client then launches the game.
+				f := &bsx.File{
+					Channel: bsx.Channel{Service: 0x0103, Program: nextProg << 8, Name: bsx.Cut(e.Title, 20), LCI: lci(), Timeout: 10, Type: bsx.TypeFile},
+					ID:      nextID, Desc: bsx.Cut(line, 254), Autostart: 1, Dest: 3, AtHome: true,
+					Month: byte(st.Month()), Day: byte(st.Day()), StartH: byte(st.Hour()), StartM: byte(st.Minute()), EndH: byte(eh), EndM: byte(em),
+					Marker: &bsx.Marker{ContentID: e.ContentID, Token: bsx.MarkerToken(e.ContentID, e.Start.Unix()), Colour: MarkerColour},
+				}
+				fo.Files = append(fo.Files, f)
+				nextProg++
+				nextID++
 				continue
 			}
 			path, err := resolve.Materialize(r.Files[0])
 			if err != nil {
 				continue
 			}
-			st, en := e.Start.In(tz), e.End.In(tz)
-			eh, em := EndClock(st, en)
-			_, line := d.Line(&e, lang)
 			dest := byte(1)
 			if r.Files[0].Size > 0x80000 {
 				dest = 2
@@ -198,12 +228,51 @@ func Prepare(d *station.Data, ix *scan.Index, systemDir, lang string) (string, e
 
 // PrepareBroadcast is Prepare that also returns what was built, so the client can show what the BS-X is being offered.
 func PrepareBroadcast(d *station.Data, ix *scan.Index, systemDir, lang string) (string, *bsx.Broadcast, error) {
+	return PrepareBroadcastWith(d, ix, systemDir, lang, Options{})
+}
+
+// Selection reads the WRAM of a running BS-X for an Extended Broadcast marker (bsx.ReadMarker). ran is false while
+// no marker has started. When one has, contentID is the standalone content the player chose, or "" if the marker does
+// not belong to b: another directory revision (received before a live update or a restart) or a token b does not
+// offer. Such a stale selection must never launch anything.
+func Selection(b *bsx.Broadcast, wram []byte) (contentID string, ran bool) {
+	rev, token, ok := bsx.ReadMarker(wram)
+	if !ok {
+		return "", false
+	}
+	if b == nil || rev != b.ExportID {
+		return "", true
+	}
+	for _, fo := range b.Folders {
+		for _, f := range fo.Files {
+			if f.Marker != nil && f.Marker.Token == token {
+				return f.Marker.ContentID, true
+			}
+		}
+	}
+	return "", true
+}
+
+// HasMarkers says whether b lists any Extended Broadcast marker.
+func HasMarkers(b *bsx.Broadcast) bool {
+	for _, fo := range b.Folders {
+		for _, f := range fo.Files {
+			if f.Marker != nil {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+// PrepareBroadcastWith is PrepareBroadcast with client options.
+func PrepareBroadcastWith(d *station.Data, ix *scan.Index, systemDir, lang string, opt Options) (string, *bsx.Broadcast, error) {
 	bios := filepath.Join(systemDir, "BS-X.bin")
 	data, err := os.ReadFile(bios)
 	if err != nil {
 		return "", nil, errors.New("BS-X.bin not found in the system folder")
 	}
-	b, err := Build(d, ix, systemDir, lang, time.Local)
+	b, err := BuildWith(d, ix, systemDir, lang, time.Local, opt)
 	if err != nil {
 		return "", nil, err
 	}

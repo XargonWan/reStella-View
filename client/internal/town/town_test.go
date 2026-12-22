@@ -106,6 +106,79 @@ func TestAStandaloneGameIsNotBSDataAndStaysOutOfTheTown(t *testing.T) {
 	}
 }
 
+func TestExtendedBroadcastListsAMarkerNeverTheGame(t *testing.T) {
+	t.Setenv("RESTELLA_DATA_DIR", t.TempDir())
+	dir, sys := t.TempDir(), t.TempDir()
+	rom := make([]byte, 0x400000) // a 4 MiB translation: must never be offered as a BS download
+	rom[9] = 5
+	_ = os.WriteFile(filepath.Join(dir, "g.sfc"), rom, 0o644)
+	_ = os.WriteFile(filepath.Join(sys, "BS-X.bin"), make([]byte, 1024), 0o644)
+	sum := sha256.Sum256(rom)
+	m := station.Manifest{ID: "tr_g", Title: "G (English)", LoadMode: "rom", Files: []station.File{{Role: "rom", Name: "g.sfc", SHA256: hex.EncodeToString(sum[:]), Source: "user_provided"}}}
+	m.Core.ID = "snes9x"
+	now := time.Date(2026, 12, 19, 10, 5, 0, 0, time.UTC)
+	start := now.Add(-time.Minute)
+	d := &station.Data{Now: now, SlotIDs: []string{"a"}, Station: station.Station{Slots: []station.Slot{{ID: "a", Name: "A", BuildingID: 2}},
+		Dialogue: map[string]map[string]string{"welcome": {"en": "W"}, "program_start": {"en": "x"}}},
+		Catalog: map[string]station.Manifest{"tr_g": m},
+		Entries: []station.Entry{{ID: "1", Slot: "a", ContentID: "tr_g", Title: "G (English)", Start: start, End: now.Add(time.Hour), Say: "program_start"}}}
+	ix := scan.NewIndex("")
+	ix.Scan([]string{dir})
+	path, b, err := PrepareBroadcastWith(d, ix, sys, "en", Options{Extended: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	files := b.Folders[0].Files
+	if len(files) != 1 || files[0].Marker == nil || files[0].Path != "" || files[0].Dest != 3 {
+		t.Fatalf("want one marker (destination 3, no game path), got %+v", files)
+	}
+	if mk := files[0].Marker; mk.ContentID != "tr_g" || mk.Token != bsx.MarkerToken("tr_g", start.Unix()) {
+		t.Fatalf("marker %+v", mk)
+	}
+	// What is broadcast is the marker program, not the game.
+	var data []byte
+	for i := 0; ; i++ {
+		part, err := os.ReadFile(filepath.Join(filepath.Dir(path), fmt.Sprintf("BSX%04X-%d.bin", files[0].LCI, i)))
+		if err != nil {
+			break
+		}
+		data = append(data, part[10:]...)
+	}
+	if len(data) != 0x80000 || !bytes.Equal(data[0x100:0x110], bsx.MarkerSignature(b.ExportID, files[0].Marker.Token)) {
+		t.Fatalf("broadcast file: %d bytes, signature % x", len(data), data[0x100:0x110])
+	}
+	if !HasMarkers(b) {
+		t.Fatal("HasMarkers")
+	}
+
+	// The selection bridge: only a marker of this revision and of a token on offer selects anything.
+	wram := make([]byte, 0x20000)
+	if _, ran := Selection(b, wram); ran {
+		t.Fatal("no marker has run yet")
+	}
+	copy(wram[bsx.MarkerWRAM:], bsx.MarkerSignature(b.ExportID, files[0].Marker.Token))
+	if id, ran := Selection(b, wram); !ran || id != "tr_g" {
+		t.Fatalf("valid marker: %q %v", id, ran)
+	}
+	copy(wram[bsx.MarkerWRAM:], bsx.MarkerSignature(b.ExportID-1, files[0].Marker.Token))
+	if id, ran := Selection(b, wram); !ran || id != "" {
+		t.Fatalf("marker of the previous revision must be stale: %q %v", id, ran)
+	}
+	copy(wram[bsx.MarkerWRAM:], bsx.MarkerSignature(b.ExportID, bsx.MarkerToken("tr_g", start.Unix()-3600)))
+	if id, ran := Selection(b, wram); !ran || id != "" {
+		t.Fatalf("marker of another airing must be stale: %q %v", id, ran)
+	}
+
+	// Without the bridge (stock core) the game stays out of the town, as before.
+	b, err = Build(d, ix, sys, "en", time.UTC)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(b.Folders[0].Files) != 0 || HasMarkers(b) {
+		t.Fatal("no markers without Options.Extended")
+	}
+}
+
 func TestOnlyNonSoundLinkContentIsOfferedFromHome(t *testing.T) {
 	t.Setenv("RESTELLA_DATA_DIR", t.TempDir())
 	dir, sys := t.TempDir(), t.TempDir()
