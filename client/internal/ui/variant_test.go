@@ -75,6 +75,10 @@ func TestAnOfflineLoadIsRetriedSoonAndAnOnlineOneIsNot(t *testing.T) {
 		t.Fatal("and after 5 minutes it refreshes")
 	}
 	g.data.Offline = true
+	g.mode = modeRunning // a standalone game (playing.town false) must not freeze the retry
+	if !g.needsRefresh(now) {
+		t.Fatal("offline while a standalone game runs: retry too")
+	}
 	g.busy = "updating"
 	if g.needsRefresh(now) {
 		t.Fatal("never while busy")

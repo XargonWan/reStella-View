@@ -208,7 +208,9 @@ const (
 func (g *Game) needsRefresh(now time.Time) bool {
 	g.mu.Lock()
 	defer g.mu.Unlock()
-	if g.busy != "" || (g.mode != modeMenu && !(g.mode == modeRunning && g.playing.town)) {
+	// Any running game refreshes too (schedule and metadata only): a standalone game used to freeze the panels and
+	// keep "offline" on screen for the whole session.
+	if g.busy != "" || (g.mode != modeMenu && g.mode != modeRunning) {
 		return false
 	}
 	wait := refreshEvery
