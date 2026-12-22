@@ -35,7 +35,9 @@ func Build(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Loc
 	state := d.CurrentTown()
 	b.TownFountain, b.TownSeason = state.Fountain, state.Season
 	for _, id := range state.NPCs {
-		if _, ok := Residents[id]; ok {
+		_, resident := Residents[id]
+		_, event := Events[id]
+		if resident || event {
 			b.TownNPC[id] = true
 		}
 	}
@@ -169,6 +171,10 @@ var Residents = map[int]string{
 	29: "Ina Sanda", 30: "Miki", 31: "Asaji Kayo", 32: "Kimono Girl", 33: "Ikebe", 34: "Ms. Ochiyo", 35: "Old Woman",
 	36: "Tell", 37: "Sachiko", 38: "Akiko", 39: "Rocky", 40: "Jitsu Hyoue", 41: "Quack", 42: "TeeVee", 43: "Wide TeeVee",
 }
+
+// Events names the event people the schedule may raise without a dialogue folder: the BIOS runs them itself (Mr.
+// Money pays 500/1000/5000G for 56/57/58, Fisher Take 46 buys fish). Keep equal to EVENTS in the Python launcher.
+var Events = map[int]string{46: "Fisher Take", 56: "Mr. Money", 57: "Mr. Money", 58: "Mr. Money"}
 
 // Prepare exports the broadcast to a cache folder and copies the BS-X BIOS next to it as the content to boot.
 // Returns the content path (BS-X Town.sfc).

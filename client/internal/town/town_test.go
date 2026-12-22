@@ -318,13 +318,16 @@ func TestResidentsSpeakTheStationLinesAndUnknownIDsRaiseNoFlag(t *testing.T) {
 		Station: station.Station{Slots: []station.Slot{{ID: "main", Name: "Main", BuildingID: 2}},
 			Dialogue: map[string]map[string]string{"welcome": {"en": "W"},
 				"npc_40_1": {"en": "cat one", "ja": "ねこ一"}, "npc_40_2": {"en": "cat two", "ja": "ねこ二"}}},
-		Town: []station.TownState{{Start: "2026-12-21T12:00:00Z", End: "2026-12-21T14:00:00Z", NPCs: []int{40, 44, 33}}}}
+		Town: []station.TownState{{Start: "2026-12-21T12:00:00Z", End: "2026-12-21T14:00:00Z", NPCs: []int{40, 44, 33, 56}}}}
 	b, err := Build(d, scan.NewIndex(""), t.TempDir(), "en", time.UTC)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if !b.TownNPC[40] || !b.TownNPC[33] || b.TownNPC[44] {
 		t.Fatalf("flags 40/33/44 = %v/%v/%v, want true/true/false (44 is a script trigger)", b.TownNPC[40], b.TownNPC[33], b.TownNPC[44])
+	}
+	if !b.TownNPC[56] { // Mr. Money is an event person: flag raised, no folder (checked below: only 40 and 33)
+		t.Fatal("event flag 56 (Mr. Money) not raised")
 	}
 	msgs := map[byte]string{}
 	for _, f := range b.Folders {

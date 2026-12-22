@@ -40,6 +40,9 @@ RESIDENTS = {
     36: "Tell", 37: "Sachiko", 38: "Akiko", 39: "Rocky", 40: "Jitsu Hyoue", 41: "Quack", 42: "TeeVee", 43: "Wide TeeVee",
 }
 
+# Event people raised without a folder (the BIOS runs them); keep equal to town.Events in the Go client.
+EVENTS = {46: "Fisher Take", 56: "Mr. Money", 57: "Mr. Money", 58: "Mr. Money"}
+
 
 def _tm(iso: str, tz) -> datetime:
     return parse_utc(iso).astimezone(tz)
@@ -60,7 +63,7 @@ def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=N
     town.fountain = state.get("fountain", 0)
     town.season = state.get("season", 0)
     for npc in state.get("npcs", []):
-        if npc in RESIDENTS:  # never raise a flag the town has no person for (44/45 are script triggers)
+        if npc in RESIDENTS or npc in EVENTS:  # never raise a flag the town has no person for (44/45 are script triggers)
             town.npc[npc] = True
     directory = bx.Directory(0x0101, 0x0006, "Directory", lci())
     time_bsx = bx.Channel(0x0101, 0x0008, "Time Channel [BS-X]", 0x0000)
