@@ -54,6 +54,10 @@ func main() {
 	shop := flag.String("shop", "", "TEST ONLY: add a broadcast shop folder, KIND:ID:Name=price;Name=price (KIND building|npc, ID SatellaWave building/people index), replacing any folder of that kind and id")
 	extended := flag.Bool("extended", false, "list standalone games as Extended Broadcast markers and stop at the first marker that starts (see extended.go)")
 	launch := flag.Int("launch", 0, "with -extended: run the chosen standalone game for this many frames, then boot the town again")
+	ruler := flag.String("ruler", "", "TEST ONLY: write this raw message (\\n = new line, no wrapping) into every building folder, to measure the BIOS text boxes")
+	rulerName := flag.String("ruler-name", "", "TEST ONLY: give every building folder this raw name")
+	titleDesc := flag.String("title-desc", "", "TEST ONLY: describe every file of the building folders as \"Now on air: TITLE!\" through the town's own fitting (FitDesc + MarginBox), to check a long title in the real BIOS")
+	rulerDesc := flag.String("ruler-desc", "", "TEST ONLY: write this raw description (\\n = new line) into every file of the building folders")
 	flag.Parse()
 	saveIn, saveOut, watchMoney = *srmIn, *keep, *watch
 	for _, v := range strings.Split(*poke, ",") {
@@ -140,7 +144,27 @@ func main() {
 		}
 		fmt.Printf("  shop %s id %d with %d broadcast items\n", map[byte]string{0: "building", 1: "npc"}[fo.Type], fo.ID, len(fo.Items))
 	}
-	if *allHome || *rawFlags != "" || *shop != "" || *season >= 0 || *apu >= 0 || *radio >= 0 {
+	if *ruler != "" || *rulerName != "" || *rulerDesc != "" || *titleDesc != "" {
+		for _, fo := range built.Folders {
+			if fo.Type == 0 && len(fo.Items) == 0 {
+				if *ruler != "" {
+					fo.Message = strings.ReplaceAll(*ruler, `\n`, "\n") // raw: no Margin, to measure the BIOS box
+				}
+				if *rulerName != "" {
+					fo.Name = *rulerName
+				}
+				for _, f := range fo.Files {
+					if *titleDesc != "" {
+						f.Desc = bsx.MarginBox(town.FitDesc("Now on air: "+*titleDesc+"!", *titleDesc), 254, bsx.DescWidth, bsx.BoxLines)
+					}
+					if *rulerDesc != "" {
+						f.Desc = strings.ReplaceAll(*rulerDesc, `\n`, "\n")
+					}
+				}
+			}
+		}
+	}
+	if *allHome || *rawFlags != "" || *shop != "" || *season >= 0 || *apu >= 0 || *radio >= 0 || *ruler != "" || *rulerName != "" || *rulerDesc != "" || *titleDesc != "" {
 		for _, fo := range built.Folders {
 			for i := range fo.Files {
 				fo.Files[i].AtHome = fo.Files[i].AtHome || *allHome
