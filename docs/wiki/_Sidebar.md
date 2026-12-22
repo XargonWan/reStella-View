@@ -9,6 +9,7 @@
 * [Station data and contributing](Station-data-and-contributing)
 * [SatellaWave and the BS-X town](SatellaWave)
 * [Town buildings](Town-buildings)
+* [Town seasons and time](Town-seasons-and-time)
 * [Midnight reception window](Midnight-reception-window)
 * [Extended Broadcast](Extended-Broadcast)
 * [Native reception acceptance](Native-reception-acceptance)
