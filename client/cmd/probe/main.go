@@ -47,6 +47,9 @@ func main() {
 	rawFlags := flag.String("flags", "", "raise these raw town-status NPC/event flags (SatellaWave checklist index, 0-63, comma separated) without a resident folder, e.g. 46 Fisher Take, 56-58 Mr. Money")
 	peek := flag.String("peek", "", "print the frame and value whenever these WRAM bytes change (hex offsets into the 128 KiB WRAM, comma separated; 1FFFF = $7F:FFFF)")
 	poke := flag.String("poke", "", "TEST ONLY: write WRAM bytes at a frame, frame:HEXOFFSET=HEXVALUE,... (e.g. to give a game a non-zero score before it pays GIGA); frame:sHEXOFFSET=HEXVALUE writes the BS-X SRAM instead")
+	season := flag.Int("season", -1, "TEST ONLY: force the town-status season (0 none, 1 spring .. 4 winter, SatellaWave numbering)")
+	apu := flag.Int("apu", -1, "TEST ONLY: force the town-status APU setup (0-3)")
+	radio := flag.Int("radio", -1, "TEST ONLY: force the town-status radio setup (0-3)")
 	keep := flag.String("keep", "", "write the final Memory Pack (probe.bs) and SRAM (probe.srm) to this folder")
 	shop := flag.String("shop", "", "TEST ONLY: add a broadcast shop folder, KIND:ID:Name=price;Name=price (KIND building|npc, ID SatellaWave building/people index), replacing any folder of that kind and id")
 	extended := flag.Bool("extended", false, "list standalone games as Extended Broadcast markers and stop at the first marker that starts (see extended.go)")
@@ -107,6 +110,18 @@ func main() {
 			built.TownNPC[n] = true
 		}
 	}
+	if *season >= 0 {
+		built.TownSeason = byte(*season)
+	}
+	if *apu >= 0 {
+		built.TownApu = byte(*apu)
+	}
+	if *radio >= 0 {
+		built.TownRadio = byte(*radio)
+	}
+	if *season >= 0 || *apu >= 0 || *radio >= 0 {
+		fmt.Printf("  town status: season %d apu %d radio %d\n", built.TownSeason, built.TownApu, built.TownRadio)
+	}
 	if *shop != "" {
 		fo, err := shopFolder(*shop)
 		if err != nil {
@@ -125,7 +140,7 @@ func main() {
 		}
 		fmt.Printf("  shop %s id %d with %d broadcast items\n", map[byte]string{0: "building", 1: "npc"}[fo.Type], fo.ID, len(fo.Items))
 	}
-	if *allHome || *rawFlags != "" || *shop != "" {
+	if *allHome || *rawFlags != "" || *shop != "" || *season >= 0 || *apu >= 0 || *radio >= 0 {
 		for _, fo := range built.Folders {
 			for i := range fo.Files {
 				fo.Files[i].AtHome = fo.Files[i].AtHome || *allHome
