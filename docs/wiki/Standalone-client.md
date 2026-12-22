@@ -26,6 +26,20 @@ Environment overrides: `RESTELLA_DATA_DIR`, `RESTELLA_BASE_URL`, `RESTELLA_ROM_D
 Arrows, `Z`/`X` = B/A, `A`/`S` = Y/X, `Q`/`W` = L/R, `Enter` = Start, `Backspace` = Select, `Esc` = menu. Standard-mapping gamepads work. On touch devices an on-screen pad appears on the bezels whenever **no gamepad is connected**.
 Menu: Up/Down building, Enter tune in, `T` enter the BS-X town, `U` update.
 
+While a game runs: **Reset** restarts what is running (a console reset: the game itself, or, in the town, the BS-X with
+a broadcast rebuilt from the current schedule). With a standalone game (translation, MSU-1 pack) **To town** saves its
+SRAM and returns to a town rebuilt from the current schedule; **Menu (Esc)** leaves it (back to the town when it was
+started from a town marker). A ready standalone card reads *In town or tap* when the Extended Broadcast bridge puts its
+marker in the building, *Standalone only* when the core cannot carry the bridge.
+
+Some games use Select where you might expect the d-pad. BS Zelda no Densetsu Map 1 (English, MSU-1), checked with the
+real core: on the SELECT screen `Backspace` (Select) moves the heart and `Enter` (Start) confirms, the d-pad does
+nothing; start with *REGISTER YOUR NAME*: first choose the character (Select, then Start), then the letter grid
+appears. The empty-looking character screen is the game's own design: Mesen2 shows the same frames.
+`RESTELLA_PERF=1` prints the real tick/frame rate and the slowest Update/Draw every 2 s (lag reports);
+`-autostart content:<catalog id>` starts a standalone game directly; `client/cmd/smoke -keys/-shots` drives a ROM by
+script and prints the core's time per frame.
+
 ## Layouts
 * **Desktop**: fixed 1600x900 logical canvas, 300 px bezels.
 * **Compact** (Android, or any window smaller than 1100x620): sized in density-independent pixels so text stays readable. The menu is a single scrolling column (drag); while a game runs the 4:3 viewport is centred and the bezels hold the schedule or the touch pad.
