@@ -440,7 +440,7 @@ def _base_doc(station, kind, week_id, start, end, seed, cat_version, config_hash
         if hour // 2 in events:  # an event person takes the last resident place (SatellaWave's five-flag limit)
             residents = residents[:3] + [events[hour // 2]]
         doc["town"].append({"start": fmt_utc(begin), "end": fmt_utc(begin + timedelta(hours=2)),
-                            "fountain": month, "season": 1 + (month % 12) // 3,
+                            "fountain": month, "season": (month + 9) % 12 // 3 + 1,  # 4 = winter Dec-Feb (snow); clients re-pick per climate
                             "npcs": [guide] + residents})
     if week_id:
         doc["week"] = week_id
