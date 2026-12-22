@@ -1,0 +1,56 @@
+# Editorial building map: content id -> slot (station.yml). Applied by the loader at load time over the
+# importer's keyword rule (scripts/import_romset.py `classify`); the catalog files on disk are not changed.
+#
+# Evidence: the daily "kabe shinbun" timetables transcribed by Satella View Archive
+# (satella.kirara.st/kabe, 1995-06 .. 1997-03; title + 《building》 per slot), the Super Famicom Hour programme
+# guide in Monthly Satellaview Tsushin No. 9 (Feb 1996, archive.org) and the building guide in Famicom Tsushin
+# 27 June 1995 p.137 (quoted on god-bird.net). Per-building findings, counts and confidence:
+# docs/wiki/Town-buildings.md. "seen" = the same title (or the same series) appears in that building in the
+# transcribed timetables; "editorial" = our placement, no source names the building for that title.
+assign:
+  # Bagpotamia Temple (16): Wario no Mori + its event versions (101 rows), Panel de Pon event versions (68),
+  # BS Monopoly cups (31), plus SoundLink reruns (not moved: SoundLink stays in its exclusive windows).
+  bs_wario_no_mori_futatabi: bagpotamia_temple            # seen (series)
+  bs_panel_de_pon_event_98: bagpotamia_temple             # seen (series: event versions)
+  bs_monopoly_2_bs_red_cup: bagpotamia_temple             # seen (Monopoly cups)
+  bs_monopoly_2_bs_yellow_cup: bagpotamia_temple          # seen (Monopoly cups)
+  # Police Box (4), from Oct 1996: Special Tee Shot (181), Yoshi no Panepon BS (98), Dr. Mario BS (28 + results).
+  bs_special_tee_shot: police_box                         # seen
+  bs_yoshi_no_panepon_bs_ban_en_ja: police_box            # seen
+  bs_dr_mario: police_box                                 # seen
+  # Calculator Building (5): Hudson's UNDAKE30 / Same Game (133 rows, "鮫亀マリオバージョン").
+  bs_undake_30_same_game_daisakusen_mario_version: calculator_building   # seen
+  # Department Store (11): add-on data for compatible cassettes (Derby Stallion 96, RPG Tsukuru 2, SD Gundam
+  # G Next unit/map data 308 rows, Same Game piece editor/data 696 rows, Tenpai replays, Bass Fishing magazine).
+  bs_sd_gundam_g_next_unit_map_collection_bsrom: department_store       # seen
+  bs_same_game_chara_cassette_bsrom: department_store                   # seen (Same Game piece data)
+  bs_same_game_chara_data_shuu_bsrom: department_store                  # seen (Same Game piece data)
+  # Saotome Girls School (9): classic Super Famicom games in rotation (1546 rows). Titles below all appear there;
+  # the same titles also rotated through other buildings, so moving these ones is editorial balancing.
+  bs_wild_guns: girls_school                              # seen
+  bs_zelda_no_densetsu_kamigami_no_triforce: girls_school # seen
+  bs_darius_force: girls_school                           # seen
+  bs_sonic_blast_man: girls_school                        # seen
+  bs_kid_klown_no_crazy_chase: girls_school               # seen
+  bs_kikikai_kai_nazo_no_kuro_manteau: girls_school       # seen
+  bs_daibakushou_jinsei_gekijou: girls_school             # seen ("大爆笑人生劇場 大江戸日記", same series)
+  bs_kaizou_chounin_shubibinman_zero: girls_school        # seen
+  bs_super_aleste: girls_school                           # seen
+  bs_kessen_dokapon_oukoku_iv_densetsu_no_yuusha_tachi: girls_school  # seen
+  bs_actraiser: girls_school                              # seen
+  # Abacus Building (13): Waiwai Check (70 rows), Satella Q, Tamori's Sunday Seminar.
+  bs_waiwai_check_3_7_gou: abacus_building                # seen
+  # Robot Tower (0): Jigsaw Kids, Yuki no Waiwai Kids (Feb-Mar 1996), Houkago no Ousama magazines.
+  bs_waiwai_check_3_21_saihousou_yuki_no_waiwai_kids_3_16_ban: robot_tower  # seen (Waiwai Kids)
+  # Tofu Hall (14): Bakushow Mondai no Silicon Chounaikai (121 rows), Lily Franky theatre.
+  bs_bakushow_mondai_no_silicon_chounaikai: tofu_hall     # seen
+  bs_bakushow_mondai_no_silicon_chounaikai_2_8: tofu_hall # seen
+  # Burger Shop (3): Yuuki Nae no GE-MU no Tsubo (116 rows), UP TO BOY, Dokidoki Penguin Kazoku (3).
+  bs_yuuki_nae_no_ge_mu_no_tsubo: burger_shop             # seen
+  bs_konae_chan_no_dokidoki_penguin_kazoku: burger_shop   # seen (also Beach House, a shop we leave to items)
+  # Private House (18): Casino Nichibutsu (Mon-Sun editions from Oct 1995, 314 rows). Casino Bar Mokuyoubi is
+  # Nichibutsu's Thursday edition (first aired 1 Oct 1995): matched by publisher, weekday and date.
+  bs_casino_bar_mokuyoubi: private_house                  # seen (medium: matched by series, not by exact title)
+  # English translations follow their original (World airs them in the original's place).
+  tr_super_aleste: girls_school
+  tr_kaizou_choujin_shubibinman_zero: girls_school

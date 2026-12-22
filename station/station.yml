@@ -79,6 +79,24 @@ slots:
       en: "News Wall: today's digital magazines, one short issue at a time."
       it: "News Wall: le riviste digitali di oggi, un numero breve alla volta."
       ja: "かべしんぶんしゃ：きょうのデジタルマガジンをどうぞ。"
+    # News stand (reconstructed, ours): shown instead of the greeting only while no magazine is on air here,
+    # which in World is always (the magazines are Japanese-only). Same kinds of content the original News Wall
+    # carried (Machi Neta Magazine = residents' talk, Kabe Shinbun News = programme guide and station news,
+    # History Timeline = the town's rumours), paraphrased and written by reStella View, not quotations.
+    # A workaround until the magazines are translated: docs/wiki/Town-buildings.md.
+    idle:
+      en:
+        - "NEWS STAND - On air now: {on_air}. The magazines are only in Japanese for now; translations are welcome!"
+        - "TOWN RUMOURS - Someone saw lights in the Robot Tower again. Dr. Hiroshi says it is only a test... On air: {on_air}."
+        - "STATION NEWS - New buildings are open: Bagpotamia Temple, Police Box, Girls School and more. On air now: {on_air}."
+        - "TOWN HISTORY - They say this town once had a name. Collect every rumour and maybe it will come back. On air: {on_air}."
+        - "PROGRAMME GUIDE - SoundLink hour 09:00 UTC, encores at 08:00 and 16:00 UTC. Right now: {on_air}."
+      ja:
+        - "かべ新聞ニュース：いま放送中は {on_air}。"
+        - "街のウワサ：ロボットビルにまた明かりがついていたらしい。ヒロシ博士は実験だって…。放送中：{on_air}。"
+        - "局よりお知らせ：バグポタミア神殿、交番、早乙女学園などが開館しました。放送中：{on_air}。"
+        - "街の歴史年表：この街にはむかし名前があったという。ウワサを全部集めれば…。放送中：{on_air}。"
+        - "番組紹介：サウンドリンクは毎日18時（日本時間）。いま放送中：{on_air}。"
   - id: game_factory
     name: Game Factory
     kind: building
@@ -123,6 +141,110 @@ slots:
       en: "Event Plaza: special broadcasts appear here, only for a limited time!"
       it: "Event Plaza: le trasmissioni speciali compaiono qui, solo per un periodo limitato!"
       ja: "イベントひろば：とくべつな放送が、きげんつきで はじまるよ！"
+  # The buildings below were used by the original service too: what aired in each one comes from the daily
+  # timetables of 1995-97 (Satella View Archive "kabe shinbun" transcriptions) and the Satellaview Tsushin
+  # programme guide; titles are mapped in station/buildings.yml. Sources, confidence and the editorial parts:
+  # docs/wiki/Town-buildings.md. Mugshots and greetings are ours.
+  - id: bagpotamia_temple
+    name: Bagpotamia Temple
+    kind: building
+    building_id: 16
+    mugshot: 16
+    host: stella
+    description: "Event versions, cups and reruns (1995-97: Wario no Mori events, Panel de Pon event versions, Monopoly cups)."
+    greeting:
+      en: "Bagpotamia Temple: the mysterious hall of event versions, cups and encores."
+      ja: "バグポタミア神殿：イベント版や大会、再放送がまつられているナゾの神殿だよ。"
+  - id: police_box
+    name: Police Box
+    kind: building
+    building_id: 4
+    mugshot: 16
+    host: stella
+    description: "Event games with score contests and results (1996-97: Special Tee Shot, Yoshi no Panepon, Dr. Mario)."
+    greeting:
+      en: "Police Box: on patrol between contests! Event games and their results are posted here."
+      ja: "交番：パトロールのあいまに、イベントゲームと成績をおしらせしています。"
+  - id: calculator_building
+    name: Calculator Building
+    kind: building
+    building_id: 5
+    mugshot: 16
+    host: stella
+    description: "Hudson's corner (UNDAKE30 Same Game Daisakusen)."
+    greeting:
+      en: "Calculator Building: Hudson's floor. Same Game puzzles are on the counter."
+      ja: "電卓ビル：ハドソンのフロアだよ。さめがめをどうぞ。"
+  - id: department_store
+    name: Department Store
+    kind: building
+    building_id: 11
+    mugshot: 16
+    host: stella
+    description: "Add-on data for Satellaview-compatible cassettes (1995-97: SD Gundam G Next units, Same Game piece data)."
+    greeting:
+      en: "Department Store: add-on data for your compatible cassettes. Bring the right cartridge!"
+      ja: "デパート：対応カセット用の追加データをとりそろえております。"
+  - id: girls_school
+    name: Girls School
+    kind: building
+    building_id: 9
+    mugshot: 10 # schoolgirl; editorial
+    host: stella
+    description: "Saotome Girls School: a second room of Super Famicom classics, as in the 1995-97 timetables."
+    greeting:
+      en: "Saotome Girls School: after-school classics. Boys are welcome to receive, just this once!"
+      ja: "早乙女学園：放課後の名作ゲームをどうぞ。受信だけなら男の子もOK！"
+  - id: abacus_building
+    name: Abacus Building
+    kind: building
+    building_id: 13
+    mugshot: 16
+    host: stella
+    description: "Quiz and check magazines (1995-96: Waiwai Check, Satella Q, Tamori's Sunday Seminar)."
+    greeting:
+      en: "Abacus Building: quizzes and checks, counted the old-fashioned way."
+      ja: "そろばんビル：クイズとチェックのマガジンを、そろばんでかぞえてるよ。"
+  - id: robot_tower
+    name: Robot Tower
+    kind: building
+    building_id: 0
+    mugshot: 14 # robot; editorial
+    host: stella
+    description: "Dr. Hiroshi's tower (1995-96: Jigsaw Kids, Yuki no Waiwai Kids, Houkago no Ousama magazines)."
+    greeting:
+      en: "Robot Tower: functions restored! Dr. Hiroshi's robots hand out today's kids' programmes."
+      ja: "ロボットビル：機能回復！ヒロシ博士のロボットが番組をくばっているぞ。"
+  - id: tofu_hall
+    name: Tofu Hall
+    kind: building
+    building_id: 14
+    mugshot: 16
+    host: stella
+    description: "Talk-show magazines (1995-97: Bakushow Mondai no Silicon Chounaikai, Lily Franky theatre)."
+    greeting:
+      en: "Tofu Hall: still all white, but the talk-show magazines found the entrance."
+      ja: "とうふビル：まだ真っ白だけど、トーク番組のマガジンはここだよ。"
+  - id: burger_shop
+    name: Burger Shop
+    kind: building
+    building_id: 3
+    mugshot: 16
+    host: stella
+    description: "Personality corners (1995-97: Yuuki Nae no GE-MU no Tsubo, Konae-chan, UP TO BOY)."
+    greeting:
+      en: "Burger Shop: a side of Nae Yuuki's corner with every order!"
+      ja: "バーガーショップ：裕木奈江ちゃんのコーナー、セットでどうぞ！"
+  - id: private_house
+    name: Private House
+    kind: building
+    building_id: 18
+    mugshot: 16
+    host: stella
+    description: "Tell's house; in 1995-97 Casino Nichibutsu was received here."
+    greeting:
+      en: "Private House: the door is open tonight... cards and dice on the table."
+      ja: "民家：今夜はカギがあいてる…テーブルにはカードとサイコロ。"
 
 # Ordinary messages come from these templates (no external AI). Placeholders:
 # {title} {event_title}. Entries reference a template by key (`say`).
