@@ -40,8 +40,10 @@ assign:
   bs_actraiser: girls_school                              # seen
   # Abacus Building (13): Waiwai Check (70 rows), Satella Q, Tamori's Sunday Seminar.
   bs_waiwai_check_3_7_gou: abacus_building                # seen
+  bs_waiwai_check_3_21_saihousou_yuki_no_waiwai_kids_3_16_ban: abacus_building  # seen (series; the dump's first programme)
   # Robot Tower (0): Jigsaw Kids, Yuki no Waiwai Kids (Feb-Mar 1996), Houkago no Ousama magazines.
-  bs_waiwai_check_3_21_saihousou_yuki_no_waiwai_kids_3_16_ban: robot_tower  # seen (Waiwai Kids)
+  bs_yuki_no_waiwai_kids_3_16_ban: robot_tower            # seen (second programme of the Waiwai Check 3-21 dump)
+  bs_bakushow_mondai_no_houkago_ousama_kayoubi: robot_tower  # seen (Houkago no Ousama; second programme of Picross 8-13)
   # Tofu Hall (14): Bakushow Mondai no Silicon Chounaikai (121 rows), Lily Franky theatre.
   bs_bakushow_mondai_no_silicon_chounaikai: tofu_hall     # seen
   bs_bakushow_mondai_no_silicon_chounaikai_2_8: tofu_hall # seen

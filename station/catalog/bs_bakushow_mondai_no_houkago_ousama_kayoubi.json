@@ -1,0 +1,45 @@
+{
+  "protocol_version": 1,
+  "id": "bs_bakushow_mondai_no_houkago_ousama_kayoubi",
+  "title": "Bakushow Mondai no Houkago Ousama - Kayoubi",
+  "description": "Satellaview broadcast content: second programme of the combined dump of tamori_no_picross_8_13_bakushow_mondai_no_houkago_ousama.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview"
+  ],
+  "duration_minutes": 20,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Tamori no Picross (8-13) + Bakushow Mondai no Houkago Ousama - Kayoubi (Japan) (BS).sfc",
+      "size": 1048576,
+      "sha256": "54bd561e9c2cfe79e2aede982d503ab501cf2ba1a45ecbb578736c708668cb55",
+      "sha1": "184a8671a9d6790b351f22178d5a47c37d57a9ad",
+      "crc32": "e58ee3ad",
+      "source": "user_provided",
+      "program_header": 425904
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original Satellaview broadcast content. Not distributed by reStella View: the user must supply their own copy; matched by hash only.",
+  "scheduling": {
+    "slot": "game_factory",
+    "weight": 1.0,
+    "min_repeat_hours": 3,
+    "fallback_eligible": true
+  },
+  "languages": [
+    "ja"
+  ]
+}

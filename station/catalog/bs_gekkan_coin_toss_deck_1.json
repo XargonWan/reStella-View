@@ -19,7 +19,8 @@
       "sha256": "182fde677fa0c036d308737c4b80d7a9fe5d9ad81fa646038d34f9321ca7be87",
       "sha1": "3f0b1a4cbe68aa13a452dac8cec532545e25b617",
       "crc32": "5ca412bc",
-      "source": "user_provided"
+      "source": "user_provided",
+      "program_blocks": 255
     }
   ],
   "bios_required": {
