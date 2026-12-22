@@ -11,6 +11,8 @@
 * [Town buildings](Town-buildings)
 * [Midnight reception window](Midnight-reception-window)
 * [Extended Broadcast](Extended-Broadcast)
+* [Native reception acceptance](Native-reception-acceptance)
+* [RetroXR porting guide](RetroXR-porting)
 * [Native economy research](Native-economy-research)
 * [GIGA earning feasibility](GIGA-earning-feasibility)
 * [Build your own client](Build-your-own-client)
