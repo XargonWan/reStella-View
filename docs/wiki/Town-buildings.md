@@ -182,13 +182,29 @@ hall. The hall (red star carpet, beast skeleton, purple-robed figure, torches) i
 from that recording, with the BS-X avatar and residents at the bottom. Whether it was a plaza room or part of the
 downloaded game is not proven.
 
-**Proposal (not implemented; town.go/station.yml belong to the town owner):**
-1. Draw our own tent plaza with `tools/plaza` (red/white stripes, pennants, cream door; own palette, no Nintendo
-   tiles, `reconstructed: true`), say `station/plazas/zelda_tent.xml`.
-2. Attach it with the existing event `plaza` field to the windows of the BS Zelda programmes
-   (`bs_zelda_*` and their `tr_*` translations, Map 1/2 and Ancient Stone Tablets) in the Event Plaza slot. Add
-   2-3 "under construction" stages for the days before a premiere, then the full tent, like 1995.
-3. Event Plaza folder text: an Event man greeting with the next episode time (`{on_air}`), marked reconstructed.
-   After the last episode, an Omiki-style line for one day.
-4. Optional, later: the secret membership card, only once its item id and the Private House unlock are found in
-   the BIOS (`probe -shop`, SRAM item list). Until then, do not promise it.
+**Our reconstruction: the BS Zelda tent plaza (done).**
+- Art: the tent from the "Boy" town screen of the fan-made sheet *Story (Recreations)* on The Spriters Resource
+  (https://www.spriters-resource.com/snes/bszelda/asset/159496/, retrieved 2026-12-22). **Credit: "Fan-made
+  recreation from The Spriters Resource (author not stated)".** The page names no author and no licence (it shows
+  only the uploader account); the project owner approved its use. **The licence is unknown: if the author asks, the
+  plaza is removed or credited as they wish.** It is kept isolated so it can be dropped in one commit: the plaza
+  file `station/plazas/bs_zelda_tent.xml` and its rule in `station/plazas/airings.yml`.
+- Built by `tools/plaza/make_bs_zelda_tent.py SHEET.png station/plazas/bs_zelda_tent.xml` (the PNG is never
+  committed): crop, mascot and player painted out of the doorway (our edit), grass removed, scaled to the 64 px
+  plaza width, quantised to one 4bpp palette (15 colours + transparent), 4x7 metatiles within the custom VRAM limit
+  (checked by `restella validate`), door metatiles 25-26 walkable, two-frame brazier flames (mirrored flame, ours).
+- Windows: every base-timeline entry of `bs_zelda*`, `bs_bs_zelda*` or `tr_bs_zelda*` in the Game Museum or the
+  Broadcast Station (World airs the translation at the same time); adjacent entries merge. **Precedence: an event
+  plaza (the Christmas/New Year reStella Fest) always wins**; tent windows are cut around it, so the Christmas Eve
+  Zelda marathon in the Event Plaza shows reStella Fest, as before.
+- Folder text: the plaza index carries the organiser line (`message` en/ja with `{next}` and `next` = start of the
+  next tent window), reconstructed, ours. **Not shown yet**: the clients still show the Event Plaza greeting; the
+  hook (use `message` with `{next}` in local time while a plaza is on air) belongs to `client/internal/town` and
+  the launcher's town owner.
+- Real BIOS (`probe -base build/site/api/v1 -at 2026-12-22T19:05`, RetroXR snes9x core): probe prints
+  `plaza bs_zelda_tent (event bs_zelda_tent_20261222T1900, ...) exported`; the tent stands on the lot left of the
+  start, the braziers change between frames 12 apart, walking into the doorway and pressing A shows the name box
+  "BS Zelda Tent" with the Event Plaza text. At 19:25 (outside the window) `no plaza on air`; on 24 Dec 19:00 the
+  reStella Fest plaza is exported instead.
+- Not done: construction stages before a premiere, an Omiki-style line after the last episode, the secret
+  membership card (only once its item id and the Private House unlock are found in the BIOS).

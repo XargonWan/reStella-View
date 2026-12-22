@@ -56,6 +56,11 @@ mid-session (the directory is fixed until Reset), any RetroXR run.
 
 - `api/v1/plaza/index.json`: `{protocol_version: 1, note, plazas: [{id, event_id, title, start, end, sha256, url,
   reconstructed: true, credit}]}` (schema `schemas/plaza-index.schema.json`). Absent on older stations: treat as empty.
+- Besides event plazas, `station/plazas/airings.yml` gives a plaza to the windows of matching programmes (first
+  rule: the BS Zelda tent, see Town-buildings 'Event tent'); `event_id` is then `<rule>_<start>`. Event plazas take
+  precedence: airing windows are cut around them, so windows never overlap. Optional `message` {en, ja} with a
+  `{next}` placeholder and `next` (UTC start of the next window of the same plaza): the organiser line for the Event
+  Plaza folder, to be shown in local time (client hook pending).
 - Fetch `url` (always `plaza/<id>.xml`), keep it only if its SHA-256 equals `sha256`; never show a file that fails.
 - Export it only while `start <= now < end`. The BIOS shows whatever the directory carries, so outside the window the
   directory must not carry the plaza at all. While a plaza is on air, list the `event_plaza` slot's folder (building
