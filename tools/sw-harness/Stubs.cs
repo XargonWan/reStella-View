@@ -75,12 +75,19 @@ namespace SwHarness
 {
     public static class Entry
     {
-        // usage: SwHarness <repo.xml> <outdir> [exportID]
+        // usage: SwHarness <repo.xml> <outdir> [exportID]   export BSX*.bin
+        //        SwHarness <repo.xml> <saved.xml>           load and save again (SatellaWave's own XML writer)
         public static int Main(string[] a)
         {
             System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
             SatellaWave.Program.mainWindow = new SatellaWave.MainWindow();
             SatellaWave.Program.LoadBSXRepository(a[0]);
+            if (SatellaWave.Program.mainWindow.treeViewChn.Nodes.Count == 0) return 2;   // load rejected (dialog on stderr)
+            if (a[1].EndsWith(".xml"))
+            {
+                SatellaWave.Program.SaveBSXRepository(a[1]);
+                return 0;
+            }
             System.IO.Directory.CreateDirectory(a[1]);
             if (a.Length > 2) SatellaWave.Program.lastExportID = byte.Parse(a[2]);
             SatellaWave.Program.ExportBSX(a[1]);
