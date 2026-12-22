@@ -45,9 +45,22 @@ func main() {
 	watch := flag.Bool("watch", false, "print the frame and value whenever the BS-X SRAM money field ($10:501E, 6 bytes) or the Mr. Money flags change")
 	allHome := flag.Bool("athome", false, "list every exported file in the home Receive Program menu (also SoundLink ones), for scripted downloads")
 	rawFlags := flag.String("flags", "", "raise these raw town-status NPC/event flags (SatellaWave checklist index, 0-63, comma separated) without a resident folder, e.g. 46 Fisher Take, 56-58 Mr. Money")
+	peek := flag.String("peek", "", "print the frame and value whenever these WRAM bytes change (hex offsets into the 128 KiB WRAM, comma separated; 1FFFF = $7F:FFFF)")
+	poke := flag.String("poke", "", "TEST ONLY: write WRAM bytes at a frame, frame:HEXOFFSET=HEXVALUE,... (e.g. to give a game a non-zero score before it pays GIGA)")
 	keep := flag.String("keep", "", "write the final Memory Pack (probe.bs) and SRAM (probe.srm) to this folder")
 	flag.Parse()
 	saveIn, saveOut, watchMoney = *srmIn, *keep, *watch
+	for _, v := range strings.Split(*poke, ",") {
+		var f, a, b int
+		if n, _ := fmt.Sscanf(v, "%d:%x=%x", &f, &a, &b); n == 3 {
+			pokes = append(pokes, [3]int{f, a, b})
+		}
+	}
+	for _, v := range strings.Split(*peek, ",") {
+		if n, err := strconv.ParseUint(strings.TrimSpace(v), 16, 32); err == nil {
+			peekAt = append(peekAt, int(n))
+		}
+	}
 	now := time.Now().UTC()
 	if *at != "" {
 		t, err := time.Parse("2006-01-02T15:04", *at)
@@ -125,6 +138,12 @@ var saveIn, saveOut string
 
 // watchMoney is the -watch flag.
 var watchMoney bool
+
+// peekAt are the -peek WRAM offsets.
+var peekAt []int
+
+// pokes are the -poke writes: frame, WRAM offset, value.
+var pokes [][3]int
 
 func runCore(core, system, path, keys, shots, out string, frames int, packIn string) {
 	c, err := libretro.Open(core, system, os.TempDir())
@@ -214,6 +233,7 @@ func runCore(core, system, path, keys, shots, out string, frames int, packIn str
 	}
 	_ = os.MkdirAll(out, 0o755)
 	lastWatch := ""
+	lastPeek := map[int]byte{}
 	held := map[int]int{} // button -> frame to release
 	for i := 0; i <= frames; i++ {
 		if b, ok := press[i]; ok {
@@ -226,7 +246,23 @@ func runCore(core, system, path, keys, shots, out string, frames int, packIn str
 				delete(held, b)
 			}
 		}
+		for _, p := range pokes {
+			if wr := c.Region(2); p[0] == i && p[1] < len(wr) {
+				wr[p[1]] = byte(p[2])
+				fmt.Printf("frame %d poke wram %05X = %02X\n", i, p[1], p[2])
+			}
+		}
 		c.Run()
+		if len(peekAt) > 0 {
+			if wr := c.Region(2); wr != nil {
+				for _, a := range peekAt {
+					if a < len(wr) && (i == 0 || wr[a] != lastPeek[a]) {
+						fmt.Printf("frame %d wram %05X = %02X\n", i, a, wr[a])
+						lastPeek[a] = wr[a]
+					}
+				}
+			}
+		}
 		if watchMoney {
 			if sr := c.Region(0); len(sr) >= 0x974 {
 				cur := string(sr[0x1E:0x24]) + string(sr[0x970:0x974])
