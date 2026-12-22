@@ -23,28 +23,55 @@ def sjis_nonl(text: str) -> bytes:
     return text.replace("\r\n", " ").replace("\n", " ").replace("\r", " ").encode("cp932", errors="replace")
 
 
+LINE_WIDTH = 32   # BS-X dialogue box width in Shift-JIS cells (3 lines per page; measured with the real BIOS)
+
+
 def dialogue(text: str, limit: int) -> str:
-    """Wrap words at 32 Shift-JIS cells and enforce the encoded byte budget."""
-    out, line = "", ""
+    """Wrap words at 32 Shift-JIS cells and enforce the encoded byte budget. Leading spaces of a paragraph (ASCII or
+    full-width, e.g. a margin indent) are kept and count toward the width. Mirror of Go bsx.Dialogue."""
+    return _wrap(text, limit, "", True)
+
+
+def margin_indent(text: str) -> str:
+    """Full-width space for text with Japanese glyphs, else one space (Go bsx.MarginIndent)."""
+    return "\u3000" if any(len(sjis(ch)) > 1 for ch in text) else " "
+
+
+def margin(text: str, limit: int) -> str:
+    """Wrap like dialogue() and start every line with margin_indent(text): the BIOS boxes have no inner padding."""
+    if not text.strip():
+        return ""
+    return _wrap(text, limit, margin_indent(text), False)
+
+
+def _wrap(text: str, limit: int, indent: str, keep_leading: bool) -> str:
+    out, line, fresh = "", "", True
     def add(token, space):
-        nonlocal out, line
+        nonlocal out, line, fresh
         sep = ""
-        if line:
-            if len(sjis(line)) + len(sjis(token)) + 1 > 32:
-                sep = "\n"
+        if not fresh:
+            if len(sjis(line)) + len(sjis(token)) + (1 if space else 0) > LINE_WIDTH:
+                sep = "\n" + indent
             elif space:
                 sep = " "
         if len(sjis(out + sep + token)) > limit:
             return False
         out += sep + token
-        line = token if sep == "\n" else line + sep + token
+        line = indent + token if sep.startswith("\n") else line + sep + token
+        fresh = False
         return True
     for i, paragraph in enumerate(text.replace("\r\n", "\n").replace("\r", "\n").split("\n")):
         if i:
             if len(sjis(out)) + 1 > limit:
                 break
             out += "\n"
-            line = ""
+        if keep_leading:
+            indent = paragraph[:len(paragraph) - len(paragraph.lstrip(" \u3000"))]
+        start = indent if paragraph.strip() else ""
+        if len(sjis(out + start)) > limit:
+            break
+        out += start
+        line, fresh = start, True
         for word in paragraph.split():
             token, space = "", True
             for ch in word:
@@ -58,7 +85,7 @@ def dialogue(text: str, limit: int) -> str:
                     space = False
                 else:
                     token += ch
-            if token and (len(sjis(token)) > 32 or not add(token, space)):
+            if token and (len(sjis(token)) > LINE_WIDTH or not add(token, space)):
                 return out
     return out
 

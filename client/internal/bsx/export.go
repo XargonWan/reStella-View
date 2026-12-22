@@ -63,15 +63,45 @@ func Cut(s string, n int) string {
 	return out
 }
 
-// Dialogue wraps Latin words and Japanese glyphs before encoding. CR costs one byte.
+// Dialogue wraps Latin words and Japanese glyphs before encoding. CR costs one byte. Leading spaces of a paragraph
+// (ASCII or full-width, e.g. a Margin indent) are kept and count toward the line width.
 func Dialogue(s string, limit int) string {
-	const width = 32
+	return wrap(s, limit, "", true)
+}
+
+// LineWidth is the BS-X dialogue box width in Shift-JIS cells (3 lines per page; measured with the real BIOS).
+const LineWidth = 32
+
+// MarginIndent is the indent Margin puts before every line: a full-width space for text with Japanese glyphs, else
+// one ASCII space. The BIOS text boxes have no inner padding, so the indent detaches the text from the border.
+func MarginIndent(s string) string {
+	for _, r := range s {
+		if len(SJIS(string(r))) > 1 {
+			return "\u3000"
+		}
+	}
+	return " "
+}
+
+// Margin wraps s like Dialogue and starts every line with MarginIndent(s), all within limit Shift-JIS bytes.
+func Margin(s string, limit int) string {
+	if strings.TrimSpace(s) == "" {
+		return ""
+	}
+	return wrap(s, limit, MarginIndent(s), false)
+}
+
+// wrap breaks s at LineWidth cells. indent starts every line; with keepLeading each paragraph's own leading
+// whitespace is its indent instead.
+func wrap(s string, limit int, indent string, keepLeading bool) string {
+	const width = LineWidth
 	out, line := "", ""
+	fresh := true // only the indent so far on this line
 	add := func(token string, space bool) bool {
 		sep := ""
-		if line != "" {
-			if len(SJIS(line))+len(SJIS(token))+1 > width {
-				sep = "\n"
+		if !fresh {
+			if gap := map[bool]int{true: 1}[space]; len(SJIS(line))+len(SJIS(token))+gap > width {
+				sep = "\n" + indent
 			} else if space {
 				sep = " "
 			}
@@ -80,11 +110,12 @@ func Dialogue(s string, limit int) string {
 			return false
 		}
 		out += sep + token
-		if sep == "\n" {
-			line = token
+		if strings.HasPrefix(sep, "\n") {
+			line = indent + token
 		} else {
 			line += sep + token
 		}
+		fresh = false
 		return true
 	}
 	for i, paragraph := range strings.Split(strings.ReplaceAll(strings.ReplaceAll(s, "\r\n", "\n"), "\r", "\n"), "\n") {
@@ -93,8 +124,19 @@ func Dialogue(s string, limit int) string {
 				break
 			}
 			out += "\n"
-			line = ""
 		}
+		if keepLeading {
+			indent = paragraph[:len(paragraph)-len(strings.TrimLeft(paragraph, " \u3000"))]
+		}
+		start := indent
+		if strings.TrimSpace(paragraph) == "" {
+			start = ""
+		}
+		if len(SJIS(out+start)) > limit {
+			break
+		}
+		out += start
+		line, fresh = start, true
 		for _, word := range strings.Fields(paragraph) {
 			token := ""
 			space := true

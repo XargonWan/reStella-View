@@ -30,7 +30,7 @@ func shopData(now time.Time) *station.Data {
 
 // ShopDirectorySHA is the SHA-256 of BSX0122-0.bin for shopData at 2026-12-22 05:00 UTC (14:00 JST), checked by the
 // Python test too.
-const ShopDirectorySHA = "f19e25da8dd426d7345096061068eedd4a287b5b0b19f919c9b882e6a26df30e"
+const ShopDirectorySHA = "f8e534b057caee7482ecdcbe47e16726dde506e3f11886cac4468186482f1da3"
 
 func TestShopsOpenInTheirWindowsWithOneSouvenir(t *testing.T) {
 	now := time.Date(2026, 12, 22, 5, 0, 0, 0, time.UTC) // 14:00 JST: Convenience, Beach, Dr. Hiroshi open; Sewerage closed

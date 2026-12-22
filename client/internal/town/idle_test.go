@@ -28,10 +28,10 @@ func TestEmptyBuildingShowsIdleLineWithWhatIsOnAirElsewhere(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := b.Folders[0].Message; got != "NEWS STAND - On air now: Wild Guns." {
+	if got := b.Folders[0].Message; got != " NEWS STAND - On air now: Wild\n Guns." {
 		t.Fatalf("news wall message %q", got)
 	}
-	if got := b.Folders[1].Message; got != "Games" {
+	if got := b.Folders[1].Message; got != " Games" {
 		t.Fatalf("a slot without idle lines keeps its greeting, got %q", got)
 	}
 	if got := idleMessage(d, d.Station.Slots[0], "ja"); !strings.Contains(got, "Wild Guns") || !strings.HasPrefix(got, "放送中") {

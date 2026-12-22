@@ -6,7 +6,7 @@ from restella_launcher import bsx_export as bx
 from restella_launcher import town
 
 # ShopDirectorySHA in client/internal/town/shop_test.go
-GO_DIRECTORY_SHA = "f19e25da8dd426d7345096061068eedd4a287b5b0b19f919c9b882e6a26df30e"
+GO_DIRECTORY_SHA = "f8e534b057caee7482ecdcbe47e16726dde506e3f11886cac4468186482f1da3"
 
 
 def _station():

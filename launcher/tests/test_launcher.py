@@ -280,7 +280,7 @@ def test_town_build_limits_and_ready_only(env, capsys):
     welcome, _, directory, *_ = chans
     assert len(bx.sjis(welcome.text)) <= 99
     folder = directory.folders[0]
-    assert len(bx.sjis(folder.name)) <= 20 and len(folder.files) == 1 and folder.files[0].desc == "Now: Show A"   # interlude not ready -> skipped
+    assert len(bx.sjis(folder.name)) <= 20 and len(folder.files) == 1 and folder.files[0].desc == " Now: Show A"   # interlude not ready -> skipped
     # The real BS-X BIOS never lists a file whose program number is 0 (checked in Snes9x with the real BIOS).
     assert folder.files[0].program != 0
 

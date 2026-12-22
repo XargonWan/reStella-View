@@ -92,3 +92,18 @@ Protocol: `slots[].idle` is a new optional station field (schema `station.schema
 it keeps showing the greeting. The RetroXR client must port `idleMessage` (same rotation and `{on_air}` rule).
 Test kit: `probe -poke FRAME:sHEX=VAL` writes the BS-X SRAM (e.g. `1990:s962=1` gives the Transfer Device on a
 disposable save), then `X` opens the town map.
+
+## Text margin (all generated texts)
+
+The BIOS text boxes have no inner padding, so text used to touch the left border. Every text the town writes
+(welcome, folder greetings and idle lines, resident lines, shop greetings, file descriptions) is now pre-wrapped
+at 32 Shift-JIS cells and each line starts with one space (a full-width space for Japanese): Go `bsx.Margin` /
+`town.applyMargin`, Python `bsx_export.margin` / `town._apply_margin`, same output (`margin_test.go`,
+`test_margin.py`). The indent counts toward the 254/99-byte limits. Item descriptions are a single line in a
+25-column box: indent only, keep them under 24 columns. `Dialogue` keeps a paragraph's leading spaces, so the
+exporter passes a pre-wrapped text unchanged; Japanese glyphs no longer reserve a phantom space cell (16 glyphs
+per line incl. the indent). No line-start rule for Japanese punctuation (kinsoku) yet.
+
+Verified in the real BIOS (probe screenshots, English BIOS, World and `-lang ja`): Transfer Device map texts
+(Tofu Hall, News Wall, Broadcast Station) and Dr. Hiroshi's line in English and Japanese show a one-character gap
+from the border, with no word split across lines.

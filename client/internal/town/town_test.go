@@ -62,7 +62,7 @@ func TestBuildListsOnlyReadyContentPerBuilding(t *testing.T) {
 	if len(bsx.SJIS(b.Folders[0].Name)) > 20 {
 		t.Fatal("building name must fit 20 bytes")
 	}
-	if f := b.Folders[0].Files[0]; f.Desc != "Now on air: T ok" || f.StartH != 10 {
+	if f := b.Folders[0].Files[0]; f.Desc != " Now on air: T ok" || f.StartH != 10 {
 		t.Fatalf("file: %+v", f)
 	}
 	content, err := Prepare(d, ix, sys, "en")
@@ -409,7 +409,7 @@ func TestResidentsSpeakTheStationLinesAndUnknownIDsRaiseNoFlag(t *testing.T) {
 		}
 	}
 	want := []string{"ねこ一", "ねこ二"}[int(now.Unix()/7200)%2]
-	if msgs[40] != want || msgs[33] != "こんにちは！" || len(msgs) != 2 {
+	if msgs[40] != "\u3000"+want || msgs[33] != "\u3000こんにちは！" || len(msgs) != 2 {
 		t.Fatalf("resident folders %q, want 40=%q, 33 fallback, no 44", msgs, want)
 	}
 }

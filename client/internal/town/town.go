@@ -213,7 +213,26 @@ func BuildWith(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time
 		}
 		b.Folders = append(b.Folders, &bsx.Folder{Name: name, Message: bsx.Cut(festiveLine(line, id, d.Now, jp), 254), Type: 1, ID: byte(id), Mugshot: 16})
 	}
+	applyMargin(b)
 	return b, nil
+}
+
+// applyMargin pre-wraps every text the town writes and indents each line (bsx.Margin), so it does not touch the
+// left border of the BIOS boxes. Item descriptions are one line in a 25-column box: indent only.
+func applyMargin(b *bsx.Broadcast) {
+	b.WelcomeTx = bsx.Margin(b.WelcomeTx, 99)
+	for _, fo := range b.Folders {
+		fo.Message = bsx.Margin(fo.Message, 254)
+		for _, f := range fo.Files {
+			f.Desc = bsx.Margin(f.Desc, 254)
+		}
+		for i := range fo.Items {
+			if it := &fo.Items[i]; it.Desc != "" {
+				ind := bsx.MarginIndent(it.Desc)
+				it.Desc = ind + bsx.Cut(it.Desc, 36-len(bsx.SJIS(ind)))
+			}
+		}
+	}
 }
 
 // EndClock is the end time written in a file's broadcast window. A window crossing local midnight keeps its real

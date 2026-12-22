@@ -200,7 +200,21 @@ def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=N
         line = lines[shift % len(lines)] if lines else (
             dialogue.get(f"npc_{npc}", {}).get(language) or ("こんにちは！" if jp else "Hello!"))
         directory.folders.append(bx.Folder(name=RESIDENTS[npc], message=_cut(_festive_line(line, npc, state, jp), 254), type=1, id=npc))
+    _apply_margin(welcome, directory)
     return [welcome, town, directory, time_bsx, time_game]
+
+
+def _apply_margin(welcome, directory) -> None:
+    """Mirror of Go town.applyMargin: pre-wrap and indent every text so it does not touch the BIOS box border."""
+    welcome.text = bx.margin(welcome.text, 99)
+    for fo in directory.folders:
+        fo.message = bx.margin(fo.message, 254)
+        for f in fo.files:
+            f.desc = bx.margin(f.desc, 254)
+        for it in fo.items:
+            if it.desc:
+                ind = bx.margin_indent(it.desc)
+                it.desc = ind + _cut(it.desc, 36 - len(bx.sjis(ind)))
 
 
 def _festive_line(line, npc, state, jp):
