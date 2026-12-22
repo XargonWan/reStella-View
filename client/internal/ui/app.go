@@ -21,6 +21,7 @@ import (
 	"github.com/hajimehoshi/ebiten/v2/audio"
 	"github.com/hajimehoshi/ebiten/v2/inpututil"
 
+	"github.com/XargonWan/reStella-View/client/internal/bsx"
 	"github.com/XargonWan/reStella-View/client/internal/config"
 	"github.com/XargonWan/reStella-View/client/internal/corefind"
 	"github.com/XargonWan/reStella-View/client/internal/libretro"
@@ -83,8 +84,11 @@ type Game struct {
 		hasEntry    bool
 		content     string // what the core was given, so Reset can start it again
 		town        bool   // it is the BS-X town (Reset rebuilds the broadcast from the current schedule)
+		returnTown  bool   // a standalone game started from a town marker: leaving it goes back to the town
 	}
-	offered      []offeredRow // what the BS-X was handed when the town last started
+	townB        *bsx.Broadcast // the town generation the BS-X holds now (extended.go checks markers against it)
+	bridgeOff    bool           // the core cannot carry the Extended Broadcast bridge: no markers in town
+	offered      []offeredRow   // what the BS-X was handed when the town last started
 	offeredAt    time.Time
 	offeredKey   string
 	liveBusy     bool       // live.go: a broadcast update is being exported
@@ -300,7 +304,7 @@ func (g *Game) enterTown() {
 		return
 	}
 	g.townMu.Lock()
-	path, b, err := town.PrepareBroadcast(d, g.ix, g.systemDir(), g.cfg.Lang)
+	path, b, err := town.PrepareBroadcastWith(d, g.ix, g.systemDir(), g.cfg.Lang, g.townOptions())
 	if err == nil {
 		err = livetown.Stamp(filepath.Dir(path), b) // live updates compare against this generation
 	}
@@ -312,8 +316,16 @@ func (g *Game) enterTown() {
 	g.mu.Lock()
 	g.offered, g.offeredAt = offeredRows(b), time.Now()
 	g.offeredKey, g.liveTried = broadcastKey(d), ""
+	g.townB = b
 	g.mu.Unlock()
 	g.startCore(path, townTitle, "", nil)
+	if g.core != nil && g.playing.town && !g.bridgeOff && town.HasMarkers(b) && !bridgeCapable(g.core) {
+		// Found out at boot, before anything runs: this core cannot report a selection, so the town is built again
+		// without markers and standalone games stay on their building cards.
+		g.bridgeOff = true
+		g.stopCore()
+		g.enterTown()
+	}
 }
 
 const (
@@ -351,6 +363,7 @@ func (g *Game) resetCore() {
 		e = &en
 	}
 	g.startCore(p.content, p.title, p.slot, e)
+	g.playing.returnTown = p.returnTown
 }
 
 func (g *Game) startCore(content, title, slot string, e *station.Entry) {
@@ -401,6 +414,7 @@ func (g *Game) startCore(content, title, slot string, e *station.Entry) {
 	g.mode = modeRunning
 	g.playing.title, g.playing.slot, g.playing.hasEntry = title, slot, e != nil
 	g.playing.content, g.playing.town = content, title == townTitle
+	g.playing.returnTown = false
 	g.resetArmed = time.Time{}
 	if e != nil {
 		g.playing.entry = *e
@@ -508,8 +522,9 @@ func (g *Game) Update() error {
 		g.checkLive()
 		g.pollGameInput()
 		g.core.Run()
-		if inpututil.IsKeyJustPressed(ebiten.KeyEscape) || g.runningClick() {
-			g.stopCore()
+		g.checkSelection()
+		if g.core != nil && (inpututil.IsKeyJustPressed(ebiten.KeyEscape) || g.runningClick()) {
+			g.leaveGame()
 		}
 		return nil
 	}

@@ -50,7 +50,7 @@ func (g *Game) liveUpdate(d *station.Data, key, content string) error {
 	if err != nil {
 		return err
 	}
-	b, err := town.Build(d, g.ix, g.systemDir(), g.cfg.Lang, time.Local)
+	b, err := town.BuildWith(d, g.ix, g.systemDir(), g.cfg.Lang, time.Local, g.townOptions())
 	if err != nil {
 		return err
 	}
@@ -62,6 +62,7 @@ func (g *Game) liveUpdate(d *station.Data, key, content string) error {
 	g.offeredKey = key
 	if changed {
 		g.offered, g.offeredAt = offeredRows(b), time.Now()
+		g.townB = b // markers of the previous generation are stale from now on
 	}
 	g.mu.Unlock()
 	if changed {
