@@ -6,6 +6,8 @@ import (
 
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/inpututil"
+
+	"github.com/XargonWan/reStella-View/client/internal/platform"
 )
 
 // textPrompt is a modal single-line text field with an on-screen keyboard (a phone has no other keyboard here; on
@@ -15,6 +17,64 @@ type textPrompt struct {
 	buf         string
 	upper       bool
 	onOK        func(string)
+	pasted      chan string // clipboard text read in the background (pasteInto), taken by updatePrompt
+	pasting     bool
+}
+
+// readClipboard is platform.ReadClipboard; a test stands it in.
+var readClipboard = platform.ReadClipboard
+
+// promptMax is the longest text a prompt holds.
+const promptMax = 200
+
+// insert appends pasted or typed text: printable ASCII only (line breaks and tabs dropped, so a copied link with a
+// trailing newline pastes clean), cut at promptMax.
+func (p *textPrompt) insert(s string) {
+	for _, r := range s {
+		if len(p.buf) >= promptMax {
+			return
+		}
+		if r >= 32 && r < 127 {
+			p.buf += string(r)
+		}
+	}
+}
+
+// paste reads the clipboard off the UI thread; the text lands in the field on a later frame (or a message if no
+// clipboard could be read). One read at a time.
+func (g *Game) paste(p *textPrompt) {
+	if p.pasting {
+		return
+	}
+	p.pasting = true
+	if p.pasted == nil {
+		p.pasted = make(chan string, 1)
+	}
+	go func() {
+		s, err := readClipboard()
+		if err != nil {
+			g.say("Paste: %v", err)
+			s = ""
+		}
+		p.pasted <- s
+	}()
+}
+
+// takePaste puts a finished clipboard read into the field.
+func (p *textPrompt) takePaste() {
+	select {
+	case s := <-p.pasted:
+		p.pasting = false
+		p.insert(s)
+	default:
+	}
+}
+
+// pasteChord reports Ctrl+V, Cmd+V or Shift+Insert pressed this frame.
+func pasteChord() bool {
+	mod := ebiten.IsKeyPressed(ebiten.KeyControl) || ebiten.IsKeyPressed(ebiten.KeyMeta)
+	return mod && inpututil.IsKeyJustPressed(ebiten.KeyV) ||
+		ebiten.IsKeyPressed(ebiten.KeyShift) && inpututil.IsKeyJustPressed(ebiten.KeyInsert)
 }
 
 var kbRows = []string{"1234567890", "qwertyuiop", "asdfghjkl-", "zxcvbnm.:/"}
@@ -55,14 +115,12 @@ func (p *textPrompt) layout() (rect, rect, []kbKey) {
 				if p.upper {
 					c = strings.ToUpper(c)
 				}
-				if len(p.buf) < 200 {
-					p.buf += c
-				}
+				p.insert(c)
 			}})
 		}
 		y += kh + 6
 	}
-	bw := (w - 32 - 3*6) / 4
+	bw := (w - 32 - 4*6) / 5
 	acts := []struct {
 		label string
 		fn    func(p *textPrompt)
@@ -73,6 +131,7 @@ func (p *textPrompt) layout() (rect, rect, []kbKey) {
 				p.buf = p.buf[:len(p.buf)-1]
 			}
 		}},
+		{"Paste", nil},
 		{"Cancel", nil},
 		{"OK", nil},
 	}
@@ -84,10 +143,11 @@ func (p *textPrompt) layout() (rect, rect, []kbKey) {
 
 func (g *Game) updatePrompt() {
 	p := g.prompt
-	for _, r := range ebiten.AppendInputChars(nil) {
-		if r >= 32 && r < 127 && len(p.buf) < 200 {
-			p.buf += string(r)
-		}
+	p.takePaste()
+	if pasteChord() {
+		g.paste(p)
+	} else {
+		p.insert(string(ebiten.AppendInputChars(nil)))
 	}
 	if (inpututil.IsKeyJustPressed(ebiten.KeyBackspace) || inpututil.KeyPressDuration(ebiten.KeyBackspace) > 30 && inpututil.KeyPressDuration(ebiten.KeyBackspace)%3 == 0) && p.buf != "" {
 		p.buf = p.buf[:len(p.buf)-1]
@@ -100,10 +160,14 @@ func (g *Game) updatePrompt() {
 		g.finishPrompt()
 		return
 	}
-	x, y, ok := g.pressed()
-	if !ok {
-		return
+	if x, y, ok := g.pressed(); ok {
+		g.promptClick(x, y)
 	}
+}
+
+// promptClick routes a press at layout point (x, y) to the key under it.
+func (g *Game) promptClick(x, y int) {
+	p := g.prompt
 	_, _, keys := p.layout()
 	for _, k := range keys {
 		if !k.r.contains(x, y) {
@@ -114,6 +178,8 @@ func (g *Game) updatePrompt() {
 			g.prompt = nil
 		case "OK":
 			g.finishPrompt()
+		case "Paste":
+			g.paste(p)
 		default:
 			k.act(p)
 		}
