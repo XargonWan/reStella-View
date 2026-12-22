@@ -41,9 +41,9 @@ func (g *Game) drawReceiver(dst *ebiten.Image, x, y, w float64, maxRows int) flo
 		drawText(dst, wrapOne(message, w-20, 13), x+10, y+34, 13, colMuted, false)
 		return h + 6
 	}
-	message := fmt.Sprintf("Offered at %s. Reset to refresh.", at.Format("15:04"))
+	message := fmt.Sprintf("Offered at %s. New programmes arrive live: walk out to town and back home.", at.Format("15:04"))
 	if changed {
-		message = "Broadcast changed. Save your game before resetting."
+		message = "Broadcast changing... if it does not update, save and Reset."
 	}
 	drawText(dst, wrapOne(message, w-20, 12), x+10, y+30, 12, colMuted, false)
 	yy := y + 52

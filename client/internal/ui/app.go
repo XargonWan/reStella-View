@@ -24,6 +24,7 @@ import (
 	"github.com/XargonWan/reStella-View/client/internal/config"
 	"github.com/XargonWan/reStella-View/client/internal/corefind"
 	"github.com/XargonWan/reStella-View/client/internal/libretro"
+	"github.com/XargonWan/reStella-View/client/internal/livetown"
 	"github.com/XargonWan/reStella-View/client/internal/resolve"
 	"github.com/XargonWan/reStella-View/client/internal/scan"
 	"github.com/XargonWan/reStella-View/client/internal/station"
@@ -86,8 +87,11 @@ type Game struct {
 	offered      []offeredRow // what the BS-X was handed when the town last started
 	offeredAt    time.Time
 	offeredKey   string
-	afterRefresh func()    // test hook: called when a refresh has finished
-	resetArmed   time.Time // first press of Reset; the second within resetConfirm restarts
+	liveBusy     bool       // live.go: a broadcast update is being exported
+	liveTried    string     // live.go: schedule key of the last live update started (not retried on failure)
+	townMu       sync.Mutex // one writer of the town folder at a time (enterTown vs a live update)
+	afterRefresh func()     // test hook: called when a refresh has finished
+	resetArmed   time.Time  // first press of Reset; the second within resetConfirm restarts
 
 	core     *libretro.Core
 	ring     *ring
@@ -295,20 +299,19 @@ func (g *Game) enterTown() {
 		g.say("No schedule yet")
 		return
 	}
+	g.townMu.Lock()
 	path, b, err := town.PrepareBroadcast(d, g.ix, g.systemDir(), g.cfg.Lang)
+	if err == nil {
+		err = livetown.Stamp(filepath.Dir(path), b) // live updates compare against this generation
+	}
+	g.townMu.Unlock()
 	if err != nil {
 		g.say("%v", err)
 		return
 	}
-	var rows []offeredRow
-	for _, fo := range b.Folders {
-		for _, f := range fo.Files {
-			rows = append(rows, offeredRow{building: fo.Name, title: f.Name, until: fmt.Sprintf("%02d:%02d", f.EndH, f.EndM), atHome: f.AtHome})
-		}
-	}
 	g.mu.Lock()
-	g.offered, g.offeredAt = rows, time.Now()
-	g.offeredKey = broadcastKey(d)
+	g.offered, g.offeredAt = offeredRows(b), time.Now()
+	g.offeredKey, g.liveTried = broadcastKey(d), ""
 	g.mu.Unlock()
 	g.startCore(path, townTitle, "", nil)
 }
@@ -502,6 +505,7 @@ func (g *Game) Update() error {
 		g.refresh(true)
 	}
 	if g.mode == modeRunning && g.core != nil {
+		g.checkLive()
 		g.pollGameInput()
 		g.core.Run()
 		if inpututil.IsKeyJustPressed(ebiten.KeyEscape) || g.runningClick() {
