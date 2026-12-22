@@ -4,7 +4,7 @@ and for the SatellaWave repository XML.
 """
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 from . import bsx_export as bx
 from .data import parse_utc
@@ -122,6 +122,43 @@ def fit_desc(line: str, title: str) -> str:
     t = bx.elide(title, lambda v: bx.fits(line.replace(title, v, 1), bx.DESC_WIDTH, bx.BOX_LINES))
     return line.replace(title, t, 1) if t else line
 
+JST = timezone(timedelta(hours=9), "JST")
+_MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+def next_clock(t: datetime, tz, language: str) -> str:
+    """{next} in the door box: "Dec 15 14:40" (en), "12/15 14:40" (ja). Mirror of Go town.NextClock."""
+    t = t.astimezone(tz)
+    if language == "ja":
+        return f"{t.month}/{t.day} {t:%H:%M}"
+    return f"{_MONTHS[t.month - 1]} {t.day} {t:%H:%M}"
+
+
+def plaza_line(plazas: list[dict], now: datetime, language: str, tz) -> str:
+    """Event Plaza folder message of an airing plaza, or "" (mirror of Go town.PlazaLine): the organiser line with the
+    next episode while a plaza with a message is on air, the construction line in the 2 days before a run's first
+    airing, the after-run line for one day after its last. A line that does not fit the 32x3 door box is dropped."""
+    def pick(m, nxt):
+        s = (m or {}).get(language) or (m or {}).get("en") or ""
+        if not s or ("{next}" in s and nxt is None):
+            return ""
+        s = s.replace("{next}", next_clock(nxt, tz, language)) if nxt else s
+        return s if bx.fits(s, bx.LINE_WIDTH, bx.BOX_LINES) else ""
+
+    on = next((p for p in plazas if p.get("xml") and p["_start"] <= now < p["_end"]), None)
+    if on:
+        return pick(on.get("message"), parse_utc(on["next"]) if on.get("next") else None)
+    for p in plazas:
+        if not p.get("run_start"):
+            continue
+        rs, re_ = parse_utc(p["run_start"]), parse_utc(p["run_end"])
+        if rs - timedelta(days=2) <= now < rs and (s := pick(p.get("construction"), rs)):
+            return s
+        if re_ <= now < re_ + timedelta(days=1) and (s := pick(p.get("after"), None)):
+            return s
+    return ""
+
+
 def end_clock(s: datetime, e: datetime) -> tuple:
     """End time written in a file's window (mirror of Go town.EndClock). A window crossing local midnight keeps its real
     end clock time: the real BIOS lists "23:30~ 0:30" and downloads the file (verified with client/cmd/probe). Only a
@@ -132,8 +169,9 @@ def end_clock(s: datetime, e: datetime) -> tuple:
 
 
 def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=None, town_state=None, variant=None,
-          plaza: str | None = None, now: datetime | None = None) -> list[bx.Channel]:
-    """plaza: the verified <eventplaza> XML of the event on air now (Station.plaza_on_air), or None."""
+          plaza: str | None = None, now: datetime | None = None, plaza_message: str = "") -> list[bx.Channel]:
+    """plaza: the verified <eventplaza> XML of the event on air now (Station.plaza_on_air), or None.
+    plaza_message: the Event Plaza organiser line (plaza_line), or ""."""
     """`rows` come from cli._rows (entries + requirements). Only READY entries become downloadable files."""
     used: set[int] = set()
 
@@ -183,10 +221,13 @@ def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=N
                 0x0103, next_program << 8, _cut(r["title"], 20), lci(), file_id=next_id, desc=_cut(fit_desc(line, r["title"]), 254), path=path,
                 autostart=1, at_home=not _soundlink(m), dest=bx.destination(size), month=s.month, day=s.day, start=(s.hour, s.minute), end=end))
             next_program += 1; next_id += 1
-        # Match the Go client: advertise the Event Plaza only with a download or a reconstructed building on air.
-        if sl["id"] == "event_plaza" and not folder.files and not plaza:
+        # Match the Go client: advertise the Event Plaza only with a download, a reconstructed building or an
+        # organiser line (plaza_line) on air.
+        if sl["id"] == "event_plaza" and not folder.files and not plaza and not plaza_message:
             continue
-        if not folder.files and (idle := idle_message(sl, rows, lang, default_slot)):
+        if sl["id"] == "event_plaza" and not folder.files and plaza_message:
+            folder.message = plaza_message
+        elif not folder.files and (idle := idle_message(sl, rows, lang, default_slot)):
             folder.message = _cut(idle, 254)
         directory.folders.append(folder)
     if plaza and directory.folders:

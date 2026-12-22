@@ -83,6 +83,11 @@ func BuildWith(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time
 	// The Event Plaza building of the event on air (hash already verified by station.loadPlazas). The BIOS shows
 	// whatever the directory carries, so outside the event window no plaza is exported at all.
 	plaza := d.PlazaOnAir(d.Now)
+	plazaTZ, plazaLang := tz, lang
+	if d.Variant == "jp" {
+		plazaTZ, plazaLang = JST, "ja"
+	}
+	plazaLine := PlazaLine(d, plazaLang, plazaTZ)
 	nextProg := uint16(FirstProgram)
 	var nextID byte
 	for _, sl := range slots {
@@ -153,11 +158,14 @@ func BuildWith(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time
 			nextProg++
 			nextID++
 		}
-		// Event Plaza is advertised only when a downloadable event or its reconstructed building is on air.
-		if sl.ID == "event_plaza" && len(fo.Files) == 0 && plaza == nil {
+		// Event Plaza is advertised only when a downloadable event, its reconstructed building or an organiser line
+		// (PlazaLine: next episode, construction, after-run) is on air.
+		if sl.ID == "event_plaza" && len(fo.Files) == 0 && plaza == nil && plazaLine == "" {
 			continue
 		}
-		if len(fo.Files) == 0 {
+		if sl.ID == "event_plaza" && len(fo.Files) == 0 && plazaLine != "" {
+			fo.Message = plazaLine
+		} else if len(fo.Files) == 0 {
 			if msg := idleMessage(d, sl, lang); msg != "" {
 				fo.Message = bsx.Cut(msg, 254)
 			}

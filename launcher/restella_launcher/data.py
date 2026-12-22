@@ -125,8 +125,14 @@ class Station:
             except (KeyError, ValueError):
                 continue
             if (end <= start or not re.fullmatch(r"plaza/[a-z0-9][a-z0-9_]{1,63}\.xml", p.get("url", ""))
-                    or p.get("reconstructed") is not True or end <= self.now or start > self.now + timedelta(days=8)):
+                    or p.get("reconstructed") is not True or start > self.now + timedelta(days=8)):
                 continue
+            if end <= self.now:   # kept only while its run's after-run line still shows (town.plaza_line)
+                try:
+                    if parse_utc(p["run_end"]) + timedelta(days=1) <= self.now:
+                        continue
+                except (KeyError, ValueError):
+                    continue
             ok = lambda b: hashlib.sha256(b).hexdigest() == p.get("sha256")
             cp = cache_dir() / "api" / p["url"]
             raw = cp.read_bytes() if cp.exists() else None

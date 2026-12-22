@@ -52,3 +52,28 @@ func TestPlazaFetchedByHashAndShownOnlyInItsWindow(t *testing.T) {
 		t.Fatalf("cached plaza missing: %v", err)
 	}
 }
+
+func TestEndedPlazaWindowKeptWhileItsAfterRunLineShows(t *testing.T) {
+	t.Setenv("RESTELLA_DATA_DIR", t.TempDir())
+	dir := fixture(t)
+	art := `<eventplaza name="Tent"></eventplaza>`
+	sum := sha256.Sum256([]byte(art))
+	good := hex.EncodeToString(sum[:])
+	write(t, dir, "plaza/tent.xml", art)
+	write(t, dir, "plaza/index.json", `{"protocol_version":1,"plazas":[
+	 {"id":"tent","event_id":"t1","title":"T","start":"2026-12-19T10:00:00Z","end":"2026-12-19T11:00:00Z","sha256":"`+good+`","url":"plaza/tent.xml","reconstructed":true,
+	  "run_start":"2026-12-19T10:00:00Z","run_end":"2026-12-19T11:00:00Z","after":{"en":"Thanks!"}},
+	 {"id":"tent","event_id":"t0","title":"T","start":"2026-12-18T10:00:00Z","end":"2026-12-18T11:00:00Z","sha256":"`+good+`","url":"plaza/tent.xml","reconstructed":true}]}`)
+	for _, tc := range []struct {
+		at   time.Time
+		want int
+	}{{time.Date(2026, 12, 20, 10, 59, 0, 0, time.UTC), 1}, {time.Date(2026, 12, 20, 11, 0, 0, 0, time.UTC), 0}} {
+		d, err := Load(dir, tc.at, true)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(d.Plazas) != tc.want || (tc.want == 1 && (d.Plazas[0].After["en"] != "Thanks!" || d.Plazas[0].RunEnd.IsZero())) {
+			t.Errorf("at %s: plazas %+v, want %d", tc.at, d.Plazas, tc.want)
+		}
+	}
+}

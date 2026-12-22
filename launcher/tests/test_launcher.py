@@ -525,3 +525,49 @@ def test_end_clock_keeps_cross_midnight_end():
 def test_destination_never_psram():
     from restella_launcher import bsx_export
     assert [bsx_export.destination(s) for s in (0x40000, 0x80000, 0x80001, 0x100000)] == [3, 3, 2, 2]
+
+
+def _plaza_line_fixture():
+    """Mirror of plazaLineFixture in client/internal/town/plazaline_test.go (same windows, same lines)."""
+    from restella_launcher.data import parse_utc
+    lines = lambda en, ja: {"en": en, "ja": ja}
+    p = {"_start": parse_utc("2026-12-15T12:00:00Z"), "_end": parse_utc("2026-12-15T12:20:00Z"), "xml": "<x/>",
+         "next": "2026-12-15T18:00:00Z", "run_start": "2026-12-15T12:00:00Z", "run_end": "2026-12-16T00:20:00Z",
+         "message": lines("Organiser: next episode {next}.", "かかりいん：つぎは{next}！"),
+         "construction": lines("Organiser: tent going up, opens {next}.", "かかりいん：テントは{next}から！"),
+         "after": lines("Organiser: thanks, heroes!", "かかりいん：ありがとう！")}
+    last = {**p, "_start": parse_utc("2026-12-16T00:00:00Z"), "_end": parse_utc("2026-12-16T00:20:00Z")}
+    del last["next"], last["message"]
+    return [p, last]
+
+
+@pytest.mark.parametrize("at,lang,zone,want", [
+    ("2026-12-15T12:05:00Z", "en", "UTC", "Organiser: next episode Dec 15 18:00."),
+    ("2026-12-15T12:05:00Z", "ja", "JST", "かかりいん：つぎは12/16 03:00！"),
+    ("2026-12-15T14:00:00Z", "en", "UTC", ""),
+    ("2026-12-13T11:59:00Z", "en", "UTC", ""),
+    ("2026-12-13T12:00:00Z", "en", "UTC", "Organiser: tent going up, opens Dec 15 12:00."),
+    ("2026-12-15T11:59:00Z", "ja", "JST", "かかりいん：テントは12/15 21:00から！"),
+    ("2026-12-16T00:10:00Z", "en", "UTC", ""),
+    ("2026-12-16T00:20:00Z", "en", "UTC", "Organiser: thanks, heroes!"),
+    ("2026-12-17T00:19:00Z", "ja", "JST", "かかりいん：ありがとう！"),
+    ("2026-12-17T00:20:00Z", "en", "UTC", ""),
+])
+def test_plaza_line_phases(at, lang, zone, want):
+    from restella_launcher import town
+    from restella_launcher.data import parse_utc
+    tz = town.JST if zone == "JST" else timezone.utc
+    assert town.plaza_line(_plaza_line_fixture(), parse_utc(at), lang, tz) == want
+
+
+def test_event_plaza_folder_carries_the_organiser_line():
+    from restella_launcher import town
+    st = {"slots": [{"id": "main", "name": "Main", "building_id": 2},
+                    {"id": "event_plaza", "name": "Event Plaza", "building_id": 15, "greeting": {"en": "Event Plaza greeting"}}]}
+    for msg, present in (("Organiser: next episode Dec 15 18:00.", True), ("", False)):
+        chans = town.build(st, {}, [], "en", tz=timezone.utc, plaza_message=msg)
+        d = next(c for c in chans if c.name == "Directory")
+        f = [fo for fo in d.folders if fo.id == 15 and fo.type == 0]
+        assert bool(f) == present
+        if present:
+            assert " ".join(f[0].message.split()) == msg

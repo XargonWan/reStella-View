@@ -241,8 +241,11 @@ def cmd_town(a, cfg: Config) -> int:
     if not os.path.isfile(bios):
         print("BS-X.bin not found in the system directory (use --system-dir / config).", file=sys.stderr); return E_NOT_READY
     rows = _rows(a, cfg, st, 80)
-    channels = town.build(st.station, st.catalog, rows, a.lang, tz=_dt.now().astimezone().tzinfo, town_state=st.current_town(), variant=st.variant,
-                          plaza=(st.plaza_on_air() or {}).get("xml"))
+    tz = _dt.now().astimezone().tzinfo
+    pl_tz, pl_lang = (town.JST, "ja") if st.variant == "jp" else (tz, a.lang)
+    channels = town.build(st.station, st.catalog, rows, a.lang, tz=tz, town_state=st.current_town(), variant=st.variant,
+                          plaza=(st.plaza_on_air() or {}).get("xml"),
+                          plaza_message=town.plaza_line(st.plazas, st.now, pl_lang, pl_tz))
     out = os.path.abspath(a.out) if a.out else str(cache_dir() / "town")
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out)

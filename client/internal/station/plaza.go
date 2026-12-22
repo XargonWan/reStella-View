@@ -23,9 +23,25 @@ type Plaza struct {
 	URL           string `json:"url"`
 	Reconstructed bool   `json:"reconstructed"`
 	Credit        string `json:"credit"`
-	Start, End    time.Time
-	XML           []byte
+	// Organiser lines (airing plazas): Message while on air, {next} = Next; Construction in the 2 days before
+	// RunStart ({next} = RunStart), After for one day after RunEnd. Keys en/ja.
+	Message                map[string]string `json:"message"`
+	NextS                  string            `json:"next"`
+	RunStartS              string            `json:"run_start"`
+	RunEndS                string            `json:"run_end"`
+	Construction           map[string]string `json:"construction"`
+	After                  map[string]string `json:"after"`
+	Start, End             time.Time
+	Next, RunStart, RunEnd time.Time
+	XML                    []byte
 }
+
+// AfterRun is how long the after-run line stays after a run's last airing; ConstructionLead how early the
+// construction line shows before its first airing.
+const (
+	AfterRun         = 24 * time.Hour
+	ConstructionLead = 48 * time.Hour
+)
 
 var plazaURL = regexp.MustCompile(`^plaza/[a-z0-9][a-z0-9_]{1,63}\.xml$`)
 
@@ -48,7 +64,11 @@ func (d *Data) loadPlazas(base string, refresh bool) {
 			continue
 		}
 		p.Start, p.End = s, e
-		if !e.After(d.Now) || s.After(d.Now.Add(plazaLookahead)) {
+		p.Next, _ = time.Parse(tsFmt, p.NextS)
+		p.RunStart, _ = time.Parse(tsFmt, p.RunStartS)
+		p.RunEnd, _ = time.Parse(tsFmt, p.RunEndS)
+		// A window already over is kept only while its run's after-run line still shows.
+		if (!e.After(d.Now) && !p.RunEnd.Add(AfterRun).After(d.Now)) || s.After(d.Now.Add(plazaLookahead)) {
 			continue
 		}
 		p.XML = getVerified(base, p.URL, p.SHA256, refresh)
