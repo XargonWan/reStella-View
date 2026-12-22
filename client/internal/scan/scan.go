@@ -132,6 +132,17 @@ func hashFile(path string) []Hit {
 func (ix *Index) Scan(dirs []string) (files, hashed int) {
 	seen := map[string]bool{}
 	for _, d := range dirs {
+		if _, err := os.Stat(d); err != nil {
+			// The folder is not there right now (an external drive not mounted yet, a share timing out): keep what
+			// was found in it last time instead of forgetting every ROM in it, which emptied the town.
+			prefix := filepath.Clean(d) + string(filepath.Separator)
+			for p := range ix.cache {
+				if strings.HasPrefix(p, prefix) {
+					seen[p] = true
+				}
+			}
+			continue
+		}
 		_ = filepath.WalkDir(d, func(p string, de fs.DirEntry, err error) error {
 			if err != nil || de.IsDir() || !(hasExt(p, romExts) || strings.HasSuffix(strings.ToLower(p), ".zip")) {
 				return nil
