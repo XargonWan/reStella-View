@@ -50,11 +50,11 @@ const plazaLookahead = 8 * 24 * time.Hour
 
 // loadPlazas reads the plaza index (optional: older stations have none) and fetches the plazas on air now or soon.
 // A file whose hash does not match is dropped, never shown.
-func (d *Data) loadPlazas(base string, refresh bool) {
+func (d *Data) loadPlazas(l *loader) {
 	var ix struct {
 		Plazas []Plaza `json:"plazas"`
 	}
-	if _, err := getJSON(base, "plaza/index.json", &ix, refresh); err != nil {
+	if err := l.get("plaza/index.json", &ix, true); err != nil {
 		return
 	}
 	for _, p := range ix.Plazas {
@@ -71,7 +71,7 @@ func (d *Data) loadPlazas(base string, refresh bool) {
 		if (!e.After(d.Now) && !p.RunEnd.Add(AfterRun).After(d.Now)) || s.After(d.Now.Add(plazaLookahead)) {
 			continue
 		}
-		p.XML = getVerified(base, p.URL, p.SHA256, refresh)
+		p.XML = getVerified(l.base, p.URL, p.SHA256, l.net)
 		d.Plazas = append(d.Plazas, p)
 	}
 }

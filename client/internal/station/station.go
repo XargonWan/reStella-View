@@ -157,7 +157,11 @@ const maxBytes = 32 << 20
 
 func fetch(base, rel string) ([]byte, error) {
 	if !strings.HasPrefix(base, "http://") && !strings.HasPrefix(base, "https://") {
-		return os.ReadFile(filepath.Join(base, rel))
+		b, err := os.ReadFile(filepath.Join(base, rel))
+		if errors.Is(err, os.ErrNotExist) {
+			return nil, fmt.Errorf("%s: %w", rel, errNotFound)
+		}
+		return b, err
 	}
 	if strings.HasPrefix(base, "http://") && !strings.Contains(base, "localhost") && !strings.Contains(base, "127.0.0.1") {
 		return nil, errors.New("refusing non-HTTPS station URL")
@@ -170,7 +174,7 @@ func fetch(base, rel string) ([]byte, error) {
 			resp.Body.Close()
 			switch {
 			case resp.StatusCode == 404:
-				return nil, fmt.Errorf("%s: not found", rel)
+				return nil, fmt.Errorf("%s: %w", rel, errNotFound)
 			case resp.StatusCode != 200:
 				last = fmt.Errorf("%s: HTTP %d", rel, resp.StatusCode)
 			case rerr != nil:
@@ -188,25 +192,65 @@ func fetch(base, rel string) ([]byte, error) {
 	return nil, last
 }
 
-// getJSON returns (fellBack, error). With refresh the network comes first, with an atomic cache write, and the cache is
-// the fallback; fellBack says the network was tried and failed. Without refresh the cache is read by choice and
-// fellBack is false: nothing failed, so nothing is "offline".
-func getJSON(base, rel string, v any, refresh bool) (bool, error) {
-	cp := filepath.Join(config.Sub("cache"), "api", filepath.FromSlash(rel))
-	if refresh {
-		if b, err := fetch(base, rel); err == nil && json.Unmarshal(b, v) == nil {
-			_ = os.MkdirAll(filepath.Dir(cp), 0o755)
-			if os.WriteFile(cp+".tmp", b, 0o644) == nil {
-				_ = os.Rename(cp+".tmp", cp)
-			}
-			return false, nil
+var errNotFound = errors.New("not found")
+
+func cacheDir() string { return filepath.Join(config.Sub("cache"), "api") }
+
+// loader reads one load's files from one source only: the network (net) or the cache, never a mix. A network load
+// keeps what it fetched in memory (got) and writes it to the cache only when the whole set is complete and consistent
+// (commit), so the cache always holds the last good snapshot. A Pages deploy serves 404 for some files and the new
+// version of others for a while; mixing such a generation into the cache once emptied the town after a Reset.
+type loader struct {
+	base   string
+	net    bool
+	got    map[string][]byte
+	failed []string // files the network load needed and could not get
+}
+
+// get decodes rel into v. With the network, a failure is recorded unless optional says a missing file is normal;
+// an optional file that is not found falls back to its cached copy (it is a separate file, no generation to mix).
+func (l *loader) get(rel string, v any, optional bool) error {
+	if !l.net {
+		b, err := os.ReadFile(filepath.Join(cacheDir(), filepath.FromSlash(rel)))
+		if err != nil {
+			return fmt.Errorf("%s unavailable and not cached", rel)
+		}
+		return json.Unmarshal(b, v)
+	}
+	b, err := fetch(l.base, rel)
+	if err == nil {
+		if err = json.Unmarshal(b, v); err == nil {
+			l.got[rel] = b
+			return nil
 		}
 	}
-	b, err := os.ReadFile(cp)
-	if err != nil {
-		return refresh, fmt.Errorf("%s unavailable and not cached", rel)
+	if optional && errors.Is(err, errNotFound) {
+		if cb, cerr := os.ReadFile(filepath.Join(cacheDir(), filepath.FromSlash(rel))); cerr == nil && json.Unmarshal(cb, v) == nil {
+			return nil
+		}
+		return err
 	}
-	return refresh, json.Unmarshal(b, v)
+	l.failed = append(l.failed, rel)
+	return err
+}
+
+// commit writes the fetched set into the cache: every file to a temporary name first, then all renamed, so a crash
+// or a full disk never leaves half a generation behind.
+func (l *loader) commit() {
+	var tmps [][2]string
+	for rel, b := range l.got {
+		cp := filepath.Join(cacheDir(), filepath.FromSlash(rel))
+		if os.MkdirAll(filepath.Dir(cp), 0o755) != nil || os.WriteFile(cp+".tmp", b, 0o644) != nil {
+			for _, t := range tmps {
+				_ = os.Remove(t[0])
+			}
+			return
+		}
+		tmps = append(tmps, [2]string{cp + ".tmp", cp})
+	}
+	for _, t := range tmps {
+		_ = os.Rename(t[0], t[1])
+	}
 }
 
 func isoWeek(t time.Time) string {
@@ -240,31 +284,68 @@ type scheduleIndex struct {
 }
 
 // LoadWith is Load with the schedule variant chosen by opt (see ChooseVariant).
+//
+// With refresh the whole set comes from the network and replaces the cache only when it is complete and consistent;
+// otherwise (offline, a Pages deploy half done, a catalog that does not know a programme on air) the previous good
+// snapshot is loaded from the cache and marked Offline. Without refresh the cache is read by choice (not Offline).
 func LoadWith(base string, now time.Time, refresh bool, opt Options) (*Data, error) {
+	if !refresh {
+		return load(&loader{base: base}, now, opt)
+	}
+	l := &loader{base: base, net: true, got: map[string][]byte{}}
+	d, err := load(l, now, opt)
+	if err == nil && len(l.failed) == 0 && d.consistent() {
+		l.commit()
+		return d, nil
+	}
+	c, cerr := load(&loader{base: base}, now, opt)
+	if cerr == nil {
+		c.Offline = true
+		return c, nil
+	}
+	if err == nil { // no snapshot yet: what the network gave is all there is
+		d.Offline = true
+		return d, nil
+	}
+	return nil, err
+}
+
+// consistent: every programme on air now is known to the catalog. A catalog and a schedule of different generations
+// drop entries from the town, so such a set is not a good snapshot.
+func (d *Data) consistent() bool {
+	for _, e := range d.Entries {
+		if !e.Start.After(d.Now) && d.Now.Before(e.End) && e.ContentID != "" {
+			if _, ok := d.Catalog[e.ContentID]; !ok {
+				return false
+			}
+		}
+	}
+	return true
+}
+
+type indexWeeks struct {
+	Weeks []string `json:"weeks"`
+}
+
+func load(l *loader, now time.Time, opt Options) (*Data, error) {
 	d := &Data{Now: now}
 	var cat struct {
 		Items []Manifest `json:"items"`
 	}
-	c1, err := getJSON(base, "catalog.json", &cat, refresh)
-	if err != nil {
-		return nil, err
-	}
-	d.Offline = c1
-	if c1 {
-		// The network just failed (after its retries): the other files go straight to the cache instead of each
-		// waiting through its own retries, which took minutes with no connection.
-		refresh = false
+	if err := l.get("catalog.json", &cat, false); err != nil {
+		return nil, err // with the network: nothing else is tried, the cache answers at once
 	}
 	d.Catalog = map[string]Manifest{}
 	for _, m := range cat.Items {
 		d.Catalog[m.ID] = m
 	}
-	_, _ = getJSON(base, "station.json", &d.Station, refresh)
+	_ = l.get("station.json", &d.Station, true)
 	d.Bios = DetectBios(opt.SystemDir, d.Station.Bios)
 	prefix := "schedules/"
 	d.VariantReason = "legacy"
 	var ix scheduleIndex
-	if _, err := getJSON(base, "schedules/index.json", &ix, refresh); err == nil && len(ix.Variants) > 0 {
+	listed := map[string]bool{} // weeks the index promises: missing one is a failure, not a week not yet published
+	if err := l.get("schedules/index.json", &ix, true); err == nil && len(ix.Variants) > 0 {
 		for id := range ix.Variants {
 			d.Variants = append(d.Variants, id)
 		}
@@ -288,6 +369,14 @@ func LoadWith(base string, now time.Time, refresh bool, opt Options) (*Data, err
 		}
 		d.Variant, d.VariantReason = v, why
 		prefix = "schedules/" + v + "/"
+		var w indexWeeks
+		if json.Unmarshal(ix.Variants[v], &w) == nil {
+			for _, k := range w.Weeks {
+				listed[k] = true
+			}
+		}
+	} else if l.net && err != nil && !errors.Is(err, errNotFound) {
+		l.failed = append(l.failed, "schedules/index.json")
 	}
 	zone := opt.Zone
 	if zone == "" {
@@ -302,11 +391,10 @@ func LoadWith(base string, now time.Time, refresh bool, opt Options) (*Data, err
 	}
 	for k := 0; k < 2; k++ {
 		var sc schedule
-		cached, err := getJSON(base, prefix+isoWeek(now.AddDate(0, 0, 7*k))+".json", &sc, refresh)
-		if err == nil {
+		week := isoWeek(now.AddDate(0, 0, 7*k))
+		if err := l.get(prefix+week+".json", &sc, !listed[week]); err == nil {
 			d.Entries = append(d.Entries, parseEntries(sc.Entries)...)
 			d.Town = append(d.Town, sc.Town...)
-			d.Offline = d.Offline || cached
 		}
 	}
 	live := false
@@ -316,18 +404,18 @@ func LoadWith(base string, now time.Time, refresh bool, opt Options) (*Data, err
 		}
 	}
 	if !live {
-		if err := d.loadFallback(base, prefix, refresh); err != nil {
+		if err := d.loadFallback(l, prefix); err != nil {
 			return nil, err
 		}
 	}
 	sort.SliceStable(d.Entries, func(i, j int) bool { return d.Entries[i].Start.Before(d.Entries[j].Start) })
-	d.loadPlazas(base, refresh)
+	d.loadPlazas(l)
 	return d, nil
 }
 
-func (d *Data) loadFallback(base, prefix string, refresh bool) error {
+func (d *Data) loadFallback(l *loader, prefix string) error {
 	var sc schedule
-	if _, err := getJSON(base, prefix+"fallback.json", &sc, refresh); err != nil {
+	if err := l.get(prefix+"fallback.json", &sc, false); err != nil {
 		return err
 	}
 	anchor, err := time.Parse(tsFmt, sc.Start)
