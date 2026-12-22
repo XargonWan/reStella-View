@@ -72,6 +72,14 @@ def idle_message(slot: dict, rows: list[dict], lang: str, default_slot: str, now
     sep, none = ("、", "ステーションの合間の番組") if lang == "ja" else (", ", "the station interlude")
     return line.replace("{on_air}", sep.join(titles) if titles else none)
 
+def end_clock(s: datetime, e: datetime) -> tuple:
+    """End time written in a file's window (mirror of Go town.EndClock). A window crossing local midnight keeps its real
+    end clock time: the real BIOS lists "23:30~ 0:30" and downloads the file (verified with client/cmd/probe). Only a
+    window of a day or more is clipped to 23:59."""
+    if (e - s).total_seconds() >= 86400:
+        return (23, 59)
+    return (e.hour, e.minute)
+
 
 def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=None, town_state=None, variant=None,
           plaza: str | None = None) -> list[bx.Channel]:
@@ -115,7 +123,7 @@ def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=N
                 continue
             path = str(materialize(r["requirements"]["files"][0]))
             s, e = _tm(r["start"], tz), _tm(r["end"], tz)
-            end = (e.hour, e.minute) if e.date() == s.date() else (23, 59)     # no cross-midnight windows
+            end = end_clock(s, e)
             size = len(open(path, "rb").read())
             line = entry_line(station, r, m, lang)["text"]
             portrait = m.get("mugshot")

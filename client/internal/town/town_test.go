@@ -377,3 +377,17 @@ func TestPlazaExportedOnlyWhileItsEventIsOnAir(t *testing.T) {
 		}
 	}
 }
+
+func TestEndClockKeepsCrossMidnightEnd(t *testing.T) {
+	cet := time.FixedZone("CET", 3600)
+	day := time.Date(2026, 12, 22, 23, 30, 0, 0, cet)
+	for _, tc := range []struct {
+		dur          time.Duration
+		wantH, wantM int
+	}{{30 * time.Minute, 0, 0}, {time.Hour, 0, 30}, {29 * time.Minute, 23, 59}, {20 * time.Hour, 19, 30}, {24 * time.Hour, 23, 59}} {
+		h, m := EndClock(day, day.Add(tc.dur))
+		if h != tc.wantH || m != tc.wantM {
+			t.Fatalf("%s: got %02d:%02d, want %02d:%02d", tc.dur, h, m, tc.wantH, tc.wantM)
+		}
+	}
+}

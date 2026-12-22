@@ -59,7 +59,7 @@ The XML written is *SatellaWave Repository XML v0.1* (`<bsx version="0.1">` with
 
 ## Not verified
 * The generated XML has **not** been opened in SatellaWave itself.
-* Downloading a programme from the town and running it, Memory Pack writes, time-window behaviour across midnight/time zones (the exporter uses local time and clips windows at midnight), the News Wall building, Windows/macOS.
+* Downloading a programme from the town and running it, Memory Pack writes, time zones (windows crossing midnight keep their real end time, verified in the BIOS list: see Midnight-reception-window), the News Wall building, Windows/macOS.
 * Verified on Linux with RetroArch + libretro Snes9x 1.63 and the maintainer's own BS-X BIOS and ROMs: the title screen, the welcome message from the generated broadcast, and the Broadcast Station building listing programmes with their time windows and dialogue.
 
 ## Goal

@@ -93,10 +93,7 @@ func Build(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Loc
 				continue
 			}
 			st, en := e.Start.In(tz), e.End.In(tz)
-			eh, em := en.Hour(), en.Minute()
-			if en.YearDay() != st.YearDay() {
-				eh, em = 23, 59 // no cross-midnight windows
-			}
+			eh, em := EndClock(st, en)
 			_, line := d.Line(&e, lang)
 			dest := byte(1)
 			if r.Files[0].Size > 0x80000 {
@@ -164,6 +161,17 @@ func Build(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Loc
 		b.Folders = append(b.Folders, &bsx.Folder{Name: name, Message: bsx.Cut(festiveLine(line, id, d.Now, jp), 254), Type: 1, ID: byte(id), Mugshot: 16})
 	}
 	return b, nil
+}
+
+// EndClock is the end time written in a file's broadcast window. A window crossing local midnight keeps its real
+// end clock time (23:30-0:30): verified with the real BIOS (client/cmd/probe), the Receive Program list shows
+// "23:30~ 0:30" and the file downloads, since the BIOS neither rejects an end earlier than the start nor enforces
+// the window. Only a window of a day or more, which a clock time cannot express, is clipped to 23:59.
+func EndClock(st, en time.Time) (h, m int) {
+	if en.Sub(st) >= 24*time.Hour {
+		return 23, 59
+	}
+	return en.Hour(), en.Minute()
 }
 
 // Residents names the BS-X person ids the town may raise (SatellaWave's people list). Only these get a flag and a

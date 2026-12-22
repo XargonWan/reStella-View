@@ -409,3 +409,10 @@ def test_empty_building_shows_its_idle_line_with_what_airs_elsewhere():
             {"slot": "games", "title": "Later", "on_air": False}]
     assert T.idle_message(slot, rows, "ja", "games") == "NEWS STAND - On air now: Wild Guns."
     assert T.idle_message({"id": "x"}, rows, "en", "games") == ""
+
+def test_end_clock_keeps_cross_midnight_end():
+    tz = timezone(timedelta(hours=1))
+    s = datetime(2026, 12, 22, 23, 30, tzinfo=tz)
+    assert town.end_clock(s, s + timedelta(hours=1)) == (0, 30)
+    assert town.end_clock(s, s + timedelta(minutes=29)) == (23, 59)
+    assert town.end_clock(s, s + timedelta(hours=24)) == (23, 59)

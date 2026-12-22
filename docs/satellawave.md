@@ -42,5 +42,5 @@ opened in SatellaWave itself (a Windows WinForms tool).
 Verified here on Linux with RetroArch + libretro Snes9x 1.63 and the user's own BS-X BIOS and ROMs: the BS-X title screen,
 the welcome message from the generated broadcast, and the Broadcast Station building listing programs with their time windows and the
 dialogue line ("Now on air: ...").
-Not verified: downloading a program from the town and running it, Memory Pack writes, time-window behaviour across midnight/time zones
-(the exporter uses local time and clips windows at midnight), the News Wall building, Windows/macOS.
+Not verified: downloading a program from the town and running it, Memory Pack writes, time zones
+(midnight-crossing windows keep their real end time, see docs/wiki/Midnight-reception-window.md), the News Wall building, Windows/macOS.
