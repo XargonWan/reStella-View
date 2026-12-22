@@ -42,7 +42,11 @@ def test_patch_is_tiny_and_text_only():
         ips = (ROOT / "station" / "bios-patches" / p["file"]).read_bytes()
         assert hashlib.sha256(ips).hexdigest() == p["patch_sha256"]
         assert len(ips) <= 256
-        assert all(c == 0 or 0x20 <= c <= 0x7e for c in ips[10:-3])   # our English + 0x00, no BIOS data
+        i = 5
+        while ips[i:i + 3] != b"EOF":                                  # every record: our English + 0x00, no BIOS data
+            n = int.from_bytes(ips[i + 3:i + 5], "big")
+            assert n > 0 and all(c == 0 or 0x20 <= c <= 0x7e for c in ips[i + 5:i + 5 + n])
+            i += 5 + n
 
 
 @pytest.mark.skipif(not os.environ.get("RESTELLA_TEST_BIOS"), reason="set RESTELLA_TEST_BIOS to a BS-X (En) (DRM-Free) dump")
@@ -51,7 +55,9 @@ def test_real_bios():
     out, ids = bp.apply(bios)
     assert ids == ["bsx-en-drmfree-viewnow"]
     assert b"View it now?\\n\\n\\x04Yes\\x12No" in out
-    assert sum(a != b for a, b in zip(out, bios)) <= 46
+    assert b"Hold B to dash a while.\x00" in out and b"Keeps your feet fresh.\x00" in out
+    assert b"\xf0C" not in out[0x44800:0x44A00]      # no '?????' item description placeholder left
+    assert sum(a != b for a, b in zip(out, bios)) <= 46 + 36 + 36
 
 
 def test_town_writes_patched_copy_and_keeps_user_file(env, monkeypatch, tmp_path):

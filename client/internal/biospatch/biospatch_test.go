@@ -65,12 +65,18 @@ func TestEmbeddedPatchIsOurTextOnly(t *testing.T) {
 		if len(ips) > 256 {
 			t.Fatalf("%s: %d bytes, a text patch should be tiny", p.ID, len(ips))
 		}
-		// Every payload byte is printable ASCII or the 0x00 terminator: our English, no BIOS data.
-		body := ips[5 : len(ips)-3]
-		for i := 5; i < len(body); i++ {
-			if c := body[i]; c != 0 && (c < 0x20 || c > 0x7e) {
-				t.Fatalf("%s: non-text byte 0x%02x in the payload", p.ID, c)
+		// Every payload byte of every record is printable ASCII or the 0x00 terminator: our English, no BIOS data.
+		for i := 5; i+5 <= len(ips)-3; {
+			n := int(ips[i+3])<<8 | int(ips[i+4])
+			if n == 0 {
+				t.Fatalf("%s: RLE record, a text patch has none", p.ID)
 			}
+			for _, c := range ips[i+5 : i+5+n] {
+				if c != 0 && (c < 0x20 || c > 0x7e) {
+					t.Fatalf("%s: non-text byte 0x%02x in the payload", p.ID, c)
+				}
+			}
+			i += 5 + n
 		}
 	}
 }
@@ -109,8 +115,13 @@ func TestApplyRealBIOS(t *testing.T) {
 	if !bytes.Equal(bios, before) {
 		t.Fatal("input modified")
 	}
-	if !bytes.Contains(out, []byte(`View it now?\n\n\x04Yes\x12No`)) {
-		t.Fatal("English text missing")
+	for _, s := range []string{`View it now?\n\n\x04Yes\x12No`, "Hold B to dash a while.\x00", "Keeps your feet fresh.\x00"} {
+		if !bytes.Contains(out, []byte(s)) {
+			t.Fatalf("English text %q missing", s)
+		}
+	}
+	if bytes.Contains(out[0x44800:0x44A00], []byte{0xF0, 0x43}) {
+		t.Fatal("a '?????' item description placeholder is left")
 	}
 	diff := 0
 	for i := range out {
@@ -118,7 +129,7 @@ func TestApplyRealBIOS(t *testing.T) {
 			diff++
 		}
 	}
-	if diff > 46 {
-		t.Fatalf("%d bytes changed, budget 46", diff)
+	if diff > 46+36+36 {
+		t.Fatalf("%d bytes changed, budget 118", diff)
 	}
 }

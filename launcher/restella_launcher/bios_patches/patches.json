@@ -6,9 +6,9 @@
       "file": "bsx-en-drmfree-viewnow.ips",
       "target_name": "BS-X (En) (DRM-Free)",
       "target_sha256": "35a2a8620c63019bde530c24603431e851185248a93d1b92e23fb5f8c869a88e",
-      "result_sha256": "73292ca18a003cc0cc91ee17284cee16c4bc135e4b073fcfdf04b5f3f65a8a49",
-      "patch_sha256": "f0f021dda9adc97dfb871945db75c1fb35b6cf5d2daf048d5c39d2708f40e8c8",
-      "description": "Translates the dialog the fan translation left in Japanese after a download inside a building ('すぐにご覧になりますか？ はい / いいえ') to 'View it now? Yes / No'.",
+      "result_sha256": "a9f32dab3f705097c60e3dc16b6851ff4e3caa92b869263f79325ef9e6a1705d",
+      "patch_sha256": "2609075403322790fed47036f6b13a4c2f816bb835be8f2eb1ef26390592f427",
+      "description": "Translates the dialog the fan translation left in Japanese after a download inside a building ('すぐにご覧になりますか？ はい / いいえ') to 'View it now? Yes / No', and gives Dr. Hiroshi's Sprint Shoes and Soap Shoes English descriptions in place of the '?????' placeholder.",
       "generator": "tools/bios-patches/make_bsx_en_viewnow.py"
     }
   ]
