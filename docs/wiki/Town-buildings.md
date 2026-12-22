@@ -197,14 +197,29 @@ downloaded game is not proven.
   Broadcast Station (World airs the translation at the same time); adjacent entries merge. **Precedence: an event
   plaza (the Christmas/New Year reStella Fest) always wins**; tent windows are cut around it, so the Christmas Eve
   Zelda marathon in the Event Plaza shows reStella Fest, as before.
-- Folder text: the plaza index carries the organiser line (`message` en/ja with `{next}` and `next` = start of the
-  next tent window), reconstructed, ours. **Not shown yet**: the clients still show the Event Plaza greeting; the
-  hook (use `message` with `{next}` in local time while a plaza is on air) belongs to `client/internal/town` and
-  the launcher's town owner.
+- Folder text (done, Go `town.PlazaLine`, launcher `town.plaza_line`, reconstructed lines ours, en/ja in
+  `station/plazas/airings.yml`). The Event Plaza folder (building 15) message is, in this order:
+  - **organiser line** while a tent window is on air: `message` with `{next}` = start of the next window, written
+    in the player's local time (Japan schedule: JST, in Japanese) as `Dec 15 14:40` / `12/15 23:40`;
+  - **construction line** (no plaza graphics: the empty lot plus the folder text) from 2 days before a run's first
+    airing: "a big tent is going up here! BS Zelda starts {next}" (the original built it over 4, later 2 or 1
+    days; one line instead of daily stages is our simplification);
+  - **after-run line** for 1 day after a run's last airing, an Omiki-style recap ("keep your score and password
+    safe").
+  A run = tent windows with gaps of at most 3 days (`plaza.RUN_GAP`); the index gives each window `run_start`,
+  `run_end`, `construction`, `after`. Between two episodes of a run and during the last episode (no `next`) the
+  standard greeting stays. A line that does not fit the 32x3 door box is dropped (greeting stays), and
+  `restella validate` checks all three with the longest time form. Caveat: `run_end` is computed from the
+  published weeks, so at the end of the publishing horizon a run may look over until the next week is published.
+- Real BIOS for the folder text (`probe -base build/site/api/v1`, CET host): at 2026-12-14T12:35 walking into the
+  tent doorway shows "Organiser: welcome to the BS Zelda tent, hero! Next episode: Dec 14 20:10." (19:10 UTC); at
+  2026-12-13T20:00 the Transfer Device shows "Event Plaza / Organiser: a big tent is going up here! BS Zelda starts
+  Dec 14 13:30." on the empty lot; at 2026-12-28T10:00 "Organiser: thanks, heroes! Keep your score and password
+  safe until the next run!". All fit 3 lines.
 - Real BIOS (`probe -base build/site/api/v1 -at 2026-12-22T19:05`, RetroXR snes9x core): probe prints
   `plaza bs_zelda_tent (event bs_zelda_tent_20261222T1900, ...) exported`; the tent stands on the lot left of the
   start, the braziers change between frames 12 apart, walking into the doorway and pressing A shows the name box
   "BS Zelda Tent" with the Event Plaza text. At 19:25 (outside the window) `no plaza on air`; on 24 Dec 19:00 the
   reStella Fest plaza is exported instead.
-- Not done: construction stages before a premiere, an Omiki-style line after the last episode, the secret
+- Not done: per-day construction stages (one line instead), the secret
   membership card (only once its item id and the Private House unlock are found in the BIOS).

@@ -14,7 +14,7 @@ Check list (details below):
 
 | # | Item | Kind | Go reference | Test to mirror |
 | --- | --- | --- | --- | --- |
-| 1 | Event Plaza index, fetch and encoder | protocol (optional) + export | `bsx/plaza.go`, `station/plaza.go` | `TestPlazaMatchesSatellaWave`, `TestPlazaFetchedByHashAndShownOnlyInItsWindow`, `TestPlazaExportedOnlyWhileItsEventIsOnAir` |
+| 1 | Event Plaza index, fetch and encoder | protocol (optional) + export | `bsx/plaza.go`, `station/plaza.go` | `TestPlazaMatchesSatellaWave`, `TestPlazaFetchedByHashAndShownOnlyInItsWindow`, `TestPlazaExportedOnlyWhileItsEventIsOnAir`, `TestPlazaLinePhases`, `TestEventPlazaFolderShowsTheOrganiserLine` |
 | 2 | `slots[].idle` lines | protocol (optional) | `town/idle.go` | `TestEmptyBuildingShowsIdleLineWithWhatIsOnAirElsewhere` |
 | 3 | Events table, npc ids up to 63 | protocol (schema) + town | `town.Events` | `TestResidentsSpeakTheStationLinesAndUnknownIDsRaiseNoFlag` |
 | 4 | 16 buildings | station data | `town.BuildWith` | `TestNativeBroadcastAcrossBuildings` |
@@ -46,6 +46,13 @@ Go paths are under `client/internal/`; Python equivalents under `launcher/restel
   (= `testdata/plaza/plaza.xml`). Directory goldens that differ per case: basic `644192f4...6d48`, padded
   `2f644714...e189`, still `88248909...7d70` (`BSX0122-0.bin.golden`; full hashes with `sha256sum`).
 - Details and evidence: [Event Plaza upstream plan](Event-Plaza-upstream-plan).
+- Organiser lines (airing plazas, `station/plazas/airings.yml`): index fields `message`+`next`, `run_start`,
+  `run_end`, `construction`, `after` (all optional). Keep an ended window while `now < run_end + 1 day`. Event
+  Plaza folder message (also listed with no file and no plaza): on air -> `message` with `{next}`; else
+  `run_start - 2 days <= now < run_start` -> `construction` (`{next}` = run_start); `run_end <= now < run_end +
+  1 day` -> `after`; else nothing. `{next}` = `Jan 2 15:04` (en) / `1/2 15:04` (ja), local time; the Japan schedule
+  uses JST and `ja`. Drop a line that does not fit 32x3 (`bsx.Fits`). Port `town.PlazaLine`/`NextClock`; test
+  table `TestPlazaLinePhases` (`town/plazaline_test.go`, same cases as `test_plaza_line_phases`).
 
 ## 2. Idle lines (`slots[].idle`)
 
