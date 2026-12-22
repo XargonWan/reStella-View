@@ -21,7 +21,16 @@ uv run restella-launcher town --xml preview.xml --out build/town
 
 Open preview.xml as a repository in SatellaWave. It is a snapshot of the current broadcast, not a weekly calendar. Inspect the welcome, town status, directory folders, file channels and reception windows. Edit the appropriate building, programme title, description and local file reference. Keep titles within 20 Shift-JIS bytes, descriptions within 254 bytes, and welcome text within 99 bytes. Use File > Export to generate local BSX channel files. Test locally with your own BS-X BIOS and Snes9x; do not overwrite your regular saves.
 
-SatellaWave XML export from reStella is supported for a subset of channels; opening/editing it in SatellaWave and full reception are not yet verified end to end. Shops, custom scripts and some expansion channels are not supported. SatellaWave does not currently import a weekly schedule into reStella, and its binary exports are not the submission format.
+Next to preview.xml the launcher writes preview.xml.restella.json: a local sidecar that maps each file back to its schedule entry. It contains your local paths, so never share or commit it. After saving your edits in SatellaWave, turn them into event files:
+
+```sh
+uv run restella sw-import preview.xml           # preview: what changed, what it does to the published weeks
+uv run restella sw-import preview.xml --apply   # type "apply" to write station/events/sw_*.yml
+```
+
+The preview writes nothing. It shows every field you changed, the override events it proposes (new or moved files, changed reception windows, a different file matched by its hash against the catalog), what would leave and enter the published weeks, and the edits that the schedule cannot carry (descriptions, folder text, NPC flags, shop items, welcome text, patches, scripts, removed files). Those are reported, never silently dropped, and nothing is written for them. A file whose hash is not in the catalog, or matches more than one entry, blocks `--apply`. Review the generated YAML like a hand-written event (section 3).
+
+What SatellaWave keeps when it saves the file was checked by running SatellaWave's own load/save code headless (a real station snapshot came back byte-identical); the Windows GUI itself and reception in the BIOS of an imported edit are not verified. Patch channels and scripts are kept in the XML but not exported by reStella. Details: [SatellaWave interoperability](SatellaWave-interoperability), [SatellaWave gaps](SatellaWave-gaps). SatellaWave's binary exports are not the submission format.
 
 ## 3. Submit the actual event
 
