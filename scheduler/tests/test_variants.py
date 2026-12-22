@@ -235,3 +235,48 @@ def test_loader_rejects_bad_translation_links(data):
     c3["tr_y"] = {**base, "id": "tr_y", "languages": ["en"], "translation_of": ids[1], "files": []}
     with pytest.raises(L.DataError, match="itself a translation"):
         L.check_references(st, c3, ev)
+
+
+def test_apply_overrides_changes_only_its_own_window_in_every_variant(tmp_path):
+    """An override must not reshuffle the rest of an already derived variant week (World was re-localised whole)."""
+    import shutil, yaml
+    from pathlib import Path
+    from restella_scheduler.loader import parse_utc
+    root = Path(__file__).resolve().parent / "fixtures"
+    shutil.copytree(root / "station", tmp_path / "station")
+    shutil.copytree(root.parents[2] / "protocol", tmp_path / "protocol")
+    sp = tmp_path / "station" / "station.yml"
+    doc = yaml.safe_load(sp.read_text())
+    doc["variants"] = [WORLD, JP]
+    sp.write_text(yaml.safe_dump(doc))
+    for f in (tmp_path / "station" / "catalog").glob("*.json"):
+        m = json.loads(f.read_text()); m["languages"] = ["en"] if "orbit" in f.stem else ["ja"]; f.write_text(json.dumps(m))
+    assert main(["--root", str(tmp_path), "generate", "--week", WEEK]) == 0
+    sched = tmp_path / "station" / "schedules"
+    before = {v: json.loads((sched / v / f"{WEEK}.json").read_text()) for v in ("jp", "world")}
+    slot = before["jp"]["entries"][0].get("slot")
+    ov = {"id": "emergency", "title": "Emergency", "start": "2026-12-23T10:07:00Z", "duration_minutes": 30,
+          "content": ["demo_comet_quest"], "priority": 100, "override": True, "replay": False}
+    if slot:
+        ov["slot"] = slot
+    (tmp_path / "station" / "events" / "emergency.yml").write_text(yaml.safe_dump(ov))
+    assert main(["--root", str(tmp_path), "apply-overrides", "--week", WEEK]) == 0
+    s, t = parse_utc(ov["start"]), parse_utc("2026-12-23T10:37:00Z")
+
+    def outside(d):
+        return [e for e in d["entries"] if e.get("slot") != slot or parse_utc(e["end"]) <= s or parse_utc(e["start"]) >= t]
+
+    for v in ("jp", "world"):
+        after = json.loads((sched / v / f"{WEEK}.json").read_text())
+        assert after["revision"] == before[v]["revision"] + 1
+        pieces = [e for e in after["entries"] if e.get("truncated") and e not in before[v]["entries"]]
+        assert len(pieces) <= 2, f"{v}: only the two neighbours of the window may be cut"
+        assert [e for e in outside(after) if e not in pieces] == outside(before[v]), f"{v}: entries outside the window changed"
+        inside = [e for e in after["entries"] if e.get("slot") == slot and parse_utc(e["start"]) >= s and parse_utc(e["end"]) <= t]
+        assert inside and all(e.get("event_id") == "emergency" or e.get("localized_from") == "demo_comet_quest" for e in inside)
+        assert after.get("town") == before[v].get("town")
+    assert main(["--root", str(tmp_path), "validate"]) == 0
+    # A second run is a no-op.
+    snap = (sched / "world" / f"{WEEK}.json").read_bytes()
+    assert main(["--root", str(tmp_path), "apply-overrides", "--week", WEEK]) == 0
+    assert (sched / "world" / f"{WEEK}.json").read_bytes() == snap

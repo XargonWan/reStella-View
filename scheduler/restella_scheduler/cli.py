@@ -184,17 +184,27 @@ def cmd_generate(root: Path, args) -> int:
 
 def cmd_overrides(root: Path, args) -> int:
     station, catalog, events = _load_all(root)
-    for vid, d in _all_dirs(root, station):
+    base = _base_variant(station)
+    based: dict[str, tuple[dict, list[str]]] = {}
+    # The base first: another variant is re-derived from the spliced base week (never re-localised from its own,
+    # already derived entries, which reshuffled every later programme of the building).
+    for vid, d in sorted(_all_dirs(root, station), key=lambda x: x[0] != base):
         targets = [d / f"{args.week}.json"] if args.week else sorted(d.glob("????-W??.json"))
         for path in targets:
             if not path.exists():
                 print(f"{path.name}: not published"); continue
             doc = json.loads(path.read_text())
-            new, applied = g.splice_overrides(doc, catalog, events)
-            if not applied:
-                continue
-            if vid and vid != _base_variant(station):
-                new = V.localize(new, catalog, station, V.variant(station, vid))
+            if vid and vid != base:
+                if path.name not in based:
+                    continue
+                bdoc, applied = based[path.name]
+                new = V.localize(bdoc, catalog, station, V.variant(station, vid))
+                new["revision"] = doc["revision"] + 1
+            else:
+                new, applied = g.splice_overrides(doc, catalog, events)
+                if not applied:
+                    continue
+                based[path.name] = (new, applied)
             probs = g.check_schedule(new, catalog)
             if probs:
                 print("\n".join(f"ERROR {path.name}: {p}" for p in probs)); return 1

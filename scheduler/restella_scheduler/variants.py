@@ -82,9 +82,10 @@ def localize(doc: dict, catalog: dict, station: dict, v: dict) -> dict:
     pool = _pool(v, catalog)
     own = translations_of(catalog)
     filler = station["filler_content"]
-    recent: dict[str, list[str]] = {}
+    recent: dict[tuple, list[str]] = {}
     keep = max(1, len(pool) // 2)
-    rngs: dict[str, random.Random] = {}
+    rngs: dict[tuple, random.Random] = {}
+    overrides = set(doc.get("overrides", []))
     out = []
     for i, e in enumerate(sorted(doc["entries"], key=lambda x: (x["slot"] if "slot" in x else "", x["start"]))):
         m = catalog.get(e["content_id"])
@@ -99,9 +100,11 @@ def localize(doc: dict, catalog: dict, station: dict, v: dict) -> dict:
             out.append({**e, "content_id": tr, "title": rep["title"], "category": rep["category"],
                         "localized_from": e["content_id"], "id": f"{stamp}-{slot}-{tr}"})
             continue
-        rng = rngs.setdefault(slot, _rng(doc["seed"], v["id"], slot))
+        # An override draws from its own stream, so splicing it in never shifts the other blocks of the slot.
+        key = (slot, e["event_id"]) if e.get("event_id") in overrides else (slot,)
+        rng = rngs.setdefault(key, _rng(doc["seed"], v["id"], "|".join(key)))
         if pool:
-            seen = recent.setdefault(slot, [])
+            seen = recent.setdefault(key, [])
             cands = [c for c in pool if c not in seen] or pool
             choice = rng.choice(cands)
             seen.append(choice)
@@ -135,9 +138,12 @@ def _world_timeline(doc, catalog, station, v):
             sc["auto"] = False
         elif m.get("translation_of"):
             sc["auto"] = True
+    # Overrides are spliced in AFTER the rotation, exactly like `apply-overrides` does on the base week: as fixed
+    # events they would move every later programme of the slot, so an override would rewrite the published World week.
+    overrides = set(doc.get("overrides", []))
     events = {}
     for e in doc["entries"]:
-        if e.get("source") != "event" or not e.get("event_id"):
+        if e.get("source") != "event" or not e.get("event_id") or e["event_id"] in overrides:
             continue
         key = (e["event_id"], e.get("slot"))
         events.setdefault(key, []).append(e)
@@ -152,4 +158,13 @@ def _world_timeline(doc, catalog, station, v):
         result = g.generate_fallback(st, cat)
     else:
         result, _ = g.generate_week(st, cat, fixed, doc["week"])
-    return {**doc, "entries": result["entries"], "town": result["town"], "slots": result["slots"]}
+    entries = result["entries"]
+    default = (result.get("slots") or [g.DEFAULT_SLOT["id"]])[0]
+    spliced: dict[tuple, list[dict]] = {}
+    for e in doc["entries"]:
+        if e.get("source") == "event" and e.get("event_id") in overrides:
+            spliced.setdefault((e["event_id"], e.get("slot", default)), []).append(dict(e))
+    for (_, slot), rows in sorted(spliced.items()):
+        rows.sort(key=lambda e: e["start"])
+        entries = g.splice_window(entries, rows, slot, parse_utc(rows[0]["start"]), parse_utc(rows[-1]["end"]), default)
+    return {**doc, "entries": entries, "town": result["town"], "slots": result["slots"]}

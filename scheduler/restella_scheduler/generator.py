@@ -542,6 +542,20 @@ def generate_fallback(station: dict, catalog: dict) -> dict:
     return doc
 
 
+def splice_window(entries: list[dict], new: list[dict], slot: str, s: datetime, t: datetime, default: str) -> list[dict]:
+    """Put `new` into [s,t) of one slot: entries overlapping the window are truncated at its edges, the rest kept."""
+    kept: list[dict] = []
+    for e in entries:
+        es, et = parse_utc(e["start"]), parse_utc(e["end"])
+        if e.get("slot", default) != slot or not _overlaps(es, et, s, t):
+            kept.append(e); continue
+        if es < s:
+            kept.append({**e, "end": fmt_utc(s), "truncated": True})
+        if et > t:
+            kept.append({**e, "start": fmt_utc(t), "id": f"{t.strftime('%Y%m%dT%H%M')}-{slot}-{e['content_id']}", "truncated": True})
+    return sorted(kept + new, key=lambda e: (e["start"], e.get("slot", default)))
+
+
 def splice_overrides(doc: dict, catalog: dict, events: list[dict]) -> tuple[dict, list[str]]:
     """Apply override events to an already published schedule, touching only overlapping slots/times."""
     lo, hi = parse_utc(doc["start"]), parse_utc(doc["end"])
@@ -558,19 +572,12 @@ def splice_overrides(doc: dict, catalog: dict, events: list[dict]) -> tuple[dict
         slot = ev.get("slot", default)
         s = parse_utc(ev["start"]); t = s + ev["duration_minutes"] * MIN
         new = _clip(event_entries(ev, catalog, slot), lo, hi)
-        kept: list[dict] = []
         for e in entries:
-            es, et = parse_utc(e["start"]), parse_utc(e["end"])
-            if e.get("slot", default) != slot or not _overlaps(es, et, s, t):
-                kept.append(e); continue
-            if e.get("source") == "event" and e.get("event_id") != ev["id"] and (
+            if e.get("slot", default) == slot and _overlaps(parse_utc(e["start"]), parse_utc(e["end"]), s, t) and \
+                    e.get("source") == "event" and e.get("event_id") != ev["id"] and (
                     next((x for x in events if x["id"] == e.get("event_id")), {}).get("priority", 50) >= ev.get("priority", 50)):
                 raise ScheduleError(f"override {ev['id']!r} collides with event {e.get('event_id')!r} of >= priority")
-            if es < s:
-                kept.append({**e, "end": fmt_utc(s), "truncated": True})
-            if et > t:
-                kept.append({**e, "start": fmt_utc(t), "id": f"{t.strftime('%Y%m%dT%H%M')}-{slot}-{e['content_id']}", "truncated": True})
-        entries = sorted(kept + new, key=lambda e: (e["start"], e.get("slot", default)))
+        entries = splice_window(entries, new, slot, s, t, default)
         applied.append(ev["id"])
     out = {**doc, "entries": entries, "overrides": sorted(done | set(applied)), "revision": doc["revision"] + 1}
     return out, applied
