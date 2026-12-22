@@ -379,6 +379,33 @@ def _within(hour: int, window: tuple[int, int]) -> bool:
     return lo <= hour < hi if lo < hi else hour >= lo or hour < hi
 
 
+# Event people (editorial, docs/wiki/Original-town-story.md): flags that are not residents. Mr. Money (56/57/58 =
+# 500/1000/5000G) re-pays on every new appearance (the BIOS clears $0970-2 when a status lacks his flag), so each
+# amount appears ONCE per week for one 2-hour block; Fisher Take (46) fishes at dawn and dusk, four blocks a week.
+EVENT_PEOPLE = {46: "Fisher Take", 56: "Mr. Money", 57: "Mr. Money", 58: "Mr. Money"}
+MONEY_HOURS = (10, 22)          # JST window Mr. Money may appear in (Japan); World: any block, same UTC instant
+FISHER_HOURS = ((4, 8), (16, 20))
+FISHER_PER_WEEK = 4
+
+
+def event_blocks(seed: str, world: bool) -> dict[int, int]:
+    """Two-hour block index (0..83 from the week start, Monday 00 UTC) -> event person id, deterministic from the seed."""
+    rng = random.Random(f"{seed}|events")
+    taken: dict[int, int] = {}
+    jst = lambda b: (b * 2 + 9) % 24
+    def pick(ok, n, pid):
+        pool = [b for b in range(84) if b not in taken and (world or ok(jst(b)))]
+        for b in rng.sample(pool, n):
+            taken[b] = pid
+    days = list(range(7))
+    rng.shuffle(days)
+    for pid, day in zip((56, 57, 58), days):  # three different days, one block each
+        pool = [b for b in range(day * 12, day * 12 + 12) if b not in taken and (world or _within(jst(b), MONEY_HOURS))]
+        taken[rng.choice(pool)] = pid
+    pick(lambda h: any(_within(h, w) for w in FISHER_HOURS), FISHER_PER_WEEK, 46)
+    return taken
+
+
 def residents_at(local: datetime, world: bool = False) -> list[int]:
     """Residents who may be out at this JST time. World players live in every timezone, so World ignores the hours."""
     return sorted(i for i, w in RESIDENT_HOURS.items() if world or _within(local.hour, w))
@@ -400,6 +427,7 @@ def _base_doc(station, kind, week_id, start, end, seed, cat_version, config_hash
     # SatellaWave limits ordinary simultaneous NPC/event flags to five: one guide plus four residents.
     # Town time is JST for both variants, independent of the player's timezone.
     doc["town"] = []
+    events = event_blocks(seed, bool(station.get("_world")))
     for hour in range(0, 168, 2):
         begin = start + timedelta(hours=hour)
         local = begin + timedelta(hours=9)
@@ -409,6 +437,8 @@ def _base_doc(station, kind, week_id, start, end, seed, cat_version, config_hash
         if local.strftime("%m-%d") == "12-13" and 32 in pool and 32 not in residents:
             residents[-1] = 32
         guide = [mio_at(local), 6, 1][(hour // 2) % 3]
+        if hour // 2 in events:  # an event person takes the last resident place (SatellaWave's five-flag limit)
+            residents = residents[:3] + [events[hour // 2]]
         doc["town"].append({"start": fmt_utc(begin), "end": fmt_utc(begin + timedelta(hours=2)),
                             "fountain": month, "season": 1 + (month % 12) // 3,
                             "npcs": [guide] + residents})
