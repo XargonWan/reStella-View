@@ -123,6 +123,14 @@ class Item:
     usage: str
     price: int
     oneuse: bool = False
+    # SatellaWave lists shop items in the channel map too (type 5, usually 1.3.0.0, LCI 0000, autostart/dest 0)
+    service: int = 0x0103
+    program: int = 0
+    lci: int = 0
+    timeout: int = 10
+    autostart: int = 0
+    dest: int = 0
+    type: int = TYPE_FILE
 
 
 @dataclass
@@ -359,6 +367,7 @@ def export(channels: list[Channel], out_dir: Path, export_id: int = 0) -> list[P
     for ch in channels:
         if isinstance(ch, Directory):
             for fo in ch.folders:
+                ordered.extend(fo.items)
                 for f in fo.files:
                     ordered.extend(f.includes)
                     ordered.append(f)
@@ -375,7 +384,7 @@ def export(channels: list[Channel], out_dir: Path, export_id: int = 0) -> list[P
         for ch in ordered:
             if ch.service == svc:
                 m += bytes([ch.type, ch.program >> 8, ch.program & 0xFF, 0, 0, 0, 0, 0, ch.timeout >> 8, ch.timeout & 0xFF])
-                m.append(((ch.autostart | (ch.dest << 2)) & 0xFF) if isinstance(ch, File) else 0)
+                m.append(((ch.autostart | (ch.dest << 2)) & 0xFF) if isinstance(ch, (File, Item)) else 0)
                 m += bytes([ch.lci & 0xFF, ch.lci >> 8])
     if len(m) > 1485:
         raise ExportError("channel map too big")
