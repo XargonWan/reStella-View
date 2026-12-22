@@ -8,6 +8,8 @@
 * [Station data and contributing](Station-data-and-contributing)
 * [SatellaWave and the BS-X town](SatellaWave)
 * [Town buildings](Town-buildings)
+* [Midnight reception window](Midnight-reception-window)
+* [Extended Broadcast](Extended-Broadcast)
 * [Native economy research](Native-economy-research)
 * [GIGA earning feasibility](GIGA-earning-feasibility)
 * [Build your own client](Build-your-own-client)
