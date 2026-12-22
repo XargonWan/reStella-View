@@ -7,6 +7,7 @@ This wiki is the technical documentation. The user-facing overview is the [READM
 
 | Page | What it covers |
 |---|---|
+| [Status](Status) | what is original, verified, editorial or unverified, feature by feature |
 | [Architecture](Architecture) | components, data flow, design decisions, privacy and safety model |
 | [Protocol](Protocol) | the public HTTP/JSON API (v1), resources, client rules |
 | [Data formats](Data-formats) | `station.json`, manifests, schedules, events, seasonal rules |
@@ -24,5 +25,5 @@ There is a single station and a single schedule. Everything the service publishe
 the client matches the files you own by SHA-256, entirely offline from the station's point of view, and never uploads anything about your files.
 
 ## Status
-Working: scheduler, protocol v1, website, Python launcher, standalone Go client (Windows, Linux, Android), in-app updates, BS-X town broadcast (verified up to the building listing).
-Not done or not verified is stated explicitly on each page (see especially [SatellaWave](SatellaWave)).
+Working: scheduler (World / Japan variants), protocol v1, website, Python launcher, standalone Go client (Linux tested; Windows built and unit-tested in CI; Android built, not tried on a device), in-app updates, native BS-X town reception (programmes listed, downloaded and run).
+The feature-by-feature matrix, separating original behaviour, verified reStella work, editorial choices, unverified research and known limitations, is on [Status](Status).

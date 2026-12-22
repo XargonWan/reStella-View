@@ -26,7 +26,7 @@ The Python exporter (`launcher/restella_launcher/bsx_export.py`) is a port of Sa
 
 ## Configuring the broadcast
 All of it comes from `station/station.yml`:
-* **Buildings** = `slots`: `building_id` and `mugshot` are SatellaWave's indices (1 News Wall, 2 Broadcast Station, 7 Stadium, 10 Game Factory, 12 Game Museum, 15 Event Plaza; mugshots 0-16, 16 = BS-X logo). Add or change a slot there and give manifests `scheduling.slot`.
+* **Buildings** = `slots`: `building_id` and `mugshot` are SatellaWave's indices (e.g. 1 News Wall, 2 Broadcast Station, 7 Stadium, 10 Game Factory, 12 Game Museum, 15 Event Plaza, plus the ten buildings in [Town buildings](Town-buildings); mugshots 0-16, 16 = BS-X logo). Add or change a slot there and give manifests `scheduling.slot`.
 * **Greeting** per slot and language (`greeting.en/it/ja`, <= 254 Shift-JIS bytes) is the folder message shown in the building.
 * **Host and dialogue**: `characters`, `dialogue` templates; each entry's description in the building is the rendered `say` line.
 * **Welcome message**: `dialogue.welcome`.
@@ -43,24 +43,27 @@ python3 restella-launcher.pyz town --xml repo.xml --lang ja     # writes a Satel
 The XML written is *SatellaWave Repository XML v0.1* (`<bsx version="0.1">` with `<channel>` elements of type message, town, directory with `<folder>` / `<file>` children), generated according to SatellaWave's own `SaveBSXRepository` and checked in tests against the rules of its `LoadBSXRepository`.
 
 ## Support matrix (honest)
+The cross-feature summary is on [Status](Status); this table covers SatellaWave features only.
+
 | SatellaWave feature | reStella status |
 |---|---|
 | Message channel | exported and verified in the town |
-| Town status: APU, radio, NPC flags, fountain, season | Python exporter writes all of them; the Go client writes APU and radio only (NPC flags, fountain and season stay empty); none is configurable from `station.yml` yet |
-| Directory, folders (building id, mugshot, message, purpose, type) | exported and verified (building listing with time windows and dialogue) |
-| Download files with autostart, destination, time window | exported and verified up to the listing |
-| Shop folders / items (usage, price, one-use) | **not supported** |
-| Include files per file | **not supported** (the entry is written with no includes) |
-| Patch channels (`patchType`, `fileType`, `filePath`) | **not supported** |
-| Generic data channels | **not supported** |
-| Event Plaza (palette, map, animations, tiles, tileset, collisions, doors) and Event Plaza scripts | **not supported** |
-| Loading an arbitrary SatellaWave repository XML and exporting it | **not supported** (only the XML we generate) |
-| Reading back an XML edited in SatellaWave into the schedule | **not supported** |
+| Town status: APU, radio, NPC flags, fountain, season | both exporters write them; NPC flags come from the schedule's town roster (residents verified in the real BIOS, see [Original town story](Original-town-story)) |
+| Directory, folders (building id, mugshot, message, purpose, type) | exported and verified in the real BIOS (listing, windows, folder texts on the Transfer Device map) |
+| Download files with autostart, destination, time window | exported; native programmes downloaded and run by hand in the town |
+| Shop folders / items (usage, price, one-use) | read, written and exported by the Python exporter (goldens); the Go exporter does not yet list shop items in the channel map ([gaps](SatellaWave-gaps)) |
+| Include files per file | exported (Python and Go, goldens) |
+| Patch channels and script expansions | parsed, validated and written back byte for byte, **not exported** |
+| Event Plaza (palette, map, animations, tiles, tileset, collisions, doors) | exported byte-identical to SatellaWave (goldens) and verified in probe; scripts are kept, not run |
+| Loading an arbitrary SatellaWave repository XML and saving it | supported: load + save byte-identical to SatellaWave's own `SaveBSXRepository` ([interoperability](SatellaWave-interoperability)) |
+| Reading back an XML edited in SatellaWave into the schedule | `restella sw-import` (preview, `--apply` writes override events); snapshot-only fields are reported, not imported |
 
 ## Not verified
-* The generated XML has **not** been opened in SatellaWave itself.
-* Downloading a programme from the town and running it, Memory Pack writes, time zones (windows crossing midnight keep their real end time, verified in the BIOS list: see Midnight-reception-window), the News Wall building, Windows/macOS.
-* Verified on Linux with RetroArch + libretro Snes9x 1.63 and the maintainer's own BS-X BIOS and ROMs: the title screen, the welcome message from the generated broadcast, and the Broadcast Station building listing programmes with their time windows and dialogue.
+* The SatellaWave Windows GUI itself: only its load/save/export code ran, headless (`tools/sw-harness`).
+* BIOS reception of a schedule imported from an edited XML.
+* A clean download-close-reopen cycle of the Memory Pack, Windows/macOS hosts.
 
 ## Goal
-The project goal is that the BS-X part of the service is fully editable in SatellaWave and supports everything SatellaWave supports. The matrix above is the gap list; closing it means porting SatellaWave's repository loader/saver and the rest of `ExportBSX` and making a SatellaWave repository a first-class input of the pipeline. It is not done.
+The goal is that the BS-X part of the service is fully editable in SatellaWave and supports everything SatellaWave
+supports. It is not fully met: patch channels and scripts are not exported, the Go exporter lacks shop items in the
+channel map, and snapshot-only edits have no field in the schedule ([SatellaWave gaps](SatellaWave-gaps)).

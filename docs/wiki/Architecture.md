@@ -41,4 +41,4 @@ Decision records are in `docs/decisions/`:
 
 ## Levels
 * **Level 1**: the frontend prepares content locally and starts it through Libretro according to the schedule. Implemented.
-* **Level 2**: native Satellaview reception through the BS-X BIOS. Partially working through generated `BSX*.bin` broadcast files (the BS-X town lists the schedule); real satellite-hardware emulation is **not** implemented and not claimed. See [SatellaWave](SatellaWave).
+* **Level 2**: native Satellaview reception through the BS-X BIOS. Working through generated `BSX*.bin` broadcast files (the BS-X town lists, downloads and runs the programmes on air; see [Status](Status)); real satellite-hardware emulation is **not** implemented and not claimed. See [SatellaWave](SatellaWave).

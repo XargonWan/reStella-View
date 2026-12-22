@@ -1,6 +1,7 @@
 **reStella View**
 
 * [Home](Home)
+* [Status](Status)
 * [Architecture](Architecture)
 * [Protocol](Protocol)
 * [Data formats](Data-formats)

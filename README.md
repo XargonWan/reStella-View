@@ -17,7 +17,7 @@ See [docs/copyright.md](docs/copyright.md).
 
 | Component | State |
 |---|---|
-| Station data (catalog, events, config) | **working** (190 manifests of Satellaview content, hashes only) |
+| Station data (catalog, events, config) | **working** (217 catalog items incl. translations, hashes only) |
 | Scheduler (`scheduler/`) | **working**, tested, deterministic, published weekly by GitHub Actions |
 | Protocol v1 JSON Schemas (`protocol/`) | **working** |
 | GitHub Actions (CI, weekly publish, Pages, automatic releases) | **working** |
@@ -25,8 +25,10 @@ See [docs/copyright.md](docs/copyright.md).
 | Launcher CLI (`launcher/`) | **working** (schedule, hash matching, JSON `prepare`, BS-X town export), Linux tested |
 | Standalone client (`client/`, Go) | **working** on Linux (tested), Windows (built and unit-tested in CI), Android (built in CI, not tried on a device); in-app updates |
 | libreStella (C API) | draft header only - [libreStella/](libreStella/) |
-| BS-X town via SatellaWave format | partially working, see the [wiki](https://github.com/XargonWan/reStella-View/wiki) page "SatellaWave" |
+| BS-X town via SatellaWave format | **working**: native reception (list, download, run) verified in the real BIOS; SatellaWave load/save byte-identical; gaps listed on the wiki |
 | Satellaview hardware emulation (level 2) | not started, see [docs/emulation-notes.md](docs/emulation-notes.md) |
+
+**Feature-by-feature status** (original vs verified vs editorial vs unverified): wiki page [Status](https://github.com/XargonWan/reStella-View/wiki/Status).
 
 **Technical documentation:** the [project wiki](https://github.com/XargonWan/reStella-View/wiki) (protocol, data formats, scheduler, SatellaWave, building your own client, releases). Its source is `docs/wiki/`.
 
@@ -70,8 +72,9 @@ uv run restella-launcher launch now       # starts RetroArch with the current sh
 matching file. The core loads `BS-X.bin` from the system directory for BS-X ROMs (checked in the core source, see
 [docs/emulation-notes.md](docs/emulation-notes.md)). Keep saves/Memory Pack data in RetroArch's saves directory.
 
-Status: schedule, matching and command generation are tested; actually running a broadcast in RetroArch has not been verified
-end to end (no `BS-X.bin` was available in the test environment).
+Status: the BS-X town broadcast was run in RetroArch with the maintainer's own BIOS (listing, download and launch of
+native programmes). Stock Snes9x does not keep the Memory Pack across sessions; the standalone client uses the RetroXR/snes9x
+fork, which does. Details and open points: wiki [Status](https://github.com/XargonWan/reStella-View/wiki/Status).
 
 ## Layout
 
@@ -98,7 +101,7 @@ scripts/      Discord notifier, repository compliance check
   still go in `station/events/` by pull request.
 * **Series progression.** Multi-part programs (`scheduling.series`, e.g. *Zelda no Densetsu - Inishie no Sekiban* parts 1-4) air in
   order, one episode per week, Tuesday through Sunday, with daily repeat opportunities, then rest after the series ends.
-* **Slots** are the BS-X buildings (Broadcast Station, News Wall, Game Factory, Stadium, Game Museum, Event Plaza): parallel timelines, each with its own programme, paced like the original (20-min games, 10-min magazines, one-hour live SoundLink window; see [docs/history.md](docs/history.md)). Entries carry a host
+* **Slots** are the BS-X buildings (Broadcast Station, News Wall, Game Factory, Stadium, Game Museum, Event Plaza and ten more, see the wiki page Town buildings): parallel timelines, each with its own programme, paced like the original (20-min games, 10-min magazines, one-hour live SoundLink window; see [docs/history.md](docs/history.md)). Entries carry a host
   character and a dialogue template ([docs/satellawave.md](docs/satellawave.md)).
 * Order inside a slot: events (priority wins) -> premieres -> replays -> series blocks -> weighted filler honouring seasons, anniversaries,
   and minimum repeat intervals.

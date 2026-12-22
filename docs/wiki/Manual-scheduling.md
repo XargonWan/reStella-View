@@ -6,7 +6,7 @@ Help shape reStella View's programming! You do not need to be a developer. We we
 
 Choose a title, date, start time, duration, building and ordered list of programmes from the [catalog](https://github.com/XargonWan/reStella-View/tree/main/station/catalog). Check the [live schedule](https://xargonwan.github.io/reStella-View/) for conflicts. World targets English-playable content and international audiences; Japan includes Japanese programmes. Use UTC for submissions (JST is UTC+9). Ordinary episodic programming uses one episode per week, Tuesday through Sunday; propose exceptions explicitly as special events.
 
-Buildings: Broadcast Station (2), News Wall (1), Stadium (7), Game Factory (10), Game Museum (12), Event Plaza (15). Use the building appropriate to the content.
+Buildings: Broadcast Station (2), News Wall (1), Stadium (7), Game Factory (10), Game Museum (12), Event Plaza (15), and the ten more listed in [Town buildings](Town-buildings) (`slots` in `station/station.yml`). Use the building appropriate to the content.
 
 ## 2. Prototype with SatellaWave (optional)
 
