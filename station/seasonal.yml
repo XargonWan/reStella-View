@@ -48,6 +48,11 @@
   slot: event_plaza
   series: series_bs_zelda_no_densetsu_inishie_no_sekiban
   replay: true
+  plaza:     # reconstructed Event Plaza building (original reStella art, tools/plaza/make_synthetic_plaza.py)
+    id: restella_fest
+    sha256: c8a87cf8c22ae25777c4f676ec86a3543cde3d63eb3d9c2bb96cb217f60eb51e
+    reconstructed: true
+    credit: reStella View community (synthetic art, not the original broadcast)
 - id: new_year_eve
   title: New Year Grand Prix - BS F-Zero
   month_day: "12-31"
@@ -56,3 +61,8 @@
   slot: event_plaza
   series: series_bs_f_zero_grand_prix
   replay: true
+  plaza:     # reconstructed Event Plaza building (original reStella art, tools/plaza/make_synthetic_plaza.py)
+    id: restella_fest
+    sha256: c8a87cf8c22ae25777c4f676ec86a3543cde3d63eb3d9c2bb96cb217f60eb51e
+    reconstructed: true
+    credit: reStella View community (synthetic art, not the original broadcast)

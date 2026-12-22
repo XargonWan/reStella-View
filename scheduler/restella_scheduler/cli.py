@@ -10,6 +10,7 @@ from pathlib import Path
 
 from . import generator as g
 from . import loader as L
+from . import plaza as P
 from . import variants as V
 
 
@@ -61,6 +62,10 @@ def cmd_validate(root: Path, _a) -> int:
     y = datetime.now(timezone.utc).year
     g.seasonal_events(seasonal, catalog, datetime(y, 1, 1, tzinfo=timezone.utc), datetime(y + 1, 12, 31, tzinfo=timezone.utc))
     bad = 0
+    try:
+        plazas = P.check_plazas(root, events, seasonal)
+    except L.DataError as exc:
+        print(f"ERROR {exc}"); bad += 1; plazas = 0
     files = 0
     base = _base_variant(station)
     base_docs: dict[str, dict] = {}
@@ -90,7 +95,7 @@ def cmd_validate(root: Path, _a) -> int:
                 if want != doc:
                     print(f"ERROR {vid}/{p.name}: differs from the localisation of {base}/{p.name}"); bad += 1
     print(f"validated: {len(catalog)} catalog items, {len(events)} manual events, {len(seasonal)} seasonal rules, "
-          f"{files} schedule files, {bad} problem(s)")
+          f"{plazas} plaza(s), {files} schedule files, {bad} problem(s)")
     return 1 if bad else 0
 
 
@@ -199,7 +204,8 @@ def cmd_overrides(root: Path, args) -> int:
 
 
 def cmd_build(root: Path, args) -> int:
-    station, catalog, _ = _load_all(root)
+    station, catalog, events = _load_all(root)
+    seasonal = L.load_seasonal(root)
     out = Path(args.out)
     if out.exists():
         if any(out.iterdir()) and not (out / ".nojekyll").exists():
@@ -244,6 +250,20 @@ def cmd_build(root: Path, args) -> int:
         for m in (catalog[k] for k in sorted(catalog)) for f in m.get("files", []) if f["source"] == "user_provided"]
     _dump(api / "accepted-files.json", {"protocol_version": 1, "note": "Hashes of files the user must supply. "
           "reStella View does not distribute or link to these files.", "files": accepted})
+    # Event Plaza: each referenced plaza file plus its on-air windows, taken from the event entries of the base timeline.
+    P.check_plazas(root, events, seasonal)
+    base_dir = dict(_all_dirs(root, station)).get(base)
+    docs = [json.loads(p.read_text()) for p in sorted(base_dir.glob("*.json")) if p.name not in ("index.json", "fallback.json")]
+    years = {int(w[:4]) + k for w in weeks for k in (-1, 0)}
+    windows = P.plaza_windows(docs, P.event_refs(events, seasonal, years))
+    for w in windows:
+        (api / "plaza").mkdir(parents=True, exist_ok=True)
+        shutil.copy(P.plaza_path(root, w["id"]), api / "plaza" / f"{w['id']}.xml")
+    plaza_index = {"protocol_version": 1, "note": "Event Plaza buildings, reconstructed by reStella (the original "
+                   "broadcast data was never recovered). Show one only between its start and end, after checking its "
+                   "sha256.", "plazas": windows}
+    L.validate(plaza_index, "plaza-index", "plaza/index.json")
+    _dump(api / "plaza" / "index.json", plaza_index)
     shutil.copytree(root / "protocol" / "schemas", api / "schemas")
     (out / ".nojekyll").write_text("")
     print(f"built {out} ({len(weeks)} weekly schedules)")
