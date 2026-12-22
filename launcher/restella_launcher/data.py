@@ -86,6 +86,8 @@ class Station:
             self.station = {}
         self.variant, self.variant_reason, self.bios = self._pick_variant(refresh, variant)
         self._prefix = f"schedules/{self.variant}/" if self.variant else "schedules/"
+        from . import season as S
+        self.climate = S.resolve_climate(cfg.climate, self.variant, S.local_zone())
         slots = self.station.get("slots") or [{"id": "main"}]
         self.slot_order = [x["id"] for x in slots]
         self.offline = c1
@@ -177,7 +179,7 @@ class Station:
             for state in fb.get("town", []):
                 a = parse_utc(state["start"]) - anchor + base + k * loop
                 z = parse_utc(state["end"]) - anchor + base + k * loop
-                self.town.append({**state, "start": a.strftime(FMT), "end": z.strftime(FMT), "fountain": a.month, "season": 1 + a.month % 12 // 3})
+                self.town.append({**state, "start": a.strftime(FMT), "end": z.strftime(FMT), "fountain": a.month})
             for e in fb["entries"]:
                 s = parse_utc(e["start"]) - anchor + base + k * loop
                 t = parse_utc(e["end"]) - anchor + base + k * loop
@@ -186,11 +188,19 @@ class Station:
         self.fallback = True
 
     def current_town(self):
+        """Town status on air now; the season is chosen here from the player's climate (the published one is global):
+        Japan by the JST month, the others by the local month."""
+        from . import season as S
+        if self.variant == "jp":
+            month = self.now.astimezone(timezone(timedelta(hours=9))).month
+        else:
+            month = self.now.astimezone().month
+        season = S.season_for(month, getattr(self, "climate", "northern"))
         for state in self.town:
             if parse_utc(state["start"]) <= self.now < parse_utc(state["end"]):
-                return state
+                return {**state, "season": season}
         m = self.now.astimezone(timezone.utc).month
-        return {"fountain": m, "season": 1 + m % 12 // 3, "npcs": [1, 6]}
+        return {"fountain": m, "season": season, "npcs": [1, 6]}
 
     def slot_of(self, e: dict) -> str:
         return e.get("slot") or self.slot_order[0]

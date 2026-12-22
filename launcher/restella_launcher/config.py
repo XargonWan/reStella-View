@@ -35,6 +35,7 @@ class Config:
     rom_dirs: list[str] = field(default_factory=list)
     system_dir: str = ""                      # frontend system/BIOS directory containing BS-X.bin
     schedule_variant: str = "auto"            # auto | world | jp (auto: Japan if the language or the BS-X BIOS is Japanese)
+    climate: str = "auto"                     # town seasons (World): auto (OS timezone) | northern | southern | tropical
     language: str = ""                        # overrides the environment language for the variant choice (e.g. "ja")
     core_path: str = ""                       # Libretro core, e.g. snes9x_libretro.so
     frontend_command: list[str] = field(default_factory=lambda: ["retroarch"])
@@ -51,6 +52,9 @@ class Config:
         cfg.system_dir = os.environ.get("RESTELLA_SYSTEM_DIR", cfg.system_dir)
         cfg.core_path = os.environ.get("RESTELLA_CORE", cfg.core_path)
         cfg.schedule_variant = os.environ.get("RESTELLA_VARIANT", cfg.schedule_variant)
+        cfg.climate = os.environ.get("RESTELLA_CLIMATE", cfg.climate)
+        if cfg.climate not in ("northern", "southern", "tropical"):
+            cfg.climate = "auto"
         if os.environ.get("RESTELLA_FRONTEND"):
             import shlex
             cfg.frontend_command = shlex.split(os.environ["RESTELLA_FRONTEND"])

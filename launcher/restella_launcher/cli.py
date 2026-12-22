@@ -292,6 +292,7 @@ def main(argv: list[str] | None = None) -> int:
     common.add_argument("--no-scan", action="store_true", help="reuse the last scan instead of rescanning")
     common.add_argument("--now", help=argparse.SUPPRESS)
     common.add_argument("--system-dir"); common.add_argument("--core"); common.add_argument("--variant", choices=["auto", "world", "jp"], help="schedule variant (default: from the config; auto = Japan if language or BIOS is Japanese)"); common.add_argument("--slot", help="building/slot id for now/next")
+    common.add_argument("--climate", choices=["auto", "northern", "southern", "tropical"], help="town seasons for the World schedule (default: config/RESTELLA_CLIMATE; auto = from the OS timezone, decided locally)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("config", parents=[common], help="show/set configuration")
     c.add_argument("--base-url"); c.add_argument("--rom-dir", action="append"); c.add_argument("--frontend", help='e.g. "flatpak run org.libretro.RetroArch"')
@@ -312,6 +313,8 @@ def main(argv: list[str] | None = None) -> int:
         argv = ["gui"]                                    # double-click / plain run opens the window
     a = ap.parse_args(argv)
     cfg = Config.load()
+    if getattr(a, "climate", None):
+        cfg.climate = a.climate
     try:
         return a.fn(a, cfg)
     except DataUnavailable as exc:
