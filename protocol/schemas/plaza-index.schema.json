@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://restella-view.example/protocol/v1/plaza-index.schema.json",
+  "title": "reStella Event Plaza index (api/v1/plaza/index.json)",
+  "type": "object",
+  "required": [
+    "protocol_version",
+    "plazas"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "protocol_version": {
+      "const": 1
+    },
+    "note": {
+      "type": "string"
+    },
+    "plazas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "event_id",
+          "title",
+          "start",
+          "end",
+          "sha256",
+          "url",
+          "reconstructed"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_]{1,63}$"
+          },
+          "event_id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+          },
+          "end": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^plaza/[a-z0-9][a-z0-9_]{1,63}\\.xml$"
+          },
+          "reconstructed": {
+            "const": true
+          },
+          "credit": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

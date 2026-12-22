@@ -54,3 +54,21 @@ With no playable programme at all the station filler (`languages: ["any"]`) airs
 3. A BIOS is classified only by hash against `station.json` `bios[]` (`language`: `ja` | `en`, optional `drm_free`). A BIOS
    with an unknown hash gives no language information and must not be guessed from its name.
 4. If the chosen variant is not in the index, use `default`.
+
+## Event Plaza (added 2026-12, protocol_version stays 1: additive, optional)
+| Resource | Path | Schema |
+|---|---|---|
+| Plaza index | `plaza/index.json` | `schemas/plaza-index.schema.json` |
+| Plaza building | `plaza/<id>.xml` | one SatellaWave `<eventplaza>` element |
+
+1. The index may be missing (older stations): no plaza.
+2. Keep a plaza file only if its SHA-256 equals the index `sha256`.
+3. Export it as the directory's Event Plaza expansion (chunk 1, byte-identical to SatellaWave; goldens in
+   `client/internal/bsx/testdata/plaza/`) only while `start <= now < end`; outside the window the directory carries
+   none. While one is on air, list the `event_plaza` slot's folder (building 15) even with no file.
+4. `reconstructed` is always `true`: plazas are original reStella art, never the lost broadcast data.
+Events and seasonal rules reference a plaza with `plaza: {id, sha256, reconstructed: true, credit?}`.
+
+## Changelog
+- 2026-12: Event Plaza buildings (`plaza/index.json`, `plaza/<id>.xml`, `plaza` on events/seasonal rules).
+  Clients to update: Go client and launcher (done), RetroXR (to port, see the wiki page Event-Plaza-upstream-plan).

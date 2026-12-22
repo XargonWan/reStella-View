@@ -85,6 +85,34 @@
       "count": {
         "type": "integer",
         "minimum": 1
+      },
+      "plaza": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "sha256",
+          "reconstructed"
+        ],
+        "description": "Event Plaza building shown while the event is on air: station/plazas/<id>.xml (a SatellaWave <eventplaza> element, original community art only), published as api/v1/plaza/<id>.xml.",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9_]{1,63}$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "reconstructed": {
+            "const": true,
+            "description": "Always true: the original plaza data was never recovered; every plaza is a reStella reconstruction."
+          },
+          "credit": {
+            "type": "string",
+            "maxLength": 200
+          }
+        }
       }
     }
   }
