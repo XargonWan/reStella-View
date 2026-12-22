@@ -152,4 +152,4 @@ def _world_timeline(doc, catalog, station, v):
         result = g.generate_fallback(st, cat)
     else:
         result, _ = g.generate_week(st, cat, fixed, doc["week"])
-    return {**doc, "entries": result["entries"], "town": result["town"]}
+    return {**doc, "entries": result["entries"], "town": result["town"], "slots": result["slots"]}
