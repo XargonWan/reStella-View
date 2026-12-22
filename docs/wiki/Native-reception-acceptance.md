@@ -56,9 +56,18 @@ new exporter -> Picross's own backup-RAM prompt ("タモリのピクロスでは
 
 Other local dumps with a non-contiguous bitmap (header scan of 203 zips: 154 contiguous, 38 with a non-simple bitmap,
 7 without a header): *Gekkan Coin Toss - Deck 1* (`0x21`), *Waiwai Check - 3-7 Gou* (`0xC3`), *Waiwai Check 3-21
-Saihousou + Yuki no Waiwai Kids 3-16 Ban* (`0x47`); fixed by the same rule, not launched in the BIOS. The second
-programme of a combined dump (Bakushow, Yuki no Waiwai Kids) is still not exported on its own: that would need a
-catalog entry per programme.
+Saihousou + Yuki no Waiwai Kids 3-16 Ban* (`0x47`). Real BIOS, same keys, each programme first in the home list:
+Waiwai Check 3-21 runs (title screen). Gekkan Coin Toss gives Error 09 with the gathered blocks 0+5 AND with the old
+linear blocks 0-1; its whole 1 MiB file runs (title screen), so its bitmap is stale and its manifest carries
+`program_blocks: 255`. Waiwai Check 3-7 gives Error 09 with every layout tried (gathered 0,1,6,7, linear 0-3, blocks
+0,1,4,5, the whole file); the dump looks like a 512 KiB pack mirrored twice and stays unresolved.
+
+The second programme of a combined dump now airs on its own: manifest `files[].program_header` = byte offset of its
+BS header, and the resolver hands out that programme's blocks as a file of its own (spec and tests:
+[RetroXR porting](RetroXR-porting) section 13). Real BIOS: *Bakushow Mondai no Houkago Ousama - Kayoubi* (Picross
+8-13 dump, header 0x67FB0, bitmap 0x78) and *Yuki no Waiwai Kids 3-16 Ban* (Waiwai Check 3-21 dump, header 0x67FB0,
+bitmap 0xB8) are received and run (in-game menu / title screen). The Waiwai 3-7 dump's second header (*Waiwai Check
+3/14*, 0x27FB0, bitmap 0x3C) lies in a block its own bitmap does not name: refused by the resolver, no manifest.
 
 ### 3. Expired broadcasts leave, new ones appear
 

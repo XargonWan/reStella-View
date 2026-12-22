@@ -26,6 +26,7 @@ Check list (details below):
 | 10 | Memory Pack repair | core glue | `libretro.PackUsable`, `LoadBSX` | `TestPackUsableMatchesWhatTheBIOSAccepts`, `TestLoadBSXSetsAsideAPackWithoutHeader` |
 | 11 | Shop folders | export | `town.Shops`, `shopFolders`, `bsx` items | `TestShopsOpenInTheirWindowsWithOneSouvenir`, `TestShopItemRecord` |
 | 12 | Text margin / pre-wrap | export | `bsx.Margin` | `TestMarginIndentsEveryLineWithinTheBox` |
+| 13 | Pack dumps: block gathering, `program_header` / `program_blocks` | protocol (optional) + resolver + export | `bsx.programBlocks`, `bsx.SelectProgram`, `resolve.SelectProgram` | `TestSelectProgram*`, `TestCheckHandsOutTheSelectedProgrammeOfACombinedDump`, `TestExportGathersTheBlocksOfAPackDump` |
 
 Go paths are under `client/internal/`; Python equivalents under `launcher/restella_launcher/`.
 
@@ -135,6 +136,36 @@ re-check [Native economy research](Native-economy-research).
 Generated texts are pre-wrapped and indented one space per line (BIOS boxes have no padding), within the 254-byte
 Shift-JIS limit (`bsx.Margin`/`bsx.MarginIndent` in `bsx/export.go`, Python `bsx_export.margin`). Also in flux while this page was written: port the
 current `origin/main` version with its tests.
+
+## 13. Pack dumps: block gathering and programme selection
+
+Two exporter/resolver rules for 1 MiB Memory Pack dumps (protocol schema: two optional `files[]` fields).
+
+- Block gathering (export, commit `1cbe3ba`): a header bitmap at 0x7FD0/0xFFD0 that is non-contiguous, whose lowest
+  block holds the header and whose blocks all lie in the file, is read as those 128 KiB blocks in pack order
+  (`bsx.programBlocks`, Python `program_blocks`); anything else keeps the linear read. Tests:
+  `TestExportGathersTheBlocksOfAPackDump`, `TestProgramBlocksKeepsContiguousAndExtractedFiles` (payload SHA-256
+  `568ec7c7...` shared with Python).
+- `files[].program_header` (int, byte offset of a BS header in the content, copier header stripped) selects ANOTHER
+  programme of a combined dump; `files[].program_blocks` (1-255, bit i = block i) overrides a stale bitmap. The
+  resolver, not the town builder, turns such a file into the programme alone: `resolve.SelectProgram` ->
+  `bsx.SelectProgram(data, off, mask)` gathers the mask's (or the header bitmap's) blocks in pack order, refuses a
+  header outside the lowest block, and with a mask rewrites the copy's bitmap to `(1 << n) - 1` so the exporter sends
+  every block; the copy is cached as `cache/content/<sha256>/program-<off hex>-<mask 2 hex>.bs` and the hit's Size is
+  the copy's (so `Destination` is 3 for a 512 KiB programme). A selector that does not resolve makes the ROM missing.
+  Python: `resolve.materialize` / `requirements`, `bsx_export.select_program`. Tests:
+  `TestSelectProgramGivesTheSecondProgrammeAlone` (export SHA-256
+  `11cb6d61016912786c1312386d68ec70fa4627ab47a4cc1f7aebcbdd3c7e7b10`, same in Python),
+  `TestSelectProgramRefusesAWrongSelector`, `TestSelectProgramBlocksOverrideAStaleBitmap`,
+  `TestCheckHandsOutTheSelectedProgrammeOfACombinedDump`.
+- Catalog consequence: two manifests may share one ROM hash when their (`program_header`, `program_blocks`) differ
+  (`bs_bakushow_mondai_no_houkago_ousama_kayoubi` and `bs_yuki_no_waiwai_kids_3_16_ban` reuse the Picross 8-13 and
+  Waiwai Check 3-21 dumps). A hash-to-manifest map must allow several manifests per hash.
+- Real BIOS (probe, receive + view now): Bakushow Mondai Kayoubi and Yuki no Waiwai Kids run; Gekkan Coin Toss runs
+  only with `program_blocks: 255` (its bitmap 0x21 is stale: Error 09 with 2 blocks, gathered or linear); Picross 8-13
+  and Waiwai Check 3-21 run. Waiwai Check 3-7 gives Error 09 with every layout tried (linear, gathered, whole file,
+  blocks 0,1,4,5): unresolved, and its second programme (3-14, header 0x27FB0 in a block its bitmap 0x3C does not
+  name) has no manifest. See [Native reception acceptance](Native-reception-acceptance).
 
 ## Not to port
 
