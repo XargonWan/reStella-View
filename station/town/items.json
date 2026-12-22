@@ -5,7 +5,8 @@
     "https://wiki.superfamicom.org/bs-x-sram-map",
     "https://bsx.seesaa.net/article/47956451.html"
   ],
-  "notes": "ROM pointers are not broadcast IDs. Do not activate native items until purchase-to-ROM mapping is verified. one_use values are provisional. Unknown shop assignments are null.",
+  "sale_mechanism": "Verified in the BIOS (BS-X (En) DRM-Free, SHA-256 35a2a862...a88e): ROM items are never broadcast. When a broadcast shop folder (purpose 1) is opened, routine $88:BB23 prepends the ROM list chosen by the folder's kind and ID: building 6 Beach House $88:C16C (3 baits), building 8 Convenience Center $88:C153 (8 items), building 20 Sewerage $88:C17D (Genderbender, symbols, club card), NPC 1 Dr. Hiroshi $88:C176 (2 shoes; he also sells them with an empty folder, $99:DF24). Broadcast items follow, 10 entries in total. Purchase $88:BF7F stores TT 00 + ROM pointer for ROM items and updates the counters; a broadcast item becomes TT 01 + a copy in SRAM $506A whatever its name, so broadcast_id stays null. See docs/wiki/Native-economy-research.md.",
+  "notes": "ROM pointers are not broadcast IDs: a ROM item is put on sale by exporting a shop folder for its seller (sale_mechanism), never as a broadcast item. one_use values are provisional. Unknown shop assignments are null.",
   "items": [
     {
       "id": "transfer_device",
@@ -171,7 +172,7 @@
       },
       "price": 10000,
       "rom_pointer": "88CBA8",
-      "shop": null,
+      "shop": "sewerage",
       "one_use": null,
       "broadcast_id": null
     },
@@ -183,7 +184,7 @@
       },
       "price": 100000,
       "rom_pointer": "88CC37",
-      "shop": null,
+      "shop": "sewerage",
       "one_use": null,
       "broadcast_id": null
     },
@@ -195,7 +196,7 @@
       },
       "price": 100000,
       "rom_pointer": "88CCC6",
-      "shop": null,
+      "shop": "sewerage",
       "one_use": null,
       "broadcast_id": null
     },
@@ -207,7 +208,7 @@
       },
       "price": 50000,
       "rom_pointer": "88CD55",
-      "shop": null,
+      "shop": "sewerage",
       "one_use": false,
       "broadcast_id": null
     },
