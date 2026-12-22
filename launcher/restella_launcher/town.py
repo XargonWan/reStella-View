@@ -45,7 +45,9 @@ def _tm(iso: str, tz) -> datetime:
     return parse_utc(iso).astimezone(tz)
 
 
-def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=None, town_state=None, variant=None) -> list[bx.Channel]:
+def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=None, town_state=None, variant=None,
+          plaza: str | None = None) -> list[bx.Channel]:
+    """plaza: the verified <eventplaza> XML of the event on air now (Station.plaza_on_air), or None."""
     """`rows` come from cli._rows (entries + requirements). Only READY entries become downloadable files."""
     used: set[int] = set()
 
@@ -95,10 +97,12 @@ def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=N
                 0x0103, next_program << 8, _cut(r["title"], 20), lci(), file_id=next_id, desc=_cut(line, 254), path=path,
                 autostart=1, at_home=not _soundlink(m), dest=1 if size <= 0x80000 else 2, month=s.month, day=s.day, start=(s.hour, s.minute), end=end))
             next_program += 1; next_id += 1
-        # Match the Go client: do not advertise an empty Event Plaza.
-        if sl["id"] == "event_plaza" and not folder.files:
+        # Match the Go client: advertise the Event Plaza only with a download or a reconstructed building on air.
+        if sl["id"] == "event_plaza" and not folder.files and not plaza:
             continue
         directory.folders.append(folder)
+    if plaza and directory.folders:
+        directory.plazas.append(plaza.strip())
     jp = variant == "jp" if variant else lang == "ja"
     welcome.text = _cut("reStella Viewへようこそ！みんなでサテラビューを復活させるオープンソースプロジェクトだよ！" if jp else "Welcome to reStella View! An open, community-driven revival of the original Satellaview.", 99)
     shift = int(parse_utc(state["start"]).timestamp() // 7200) if state.get("start") else 0

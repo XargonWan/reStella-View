@@ -368,3 +368,33 @@ def test_at_home_is_one_bit_of_the_file_flags():
     off = bx._file_entry(bx.File(0x0103, 0, "P", 0x0127, file_id=1, desc="d", at_home=False), 0x80000)
     diff = [(a, b) for a, b in zip(on, off) if a != b]
     assert len(on) == len(off) and diff == [(0x00, 0x04)], "the bit means NOT at home: set for off"
+
+
+# ---- Event Plaza ----
+
+def test_town_carries_the_plaza_only_while_its_event_is_on_air(env, capsys):
+    art = (Path(__file__).resolve().parents[2] / "client/internal/bsx/testdata/plaza/plaza.xml").read_bytes()
+    api = env["tmp"] / "api"
+    (api / "plaza").mkdir()
+    (api / "plaza" / "fest.xml").write_bytes(art)
+    (api / "plaza" / "bad.xml").write_bytes(art + b" ")
+    good = hashlib.sha256(art).hexdigest()
+    row = lambda pid, s, e: {"id": pid, "event_id": pid, "title": "T", "start": s.strftime(FMT), "end": e.strftime(FMT),
+                             "sha256": good, "url": f"plaza/{pid}.xml", "reconstructed": True}
+    (api / "plaza" / "index.json").write_text(json.dumps({"protocol_version": 1, "plazas": [
+        row("fest", NOW - timedelta(minutes=5), NOW + timedelta(hours=1)),
+        row("bad", NOW + timedelta(hours=1), NOW + timedelta(hours=2))]}))
+    from restella_launcher.config import Config
+    from restella_launcher.data import Station
+    st = Station(Config.load(), NOW, refresh=True)
+    assert st.plaza_on_air()["id"] == "fest"
+    assert st.plaza_on_air(NOW + timedelta(minutes=90)) is None          # hash mismatch: never shown
+    assert st.plaza_on_air(NOW - timedelta(minutes=10)) is None          # before the window
+    slots = {"slots": [{"id": "main", "name": "Main", "building_id": 2}, {"id": "event_plaza", "name": "Event Plaza", "building_id": 15}]}
+    for plaza, want in ((st.plaza_on_air()["xml"], True), (None, False)):
+        _, _, directory, *_ = town.build(slots, st.catalog, [], "en", tz=timezone.utc, plaza=plaza)
+        assert bool(directory.plazas) is want
+        assert any(f.id == 15 for f in directory.folders) is want
+        out = env["tmp"] / f"out{want}"
+        bx.export(town.build(slots, st.catalog, [], "en", tz=timezone.utc, plaza=plaza), out)
+        assert (b"reStella Fest" in (out / f"BSX{directory.lci:04X}-0.bin").read_bytes()) is want

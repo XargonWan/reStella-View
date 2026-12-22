@@ -105,6 +105,49 @@ class Station:
         if not any(parse_utc(e["end"]) > now for e in self.entries):
             self._load_fallback(refresh)
         self.entries.sort(key=lambda e: e["start"])
+        self.plazas = self._load_plazas(refresh)
+
+    def _load_plazas(self, refresh: bool) -> list[dict]:
+        """Event Plaza buildings on air now or within 8 days (plaza/index.json, optional), same rules as the Go
+        client: a file is kept only if its SHA-256 matches, and is shown only inside its window (plaza_on_air)."""
+        import hashlib
+        import re
+        try:
+            ix, _ = get_json(self.cfg, "plaza/index.json", refresh)
+        except DataUnavailable:
+            return []
+        out = []
+        for p in ix.get("plazas", []):
+            try:
+                start, end = parse_utc(p["start"]), parse_utc(p["end"])
+            except (KeyError, ValueError):
+                continue
+            if (end <= start or not re.fullmatch(r"plaza/[a-z0-9][a-z0-9_]{1,63}\.xml", p.get("url", ""))
+                    or p.get("reconstructed") is not True or end <= self.now or start > self.now + timedelta(days=8)):
+                continue
+            ok = lambda b: hashlib.sha256(b).hexdigest() == p.get("sha256")
+            cp = cache_dir() / "api" / p["url"]
+            raw = cp.read_bytes() if cp.exists() else None
+            if raw is None or not ok(raw):
+                raw = None
+                if refresh:
+                    try:
+                        raw = _fetch(self.cfg.base_url, p["url"])
+                    except DataUnavailable:
+                        raw = None
+                    if raw is not None and ok(raw):
+                        cp.parent.mkdir(parents=True, exist_ok=True)
+                        tmp = cp.with_suffix(".tmp")
+                        tmp.write_bytes(raw)
+                        tmp.replace(cp)
+                    else:
+                        raw = None
+            out.append({**p, "_start": start, "_end": end, "xml": raw.decode("utf-8") if raw else None})
+        return out
+
+    def plaza_on_air(self, at: datetime | None = None) -> dict | None:
+        at = at or self.now
+        return next((p for p in self.plazas if p["xml"] and p["_start"] <= at < p["_end"]), None)
 
     def _pick_variant(self, refresh: bool, forced: str | None) -> tuple[str | None, str, dict | None]:
         """(variant id or None for a station without variants, why, the BIOS found). Never raises."""
