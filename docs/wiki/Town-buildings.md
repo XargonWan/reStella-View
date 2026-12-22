@@ -88,6 +88,15 @@ once had a name. Collect every rumour and maybe it will ..." (World, English).
 Remove the workaround when translated magazines exist: they will then air in World like any translation,
 and the stand only shows in the gaps.
 
+### Other buildings empty in World (temporary workaround)
+
+Robot Tower, Tofu Hall, Burger Shop, Abacus Building, Department Store and Private House air only
+Japanese-only titles, so in World they are usually empty. They use the same `idle` mechanism: short
+**reconstructed lines written by reStella View**, in the voice of each building's original function (see the
+table above), shown only while nothing airs there. They are a stopgap until those titles are translated or
+English content for these buildings exists; then the lines only fill the gaps. Not yet checked one by one in the
+real BIOS (the News Wall path above is the same code).
+
 Protocol: `slots[].idle` is a new optional station field (schema `station.schema.json`); a client that ignores
 it keeps showing the greeting. The RetroXR client must port `idleMessage` (same rotation and `{on_air}` rule).
 Test kit: `probe -poke FRAME:sHEX=VAL` writes the BS-X SRAM (e.g. `1990:s962=1` gives the Transfer Device on a

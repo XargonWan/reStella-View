@@ -185,6 +185,16 @@ slots:
     greeting:
       en: "Department Store: add-on data for your compatible cassettes. Bring the right cartridge!"
       ja: "デパート：対応カセット用の追加データをとりそろえております。"
+    # Idle lines (reconstructed, written by reStella View, not quotations): shown only while nothing airs here,
+    # which in World is always (its titles are Japanese-only). Workaround until translations or English content
+    # exist: docs/wiki/Town-buildings.md.
+    idle:
+      en:
+        - "FLOOR GUIDE - 3F cassette add-ons: new horses, scenarios and units, all for the games you already own. Today on air: {on_air}."
+        - "SALE NOTICE - Bring your cartridge, take home new data. Our clerk says the add-on shelves restock soon. On air: {on_air}."
+      ja:
+        - "フロア案内：3階はカセット用追加データ売り場。いま放送中：{on_air}。"
+        - "お知らせ：カセットを持ってきてね。追加データの棚はもうすぐ入荷予定。放送中：{on_air}。"
   - id: girls_school
     name: Girls School
     kind: building
@@ -205,6 +215,16 @@ slots:
     greeting:
       en: "Abacus Building: quizzes and checks, counted the old-fashioned way."
       ja: "そろばんビル：クイズとチェックのマガジンを、そろばんでかぞえてるよ。"
+    # Idle lines (reconstructed, written by reStella View, not quotations): shown only while nothing airs here,
+    # which in World is always (its titles are Japanese-only). Workaround until translations or English content
+    # exist: docs/wiki/Town-buildings.md.
+    idle:
+      en:
+        - "WAIWAI CHECK - Quiz teaser: how many buildings in this town have a door? Count them, then check back. On air: {on_air}."
+        - "SATELLA Q - Manbei's abacus says: one question a day keeps the brain awake. Next quiz soon! On air: {on_air}."
+      ja:
+        - "ワイワイチェック予告：この街でドアのある建物はいくつ？数えてみてね。放送中：{on_air}。"
+        - "サテラQ：マンベエのそろばん曰く、一日一問で頭がさえる。次のクイズをお楽しみに！放送中：{on_air}。"
   - id: robot_tower
     name: Robot Tower
     kind: building
@@ -215,6 +235,16 @@ slots:
     greeting:
       en: "Robot Tower: functions restored! Dr. Hiroshi's robots hand out today's kids' programmes."
       ja: "ロボットビル：機能回復！ヒロシ博士のロボットが番組をくばっているぞ。"
+    # Idle lines (reconstructed, written by reStella View, not quotations): shown only while nothing airs here,
+    # which in World is always (its titles are Japanese-only). Workaround until translations or English content
+    # exist: docs/wiki/Town-buildings.md.
+    idle:
+      en:
+        - "ROBOT TOWER - Kids' corner is recharging. Dr. Hiroshi's robots hum quietly. Meanwhile on air: {on_air}."
+        - "AFTER-SCHOOL RADIO - The talk magazine studio is dark tonight. Leave a postcard, the robots read them all. On air: {on_air}."
+      ja:
+        - "ロボットビル：キッズコーナーは充電中。ヒロシ博士のロボットが静かにうなっている。放送中：{on_air}。"
+        - "放課後ラジオ：今夜のスタジオはお休み。はがきを置いていってね、ロボットが全部読むよ。放送中：{on_air}。"
   - id: tofu_hall
     name: Tofu Hall
     kind: building
@@ -225,6 +255,16 @@ slots:
     greeting:
       en: "Tofu Hall: still all white, but the talk-show magazines found the entrance."
       ja: "とうふビル：まだ真っ白だけど、トーク番組のマガジンはここだよ。"
+    # Idle lines (reconstructed, written by reStella View, not quotations): shown only while nothing airs here,
+    # which in World is always (its titles are Japanese-only). Workaround until translations or English content
+    # exist: docs/wiki/Town-buildings.md.
+    idle:
+      en:
+        - "SILICON CHOUNAIKAI - Neighbourhood meeting notes: paint the hall? Still white. Fix the fountain? Done. On air: {on_air}."
+        - "TALK HALL - Tonight's topic: what should this town be called? Write it down, the hall is listening. On air: {on_air}."
+      ja:
+        - "シリコン町内会：会議メモ。ビルを塗る？まだ真っ白。噴水の修理？完了！放送中：{on_air}。"
+        - "トークホール：今夜の議題はこの街の名前。考えておいてね、ホールは聞いてるよ。放送中：{on_air}。"
   - id: burger_shop
     name: Burger Shop
     kind: building
@@ -235,6 +275,16 @@ slots:
     greeting:
       en: "Burger Shop: a side of Nae Yuuki's corner with every order!"
       ja: "バーガーショップ：裕木奈江ちゃんのコーナー、セットでどうぞ！"
+    # Idle lines (reconstructed, written by reStella View, not quotations): shown only while nothing airs here,
+    # which in World is always (its titles are Japanese-only). Workaround until translations or English content
+    # exist: docs/wiki/Town-buildings.md.
+    idle:
+      en:
+        - "GE-MU NO TSUBO - Today's game tip: when a level feels impossible, take a burger break and try again. On air: {on_air}."
+        - "BURGER SHOP - Order a set, get a game chat for free. Our corner is on break; the fries are not. On air: {on_air}."
+      ja:
+        - "ゲームのツボ：今日のコツ。むずかしい面はバーガーで一休みしてから再挑戦！放送中：{on_air}。"
+        - "バーガーショップ：セットを頼むとゲームのおしゃべり付き。コーナーは休憩中、ポテトは営業中。放送中：{on_air}。"
   - id: private_house
     name: Private House
     kind: building
@@ -245,6 +295,16 @@ slots:
     greeting:
       en: "Private House: the door is open tonight... cards and dice on the table."
       ja: "民家：今夜はカギがあいてる…テーブルにはカードとサイコロ。"
+    # Idle lines (reconstructed, written by reStella View, not quotations): shown only while nothing airs here,
+    # which in World is always (its titles are Japanese-only). Workaround until translations or English content
+    # exist: docs/wiki/Town-buildings.md.
+    idle:
+      en:
+        - "PRIVATE HOUSE - The casino table is covered tonight. Tell says the cards come back on Thursday. On air: {on_air}."
+        - "PRIVATE HOUSE - Dice on the shelf, chips in a jar. Knock again later. Meanwhile on air: {on_air}."
+      ja:
+        - "民家：今夜のカジノテーブルは布をかぶっている。テルいわく、カードは木曜日に戻るって。放送中：{on_air}。"
+        - "民家：棚にはサイコロ、びんにはチップ。また後でノックしてね。放送中：{on_air}。"
 
 # Ordinary messages come from these templates (no external AI). Placeholders:
 # {title} {event_title}. Entries reference a template by key (`say`).
