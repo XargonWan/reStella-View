@@ -131,7 +131,7 @@ def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=N
                 folder.mugshot = portrait
             folder.files.append(bx.File(
                 0x0103, next_program << 8, _cut(r["title"], 20), lci(), file_id=next_id, desc=_cut(line, 254), path=path,
-                autostart=1, at_home=not _soundlink(m), dest=1 if size <= 0x80000 else 2, month=s.month, day=s.day, start=(s.hour, s.minute), end=end))
+                autostart=1, at_home=not _soundlink(m), dest=bx.destination(size), month=s.month, day=s.day, start=(s.hour, s.minute), end=end))
             next_program += 1; next_id += 1
         # Match the Go client: advertise the Event Plaza only with a download or a reconstructed building on air.
         if sl["id"] == "event_plaza" and not folder.files and not plaza:

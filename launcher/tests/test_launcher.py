@@ -416,3 +416,8 @@ def test_end_clock_keeps_cross_midnight_end():
     assert town.end_clock(s, s + timedelta(hours=1)) == (0, 30)
     assert town.end_clock(s, s + timedelta(minutes=29)) == (23, 59)
     assert town.end_clock(s, s + timedelta(hours=24)) == (23, 59)
+
+
+def test_destination_never_psram():
+    from restella_launcher import bsx_export
+    assert [bsx_export.destination(s) for s in (0x40000, 0x80000, 0x80001, 0x100000)] == [3, 3, 2, 2]

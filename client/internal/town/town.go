@@ -125,10 +125,7 @@ func BuildWith(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time
 			if err != nil {
 				continue
 			}
-			dest := byte(1)
-			if r.Files[0].Size > 0x80000 {
-				dest = 2
-			}
+			dest := bsx.Destination(r.Files[0].Size)
 			f := &bsx.File{
 				Channel: bsx.Channel{Service: 0x0103, Program: nextProg << 8, Name: bsx.Cut(e.Title, 20), LCI: lci(), Timeout: 10, Type: bsx.TypeFile},
 				ID:      nextID, Desc: bsx.Cut(line, 254), Path: path, Autostart: 1, Dest: dest, AtHome: !m.SoundLink(),

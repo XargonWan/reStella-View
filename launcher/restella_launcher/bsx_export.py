@@ -96,6 +96,16 @@ class Town(Channel):
         self.type = TYPE_TOWN
 
 
+def destination(size: int) -> int:
+    """Download destination for a broadcast ROM of `size` bytes, as SatellaWave picks it by default.
+
+    3 = Memory Pack free space for files up to 512 KiB, 2 = whole Memory Pack above. Never 1 (PSRAM):
+    with Snes9x (stock and RetroXR fork) every PSRAM download fails on "view now" with Error 09,
+    native Arkanoid and F-Zero included (real BIOS, client/cmd/probe, wiki PSRAM-downloads.md).
+    """
+    return 3 if size <= 0x80000 else 2
+
+
 @dataclass
 class File(Channel):
     file_id: int = 0

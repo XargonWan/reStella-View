@@ -148,3 +148,12 @@ func TestAtHomeIsOneBitOfTheFileFlags(t *testing.T) {
 		t.Fatalf("%d bytes differ", n)
 	}
 }
+
+// Destination follows SatellaWave's default and never picks PSRAM (Error 09 in Snes9x on view now).
+func TestDestinationNeverPSRAM(t *testing.T) {
+	for size, want := range map[int]byte{0x40000: 3, 0x80000: 3, 0x80001: 2, 0x100000: 2} {
+		if got := Destination(size); got != want {
+			t.Errorf("Destination(%#x) = %d, want %d", size, got, want)
+		}
+	}
+}

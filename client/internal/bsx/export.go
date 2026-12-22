@@ -41,6 +41,17 @@ func SJIS(s string) []byte {
 }
 
 // Cut shortens s so that its Shift-JIS encoding is at most n bytes.
+// Destination is the download destination for a broadcast ROM of size bytes, as SatellaWave picks it by default:
+// 3 (Memory Pack free space) up to 512 KiB, 2 (whole Memory Pack) above. Never 1 (PSRAM): with Snes9x (stock and the
+// RetroXR fork) every PSRAM download fails on "view now" with Error 09, native Arkanoid and F-Zero included
+// (real BIOS via client/cmd/probe, wiki PSRAM-downloads.md).
+func Destination(size int) byte {
+	if size <= 0x80000 {
+		return 3
+	}
+	return 2
+}
+
 func Cut(s string, n int) string {
 	out := ""
 	for _, r := range s {
