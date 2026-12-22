@@ -54,7 +54,7 @@ func (g *Game) liveUpdate(d *station.Data, key, content string) error {
 	if err != nil {
 		return err
 	}
-	_, changed, err := livetown.Swap(b, filepath.Dir(content), bios, filepath.Join(config.Sub("cache"), "town-revision"))
+	_, changed, err := livetown.Swap(b, filepath.Dir(content), town.BootBIOS(bios, g.townOptions()), filepath.Join(config.Sub("cache"), "town-revision"))
 	if err != nil {
 		return err
 	}

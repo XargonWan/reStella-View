@@ -10,6 +10,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/XargonWan/reStella-View/client/internal/biospatch"
 	"github.com/XargonWan/reStella-View/client/internal/bsx"
 	"github.com/XargonWan/reStella-View/client/internal/config"
 	"github.com/XargonWan/reStella-View/client/internal/resolve"
@@ -33,6 +34,19 @@ type Options struct {
 	// (bsx.Marker). Only for a client whose core runs the BS-X with a Memory Pack and exposes WRAM, so it can see the
 	// marker run; otherwise those games stay reachable only from the client's own building card.
 	Extended bool
+	// NoBIOSPatches boots the user's BIOS exactly as it is, without the project's in-memory text patches
+	// (package biospatch; Settings "BIOS text fixes").
+	NoBIOSPatches bool
+}
+
+// BootBIOS returns the bytes to write as the content to boot: the user's BIOS with the matching biospatch patches
+// applied (unless opt.NoBIOSPatches). The user's own file is never written.
+func BootBIOS(bios []byte, opt Options) []byte {
+	if opt.NoBIOSPatches {
+		return bios
+	}
+	out, _ := biospatch.Apply(bios)
+	return out
 }
 
 // MarkerColour is the screen colour (BGR555, deep blue) a marker shows while the client takes over.
@@ -419,7 +433,7 @@ func PrepareBroadcastWith(d *station.Data, ix *scan.Index, systemDir, lang strin
 		return "", nil, err
 	}
 	content := filepath.Join(out, "BS-X Town.sfc")
-	return content, b, os.WriteFile(content, data, 0o644)
+	return content, b, os.WriteFile(content, BootBIOS(data, opt), 0o644)
 }
 
 // festiveLine adds original community-written seasonal greetings, not historical quotations.

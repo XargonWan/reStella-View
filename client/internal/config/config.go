@@ -61,6 +61,8 @@ type Config struct {
 	// Climate picks the town seasons for the World schedule: "auto" (from the OS timezone, read locally), "northern",
 	// "southern" or "tropical" (no snow). Never sent anywhere.
 	Climate string `json:"climate"`
+	// NoBIOSPatches turns off the in-memory BIOS text fixes (package biospatch); they are on by default.
+	NoBIOSPatches bool `json:"no_bios_patches"`
 	// RomM: the user's own server and the client API token obtained by pairing (a secret: config.json is 0600).
 	RommURL   string `json:"romm_url"`
 	RommToken string `json:"romm_token"`

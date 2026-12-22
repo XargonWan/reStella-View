@@ -123,6 +123,7 @@ func (g *Game) drawTabBody(dst *ebiten.Image, d *station.Data, x0, w, y, btnW fl
 		y = g.drawSetup(dst, x0, w, y, btnW)
 		y = g.drawVariantRow(dst, d, x0, w, y+6, btnW)
 		y = g.drawClimateRow(dst, d, x0, w, y, btnW)
+		y = g.drawBIOSPatchRow(dst, x0, w, y, btnW)
 		return g.drawRommRow(dst, x0, w, y, btnW)
 	case tabLibrary:
 		return g.drawLibrary(dst, d, x0, w, y)
@@ -217,6 +218,44 @@ func (g *Game) drawClimateRow(dst *ebiten.Image, d *station.Data, x0, w, y, btnW
 	g.addBtn(r, func() { g.cycleClimate() })
 	y += float64(len(ls))*18 + 22
 	return y
+}
+
+// drawBIOSPatchRow: the in-memory BIOS text fixes (package biospatch), on by default. They change only the copy the
+// client boots, never the user's file, and apply only to a BIOS whose hash a patch targets.
+func (g *Game) drawBIOSPatchRow(dst *ebiten.Image, x0, w, y, btnW float64) float64 {
+	drawText(dst, "BIOS TEXT FIXES", x0, y, 16, colGold, true)
+	y += 26
+	s := "On: Japanese lines left in known English BIOS dumps are shown in English (your file is not changed)"
+	state, col := "ON", colGreen
+	if g.cfg.NoBIOSPatches {
+		s, state, col = "Off: the BIOS runs exactly as dumped", "OFF", colOrange
+	}
+	ls := wrap(s, 15, w-btnW-70, false, 3)
+	for i, ln := range ls {
+		drawText(dst, ln, x0+40, y+float64(i)*18, 15, colFG, false)
+	}
+	drawText(dst, state, x0, y, 15, col, true)
+	r := rect{x0 + w - btnW, y - 4, btnW, 30}
+	fillRect(dst, r.x, r.y, r.w, r.h, colPanel2)
+	strokeRect(dst, r.x, r.y, r.w, r.h, colGold)
+	act := "Turn off"
+	if g.cfg.NoBIOSPatches {
+		act = "Turn on"
+	}
+	drawText(dst, act, r.x+r.w/2-textWidth(act, 14, true)/2, r.y+6, 14, colGold, true)
+	g.addBtn(r, g.toggleBIOSPatches)
+	return y + float64(len(ls))*18 + 22
+}
+
+// toggleBIOSPatches saves the setting; it takes effect the next time the town is entered (or reset).
+func (g *Game) toggleBIOSPatches() {
+	g.cfg.NoBIOSPatches = !g.cfg.NoBIOSPatches
+	_ = g.cfg.Save()
+	if g.cfg.NoBIOSPatches {
+		g.say("BIOS text fixes off: enter the town again to use the BIOS as dumped")
+	} else {
+		g.say("BIOS text fixes on: enter the town again to see them")
+	}
 }
 
 // cycleClimate saves the next climate setting and reloads (from the cache: the files do not change, only the season).

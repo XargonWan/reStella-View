@@ -25,7 +25,9 @@ func bridgeCapable(c interface {
 }
 
 // townOptions is what this client asks the town to offer.
-func (g *Game) townOptions() town.Options { return town.Options{Extended: !g.bridgeOff} }
+func (g *Game) townOptions() town.Options {
+	return town.Options{Extended: !g.bridgeOff, NoBIOSPatches: g.cfg.NoBIOSPatches}
+}
 
 // checkSelection runs after every frame of the town: a marker that has started is acted on once.
 func (g *Game) checkSelection() {
