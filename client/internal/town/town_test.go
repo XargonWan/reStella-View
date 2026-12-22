@@ -1,6 +1,7 @@
 package town
 
 import (
+	"bytes"
 	"crypto/sha256"
 	"encoding/hex"
 	"fmt"
@@ -334,5 +335,42 @@ func TestResidentsSpeakTheStationLinesAndUnknownIDsRaiseNoFlag(t *testing.T) {
 	want := []string{"ねこ一", "ねこ二"}[int(now.Unix()/7200)%2]
 	if msgs[40] != want || msgs[33] != "こんにちは！" || len(msgs) != 2 {
 		t.Fatalf("resident folders %q, want 40=%q, 33 fallback, no 44", msgs, want)
+	}
+}
+
+func TestPlazaExportedOnlyWhileItsEventIsOnAir(t *testing.T) {
+	t.Setenv("RESTELLA_DATA_DIR", t.TempDir())
+	art, err := os.ReadFile(filepath.Join("..", "bsx", "testdata", "plaza", "plaza.xml"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	now := time.Date(2026, 12, 24, 18, 0, 0, 0, time.UTC)
+	d := &station.Data{SlotIDs: []string{"main", "event_plaza"}, Catalog: map[string]station.Manifest{},
+		Station: station.Station{Slots: []station.Slot{{ID: "main", Name: "Main", BuildingID: 2}, {ID: "event_plaza", Name: "Event Plaza", BuildingID: 15}}},
+		Plazas:  []station.Plaza{{ID: "fest", Start: now, End: now.Add(4 * time.Hour), XML: art}}}
+	for _, tc := range []struct {
+		at   time.Time
+		want bool
+	}{{now.Add(-time.Minute), false}, {now, true}, {now.Add(4 * time.Hour), false}} {
+		d.Now = tc.at
+		b, err := Build(d, scan.NewIndex(""), t.TempDir(), "en", time.UTC)
+		if err != nil {
+			t.Fatal(err)
+		}
+		plazaFolder := false
+		for _, f := range b.Folders {
+			plazaFolder = plazaFolder || (f.Type == 0 && f.ID == 15)
+		}
+		if (b.Plaza != nil) != tc.want || plazaFolder != tc.want {
+			t.Fatalf("at %s: plaza=%v folder=%v, want %v", tc.at, b.Plaza != nil, plazaFolder, tc.want)
+		}
+		out := t.TempDir()
+		if _, err := bsx.Export(b, out); err != nil {
+			t.Fatal(err)
+		}
+		dir, _ := os.ReadFile(filepath.Join(out, fmt.Sprintf("BSX%04X-0.bin", b.Dir.LCI)))
+		if bytes.Contains(dir, []byte("reStella Fest")) != tc.want {
+			t.Fatalf("at %s: directory carries the plaza=%v", tc.at, !tc.want)
+		}
 	}
 }

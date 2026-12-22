@@ -139,6 +139,7 @@ type Data struct {
 	VariantReason string    // forced | language | bios | default | legacy
 	Variants      []string  // what the station offers
 	Bios          *BiosInfo // the known BIOS found in the system folder (nil = none or unknown hash)
+	Plazas        []Plaza   // Event Plaza buildings on air now or within plazaLookahead (plaza/index.json)
 }
 
 var httpClient = &http.Client{Timeout: 12 * time.Second}
@@ -306,6 +307,7 @@ func LoadWith(base string, now time.Time, refresh bool, opt Options) (*Data, err
 		}
 	}
 	sort.SliceStable(d.Entries, func(i, j int) bool { return d.Entries[i].Start.Before(d.Entries[j].Start) })
+	d.loadPlazas(base, refresh)
 	return d, nil
 }
 

@@ -47,6 +47,9 @@ func Build(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Loc
 	// Program number 0x0000 is never listed by the BS-X BIOS (verified in Snes9x with the real BIOS: the file carrying
 	// it is missing from the Receive Program list while the same file with any other number shows). SatellaWave starts
 	// there, so its first file would be invisible: allocation starts at 1.
+	// The Event Plaza building of the event on air (hash already verified by station.loadPlazas). The BIOS shows
+	// whatever the directory carries, so outside the event window no plaza is exported at all.
+	plaza := d.PlazaOnAir(d.Now)
 	nextProg := uint16(FirstProgram)
 	var nextID byte
 	for _, sl := range slots {
@@ -109,11 +112,14 @@ func Build(d *station.Data, ix *scan.Index, systemDir, lang string, tz *time.Loc
 			nextProg++
 			nextID++
 		}
-		// Event Plaza is advertised only when a downloadable event is available.
-		if sl.ID == "event_plaza" && len(fo.Files) == 0 {
+		// Event Plaza is advertised only when a downloadable event or its reconstructed building is on air.
+		if sl.ID == "event_plaza" && len(fo.Files) == 0 && plaza == nil {
 			continue
 		}
 		b.Folders = append(b.Folders, fo)
+	}
+	if plaza != nil && len(b.Folders) > 0 {
+		b.Plaza = plaza.XML
 	}
 	// Satebo speaks through the original welcome channel, not a street NPC ID.
 	jp := d.Variant == "jp"

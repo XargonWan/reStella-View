@@ -2,8 +2,8 @@
 // so the BS-X town (running in an unmodified Libretro core) lists the schedule.
 //
 // Port of the relevant subset of LuigiBlood/sat_wave (MIT): welcome message, town status, directory
-// (folders + download files) and the channel map. Not ported: shop items, include files,
-// Event Plaza/script expansions, patches.
+// (folders + download files, shop items, include files), the Event Plaza expansion and the channel map.
+// Not ported: script expansions (the bytecode is undocumented), patches.
 package bsx
 
 import (
@@ -188,6 +188,7 @@ type Broadcast struct {
 	Dir          Channel
 	Folders      []*Folder
 	Extra        []Channel // time channels
+	Plaza        []byte    // optional Event Plaza: one SatellaWave <eventplaza> element (see EncodePlaza)
 }
 
 var ErrTooBig = errors.New("broadcast too big for the BS-X directory")
@@ -415,7 +416,11 @@ func Export(b *Broadcast, dir string) (int, error) {
 			}
 		}
 	}
-	d = append(d, 0)
+	tail, err := expansionPacket(b.Plaza, len(b.Folders) > 0, len(d))
+	if err != nil {
+		return written, err
+	}
+	d = append(d, tail...)
 	if len(d) > 0x4000 {
 		return written, ErrTooBig
 	}
