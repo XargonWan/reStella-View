@@ -73,49 +73,127 @@ def get_json(cfg: Config, rel: str, refresh: bool = True) -> tuple[dict, bool]:
     raise DataUnavailable(f"{rel}: unavailable and not cached")
 
 
+class _Loader:
+    """Reads one load's files from ONE source: the network (net) or the cache, never a mix (same as the Go client's
+    station.loader). A network load keeps its files in memory and writes them to the cache only when the whole set is
+    complete and consistent (commit), so the cache is always the last good snapshot: a half-done Pages deploy (some
+    files 404, others already the new generation) once emptied the town."""
+
+    def __init__(self, base: str, net: bool):
+        self.base, self.net = base, net
+        self.got: dict[str, bytes] = {}
+        self.failed: list[str] = []
+
+    def get(self, rel: str, optional: bool = False) -> dict:
+        cp = cache_dir() / "api" / rel
+        if not self.net:
+            if cp.exists():
+                return json.loads(cp.read_text())
+            raise DataUnavailable(f"{rel}: unavailable and not cached")
+        try:
+            raw = _fetch(self.base, rel)
+            doc = json.loads(raw)
+            self.got[rel] = raw
+            return doc
+        except (DataUnavailable, json.JSONDecodeError) as e:
+            if optional and str(e).endswith("not found"):
+                if cp.exists():  # a separate file (next week, plaza index): no generation to mix
+                    return json.loads(cp.read_text())
+                raise
+            self.failed.append(rel)
+            raise DataUnavailable(str(e)) from e
+
+    def commit(self) -> None:
+        tmps = []
+        try:
+            for rel, raw in self.got.items():
+                cp = cache_dir() / "api" / rel
+                cp.parent.mkdir(parents=True, exist_ok=True)
+                tmp = cp.with_suffix(cp.suffix + ".tmp")
+                tmp.write_bytes(raw)
+                tmps.append((tmp, cp))
+        except OSError:
+            for tmp, _ in tmps:
+                tmp.unlink(missing_ok=True)
+            return
+        for tmp, cp in tmps:
+            tmp.replace(cp)
+
+
 class Station:
-    """Catalog + schedule window around `now`, with fallback loop when weekly data is missing."""
+    """Catalog + schedule window around `now`, with fallback loop when weekly data is missing.
+
+    With refresh the whole set comes from the network and replaces the cache only when complete and consistent;
+    otherwise the previous good snapshot is loaded from the cache and marked offline."""
 
     def __init__(self, cfg: Config, now: datetime, refresh: bool = True, variant: str | None = None):
         self.cfg, self.now = cfg, now
-        cat, c1 = get_json(cfg, "catalog.json", refresh)
-        self.catalog = {m["id"]: m for m in cat["items"]}
+        if not refresh:
+            self._load(_Loader(cfg.base_url, False), variant)
+            self.offline = False
+            return
+        net = _Loader(cfg.base_url, True)
+        err: DataUnavailable | None = None
         try:
-            self.station, _ = get_json(cfg, "station.json", refresh)
+            self._load(net, variant)
+            if not net.failed and self._consistent():
+                net.commit()
+                self.offline = False
+                return
+        except DataUnavailable as e:
+            err = e
+        partial = None if err else dict(self.__dict__)
+        try:
+            self._load(_Loader(cfg.base_url, False), variant)
+        except DataUnavailable:
+            if partial is None:
+                raise err  # noqa: B904
+            self.__dict__.update(partial)  # no snapshot yet: what the network gave is all there is
+        self.offline = True
+
+    def _consistent(self) -> bool:
+        """Every programme on air now is known to the catalog (a catalog and a schedule of different generations
+        drop entries from the town)."""
+        return all(e.get("content_id", "") in self.catalog for e in self.entries
+                   if e.get("content_id") and parse_utc(e["start"]) <= self.now < parse_utc(e["end"]))
+
+    def _load(self, l: _Loader, variant: str | None) -> None:  # noqa: E741
+        self._l = l
+        self.catalog = {m["id"]: m for m in l.get("catalog.json")["items"]}
+        try:
+            self.station = l.get("station.json", optional=True)
         except DataUnavailable:
             self.station = {}
-        self.variant, self.variant_reason, self.bios = self._pick_variant(refresh, variant)
+        self.variant, self.variant_reason, self.bios = self._pick_variant(variant)
         self._prefix = f"schedules/{self.variant}/" if self.variant else "schedules/"
         from . import season as S
-        self.climate = S.resolve_climate(cfg.climate, self.variant, S.local_zone())
+        self.climate = S.resolve_climate(self.cfg.climate, self.variant, S.local_zone())
         slots = self.station.get("slots") or [{"id": "main"}]
         self.slot_order = [x["id"] for x in slots]
-        self.offline = c1
         self.entries: list[dict] = []
         self.fallback = False
         self.town = []
+        now = self.now
         for k in (0, 1):
             wk = week_id(now + timedelta(weeks=k))
-            try:
-                doc, cached = get_json(cfg, f"{self._prefix}{wk}.json", refresh)
+            try:  # a week the index lists must load; one it does not list is simply not published yet
+                doc = l.get(f"{self._prefix}{wk}.json", optional=wk not in self._listed)
                 self.entries += doc["entries"]
                 self.town += doc.get("town", [])
-                self.offline = self.offline or cached
             except DataUnavailable:
-                if k == 0:
-                    self.entries = []
+                pass
         if not any(parse_utc(e["end"]) > now for e in self.entries):
-            self._load_fallback(refresh)
+            self._load_fallback()
         self.entries.sort(key=lambda e: e["start"])
-        self.plazas = self._load_plazas(refresh)
+        self.plazas = self._load_plazas()
 
-    def _load_plazas(self, refresh: bool) -> list[dict]:
+    def _load_plazas(self) -> list[dict]:
         """Event Plaza buildings on air now or within 8 days (plaza/index.json, optional), same rules as the Go
         client: a file is kept only if its SHA-256 matches, and is shown only inside its window (plaza_on_air)."""
         import hashlib
         import re
         try:
-            ix, _ = get_json(self.cfg, "plaza/index.json", refresh)
+            ix = self._l.get("plaza/index.json", optional=True)
         except DataUnavailable:
             return []
         out = []
@@ -138,7 +216,7 @@ class Station:
             raw = cp.read_bytes() if cp.exists() else None
             if raw is None or not ok(raw):
                 raw = None
-                if refresh:
+                if self._l.net:
                     try:
                         raw = _fetch(self.cfg.base_url, p["url"])
                     except DataUnavailable:
@@ -157,11 +235,12 @@ class Station:
         at = at or self.now
         return next((p for p in self.plazas if p["xml"] and p["_start"] <= at < p["_end"]), None)
 
-    def _pick_variant(self, refresh: bool, forced: str | None) -> tuple[str | None, str, dict | None]:
+    def _pick_variant(self, forced: str | None) -> tuple[str | None, str, dict | None]:
         """(variant id or None for a station without variants, why, the BIOS found). Never raises."""
         from . import variant as V
+        self._listed: set[str] = set()
         try:
-            index, _ = get_json(self.cfg, "schedules/index.json", refresh)
+            index = self._l.get("schedules/index.json", optional=True)
         except DataUnavailable:
             index = {}
         offered = index.get("variants") or {}
@@ -173,10 +252,12 @@ class Station:
         vid, why = V.choose(setting, lang, bios["language"] if bios else None)
         if vid not in offered:
             vid, why = index.get("default") or next(iter(offered)), "default"
+        if isinstance(offered.get(vid), dict):
+            self._listed = set(offered[vid].get("weeks") or [])
         return vid, why, bios
 
-    def _load_fallback(self, refresh: bool) -> None:
-        fb, _ = get_json(self.cfg, f"{self._prefix}fallback.json", refresh)
+    def _load_fallback(self) -> None:
+        fb = self._l.get(f"{self._prefix}fallback.json")
         anchor = parse_utc(fb["start"]); loop = timedelta(days=7)
         base = anchor + ((self.now - anchor) // loop) * loop
         self.entries = []
