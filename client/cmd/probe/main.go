@@ -46,14 +46,16 @@ func main() {
 	allHome := flag.Bool("athome", false, "list every exported file in the home Receive Program menu (also SoundLink ones), for scripted downloads")
 	rawFlags := flag.String("flags", "", "raise these raw town-status NPC/event flags (SatellaWave checklist index, 0-63, comma separated) without a resident folder, e.g. 46 Fisher Take, 56-58 Mr. Money")
 	peek := flag.String("peek", "", "print the frame and value whenever these WRAM bytes change (hex offsets into the 128 KiB WRAM, comma separated; 1FFFF = $7F:FFFF)")
-	poke := flag.String("poke", "", "TEST ONLY: write WRAM bytes at a frame, frame:HEXOFFSET=HEXVALUE,... (e.g. to give a game a non-zero score before it pays GIGA)")
+	poke := flag.String("poke", "", "TEST ONLY: write WRAM bytes at a frame, frame:HEXOFFSET=HEXVALUE,... (e.g. to give a game a non-zero score before it pays GIGA); frame:sHEXOFFSET=HEXVALUE writes the BS-X SRAM instead")
 	keep := flag.String("keep", "", "write the final Memory Pack (probe.bs) and SRAM (probe.srm) to this folder")
 	shop := flag.String("shop", "", "TEST ONLY: add a broadcast shop folder, KIND:ID:Name=price;Name=price (KIND building|npc, ID SatellaWave building/people index), replacing any folder of that kind and id")
 	flag.Parse()
 	saveIn, saveOut, watchMoney = *srmIn, *keep, *watch
 	for _, v := range strings.Split(*poke, ",") {
 		var f, a, b int
-		if n, _ := fmt.Sscanf(v, "%d:%x=%x", &f, &a, &b); n == 3 {
+		if n, _ := fmt.Sscanf(v, "%d:s%x=%x", &f, &a, &b); n == 3 {
+			pokes = append(pokes, [3]int{f, a | sramPoke, b}) // s prefix: BS-X SRAM instead of WRAM
+		} else if n, _ := fmt.Sscanf(v, "%d:%x=%x", &f, &a, &b); n == 3 {
 			pokes = append(pokes, [3]int{f, a, b})
 		}
 	}
@@ -185,8 +187,10 @@ var watchMoney bool
 // peekAt are the -peek WRAM offsets.
 var peekAt []int
 
-// pokes are the -poke writes: frame, WRAM offset, value.
+// pokes are the -poke writes: frame, WRAM offset (or SRAM offset | sramPoke), value.
 var pokes [][3]int
+
+const sramPoke = 1 << 30
 
 func runCore(core, system, path, keys, shots, out string, frames int, packIn string) {
 	c, err := libretro.Open(core, system, os.TempDir())
@@ -290,9 +294,13 @@ func runCore(core, system, path, keys, shots, out string, frames int, packIn str
 			}
 		}
 		for _, p := range pokes {
-			if wr := c.Region(2); p[0] == i && p[1] < len(wr) {
-				wr[p[1]] = byte(p[2])
-				fmt.Printf("frame %d poke wram %05X = %02X\n", i, p[1], p[2])
+			region, name, at := uint32(2), "wram", p[1]
+			if at&sramPoke != 0 {
+				region, name, at = 0, "sram", at&^sramPoke
+			}
+			if mem := c.Region(region); p[0] == i && at < len(mem) {
+				mem[at] = byte(p[2])
+				fmt.Printf("frame %d poke %s %05X = %02X\n", i, name, at, p[2])
 			}
 		}
 		c.Run()
