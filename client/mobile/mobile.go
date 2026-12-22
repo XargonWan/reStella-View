@@ -20,6 +20,8 @@ type Platform interface {
 	// StartPick opens the system file (kind 1) or folder (kind 0) chooser. exts is "|"-separated, with the dot.
 	// Returns "" when the dialog is up; the answer comes back through DeliverPick.
 	StartPick(kind int, title string, exts string) string
+	// ReadClipboard returns the text on the system clipboard ("" when empty or not text). Called off the UI thread.
+	ReadClipboard() string
 }
 
 // DeliverPick is called by the activity with the chosen path, or "" (and a message, when it failed) on cancel.
@@ -32,6 +34,7 @@ func SetPlatform(p Platform) {
 	platform.StartPick = func(kind platform.Kind, title string, exts []string) string {
 		return p.StartPick(int(kind), title, strings.Join(exts, "|"))
 	}
+	platform.ReadAndroidClipboard = p.ReadClipboard
 }
 
 // SetDataDir must be called by the Java side (getFilesDir) before the view is created.

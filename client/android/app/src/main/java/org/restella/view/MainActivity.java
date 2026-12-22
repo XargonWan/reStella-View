@@ -3,6 +3,8 @@ package org.restella.view;
 import android.Manifest;
 import android.app.Activity;
 import android.app.PendingIntent;
+import android.content.ClipData;
+import android.content.ClipboardManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -27,6 +29,8 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.util.LinkedHashSet;
 import java.util.Set;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
 public class MainActivity extends Activity implements Platform {
     private static final String INSTALL_ACTION = "org.restella.view.INSTALL_RESULT";
@@ -124,6 +128,33 @@ public class MainActivity extends Activity implements Platform {
         } catch (Exception e) {
             return String.valueOf(e.getMessage());
         }
+    }
+
+    /** Reads the clipboard text on the UI thread (Android 10+ only lets the focused app read it); waits up to 2 s. */
+    @Override
+    public String readClipboard() {
+        final String[] out = {""};
+        final CountDownLatch done = new CountDownLatch(1);
+        runOnUiThread(() -> {
+            try {
+                ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+                ClipData clip = cm == null ? null : cm.getPrimaryClip();
+                if (clip != null && clip.getItemCount() > 0) {
+                    CharSequence t = clip.getItemAt(0).coerceToText(this);
+                    if (t != null) out[0] = t.toString();
+                }
+            } catch (Exception e) {
+                out[0] = "";
+            } finally {
+                done.countDown();
+            }
+        });
+        try {
+            done.await(2, TimeUnit.SECONDS);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+        return out[0];
     }
 
     /** Opens the system chooser (Storage Access Framework). The answer arrives in onActivityResult. */
