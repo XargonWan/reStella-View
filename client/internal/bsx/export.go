@@ -308,7 +308,6 @@ func Export(b *Broadcast, dir string) (int, error) {
 	written := 0
 	count := func(p []string, err error) error { written += len(p); return err }
 	var fileIDs []byte
-	var allFiles []*File
 	var chains [][]*File
 	includeCount := 0
 	folderCount := len(b.Folders)
@@ -322,9 +321,7 @@ func Export(b *Broadcast, dir string) (int, error) {
 			if len(f.Includes) > 0 {
 				chains = append(chains, f.Includes)
 				includeCount += len(f.Includes)
-				allFiles = append(allFiles, f.Includes...)
 			}
-			allFiles = append(allFiles, f)
 		}
 	}
 	if includeCount > 0 {
@@ -483,8 +480,18 @@ func Export(b *Broadcast, dir string) (int, error) {
 	add := func(c Channel, a byte) { order = append(order, c); autos = append(autos, a) }
 	add(b.Welcome, 0)
 	add(b.Town, 0)
-	for _, f := range allFiles {
-		add(f.Channel, f.Autostart|f.Dest<<2)
+	// Per folder: its shop items, then its files (includes first), like SatellaWave. An item is listed as a file
+	// channel 1.3.0.0, LCI 0000, autostart/destination 0 (SatellaWave's shop item defaults).
+	for _, fo := range b.Folders {
+		for range fo.Items {
+			add(Channel{Service: 0x0103, Timeout: 10, Type: TypeFile}, 0)
+		}
+		for _, f := range fo.Files {
+			for _, inc := range f.Includes {
+				add(inc.Channel, inc.Autostart|inc.Dest<<2)
+			}
+			add(f.Channel, f.Autostart|f.Dest<<2)
+		}
 	}
 	add(b.Dir, 0)
 	for _, c := range b.Extra {
