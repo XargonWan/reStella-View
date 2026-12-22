@@ -282,6 +282,38 @@ func findBSHeader(data []byte) int {
 	return -1
 }
 
+// programBlocks returns the program's own 128 KiB blocks of a Memory Pack dump in pack order, or nil to keep the
+// linear read. A dump of a whole pack that held several programmes keeps each one in the blocks the BIOS allocated,
+// listed by the header bitmap at 0x7FD0 (Tamori no Picross 8-13: 0x87 = blocks 0, 1, 2, 7; blocks 3-6 are another
+// programme). Reading the size linearly from the header block sends a foreign block and the BIOS refuses the program
+// at launch (Error 09). Only a non-contiguous bitmap whose lowest block holds the header and whose blocks all lie in
+// the file is gathered: a contiguous one is the linear read already, and extracted files keep their old bitmap.
+// Same rule as launcher bsx_export.program_blocks.
+func programBlocks(data []byte, off int) []byte {
+	h := data[off : off+48]
+	bm := h[0x20]
+	if bm == 0 || h[0x21] != 0 || h[0x22] != 0 || h[0x23] != 0 {
+		return nil
+	}
+	var blocks []int
+	for i := 0; i < 8; i++ {
+		if bm>>i&1 == 1 {
+			blocks = append(blocks, i)
+		}
+	}
+	if blocks[len(blocks)-1]-blocks[0]+1 == len(blocks) {
+		return nil
+	}
+	if blocks[0] != off>>17 || (blocks[len(blocks)-1]+1)*0x20000 > len(data) {
+		return nil
+	}
+	out := make([]byte, 0, len(blocks)*0x20000)
+	for _, i := range blocks {
+		out = append(out, data[i*0x20000:(i+1)*0x20000]...)
+	}
+	return out
+}
+
 // SaveChannelFile writes data split in 32 KiB fragments BSX<LCI>-<n>.bin.
 func SaveChannelFile(data []byte, lci uint16, dir string) ([]string, error) {
 	n := (len(data) + 32767) / 32768
@@ -421,6 +453,9 @@ func Export(b *Broadcast, dir string) (int, error) {
 			start := 0
 			if off != -1 {
 				start = off & 0xff0000
+				if g := programBlocks(raw, off); g != nil {
+					raw, start = g, 0
+				}
 			}
 			arr := make([]byte, size)
 			if start < len(raw) {

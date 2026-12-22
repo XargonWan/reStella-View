@@ -231,6 +231,43 @@ def test_export_writes_map_message_town_directory(tmp_path):
     assert sum(m[5:12]) & 0xFF == m[12]
 
 
+def _pack_dump() -> bytes:
+    """1 MiB Memory Pack dump: block i filled with 0x10 + i, a HiROM BS header in block 0 allocating blocks 0, 1, 2, 7
+    (the shape of Tamori no Picross 8-13 sharing the pack with another programme). Same bytes as Go packDump()."""
+    d = bytearray(b"".join(bytes([0x10 + i]) * 0x20000 for i in range(8)))
+    h = 0xFFB0
+    d[h + 0x20:h + 0x24] = b"\x87\x00\x00\x00"
+    d[h + 0x2A] = 0x33
+    d[h + 0x2C:h + 0x30] = b"\x34\x12\xcb\xed"
+    return bytes(d)
+
+
+PACK_DUMP_EXPORT_SHA256 = "568ec7c7d45412a10ed5efa29d1b6a53774845803379792bc84d7a97d90ba6f5"  # also Go
+
+
+def test_export_gathers_the_blocks_of_a_pack_dump(tmp_path):
+    rom = tmp_path / "dump.sfc"; rom.write_bytes(_pack_dump())
+    f = bx.File(0x0103, 0x0100, "Picross", 0x0123, path=str(rom), dest=bx.destination(0x100000))
+    d = bx.Directory(0x0101, 0x0006, "D", 0x0122, folders=[bx.Folder("F", "m", files=[f])])
+    out = tmp_path / "o"
+    bx.export([d], out)
+    data = b"".join((out / f"BSX0123-{i}.bin").read_bytes()[10:] for i in range(16))
+    assert not (out / "BSX0123-16.bin").exists() and len(data) == 0x80000
+    assert [data[i * 0x20000 + 0x100] for i in range(4)] == [0x10, 0x11, 0x12, 0x17], "block 3 must be pack block 7"
+    assert data[0xFFD0:0xFFD4] == b"\xff\xff\xff\xff"
+    assert hashlib.sha256(data).hexdigest() == PACK_DUMP_EXPORT_SHA256
+
+
+def test_program_blocks_keeps_contiguous_and_extracted_files():
+    d = bytearray(_pack_dump())
+    assert bx.program_blocks(bytes(d), 0xFFB0) is not None
+    d[0xFFD0] = 0x0F                                  # contiguous: the linear read already is the program
+    assert bx.program_blocks(bytes(d), 0xFFB0) is None
+    d[0xFFD0] = 0xF0                                  # extracted file keeping its old pack position
+    assert bx.program_blocks(bytes(d), 0xFFB0) is None
+    assert bx.program_blocks(_pack_dump()[:0x80000], 0xFFB0) is None   # block 7 not in the file
+
+
 def test_export_rejects_oversized_destination(tmp_path):
     rom = tmp_path / "big.sfc"; rom.write_bytes(bytes(0x180000))
     f = bx.File(0x0103, 0, "Big", 0x0127, path=str(rom), dest=1)

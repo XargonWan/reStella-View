@@ -222,6 +222,27 @@ def find_bs_header(data: bytes) -> int:
     return -1
 
 
+def program_blocks(data: bytes, off: int) -> bytes | None:
+    """The program's own 128 KiB blocks of a Memory Pack dump, in pack order, or None to keep the linear read.
+
+    A dump of a whole pack that held several programmes keeps each one in the blocks the BIOS allocated, listed by the
+    header bitmap at 0x7FD0 (e.g. Tamori no Picross 8-13: 0x87 = blocks 0, 1, 2, 7; blocks 3-6 are another programme).
+    Reading the size linearly from the header block sends a foreign block, and the BIOS refuses the download at launch
+    (Error 09). Only a non-contiguous bitmap whose lowest block holds the header and whose blocks all lie inside the
+    file is gathered: a contiguous one is the linear read already, and extracted files keep their old bitmap.
+    """
+    h = data[off:off + 48]
+    bm = h[0x20]
+    if not bm or h[0x21:0x24] != b"\x00\x00\x00":
+        return None
+    blocks = [i for i in range(8) if bm >> i & 1]
+    if blocks == list(range(blocks[0], blocks[0] + len(blocks))):
+        return None
+    if blocks[0] != off >> 17 or (blocks[-1] + 1) * 0x20000 > len(data):
+        return None
+    return b"".join(data[i * 0x20000:(i + 1) * 0x20000] for i in blocks)
+
+
 def save_channel_file(data: bytes, lci: int, folder: Path) -> list[Path]:
     n = math.ceil(len(data) / 32768) or 1
     out = []
@@ -353,6 +374,9 @@ def export(channels: list[Channel], out_dir: Path, export_id: int = 0) -> list[P
                     if f.dest in limits and size > limits[f.dest]:
                         raise ExportError(f"file {f.name!r} ({size:#x} bytes) does not fit destination {f.dest}")
                     start = off & 0xFF0000 if off != -1 else 0
+                    gathered = program_blocks(raw, off) if off != -1 else None
+                    if gathered is not None:
+                        raw, start = gathered, 0
                     arr = bytearray(raw[start:start + size])
                     arr += b"\x00" * (size - len(arr))
                     if check < 2 and f.dest >= 1:             # FLASH/PSRAM friendly header
