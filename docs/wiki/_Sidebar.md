@@ -16,3 +16,4 @@
 * [Copyright policy](Copyright-policy)
 
 * [Manual scheduling](Manual-scheduling)
+- [Event Plaza upstream plan](Event-Plaza-upstream-plan)
