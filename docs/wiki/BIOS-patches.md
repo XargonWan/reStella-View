@@ -26,11 +26,13 @@ If the user only has the original Japanese BIOS (No-Intro *BS-X - Sore wa Namae 
 Patch 2016 v1.3** (BS-X Project, <https://project.satellaview.org/downloads.htm>; thanks list in the patch readme:
 MadHatter, GlitterBerri, Vehiek, DarknessSavior and others).
 
-- **Licence:** none stated (readme has none; romhacking.net entry 1791 says "License: N/A"). So the patch is **not**
-  redistributed here: the client downloads the author's own archive
-  `https://project.satellaview.org/download/BSXBIOSEnglish2016v13.zip` (SHA-256 `25400281...cbca7`), extracts
-  `BS-X BIOS English Patch 2016 v1.3.bps` (SHA-256 `4da66e97...5b04`) and caches only that file
-  (`cache/fan-patches/<sha256>.bps`); later boots need no network. Table: `station/bios-patches/fan-translations.json`.
+- **Licence:** No licence found (readme has none; romhacking.net entry 1791 says "License: N/A"). By the user's decision
+  the BPS is kept in the repository with credit: `station/translation-patches/luigiblood_bsx_bios_en/` (the patch, the
+  author's readme and a `LICENSE-NOTICE.md`: the author may open a GitHub issue to confirm, set terms or have it
+  withdrawn, and we will comply). Both clients embed it (Go `internal/fanpatch`, launcher `fan_patches/`), so no
+  download is needed; fetching the author's archive `https://project.satellaview.org/download/BSXBIOSEnglish2016v13.zip`
+  (SHA-256 `25400281...cbca7`, member `BS-X BIOS English Patch 2016 v1.3.bps`, SHA-256 `4da66e97...5b04`) stays only as a
+  fallback. Table: `station/bios-patches/fan-translations.json`.
 - **Variant chosen: English + Anti-DRM** (the author's recommended one of his three BPS files). The Anti-DRM part
   only removes the BIOS's check of a downloaded game's **limited run count** ("Some games has limited runs. Once it
   can't be run, it's not detected by the BS-X. This patch removes any detection of limited runs"). It does not touch

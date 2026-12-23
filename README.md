@@ -107,6 +107,32 @@ scripts/      Discord notifier, repository compliance check
   and minimum repeat intervals.
 * `fallback.json` is a looping 7-day schedule for when the pipeline fails.
 
+## Translation patches and credits
+
+Third-party English translation patches (patch files only, never ROMs) are kept in
+[station/translation-patches](station/translation-patches), each with its author's readme and a `LICENSE-NOTICE.md`.
+The clients apply the matching ones to the user's own dumps, verified by hash (details, hashes and the excluded list:
+wiki page *Translation-patches*).
+
+| title | patch | author(s) | URL | licence |
+|---|---|---|---|---|
+| BS Tantei Club - Yuki ni Kieta Kako | BS Detective Club ~Memories Lost in the Snow~ English Patch 1.0.0 | MoonlightAegis | https://github.com/MoonlightAegis/BS-Detective-Club-Memories-Lost-in-the-Snow---English-Patch | No licence found |
+| Waiwai Check 3-21 + Yuki no Waiwai Kids 3-16 | WaiWai Check 3-21 + WaiWai Kids 3-16 - English 1.0 | Krokodyl | https://github.com/Krokodyl/waiwai-check | No licence found |
+| Dokapon Gaiden (cartridge) | Dokapon Gaiden: Fiery Audition 1.0 | Krokodyl | https://github.com/Krokodyl/dokapon-gaiden | No licence found |
+| Kessen! Dokapon Oukoku IV (cartridge) | Kessen! Dokapon Kingdom IV - English 1.0 | Krokodyl | https://github.com/Krokodyl/kessen-english | No licence found |
+| Super Famicom Wars (cartridge) | Super Famicom Wars English translation 1.1 | Optiroc, Sky Yoshi | https://github.com/Optiroc/SuperFamicomWars-Translation | No licence found |
+| Albert Odyssey (cartridge) | Albert Odyssey Japanese To English Translation | krom (Peter Lemon) | https://github.com/PeterLemon/SNES/tree/master/Translate/Albert%20Odyssey | No licence found |
+| Lord Monarch (cartridge) | Lord Monarch (English Translation) 1.0 | Gan | https://romhackplaza.org/translations/lord-monarch-english-translation-super-nintendo | No licence found |
+| Wizardry V (cartridge) | Wizardry V: Heart of the Maelstrom, English uncensored 1.1 | darkmoon2321 | https://romhackplaza.org/translations/wizardry-v-heart-of-the-maelstrom-english-translation-super-nintendo/ | No licence found |
+| BS-X BIOS | BS-X BIOS English Patch 2016 v1.3 (English + Anti-DRM) | LuigiBlood | https://project.satellaview.org/downloads.htm | No licence found |
+
+**Notice to authors:** anyone who can prove authorship of one of these patches may open a GitHub issue to confirm the
+inclusion, set the terms it is offered under, or have the file withdrawn. We will comply.
+
+Excluded: Super Ninja-kun (withdrawn by its author), Dragon Slayer: The Legend of Heroes (its page forbids
+re-uploads), the BS Zelda restoration (its IPS carries restored game data) and KONAE's Penguin Family Frenzy (only a
+pre-patched ROM is published). Those titles are on our own to-translate list.
+
 ## License
 
 MIT for original code and data ([LICENSE](LICENSE)). Third-party components keep their own licenses

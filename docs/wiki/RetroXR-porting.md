@@ -193,9 +193,9 @@ Tests: `TestApplyIPS*`, `TestApplyOnlyToMatchingHash`, `TestBootBIOSPatchesOnlyM
 ## 15. English BIOS from a Japanese one (fan translation, in memory)
 
 `station/bios-patches/fan-translations.json` names LuigiBlood's "BS-X BIOS English Patch 2016 v1.3" (English +
-Anti-DRM). The patch is **not** in this repo and must not be bundled in RetroXR either (no licence stated): download
-`url` (the author's own zip on project.satellaview.org), require `archive_sha256`, extract `member`, require
-`patch_sha256`, cache the patch (e.g. `user://cache/fan-patches/<patch_sha256>.bps`) so later boots are offline.
+Anti-DRM). The patch is now kept in this repo (`station/translation-patches/luigiblood_bsx_bios_en/`, No licence found,
+credited, withdrawable on the author's request): ship that file (require `patch_sha256`); downloading `url`, checking
+`archive_sha256` and extracting `member` is only a fallback.
 When the user's BIOS SHA-256 is `source_sha256` (Japanese No-Intro Rev 1) and the setting is on: apply the BPS (check
 its source/target/patch CRC32s), require `output_sha256`, rewrite the SNES header checksum (0x7FDC = sum ^ 0xFFFF,
 0x7FDE = 16-bit byte sum with those four bytes taken as FF FF 00 00), require `checksum_fixed_sha256` (= BS-X (En)
@@ -213,3 +213,13 @@ Tests: `TestTranslate*`, `TestApplyBPSRejectsWrongSourceAndDamage`, `TestFixChec
 
 The SatellaWave XML interop (`satellawave.*`, `sw-import`) and the scheduler are station-side. Anything in
 `client/cmd/` is a probe tool.
+
+## 16. Translations made from the user's own original (manifest `patches`)
+
+A manifest may carry `patches: [{id, format: bps|ips, sha256, url, license, applies_to_sha256, result_sha256}]`
+(`tr_bs_tantei_club_*`, `tr_waiwai_*`, `tr_yuki_no_waiwai_*`). Ship the patch files of `station/translation-patches`
+that manifests reference. Rule (Go `resolve/patched.go`, Python `resolve._patch_source`): when the ROM hash
+(`files[0].sha256` = `result_sha256`) is not found locally but `applies_to_sha256` is and the patch is shipped, the
+programme counts as found; at prepare time apply the patch to a copy of the original (copier header stripped), keep it
+only if its SHA-256 is `result_sha256`, cache it (`content/<sha256>/translated.sfc`), then apply `program_header` /
+`program_blocks` as usual. Never write the user's file. Credits: docs/wiki/Translation-patches.md.

@@ -2,9 +2,79 @@
 
 What English fan translations already exist for the Japanese-only programmes of the catalog, and which titles have
 none. The data is `station/translation-patches.yml` (schema `protocol/schemas/translation-patches.schema.json`,
-checked by `restella validate`). It holds facts about patches (author, version, official page, format, input ROM
-hashes, licence), never patch bytes or ROMs; nothing is mirrored. Patches already imported as translations
-(`station/translations.yml`, `tr_*.json`) are not repeated here.
+checked by `restella validate`): author, version, official page, format, input ROM hashes, licence and, under `bundle`,
+what reStella keeps. By the user's decision the patch files themselves are kept in `station/translation-patches/<id>/`
+(only patch files, never ROMs or pre-patched ROMs), each with the author's own readme and a `LICENSE-NOTICE.md`.
+Patches already imported as translations (`station/translations.yml`, `tr_*.json`) are not repeated here.
+
+## Bundled patches and credits
+
+Every patch below is the author's unchanged work. **No licence was found for any of them**; each folder's
+`LICENSE-NOTICE.md` says so and carries the notice below.
+
+> **Notice to authors.** Anyone who can prove authorship of one of these patches may open a GitHub issue at
+> https://github.com/XargonWan/reStella-View/issues to confirm the inclusion, set the terms it is offered under, or
+> have the file withdrawn. We will comply.
+
+| title (catalog) | patch | author(s) | official page | licence |
+|---|---|---|---|---|
+| BS Tantei Club - Yuki ni Kieta Kako (Zenpen, Chuuhen, Kouhen) | BS Detective Club ~Memories Lost in the Snow~ English Patch 1.0.0 (3 BPS) | MoonlightAegis | https://github.com/MoonlightAegis/BS-Detective-Club-Memories-Lost-in-the-Snow---English-Patch | No licence found |
+| Waiwai Check 3-21 Saihousou + Yuki no Waiwai Kids 3-16 Ban | WaiWai Check 3-21 + WaiWai Kids 3-16 - English 1.0 (BPS) | Krokodyl | https://github.com/Krokodyl/waiwai-check | No licence found |
+| Dokapon Gaiden - Honoo no Audition (cartridge) | Dokapon Gaiden: Fiery Audition 1.0 (BPS) | Krokodyl | https://github.com/Krokodyl/dokapon-gaiden | No licence found |
+| Kessen! Dokapon Oukoku IV (cartridge) | Kessen! Dokapon Kingdom IV - English 1.0 (BPS) | Krokodyl | https://github.com/Krokodyl/kessen-english | No licence found |
+| Super Famicom Wars (Nintendo Power cartridge) | Super Famicom Wars English translation 1.1 (BPS) | Optiroc, Sky Yoshi | https://github.com/Optiroc/SuperFamicomWars-Translation | No licence found |
+| Albert Odyssey (cartridge) | Albert Odyssey Japanese To English Translation (IPS, partial) | krom (Peter Lemon) | https://github.com/PeterLemon/SNES/tree/master/Translate/Albert%20Odyssey | No licence found |
+| Lord Monarch (cartridge) | Lord Monarch (English Translation) 1.0 (IPS) | Gan | https://romhackplaza.org/translations/lord-monarch-english-translation-super-nintendo | No licence found |
+| Wizardry V - Saika no Chuushin (cartridge) | Wizardry V: Heart of the Maelstrom, English uncensored 1.1 (IPS) | darkmoon2321 | https://romhackplaza.org/translations/wizardry-v-heart-of-the-maelstrom-english-translation-super-nintendo/ | No licence found |
+| BS-X BIOS (Japanese Rev 1) | BS-X BIOS English Patch 2016 v1.3, English + Anti-DRM (BPS) | LuigiBlood (BS-X Project) | https://project.satellaview.org/downloads.htm | No licence found |
+
+Every kept file was inspected: all BPS (source-copy based, fine by construction); the IPS files have no literal
+record over 64 KiB (largest: Lord Monarch 11,109 bytes, Wizardry V 12,199, Albert Odyssey 1,396) and are far smaller
+than their ROMs. `scripts/check_no_roms.py` (CI) allows patch files only in these folders and the client copies, with
+size limits (BPS 512 KiB, IPS/UPS/xdelta 256 KiB, IPS record 64 KiB) and still blocks every ROM, save and archive.
+
+### Applied automatically with your own files
+
+A patch whose input is a catalog file becomes a translation manifest (`tr_*`, with `translation_of` and `patches`:
+patch sha256, `applies_to_sha256` = our catalog dump, `result_sha256` = the output we computed on the user's own
+dump; outputs are never committed). The clients carry these patches (Go `internal/fanpatch`, launcher
+`fan_patches/`, kept identical to the station files by tests). When the translated ROM is not in the user's folders but
+the original is, the programme counts as found; when it airs, the client applies the patch to a copy, keeps it only if
+its SHA-256 is `result_sha256` and caches it (`cache/content/<sha256>/translated.sfc`). The World schedule airs the
+translation in place of the Japanese programme, like every other `tr_*`. Side effect worth knowing: the World News Wall
+had no English issue before (it showed the news-stand fallback text); now its rotation has only these two WaiWai
+programmes, so in week 2026-W52 they alternate there every 10 minutes (504 airings each) until more English
+magazines exist.
+
+| catalog original | translation manifest | source sha256 | output sha256 |
+|---|---|---|---|
+| BS Tantei Club - Zenpen | `tr_bs_tantei_club_yuki_ni_kieta_kako_zenpen` | `3aa00fe6...5c2fab` | `3a1bf8b6...ab14a3` |
+| BS Tantei Club - Chuuhen | `tr_bs_tantei_club_yuki_ni_kieta_kako_chuuhen` | `0779a32b...5e459e69` | `36db1b60...ce821b` |
+| Waiwai Check 3-21 Saihousou | `tr_waiwai_check_3_21_saihousou_yuki_no_waiwai_kids_3_16_ban` | `362775bf...24d0a5` | `f16df436...4054ba` |
+| Yuki no Waiwai Kids 3-16 Ban | `tr_yuki_no_waiwai_kids_3_16_ban` (same file, `program_header`) | `362775bf...24d0a5` | `f16df436...4054ba` |
+
+Verified on the user's dumps: both BS Tantei Club parts boot from a Memory Pack in the real English BIOS
+(`client/cmd/probe -pack`) and show English text ("[BS Detective Club Part 1] The next start time is in ..."), and
+the World town built by `probe` exports the English Zenpen and Kids from the patched copies. **BS Tantei Club Kouhen
+stays Japanese**: MoonlightAegis' part 3 was made on another dump (source CRC32 `834055a7`; ours is `b5fd446d`, no 1-2
+byte header difference explains it), so it does not apply to the catalog file. The cartridge patches are kept for
+credit and as material for BS ports; none applies to a broadcast dump as is.
+
+### Excluded (not in the repository)
+
+| patch | reason | title is now |
+|---|---|---|
+| Super Ninja-kun - English Translation (Diogo Ribeiro) | the author withdrew it (2023) | to translate (ours) |
+| Dragon Slayer: The Legend of Heroes English Patch (Game Translate) | the page forbids re-uploading without written permission | to translate (ours) |
+| BS Zelda restoration v0.95 (MottZilla et al.) | game-data rule: the 400 KB IPS writes 343,055 literal bytes (8,726 records) to build a 2 MiB ROM, i.e. restored broadcast data from other weeks; its input dump is not in the catalog either | to translate (ours) |
+| KONAE's Penguin Family Frenzy (vervalkon, LuigiBlood) | the download is only a pre-patched ROM plus a 32-byte info file: no patch to take | to translate (ours) |
+
+### Not obtained
+
+The romhacking.net patches (I Love Golf! O.B. Club, Sutte Hakkun BS2 menu patch, ActRaiser, Cho Aniki, Super Nazo
+Puyo, Sutte Hakkun, Cu-On-Pa SFC) sit behind an interactive Cloudflare check and the Wayback Machine was offline on
+2026-12-23; Triforce of the Gods is an HTML patcher needing two cartridge ROMs, with no standalone patch file. They
+stay listed with their official pages and can be added the same way later.
 
 ## Coverage (checked 2026-12-23)
 
@@ -28,12 +98,13 @@ How to read it:
   re-broadcast. Their patches target the cartridge ROM (No-Intro SNES hashes); the broadcast file has a BS header, often a
   different size and sometimes different content, and none of the published hashes equals a catalog file. They are listed
   because the script, tables and tools are reusable for a BS port of the same patch, not because a client can apply them.
-- **Only one patch is hash-verified against our catalog**: Krokodyl's WaiWai Check 3-21 + WaiWai Kids 3-16 (SHA-1
-  `fe67f409...` equals our combined dump, which airs as two programmes). The BS Detective Club and Konae patches state no
-  input hash; Golf Daisuki and the 1999 Sutte Hakkun menu patch were made on older dumps whose hashes differ from ours.
+- **Hash-verified against our catalog**: Krokodyl's WaiWai Check 3-21 + WaiWai Kids 3-16 (SHA-1 `fe67f409...` equals
+  our combined dump, which airs as two programmes) and, from the BPS footers, BS Detective Club parts 1 and 2 (part 3
+  targets another Kouhen dump). Golf Daisuki and the 1999 Sutte Hakkun menu patch were made on older dumps whose
+  hashes differ from ours.
 - **No patch carries a licence.** 19 of 20 have no licence file or statement (romhacking.net shows "License N/A"); one
-  (Super Ninja-kun) was withdrawn by its author. So reStella can only point to the official page and verify the
-  result by hash on the user's machine; rehosting or bundling any of them needs the author's permission first.
+  (Super Ninja-kun) was withdrawn by its author, and Game Translate forbids re-uploads of Dragon Slayer. The ones kept
+  here carry the notice above.
 - **No MSU-1 patch exists for any of these titles.** The MSU-1 packs in the user's collection (Radical Dreamers, BS
   Zelda, BS Super Mario USA) are already linked translations.
 
@@ -44,7 +115,7 @@ How to read it:
 
 | catalog id(s) | patch | version | author(s) | format | base | match | completeness | redistribution | MSU-1 |
 |---|---|---|---|---|---|---|---|---|---|
-| `bs_bs_tantei_club_yuki_ni_kieta_kako_zenpen`, `bs_bs_tantei_club_yuki_ni_kieta_kako_chuuhen`, `bs_bs_tantei_club_yuki_ni_kieta_kako_kouhen` | [BS Detective Club ~Memories Lost in the Snow~ English Patch](https://github.com/MoonlightAegis/BS-Detective-Club-Memories-Lost-in-the-Snow---English-Patch) | 1.0.0 | MoonlightAegis | bps | bs_dump | unknown | complete | not_stated | no |
+| `bs_bs_tantei_club_yuki_ni_kieta_kako_zenpen`, `bs_bs_tantei_club_yuki_ni_kieta_kako_chuuhen`, `bs_bs_tantei_club_yuki_ni_kieta_kako_kouhen` | [BS Detective Club ~Memories Lost in the Snow~ English Patch](https://github.com/MoonlightAegis/BS-Detective-Club-Memories-Lost-in-the-Snow---English-Patch) | 1.0.0 | MoonlightAegis | bps | bs_dump | yes (parts 1-2) | complete | not_stated | no |
 | `bs_waiwai_check_3_21_saihousou_yuki_no_waiwai_kids_3_16_ban`, `bs_yuki_no_waiwai_kids_3_16_ban` | [WaiWai Check 3-21 + WaiWai Kids 3-16 - English](https://github.com/Krokodyl/waiwai-check) | 1.0 | Krokodyl | bps | bs_dump | yes | complete | not_stated | no |
 | `bs_golf_daisuki_o_b_club` | [I Love Golf!: Out of Bounds Club](https://www.romhacking.net/translations/2583/) | 1.00 | Dynamic-Designs | unknown | bs_dump | no | complete | not_stated | no |
 | `bs_sutte_hakkun_bs_version_2_xxxx_10_08` | [Sutte Hakkun BS Version 2 menu patch](https://www.romhacking.net/translations/293/) | beta menu patch | sl1me | unknown | bs_dump | no | menus_only | not_stated | no |
@@ -69,8 +140,8 @@ Notable:
 
 - **BS Tantei Club - Yuki ni Kieta Kako** (all three parts), MoonlightAegis, December 2026: the first English version of
   the biggest text-heavy Satellaview adventure in the catalog. BPS per part, needs the BS-X BIOS, music and voice not
-  restored. Linking it as a real translation needs the patched hashes (apply to the user's dumps and run
-  `scripts/import_translations.py`).
+  restored. Parts 1 and 2 are now applied automatically to the user's dumps (see above); part 3 needs the dump it was
+  made on.
 - **Wizardry V**: the Japanese game already has an English text mode behind a Japanese switch screen (that is what
   darkmoon2321's patch translates), so the broadcast may be playable in English as it is. Worth an in-game check.
 - **Special Tee Shot** (not a patch): Project Satellaview says the game is already in English. The catalog has it as
@@ -89,6 +160,20 @@ Notable:
   language-independent anyway.
 
 ## No patch found, ranked for our own English patches
+
+### To translate (ours): the existing patch is excluded
+
+These titles have an English patch we cannot keep (see "Excluded" above), so they go on our own list, ahead of the
+ranking (`status: to_translate_ours` in the yml).
+
+| catalog id | title | text | why the existing patch is excluded |
+|---|---|---|---|
+| `bs_bs_zelda_no_densetsu_dai_3_wa` | BS Zelda no Densetsu - Dai-3-wa | heavy | MottZilla restoration carries ~343 KB of restored game data and needs a dump the catalog lacks |
+| `bs_dragon_slayer_eiyuu_densetsu` | Dragon Slayer - Eiyuu Densetsu | heavy | Game Translate forbids re-uploading the patch |
+| `bs_konae_chan_no_dokidoki_penguin_kazoku` | Konae-chan no Dokidoki Penguin Kazoku | light | published only as a pre-patched ROM |
+| `bs_super_ninja_kun` | Super Ninja-kun | light | withdrawn by the author (already language-independent) |
+
+### Ranking
 
 Heaviest reading first. `text`: heavy = story, dialogue or articles; medium = menus and rules over a game that can be
 learnt; light = a few menu words; unknown = genre not checked. This is a judgement by game type, **not checked in-game**,
