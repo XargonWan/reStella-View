@@ -118,8 +118,17 @@ func TestAPatchWhoseResultDoesNotMatchIsRefused(t *testing.T) {
 	}
 	// without the patch in the client the programme is simply missing
 	patchKnown = func(string) bool { return false }
-	if Check(m, ix, sys).Status != MissingROM {
+	r = Check(m, ix, sys)
+	if r.Status != MissingROM {
 		t.Fatal("unknown patch must leave the ROM missing")
+	}
+	// ...and say that only a client update makes it (the original is here, the patch is newer than the build)
+	if len(r.Missing) != 1 || !r.Missing[0].NeedsUpdate {
+		t.Fatalf("a translation whose patch the client lacks must ask for an update: %+v", r.Missing)
+	}
+	m.Patches[0].AppliesToSHA256 = hexsum([]byte("not here"))
+	if r := Check(m, ix, sys); r.Missing[0].NeedsUpdate {
+		t.Fatal("without the original an update does not help: plain missing")
 	}
 }
 

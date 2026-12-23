@@ -360,6 +360,9 @@ func (g *Game) libraryRows(d *station.Data) (rows []libRow, verified, total int)
 			}
 		}
 		switch {
+		case romMissing != nil && romMissing.NeedsUpdate:
+			row.status, row.col = "UPDATE", colOrange
+			row.detail = "Your Japanese dump is here, but this English patch is newer than this client: press Update"
 		case romMissing != nil:
 			row.status, row.col = "MISSING", colOrange
 			row.detail = fmt.Sprintf("%s  rev %s  SHA-256 %s  CRC32 %s", romMissing.Region, romMissing.Revision, short(romMissing.SHA256, 16), romMissing.CRC32)

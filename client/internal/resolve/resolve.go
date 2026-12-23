@@ -36,6 +36,9 @@ type Missing struct {
 	Kind                          string // rom | bios
 	Title, Region, Revision, Name string
 	SHA256, SHA1, CRC32           string
+	// NeedsUpdate: the original this translation is made from is here, but the station publishes a patch this client
+	// does not carry (a newer patch than the build). Only a client update can make it; the user has nothing to find.
+	NeedsUpdate bool
 }
 
 type Result struct {
@@ -89,7 +92,8 @@ func Check(m station.Manifest, ix *scan.Index, systemDir string) Result {
 			}
 			r.Files = append(r.Files, h)
 		} else {
-			r.Missing = append(r.Missing, Missing{Kind: "rom", Title: m.Title, Region: m.Region, Revision: m.Revision, Name: f.Name, SHA256: f.SHA256, SHA1: f.SHA1, CRC32: f.CRC32})
+			r.Missing = append(r.Missing, Missing{Kind: "rom", Title: m.Title, Region: m.Region, Revision: m.Revision, Name: f.Name, SHA256: f.SHA256, SHA1: f.SHA1, CRC32: f.CRC32,
+				NeedsUpdate: patchMissing(m, f, ix)})
 		}
 	}
 	if m.Bios != nil {

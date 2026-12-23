@@ -45,6 +45,19 @@ func patchSource(m station.Manifest, f station.File, ix *scan.Index) (scan.Hit, 
 	return scan.Hit{}, false
 }
 
+// patchMissing: a patch for this file applies to a dump the user has, but this client does not carry it.
+func patchMissing(m station.Manifest, f station.File, ix *scan.Index) bool {
+	for _, p := range m.Patches {
+		if p.ResultSHA256 != f.SHA256 || patchKnown(p.SHA256) {
+			continue
+		}
+		if _, ok := ix.Lookup(p.AppliesToSHA256); ok {
+			return true
+		}
+	}
+	return false
+}
+
 func materializePatched(h scan.Hit) (string, error) {
 	out := patchedPath(h.SHA256)
 	if _, err := os.Stat(out); err == nil {
