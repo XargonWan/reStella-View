@@ -88,6 +88,15 @@ once had a name. Collect every rumour and maybe it will ..." (World, English).
 Remove the workaround when translated magazines exist: they will then air in World like any translation,
 and the stand only shows in the gaps.
 
+**Magazine repeat cap (World).** The first two English magazines (WaiWai Check / Yuki no WaiWai Kids 3-16) once
+filled the News Wall alone, alternating every few minutes all week (504 airings each), so the news stand never
+showed. In World a `magazine` may air again in the same building only 8 hours after its last airing (at most three
+times a day, the World 8 h repeat), and this limit is never relaxed: when no magazine may air, the building gets the
+station filler, which carries no file, so the folder is empty and the news stand text shows. Week 2026-W52 (World,
+revision 19): each of the two airs 21 times, with 21 news-stand stretches in between. As more magazines are
+translated the cap binds less and the stand shows less, with no code change. Japan is unchanged. Details in
+[Scheduler](Scheduler).
+
 ### Other buildings empty in World (temporary workaround)
 
 Robot Tower, Tofu Hall, Burger Shop, Abacus Building, Department Store and Private House air only

@@ -59,4 +59,11 @@ timeline *localised* (`scheduler/restella_scheduler/variants.py`):
   World the override is cut into the finished rotation (it is not a fixed event of the rotation, and its pool blocks
   use their own RNG stream), so an override changes only its own window and building in every variant.
 
+- **Magazine repeat cap (World only)**: in the World rotation a `magazine` item may air again in its slot only 8 h
+  after its last airing (`WORLD_MAGAZINE_GAP` in `generator.py`, so at most three times a day). Unlike
+  `min_repeat_hours` this is never relaxed: when every magazine of the slot is held, the slot airs the station filler
+  until the first one is released, so the building is empty and shows its `idle` text (News Wall: the news stand).
+  Events, replays and overrides keep their editorial times. Japan keeps the relaxed repeat. Changing this re-derives
+  the World weeks that are not over (revision + 1); finished weeks stay as published.
+
 Files: `station/schedules/jp/` (base) and `station/schedules/world/` (derived).
