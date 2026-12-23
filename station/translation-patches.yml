@@ -1,0 +1,980 @@
+# Catalogue of EXISTING third-party English fan translation patches for the Japanese-only titles of the catalog
+# (station/catalog/bs_*.json without `en` and without a link in station/translations.yml). Research data only:
+# no patch bytes, no ROMs, no download links to either. Clients and people fetch a patch from the official page in
+# `url`, apply it to their own dump and keep the result only if its hash is right.
+#
+# Fields
+#   targets                 catalog ids the patch makes English (one patch may cover several programmes).
+#   base                    what the patch was made for: bs_dump (a Satellaview dump), bs_rebuilt_pack (the author's own
+#                           rebuilt pack of a BS dump), bs_combined_restoration (several broadcasts merged into one new
+#                           ROM), sfc_cartridge (the Super Famicom cartridge release of the same game: the BS broadcast is
+#                           a different file, so the patch is NOT expected to apply to our dump).
+#   source_rom              the input ROM as the patch page states it (hashes lower case, as published).
+#   source_matches_catalog  yes = a published hash equals the hash of the catalog file (checked by us); no = the
+#                           published hashes are of another file; unknown = the page states no hash.
+#   redistribution          what the author says about rehosting: not_stated = no licence and no permission, so
+#                           reStella never mirrors it; withdrawn = the author asked for downloads to be taken down.
+#   checked                 the day the page was read.
+# The patch list is complete as far as the sources in docs/wiki/Translation-patches.md go; a missing title is "none
+# found there", not "none exists". `untranslated` lists every other Japanese-only title with a judgement of how much
+# Japanese a player has to READ (by game type, not checked in-game), as input for our own English patches.
+version: 1
+patches:
+  - id: bs_tantei_club_moonlightaegis
+    targets:
+      - bs_bs_tantei_club_yuki_ni_kieta_kako_zenpen
+      - bs_bs_tantei_club_yuki_ni_kieta_kako_chuuhen
+      - bs_bs_tantei_club_yuki_ni_kieta_kako_kouhen
+    name: "BS Detective Club ~Memories Lost in the Snow~ English Patch"
+    version: "1.0.0"
+    released: "2026-12"
+    authors: ["MoonlightAegis"]
+    url: "https://github.com/MoonlightAegis/BS-Detective-Club-Memories-Lost-in-the-Snow---English-Patch"
+    other_urls:
+      - "https://gbatemp.net/threads/bs-detective-club-memories-lost-in-the-snow-english-patch-release.687219/"
+    format: bps
+    base: bs_dump
+    source_rom:
+      name: "clean Japanese ROMs of Zenpen, Chuuhen, Kouhen (no hashes stated)"
+    source_matches_catalog: unknown
+    licence: "none (GitHub repository without a licence file)"
+    redistribution: not_stated
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    notes: >-
+      One BPS per part (release sha256 of the patches: part 1 21b509ce..., part 2 68f4c9b7..., part 3 43a55122...).
+      Needs the BS-X BIOS; the timed start is bypassed. Music and voice (SoundLink) not restored; the author says
+      not every timed event was tested. Save data carries over by renaming the save to the next part.
+
+  - id: bs_waiwai_check_3_21_krokodyl
+    targets:
+      - bs_waiwai_check_3_21_saihousou_yuki_no_waiwai_kids_3_16_ban
+      - bs_yuki_no_waiwai_kids_3_16_ban
+    name: "WaiWai Check 3-21 + WaiWai Kids 3-16 - English"
+    version: "1.0"
+    released: "2023-03"
+    authors: ["Krokodyl"]
+    url: "https://github.com/Krokodyl/waiwai-check"
+    other_urls:
+      - "https://krokodyl.github.io/post/2023/07/waiwai-check-3-21/"
+      - "https://krokodyl.github.io/post/2023/07/waiwai-kids/"
+    format: bps
+    base: bs_dump
+    source_rom:
+      name: "Waiwai Check 3-21 Saihousou + Yuki no Waiwai Kids 3-16 Ban (combined pack)"
+      sha1: "fe67f40912e7c4d290eeb175a2bd2122bfa3ae8c"
+      crc32: "17239e91"
+    source_matches_catalog: "yes"
+    licence: "none (GitHub repository without a licence file)"
+    redistribution: not_stated
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    notes: >-
+      One patch for the combined pack, so both catalog programmes of that dump become English. The same author also
+      made a patch for Waiwai Check 11-15 (not in the catalog) and says the 3-7 dump that circulates misses about a
+      quarter of its data (bs_waiwai_check_3_7_gou has no patch).
+
+  - id: bs_golf_daisuki_ob_club_dynamic_designs
+    targets: [bs_golf_daisuki_o_b_club]
+    name: "I Love Golf!: Out of Bounds Club"
+    version: "1.00"
+    released: "2016-02-17"
+    authors: ["Dynamic-Designs"]
+    url: "https://www.romhacking.net/translations/2583/"
+    format: unknown
+    base: bs_dump
+    source_rom:
+      name: "Golf(J).smc"
+      headered: false
+      crc32: "ba9c98d3"
+      md5: "78606c9057eafb3716d09c3316e152e0"
+    source_matches_catalog: "no"
+    licence: "N/A (romhacking.net entry, no licence)"
+    redistribution: not_stated
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    notes: >-
+      Made on an older Satellaview dump (CRC32 ba9c98d3; the catalog's No-Intro file is fb1a2e4d), so it may need
+      that dump or a re-based patch. romhacking.net read through the Wayback Machine (the live site sits behind a
+      bot check).
+
+  - id: bs_sutte_hakkun_bs2_sl1me
+    targets: [bs_sutte_hakkun_bs_version_2_xxxx_10_08]
+    name: "Sutte Hakkun BS Version 2 menu patch"
+    version: "beta menu patch"
+    released: "1999-07-28"
+    authors: ["sl1me"]
+    url: "https://www.romhacking.net/translations/293/"
+    format: unknown
+    base: bs_dump
+    source_rom:
+      name: "BS Sutte Hakkun 2 10-8 (J).smc"
+      headered: false
+      crc32: "84823f35"
+      md5: "10fd13983256f9fb11ef3388b378d771"
+      sha1: "f823a308acc8fd20e97bfe6049d492b058c6bd96"
+      sha256: "c2a11a0f494e7fc3d3c6f22d5aed236b10835c2bcb06bccb822238396630ad69"
+    source_matches_catalog: "no"
+    licence: "N/A (romhacking.net entry, no licence)"
+    redistribution: not_stated
+    msu1: false
+    completeness: menus_only
+    checked: "2026-12-23"
+    notes: "Old dump (1999). Translates the menus only (save/load), not the tutorial. The game is already in the language-independent set."
+
+  - id: konae_penguin_vervalkon
+    targets: [bs_konae_chan_no_dokidoki_penguin_kazoku]
+    name: "KONAE's Penguin Family Frenzy"
+    released: "2026-09-01"
+    authors: ["vervalkon", "LuigiBlood"]
+    url: "https://project.satellaview.org/games/konaepenguin.html"
+    other_urls:
+      - "https://project.satellaview.org/news/2026-09-01-penguinEN.html"
+    format: unknown
+    base: bs_dump
+    source_rom:
+      name: "not stated (Project Satellaview offers Satellaview and standalone SNES builds)"
+    source_matches_catalog: unknown
+    licence: "not stated (site: 'Money isn't being made out of this'; LuigiBlood's standalone hack is open source)"
+    redistribution: not_stated
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    notes: >-
+      Translation by vervalkon, standalone SNES modification by LuigiBlood. The download is a zip whose contents were
+      not inspected (may be a prepatched ROM; reStella would only take a patch). A 5-stage arcade game: a candidate for
+      the language-independent list too.
+
+  - id: bs_zelda_restoration_mottzilla
+    targets: [bs_bs_zelda_no_densetsu_dai_3_wa]
+    name: "BS Legend of Zelda, The (restoration, T-En)"
+    version: "0.95"
+    released: "2012-05-06"
+    authors: ["MottZilla", "Duke Serkol", "Bumpus"]
+    url: "https://bszelda.zeldalegends.net/rh.shtml"
+    format: unknown
+    base: bs_combined_restoration
+    source_rom:
+      name: "BS Zelda no Densetsu - Dai-1-wa (Japan) (Rerun) (SoundLink).bs"
+    source_matches_catalog: "no"
+    output_rom:
+      size: 2097664
+      crc32: "39e3c22d"
+      md5: "8e3cb3b503d96b88929fbb735b6bf729"
+      sha1: "0079cd4b5afaac97ab57750c41b9d7c13fe4f70a"
+    licence: "not stated"
+    redistribution: not_stated
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    notes: >-
+      One standalone ROM restoring all four weeks of the 1995 BS Zelda (map 1), built from the Dai-1-wa rerun dump,
+      which the catalog does not have; it is a whole-game replacement for the Dai-3-wa episode rather than a patch of
+      it. Output hashes from the videogame-archive/romhack-archive database (headered, 2 MiB + 512). The user's
+      collection already holds an English 'BS Zelda no Densetsu - Map 1' (tr_bs_zelda_no_densetsu_map_1, left unlinked
+      in station/translations.yml). Later 'Third Quest' / 'Fourth Quest' remakes change the game and are not listed.
+
+  # Japanese Super Famicom cartridge releases that the Satellaview re-broadcast. These patches target the cartridge
+  # ROM; the broadcast file differs (BS header, size, sometimes content), so none is expected to apply as is.
+  - id: sfc_actraiser_aeon_genesis
+    targets: [bs_actraiser]
+    name: "ActRaiser"
+    version: "1.00"
+    released: "2006-10-21"
+    authors: ["Aeon Genesis", "Ian Kelley"]
+    url: "https://www.romhacking.net/translations/1063/"
+    other_urls: ["https://aeongenesis.net/projects/actraiser"]
+    format: unknown
+    base: sfc_cartridge
+    source_rom:
+      name: "Actraiser (Japan).sfc"
+      database: "No-Intro 2016-01-12"
+      headered: false
+      size: 1048576
+      crc32: "bee9b30c"
+      md5: "3cb1a7ae9fd34a56015f752fd138070e"
+      sha1: "f031fc983a2eed4d69e223b256ece5f037fb5d5d"
+    source_matches_catalog: "no"
+    licence: "N/A (romhacking.net entry, no licence)"
+    redistribution: not_stated
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    notes: "An official English release (ActRaiser, SNES 1991) also exists."
+
+  - id: sfc_albert_odyssey_krom
+    targets: [bs_albert_odyssey]
+    name: "Albert Odyssey Japanese To English Translation"
+    released: "2018-03-01"
+    authors: ["krom (Peter Lemon)"]
+    url: "https://github.com/PeterLemon/SNES/tree/master/Translate/Albert%20Odyssey"
+    other_urls: ["https://cdromance.com/translations/albert-odyssey-english-translation"]
+    format: ips
+    base: sfc_cartridge
+    source_rom:
+      name: "Albert Odyssey (Japan), unheadered (no hash stated)"
+      headered: false
+    source_matches_catalog: unknown
+    licence: "none (GitHub repository without a licence file; source in bass assembly)"
+    redistribution: not_stated
+    msu1: false
+    completeness: partial
+    checked: "2026-12-23"
+    notes: >-
+      Intro, menus, items, spells, monsters, shops done; town dialogue only for the first towns. CDRomance also lists a
+      newer complete AI-assisted patch by 'Squirrel' (vRC1, 2026-12-13), not checked here.
+
+  - id: sfc_chou_aniki_stardust_crusaders
+    targets: [bs_chou_aniki_bakuretsu_rantou_hen]
+    name: "Cho Aniki: Buff Battle Ballad"
+    version: "1.01"
+    released: "2023-09-26"
+    authors: ["Stardust Crusaders"]
+    url: "https://www.romhacking.net/translations/7047/"
+    format: unknown
+    base: sfc_cartridge
+    source_rom:
+      name: "Chou Aniki - Bakuretsu Rantou Hen (Japan)"
+      database: "No-Intro SNES 20210222-050638"
+      headered: false
+      crc32: "70f5d440"
+      sha1: "c37763eec397ee14a9f4c8510c1e886002a11b1a"
+    source_matches_catalog: "no"
+    licence: "N/A (romhacking.net entry, no licence)"
+    redistribution: not_stated
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+
+  - id: sfc_dokapon_gaiden_krokodyl
+    targets: [bs_dokapon_gaiden_honoo_no_audition]
+    name: "Dokapon Gaiden: Fiery Audition"
+    version: "1.0"
+    released: "2022-08-30"
+    authors: ["Krokodyl"]
+    url: "https://github.com/Krokodyl/dokapon-gaiden"
+    other_urls: ["https://www.romhacking.net/translations/6648/"]
+    format: bps
+    base: sfc_cartridge
+    source_rom:
+      name: "Dokapon Gaiden - Honoo no Audition (Japan)"
+      database: "No-Intro SNES 20210222-050638"
+      headered: false
+      crc32: "a1684b6c"
+      sha1: "8a3c4a376a93555454421b6b660fe8ef9190b270"
+    source_matches_catalog: "no"
+    licence: "none (GitHub repository without a licence file)"
+    redistribution: not_stated
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    notes: "A LaunchBox community list says the BS broadcast looks identical to the cartridge game (not verified by hash)."
+
+  - id: sfc_kessen_dokapon_iv_krokodyl
+    targets: [bs_kessen_dokapon_oukoku_iv_densetsu_no_yuusha_tachi]
+    name: "Kessen! Dokapon Kingdom IV - English"
+    version: "1.0"
+    released: "2022-06"
+    authors: ["Krokodyl"]
+    url: "https://github.com/Krokodyl/kessen-english"
+    other_urls: ["https://www.romhacking.net/translations/6573/"]
+    format: unknown
+    base: sfc_cartridge
+    source_rom:
+      name: "Kessen! Dokapon Oukoku IV - Densetsu no Yuusha-tachi (Japan)"
+      database: "No-Intro SNES 20210222-050638"
+      size: 1048576
+      crc32: "9ba1f895"
+      sha1: "45c4de22174f01135628d8b61eff0de672bc7d30"
+    source_matches_catalog: "no"
+    output_rom:
+      size: 2097152
+    licence: "none (GitHub repository without a licence file)"
+    redistribution: not_stated
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+
+  - id: sfc_super_ninja_kun_diogo_ribeiro
+    targets: [bs_super_ninja_kun]
+    name: "Super Ninja-kun - English Translation"
+    version: "1.0"
+    released: "2023-07-04"
+    authors: ["Diogo Ribeiro (4lorn)"]
+    url: "https://romhack.ing/database/content/entry/jtNv5JQBNs8FWu0C-4kD/super-ninja-kun-english-translation"
+    format: ips
+    base: sfc_cartridge
+    source_rom:
+      name: "Super Ninja-kun (Japan)"
+      database: "No-Intro SNES 20210222-050638"
+      crc32: "0a94fcca"
+      sha1: "0684b0010f738ef2615c8e088cb7752f6902cc55"
+    source_matches_catalog: "no"
+    output_rom:
+      crc32: "dfb07904"
+    licence: "not stated"
+    redistribution: withdrawn
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    notes: "The author asked romhacking.net (2023-07) to stop offering the download. Action game, already language-independent."
+
+  - id: sfc_wizardry_v_darkmoon2321
+    targets: [bs_wizardry_v_saika_no_chuushin]
+    name: "Wizardry V: Heart of the Maelstrom (switch screen translation)"
+    version: "1.1"
+    authors: ["darkmoon2321"]
+    url: "https://romhackplaza.org/translations/wizardry-v-heart-of-the-maelstrom-english-translation-super-nintendo/"
+    other_urls: ["https://cdromance.com/translations/wizardry-v-heart-of-the-maelstrom-english-translation"]
+    format: unknown
+    base: sfc_cartridge
+    source_rom:
+      name: "Wizardry V - Heart of the Maelstrom (J).smc"
+      crc32: "547cf7b9"
+      sha1: "358879670b8fad1c94f52a5c6be37039b417b2aa"
+    source_matches_catalog: "no"
+    licence: "not stated"
+    redistribution: not_stated
+    msu1: false
+    completeness: menus_only
+    checked: "2026-12-23"
+    notes: >-
+      The Japanese game can already show its text in English; the patch translates the Japanese switch (options)
+      screen, makes English the default and fixes grammar. So the BS broadcast may be playable in English by its own
+      switch screen: worth an in-game check before writing any patch.
+
+  - id: sfc_super_nazo_puyo_momochi
+    targets: [bs_super_nazo_puyo_rulue_no_roux]
+    name: "Super Nazo Puyo: Rulue's Roux"
+    version: "1.1"
+    released: "2020-07-04"
+    authors: ["Momochi"]
+    url: "https://www.romhacking.net/translations/5563/"
+    format: unknown
+    base: sfc_cartridge
+    source_rom:
+      name: "Super Nazo Puyo - Rulue no Roux (Japan)"
+      database: "No-Intro SNES 20180813-062835"
+      headered: false
+      crc32: "ba1dba22"
+      sha1: "00b56744af9b5147ff38e72f12206ee0ea06ed67"
+    source_matches_catalog: "no"
+    licence: "N/A (romhacking.net entry, no licence)"
+    redistribution: not_stated
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+
+  - id: sfc_super_famicom_wars_optiroc
+    targets: [bs_super_famicom_wars_bs_ban_tsukinowa_jima]
+    name: "Super Famicom Wars English translation"
+    version: "1.1"
+    released: "2018-07-21"
+    authors: ["Optiroc", "Sky Yoshi"]
+    url: "https://www.romhacking.net/translations/3354/"
+    other_urls: ["https://github.com/Optiroc/SuperFamicomWars-Translation"]
+    format: unknown
+    base: sfc_cartridge
+    source_rom:
+      name: "Super Famicom Wars (Japan) (NP).sfc"
+      size: 2097152
+      crc32: "d6eacbea"
+      md5: "d88b4ed9a9d834696357ce4c9ef95359"
+      sha1: "24279ca4b598f4caa0cf4d7fa0a423f9e51bb6f7"
+      sha256: "3027150b4b9c7d5d991feda0bb8ca694245fa025c71ec921ac13071fe4584b8b"
+    source_matches_catalog: "no"
+    licence: "none stated (full source published, no licence file)"
+    redistribution: not_stated
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    notes: >-
+      Patch for the full Nintendo Power game. The BS Ban is a one-map slice (1 MiB vs 2 MiB), so it needs its own
+      patch; the published source and text tables make that the most reusable starting point in this list.
+
+  - id: sfc_lord_monarch_gan
+    targets: [bs_lord_monarch]
+    name: "Lord Monarch (English Translation)"
+    version: "1.0"
+    released: "2026-10-17"
+    authors: ["Gan"]
+    url: "https://romhackplaza.org/translations/lord-monarch-english-translation-super-nintendo"
+    format: unknown
+    base: sfc_cartridge
+    source_rom:
+      name: "Lord Monarch (Japan).sfc"
+      database: "No-Intro SNES 20260614-014159"
+      crc32: "41736e7e"
+      sha1: "a563f34c80275d13c7de5087eca56f6dd32bc37b"
+    source_matches_catalog: "no"
+    licence: "not stated"
+    redistribution: not_stated
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    notes: "Hand translation (the author states no AI). The BS file is 512 KiB."
+
+  - id: sfc_dragon_slayer_game_translate
+    targets: [bs_dragon_slayer_eiyuu_densetsu]
+    name: "Dragon Slayer: The Legend of Heroes English Patch"
+    version: "1.1"
+    released: "2026-12-07"
+    authors: ["Game Translate"]
+    url: "https://gametranslate.us/translations/dragon-slayer-legend-of-heroes-english-patch/"
+    other_urls: ["https://cdromance.com/translations/dragon-slayer-the-legend-of-heroes-english-translation-2"]
+    format: unknown
+    base: sfc_cartridge
+    source_rom:
+      name: "Dragon Slayer - Eiyuu Densetsu (Japan) (Rev 1), no hash read"
+    source_matches_catalog: unknown
+    licence: "not stated"
+    redistribution: not_stated
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    notes: "AI-assisted drafts, checked by hand per the authors; expands the ROM from 1 MiB to 2 MiB; Rev 0 does not match."
+
+  - id: sfc_sutte_hakkun_raccoon_sam
+    targets:
+      - bs_sutte_hakkun_98_fuyu_event_version
+      - bs_sutte_hakkun_bs_version_2_xxxx_06_03
+      - bs_sutte_hakkun_bs_version_2_xxxx_10_08
+      - bs_sutte_hakkun_event_version
+    name: "Sutte Hakkun English translation"
+    version: "1.0"
+    released: "2017-11-09"
+    authors: ["Raccoon Sam", "Veal Gins"]
+    url: "https://www.romhacking.net/translations/3280/"
+    format: unknown
+    base: sfc_cartridge
+    source_rom:
+      name: "Sutte Hakkun (Japan)"
+      database: "No-Intro 20130701-030720"
+      headered: false
+      crc32: "dc173550"
+      md5: "0d3595a81c50d5dda714cd2fd66164b2"
+      sha1: "12e1a5133aa4f08501436e1237f980c0ef0d64e3"
+    source_matches_catalog: "no"
+    licence: "N/A (romhacking.net entry, no licence)"
+    redistribution: not_stated
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    notes: "Cartridge game; the four BS versions are event/broadcast variants (puzzle, already language-independent)."
+
+  - id: sfc_cu_on_pa_aeon_genesis
+    targets: [bs_cu_on_pa_sfc]
+    name: "Cu-On-Pa SFC"
+    version: "1.00"
+    released: "2001-10-06"
+    authors: ["Aeon Genesis"]
+    url: "https://www.romhacking.net/translations/303/"
+    format: unknown
+    base: sfc_cartridge
+    source_rom:
+      name: "Cu-On-Pa SFC (J).smc"
+      headered: true
+      crc32: "42d0c418"
+      md5: "792676437c5a448fc6393cf06ecb50d0"
+      sha1: "58469e1ea82fc7b2ecd5d696a561292fa2c5db8a"
+      sha256: "8866730c087ef3883ea089152ad17b0f19b9d81085701495cd22563481afdf64"
+    source_matches_catalog: "no"
+    licence: "N/A (romhacking.net entry, no licence)"
+    redistribution: not_stated
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    notes: "Patch for a headered cartridge dump. Puzzle game, already language-independent."
+
+  - id: sfc_triforce_of_the_gods_relocalization
+    targets: [bs_zelda_no_densetsu_kamigami_no_triforce]
+    name: "The Legend of Zelda - Triforce of the Gods English re-localization"
+    version: "1.0"
+    authors: ["oldmanoftheSEA", "Monolith Traveler"]
+    url: "https://retro-replay.com/romhacking/hacks/the-legend-of-zelda-triforce-of-the-gods-english-re-localization/"
+    format: html_patcher
+    base: sfc_cartridge
+    source_rom:
+      name: "Zelda no Densetsu - Kamigami no Triforce (Japan) + Legend of Zelda, The - A Link to the Past (USA)"
+      database: "No-Intro SNES 20210222-050638"
+      sha1: "e7e852f0159ce612e3911164878a9b08b3cb9060"
+      crc32: "3322effc"
+    source_matches_catalog: "no"
+    licence: "not stated"
+    redistribution: not_stated
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    notes: >-
+      Needs both the Japanese 1.0 cartridge and the US ROM. A LaunchBox community list (2025) names a BS-specific
+      'T-En by SeafarersWind v1.0' for the broadcast; no page for it was found, so it is not listed. The game also had
+      an official English release (A Link to the Past).
+
+# Japanese-only titles with no English patch found, heaviest reading first (input for our own patches).
+# text: heavy = story/dialogue/articles; medium = menus and rules text over a known game; light = a few menu words;
+# none = playable without the language (mirrors language-independent.yml); unknown = genre not checked.
+untranslated:
+  bs_3_ji_no_wide_shou_5_gatsugou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_3_ji_no_wide_shou_6_gatsugou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_b_dash_2_gatsugou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_b_dash_3_gatsugou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_bakushow_mondai_no_silicon_chounaikai:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_bakushow_mondai_no_silicon_chounaikai_2_8:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_bs_marvelous_camp_arnold_course_dai_1_shuu:
+    text: heavy
+    notes: "Adventure; LuigiBlood started a translation in 2020 (github.com/LuigiBlood/Translate, research and tools only, no release)."
+  bs_bs_marvelous_camp_arnold_course_dai_2_shuu:
+    text: heavy
+    notes: "Adventure; LuigiBlood started a translation in 2020 (github.com/LuigiBlood/Translate, research and tools only, no release)."
+  bs_bs_marvelous_camp_arnold_course_dai_3_shuu:
+    text: heavy
+    notes: "Adventure; LuigiBlood started a translation in 2020 (github.com/LuigiBlood/Translate, research and tools only, no release)."
+  bs_bs_marvelous_camp_arnold_course_dai_4_shuu:
+    text: heavy
+    notes: "Adventure; LuigiBlood started a translation in 2020 (github.com/LuigiBlood/Translate, research and tools only, no release)."
+  bs_bs_marvelous_time_athletic_course_dai_1_shuu:
+    text: heavy
+    notes: "Adventure; LuigiBlood started a translation in 2020 (github.com/LuigiBlood/Translate, research and tools only, no release)."
+  bs_bs_marvelous_time_athletic_course_dai_2_shuu:
+    text: heavy
+    notes: "Adventure; LuigiBlood started a translation in 2020 (github.com/LuigiBlood/Translate, research and tools only, no release)."
+  bs_bs_marvelous_time_athletic_course_dai_3_shuu:
+    text: heavy
+    notes: "Adventure; LuigiBlood started a translation in 2020 (github.com/LuigiBlood/Translate, research and tools only, no release)."
+  bs_bs_marvelous_time_athletic_course_dai_4_shuu:
+    text: heavy
+    notes: "Adventure; LuigiBlood started a translation in 2020 (github.com/LuigiBlood/Translate, research and tools only, no release)."
+  bs_bs_nintendo_hp_5_17_gou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_bs_nintendo_hp_5_31_gou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_bs_shin_onigashima_dai_1_wa_kataribe_no_koya:
+    text: heavy
+    notes: "Text adventure (Famicom Mukashibanashi series) driven by narration and SoundLink voice."
+  bs_bs_shin_onigashima_dai_2_wa_kataribe_no_koya:
+    text: heavy
+    notes: "Text adventure (Famicom Mukashibanashi series) driven by narration and SoundLink voice."
+  bs_bs_shin_onigashima_dai_3_wa_kataribe_no_koya:
+    text: heavy
+    notes: "Text adventure (Famicom Mukashibanashi series) driven by narration and SoundLink voice."
+  bs_bs_shin_onigashima_dai_4_wa_kataribe_no_koya:
+    text: heavy
+    notes: "Text adventure (Famicom Mukashibanashi series) driven by narration and SoundLink voice."
+  bs_bs_st_giga_pg_10_gatsugou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_cheap_de_gorgeous_vol_1:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_chrono_trigger_character_zukan:
+    text: heavy
+    notes: "Character encyclopaedia; an English script FAQ exists (GameFAQs, kobun2), no patch."
+  bs_columbus_no_tamagoyaki_dai_1_kai:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_columbus_no_tamagoyaki_dai_2_kai:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_columbus_no_tamagoyaki_dai_3_kai:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_daibakushou_jinsei_gekijou:
+    text: heavy
+    notes: "Life board game: event squares are text."
+  bs_dandan_belt_conveyor_gyuunyuu_no_maki:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_digital_magazine_busters_bs_4_12_gou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_digital_magazine_busters_bs_5_10_gou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_digital_magazine_busters_bs_5_24_gou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_digital_magazine_busters_bs_8_23_gou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_do_re_mi_de_faa_2_5_10_gou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_do_re_mi_de_faa_2_5_25_gou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_do_re_mi_de_faa_volume_6_5_4_gou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_famitsu_magazine_karara_ban_4_27:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_fenek_6_gatsugou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_freud_no_chousenjou_dai_1_gou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_freud_no_chousenjou_dai_2_gou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_freud_no_chousenjou_dai_3_gou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_freud_no_chousenjou_dai_4_gou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_freud_no_chousenjou_dai_5_gou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_freud_no_chousenjou_dai_6_gou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_gambler_jiko_chuushinha_2_dorapon_quest:
+    text: heavy
+    notes: "Mahjong RPG with story text."
+  bs_game_tora_no_taikoban_5_17_gou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_game_tora_no_taikoban_5_31_gou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_gekkan_coin_toss_deck_1:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_goodspress_3_gatsugou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_goodspress_6_gatsugou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_goodspress_7_gatsugou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_jewel_of_live:
+    text: heavy
+    notes: "RPG made with RPG Tsukuuru Super Dante."
+  bs_kodomo_chousadan_mighty_pockets_chousa_1_junk_ya_black_no:
+    text: heavy
+    notes: "Detective board game with clues to read."
+  bs_kodomo_chousadan_mighty_pockets_chousa_2_hanzai_toshi_big:
+    text: heavy
+    notes: "Detective board game with clues to read."
+  bs_kodomo_chousadan_mighty_pockets_chousa_3_kyakusen_queen_p:
+    text: heavy
+    notes: "Detective board game with clues to read."
+  bs_logos_panic_goaisatsu_bs_ban:
+    text: heavy
+    notes: "Word puzzle built on reading Japanese kana."
+  bs_media_strawberry_volume_12:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_nintendo_power_magazine_107:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_pokekame_magazine:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_satella_walker_2_dai_1_wa_mokumoku_kemuri_panic:
+    text: heavy
+    notes: "SoundLink adventure with story text."
+  bs_satella_walker_2_sate_bou_o_sukuidase:
+    text: heavy
+    notes: "SoundLink adventure with story text."
+  bs_satespo_dx_dai_4_gou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_satespo_hachi_gatsu_itsuka_gou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_sound_journal_for_lovers_valentine_special_vol_1:
+    text: heavy
+    notes: "Audio/text programme (SoundLink)."
+  bs_sousa_sentai_wappers_mission_01:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_sousa_sentai_wappers_mission_02:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_sousa_sentai_wappers_soushuuhen:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_tora_maga_daisakusen_12_21_1997:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_waiwai_check_3_7_gou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_yung_hakase_no_shinsatsushitsu_dai_1_gou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_yung_hakase_no_shinsatsushitsu_dai_2_gou:
+    text: heavy
+    notes: "Digital magazine: pages of text."
+  bs_bokujou_monogatari_dai_2_wa:
+    text: medium
+    official_english: "Harvest Moon (SNES) is the related English cartridge game"
+    notes: "Farming sim built on Harvest Moon: menus and townsfolk dialogue."
+  bs_bokujou_monogatari_dai_4_wa:
+    text: medium
+    official_english: "Harvest Moon (SNES) is the related English cartridge game"
+    notes: "Farming sim built on Harvest Moon: menus and townsfolk dialogue."
+  bs_bs_fuurai_no_shiren_surara_o_sukue_dai_2_shuu:
+    text: medium
+    notes: "Roguelike: item names, messages and story; gameplay itself is learnable."
+  bs_bs_fuurai_no_shiren_surara_o_sukue_dai_4_shuu:
+    text: medium
+    notes: "Roguelike: item names, messages and story; gameplay itself is learnable."
+  bs_bs_nichibutsu_mahjong_mahjong_taikai:
+    text: medium
+    notes: "Mahjong: tiles are universal, menus and yaku names Japanese."
+  bs_bs_nichibutsu_mahjong_renshuu_mahjong_ichimantou:
+    text: medium
+    notes: "Mahjong: tiles are universal, menus and yaku names Japanese."
+  bs_bs_nichibutsu_mahjong_renshuu_mahjong_nimantou:
+    text: medium
+    notes: "Mahjong: tiles are universal, menus and yaku names Japanese."
+  bs_firemen_the:
+    text: medium
+    official_english: "The Firemen (SNES, Europe 1994)"
+    notes: "Story and mission text."
+  bs_heisei_gunjin_shougi:
+    text: medium
+    notes: "Military shogi: piece names are kanji."
+  bs_monopoly_2_bs_red_cup:
+    text: medium
+    notes: "Board game: rules known, but cards, trades and menus are Japanese; said to be online versus only."
+  bs_monopoly_2_bs_yellow_cup:
+    text: medium
+    notes: "Board game: rules known, but cards, trades and menus are Japanese; said to be online versus only."
+  bs_new_3d_golf_simulation_waialae_no_kiseki:
+    text: medium
+    official_english: "True Golf Classics: Waialae Country Club (SNES)"
+    notes: "Golf menus."
+  bs_ryouma_de_yuku_data_pack:
+    text: medium
+    notes: "Data pack for a cartridge game."
+  bs_sd_gundam_g_next_unit_map_collection_bsrom:
+    text: medium
+    notes: "Unit and map data for the SD Gundam G Next cartridge."
+  bs_super_fire_pro_wrestling:
+    text: medium
+    notes: "Wrestling: menus and wrestler edit in Japanese; matches playable."
+  bs_super_mahjong_taikai:
+    text: medium
+    notes: "Mahjong with character creation in Japanese."
+  bs_super_nazo_puyo_tsuu_rulue_no_tetsuwan_hanjouki:
+    text: medium
+    notes: "Puzzle with story and rules text (the first game has a patch, this sequel none found)."
+  bs_super_tsumeshougi_1000:
+    text: medium
+    notes: "Shogi problems: kanji pieces."
+  bs_table_game_daisyugo_shougi_mahjong_hanafuda:
+    text: medium
+    notes: "Shogi, mahjong, hanafuda collection."
+  bs_zootto_mahjong_event_version:
+    text: medium
+    notes: "Mahjong."
+  bs_zootto_mahjong_preview_ban:
+    text: medium
+    notes: "Mahjong."
+  bs_bakushow_mondai_no_houkago_ousama_kayoubi:
+    text: unknown
+    notes: "Second programme of a combined dump with Tamori no Picross; not identified."
+  bs_cock_a_doodle_do:
+    text: unknown
+    notes: "Genre not checked."
+  bs_gal_kan_bazooka_dai_5_kan:
+    text: unknown
+    notes: "Not identified."
+  bs_maria_part_1:
+    text: unknown
+    notes: "Not identified."
+  bs_nintama_rantarou_2:
+    text: unknown
+    notes: "Licensed anime game, genre not checked."
+  bs_yuuki_nae_no_ge_mu_no_tsubo:
+    text: unknown
+    notes: "Not identified."
+  bs_bs_parlor_parlor_dai_2_shuu:
+    text: light
+    notes: "Pachinko/slot."
+  bs_casino_bar_mokuyoubi:
+    text: light
+    notes: "Poker; menus Japanese."
+  bs_ikari_no_yousai:
+    text: light
+    official_english: "Operation Logic Bomb (SNES, 1993)"
+  bs_let_s_pachinko_nante_gindama_1:
+    text: light
+    notes: "Pachinko."
+  bs_let_s_pachinko_nante_gindama_2:
+    text: light
+    notes: "Pachinko."
+  bs_let_s_pachinko_nante_gindama_3:
+    text: light
+    notes: "Pachinko."
+  bs_let_s_pachinko_nante_gindama_4:
+    text: light
+    notes: "Pachinko."
+  bs_mario_paint_bs_ban:
+    text: light
+    official_english: "Mario Paint (SNES, 1992)"
+    notes: "Paint tool; few words."
+  bs_mario_paint_yuushou_naizou_ban:
+    text: light
+    official_english: "Mario Paint (SNES, 1992)"
+    notes: "Paint tool; few words."
+  bs_pico_pico_pirates:
+    text: light
+    notes: "Mini-game; a community list calls it playable without Japanese."
+  bs_same_game_chara_cassette_bsrom:
+    text: light
+    notes: "Character data for the Same Game cartridge."
+  bs_same_game_chara_data_shuu_bsrom:
+    text: light
+    notes: "Character data for the Same Game cartridge."
+  bs_space_invaders_the_original_game:
+    text: light
+    official_english: "Space Invaders (SNES, 1997)"
+  bs_special_tee_shot:
+    text: light
+    official_english: "game text reported as English"
+    notes: "Project Satellaview says the game is already in English (not checked here): if true, its catalog languages should gain 'en'."
+  bs_wild_guns:
+    text: light
+    official_english: "Wild Guns (SNES, 1995)"
+  bs_arkanoid_doh_it_again:
+    text: none
+    official_english: "Arkanoid: Doh It Again (SNES)"
+    notes: "In station/language-independent.yml."
+  bs_bs_f_zero_grand_prix_2_practice:
+    text: none
+    notes: "In station/language-independent.yml."
+  bs_bs_f_zero_grand_prix_dai_1_shuu_knight_league:
+    text: none
+    notes: "In station/language-independent.yml."
+  bs_bs_f_zero_grand_prix_dai_2_shuu_queen_league:
+    text: none
+    notes: "In station/language-independent.yml."
+  bs_bs_f_zero_grand_prix_dai_3_shuu_king_league:
+    text: none
+    notes: "In station/language-independent.yml."
+  bs_bs_f_zero_grand_prix_dai_4_shuu_ace_league:
+    text: none
+    notes: "In station/language-independent.yml."
+  bs_bs_super_mario_collection_dai_3_shuu:
+    text: none
+    notes: "In station/language-independent.yml."
+  bs_chrono_trigger_jet_bike_special:
+    text: none
+    notes: "In station/language-independent.yml."
+  bs_darius_force:
+    text: none
+    official_english: "Super Nova (SNES)"
+    notes: "In station/language-independent.yml."
+  bs_dr_mario:
+    text: none
+    official_english: "Tetris & Dr. Mario (SNES)"
+    notes: "In station/language-independent.yml."
+  bs_excitebike_bunbun_mario_battle_stadium_1:
+    text: none
+    notes: "In station/language-independent.yml."
+  bs_excitebike_bunbun_mario_battle_stadium_2:
+    text: none
+    notes: "In station/language-independent.yml."
+  bs_excitebike_bunbun_mario_battle_stadium_3_xxxx_02_08:
+    text: none
+    notes: "In station/language-independent.yml."
+  bs_excitebike_bunbun_mario_battle_stadium_4:
+    text: none
+    notes: "In station/language-independent.yml."
+  bs_f_zero:
+    text: none
+    notes: "In station/language-independent.yml."
+  bs_kid_klown_no_crazy_chase:
+    text: none
+    official_english: "Kid Klown in Crazy Chase (SNES)"
+    notes: "In station/language-independent.yml."
+  bs_kikikai_kai_nazo_no_kuro_manteau:
+    text: none
+    official_english: "Pocky & Rocky (SNES)"
+    notes: "In station/language-independent.yml."
+  bs_kirby_no_omochabako_baseball:
+    text: none
+    notes: "In station/language-independent.yml."
+  bs_kirby_no_omochabako_guruguru_ball:
+    text: none
+    notes: "In station/language-independent.yml."
+  bs_kirby_no_omochabako_hoshi_kuzushi:
+    text: none
+    notes: "In station/language-independent.yml."
+  bs_kirby_no_omochabako_pinball:
+    text: none
+    notes: "In station/language-independent.yml."
+  bs_panel_de_pon_event_98:
+    text: none
+    notes: "In station/language-independent.yml."
+  bs_shanghai_banri_no_choujou:
+    text: none
+    notes: "In station/language-independent.yml."
+  bs_sonic_blast_man:
+    text: none
+    official_english: "Sonic Blast Man (SNES)"
+    notes: "In station/language-independent.yml."
+  bs_spriggan_powered_bs_prelude:
+    text: none
+    notes: "In station/language-independent.yml."
+  bs_super_bomber_man_2:
+    text: none
+    official_english: "Super Bomberman 2 (SNES)"
+    notes: "In station/language-independent.yml."
+  bs_super_e_d_f:
+    text: none
+    official_english: "Super E.D.F. Earth Defense Force (SNES)"
+    notes: "In station/language-independent.yml."
+  bs_super_formation_soccer:
+    text: none
+    notes: "In station/language-independent.yml."
+  bs_super_puyo_puyo:
+    text: none
+    notes: "In station/language-independent.yml."
+  bs_super_puyo_puyo_tsuu_bs_ban:
+    text: none
+    notes: "In station/language-independent.yml."
+  bs_super_puyo_puyo_tsuu_remix:
+    text: none
+    notes: "In station/language-independent.yml."
+  bs_super_volley_ii:
+    text: none
+    official_english: "Hyper V-Ball (SNES)"
+    notes: "In station/language-independent.yml."
+  bs_tamori_no_picross_6_13:
+    text: none
+    notes: "In station/language-independent.yml."
+  bs_tamori_no_picross_8_13_bakushow_mondai_no_houkago_ousama:
+    text: none
+    notes: "In station/language-independent.yml."
+  bs_undake_30_same_game_daisakusen_mario_version:
+    text: none
+    notes: "In station/language-independent.yml."
+  bs_wario_no_mori_futatabi:
+    text: none
+    official_english: "Wario's Woods (SNES)"
+    notes: "In station/language-independent.yml."

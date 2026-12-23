@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://restella-view.example/protocol/v1/translation-patches.schema.json",
+  "title": "reStella catalogue of third-party English fan translation patches (research data, no patch bytes)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "patches", "untranslated"],
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_]{1,127}$"},
+    "url": {"type": "string", "pattern": "^https://"},
+    "rom": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string"},
+        "database": {"type": "string"},
+        "headered": {"type": "boolean"},
+        "size": {"type": "integer", "minimum": 1},
+        "crc32": {"type": "string", "pattern": "^[0-9a-f]{8}$"},
+        "md5": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+        "sha1": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    }
+  },
+  "properties": {
+    "version": {"const": 1},
+    "patches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "targets", "name", "authors", "url", "format", "base", "source_rom", "source_matches_catalog",
+                     "licence", "redistribution", "msu1", "completeness", "checked"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "targets": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/id"}},
+          "name": {"type": "string"},
+          "version": {"type": "string"},
+          "released": {"type": "string", "pattern": "^[0-9]{4}(-[0-9]{2}(-[0-9]{2})?)?$"},
+          "authors": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "url": {"$ref": "#/$defs/url"},
+          "other_urls": {"type": "array", "items": {"$ref": "#/$defs/url"}},
+          "format": {"enum": ["ips", "bps", "ups", "xdelta", "html_patcher", "prepatched", "unknown"]},
+          "base": {"enum": ["bs_dump", "bs_rebuilt_pack", "bs_combined_restoration", "sfc_cartridge"]},
+          "source_rom": {"$ref": "#/$defs/rom"},
+          "source_matches_catalog": {"enum": ["yes", "no", "unknown"]},
+          "output_rom": {"$ref": "#/$defs/rom"},
+          "licence": {"type": "string"},
+          "redistribution": {"enum": ["allowed", "not_stated", "forbidden", "withdrawn"]},
+          "msu1": {"type": "boolean"},
+          "completeness": {"enum": ["complete", "partial", "menus_only", "unfinished"]},
+          "checked": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "untranslated": {
+      "type": "object",
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text"],
+        "properties": {
+          "text": {"enum": ["heavy", "medium", "light", "none", "unknown"]},
+          "official_english": {"type": "string"},
+          "notes": {"type": "string"}
+        }
+      }
+    }
+  }
+}

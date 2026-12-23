@@ -75,6 +75,14 @@ def cmd_validate(root: Path, _a) -> int:
             print(f"ERROR {prob}"); bad += 1
     except L.DataError as exc:
         print(f"ERROR {exc}"); bad += 1
+    try:
+        tp = L.load_translation_patches(root, catalog)
+    except L.DataError as exc:
+        print(f"ERROR {exc}"); bad += 1; tp = None
+    if tp:
+        patched = {t for x in tp["patches"] for t in x["targets"]}
+        print(f"translation patches: {len(tp['patches'])} patch(es) covering {len(patched)} title(s), "
+              f"{len(tp['untranslated'])} title(s) with none found")
     files = 0
     base = _base_variant(station)
     base_docs: dict[str, dict] = {}

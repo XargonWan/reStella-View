@@ -53,3 +53,32 @@ def test_buildings_map_moves_titles_and_rejects_unknown_ids(tmp_path):
     (root / "station" / "buildings.yml").write_text("assign:\n  no_such_title: elsewhere\n")
     with pytest.raises(L.DataError):
         L.load_catalog(root)
+
+
+def test_translation_patches_list_checks_ids_and_forbids_patch_bytes(tmp_path):
+    import shutil
+    from pathlib import Path
+    import pytest
+    from restella_scheduler import loader as L
+    root = tmp_path
+    shutil.copytree(Path(__file__).parent / "fixtures" / "station", root / "station")
+    catalog = L.load_catalog(root)
+    some = sorted(catalog)[0]
+    patch = {"id": "p1", "targets": [some], "name": "n", "authors": ["a"], "url": "https://example.com/p",
+             "format": "bps", "base": "bs_dump", "source_rom": {"sha1": "a" * 40}, "source_matches_catalog": "no",
+             "licence": "none", "redistribution": "not_stated", "msu1": False, "completeness": "complete",
+             "checked": "2026-12-23"}
+    f = root / "station" / "translation-patches.yml"
+    write = lambda doc: f.write_text(__import__("json").dumps(doc))
+    write({"version": 1, "patches": [patch], "untranslated": {}})
+    assert L.load_translation_patches(root, catalog)["patches"][0]["id"] == "p1"
+    bad = [
+        {"version": 1, "patches": [{**patch, "targets": ["no_such_title"]}], "untranslated": {}},
+        {"version": 1, "patches": [patch], "untranslated": {some: {"text": "heavy"}}},
+        {"version": 1, "patches": [{**patch, "data": "deadbeef"}], "untranslated": {}},
+        {"version": 1, "patches": [{**patch, "url": "http://insecure/p"}], "untranslated": {}},
+    ]
+    for doc in bad:
+        write(doc)
+        with pytest.raises(L.DataError):
+            L.load_translation_patches(root, catalog)

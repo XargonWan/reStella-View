@@ -85,6 +85,28 @@ def load_catalog(root: Path) -> dict[str, dict]:
     return items
 
 
+def load_translation_patches(root: Path, catalog: dict[str, dict]) -> dict | None:
+    """station/translation-patches.yml: research list of third-party English patches (no patch bytes)."""
+    p = root / "station" / "translation-patches.yml"
+    if not p.exists():
+        return None
+    doc = _read(p)
+    validate(doc, "translation-patches", "translation-patches.yml")
+    ids = [x["id"] for x in doc["patches"]]
+    if len(set(ids)) != len(ids):
+        raise DataError("translation-patches.yml: duplicate patch ids")
+    targets = {t for x in doc["patches"] for t in x["targets"]}
+    unknown = sorted((targets | set(doc["untranslated"])) - catalog.keys())
+    if unknown:
+        raise DataError(f"translation-patches.yml: unknown content IDs: {unknown}")
+    if targets & set(doc["untranslated"]):
+        raise DataError(f"translation-patches.yml: listed as patched and untranslated: {sorted(targets & set(doc['untranslated']))}")
+    english = sorted(t for t in targets | set(doc["untranslated"]) if "en" in catalog[t].get("languages", ["ja"]))
+    if english:
+        raise DataError(f"translation-patches.yml: already English in the catalog: {english}")
+    return doc
+
+
 def load_events(root: Path) -> list[dict]:
     events: list[dict] = []
     seen: set[str] = set()
