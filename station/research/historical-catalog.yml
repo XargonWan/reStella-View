@@ -1,0 +1,4420 @@
+# Historical Satellaview broadcast content (1995-2000) mapped against the reStella View catalog.
+# Research data only: titles, dates, dump names and patch links. NO ROM data, no download links to ROMs.
+# Generated 2026-12-23 from:
+#   NI  No-Intro Satellaview DAT as mirrored by libretro-database (metadat/no-intro/Nintendo - Satellaview.dat):
+#       569 dumps. `dumped` = at least one No-Intro entry; `nointro_entries` = how many.
+#   KB  satella.kirara.st/kabe daily guides 1995-06 .. 1997-03 (fan transcription, may be incomplete).
+#   GB  god-bird.net research/satella* (originals, SoundLink, demos, Best Selection, voice shows, magazines).
+#   TP  station/translation-patches.yml, station/catalog/tr_*.json, retrogametalk saved pages (~/Downloads/ips/pages),
+#       krokodyl.github.io, project.satellaview.org.
+# Fields
+#   type            soundlink_game | game (original) | soundlink_magazine | voice_programme (radio show with a magazine)
+#                   | magazine | data (for a Satellaview-ready cartridge) | demo (体験版 of a retail SFC game)
+#                   | best_selection (full retail game re-broadcast from 1996-08)
+#   first_aired     first airing known (YYYY[-MM[-DD]]); last_seen = last day it appears in KB/GB. Unknown = null.
+#   in_catalog      catalog ids (station/catalog) holding this programme, or 'no'. catalog_match: hash = a No-Intro
+#                   SHA-1/CRC equals our file; 'name (other dump)' = same No-Intro name, different file.
+#   nointro_not_in_catalog  exact No-Intro names we do not hold (neither by hash nor by name).
+#   english         native (No-Intro (En) tag) | yes (a tr_* translation is in the catalog) | patch_known (a patch
+#                   exists but we do not ship a working English version) | none_known (none found in the sources).
+#   translations    patches/pages found; base sfc_cartridge = made for the retail cartridge, NOT our BS dump.
+# A programme with dumped: no was not found in the DAT under any name we could match: it may be lost or simply
+# not matched (Japanese-only title in KB/GB). Matching is by hand-written title rules, so check before acting.
+version: 1
+totals:
+  programmes: 303
+  dumped: 180
+  undumped: 123
+  in_catalog: 123
+  english_native: 16
+  english_in_catalog: 12
+  english_patch_known_not_ours: 22
+  nointro_files: 569
+  nointro_files_in_catalog: 287
+  nointro_files_hash_match: 160
+  A_programmes: 111
+  A_files: 282
+  B: 22
+  C: 113
+  by_type:
+    soundlink_game: 34
+    game: 36
+    data: 8
+    voice_programme: 20
+    magazine: 52
+    demo: 90
+    best_selection: 59
+    soundlink_magazine: 4
+  catalog_ids: 196
+  catalog_tr: 26
+programmes:
+- title: SatellaQ
+  ja_title: サテラQ
+  type: soundlink_game
+  first_aired: '1995-07-21'
+  last_seen: '1997-03-01'
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Tamori no Picross + SatellaQ (1995-7-21) + Machi Magazine (1995-7-21) (Japan)
+  english: none_known
+  sources: god-bird+kabe
+  notes: Weekly quiz; specials 'Nouryou! Natsumatsuri' (1996-07) and 'Nenmatsu Jumbo Takara Quiz' (1996-11/12).
+- title: BS Zelda no Densetsu (1995, 4 weeks + reruns)
+  ja_title: BSゼルダの伝説
+  type: soundlink_game
+  first_aired: '1995-08-06'
+  last_seen: 1996-01
+  dumped: 'yes'
+  nointro_entries: 4
+  in_catalog:
+  - bs_bs_zelda_no_densetsu_dai_3_wa
+  catalog_match: hash
+  english: patch_known
+  translations:
+  - name: BS Legend of Zelda, The (restoration, T-En)
+    url: https://bszelda.zeldalegends.net/rh.shtml
+    authors:
+    - MottZilla
+    - Duke Serkol
+    - Bumpus
+    base: bs_combined_restoration
+    bundle: excluded
+  - name: 'BS Zelda no Densetsu: The Third Quest (English patched)'
+    url: https://retrogametalk.com/repo/snes-rom/bs-zelda-no-densetsu-the-third-quest-english-patched/
+    base: bs_combined_restoration
+    note: retrogametalk; likely the MottZilla/BS Zelda Homepage restoration (excluded in translation-patches.yml)
+  sources: god-bird+kabe
+  notes: Weeks 1-4 aired 1995-08/09, reruns 1995-12/1996-01. No-Intro holds only some weeks.
+- title: All Japan Super Bombliss Cup '95
+  ja_title: All Japanスーパーボンブリスカップ'95
+  type: soundlink_game
+  first_aired: '1995-10-13'
+  last_seen: '1995-12-31'
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Super Bombliss (Japan) (SoundLink)
+  english: none_known
+  sources: god-bird+kabe
+- title: 'Waiwai de Q: Aki no Daikanshasai / Haru no Saiten'
+  ja_title: わいわいでQ 秋の大感謝祭／春の採点
+  type: soundlink_game
+  first_aired: '1995-11-01'
+  last_seen: '1996-03-30'
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+  notes: SoundLink special combining Waiwai Check + SatellaQ.
+- title: 'BS Monopoly Kouza: Boardwalk e no Michi'
+  ja_title: BSモノポリー講座 ボードウォークへの道
+  type: soundlink_game
+  first_aired: '1995-12-01'
+  last_seen: '1996-02-03'
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_monopoly_2_bs_red_cup
+  - bs_monopoly_2_bs_yellow_cup
+  catalog_match: hash
+  english: none_known
+  sources: god-bird+kabe
+  notes: Orange/Red/Yellow/Green cups.
+- title: Nagzat Cup Satellaview Bass Tournament 'BIG FIGHT'
+  ja_title: ナグザットカップ BIG FIGHT
+  type: soundlink_game
+  first_aired: '1995-12-01'
+  last_seen: '1996-05-25'
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+  notes: Based on Super Fishing Big Fight. No dump known.
+- title: 'BS Marvelous: Time Athletic'
+  ja_title: BSマーヴェラス タイムアスレチック
+  type: soundlink_game
+  first_aired: '1996-01-07'
+  last_seen: '1996-04-27'
+  dumped: 'yes'
+  nointro_entries: 4
+  in_catalog:
+  - bs_bs_marvelous_time_athletic_course_dai_2_shuu
+  - bs_bs_marvelous_time_athletic_course_dai_3_shuu
+  - bs_bs_marvelous_time_athletic_course_dai_4_shuu
+  - bs_bs_marvelous_time_athletic_course_dai_1_shuu
+  catalog_match: hash+name
+  english: none_known
+  sources: god-bird+kabe
+  notes: Courses 1-4.
+- title: BS Dragon Quest I
+  ja_title: BSドラゴンクエスト
+  type: soundlink_game
+  first_aired: '1996-02-04'
+  last_seen: '1996-05-25'
+  dumped: 'yes'
+  nointro_entries: 3
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - BS Dragon Quest I (Japan) (Rev 1) (SoundLink)
+  - BS Dragon Quest I (Japan) (Rev 2) (SoundLink)
+  - BS Dragon Quest I (Japan) (SoundLink)
+  english: none_known
+  sources: god-bird+kabe
+  notes: 4 episodes, rerun 1996-04/05.
+- title: BS Zelda no Densetsu MAP2
+  ja_title: BSゼルダの伝説 MAP2
+  type: soundlink_game
+  first_aired: '1996-03-03'
+  last_seen: '1996-03-30'
+  dumped: 'yes'
+  nointro_entries: 3
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - BS Zelda no Densetsu - Map 2 - Dai-1-wa (Japan) (SoundLink)
+  - BS Zelda no Densetsu - Map 2 - Dai-2-wa (Japan) (SoundLink)
+  - BS Zelda no Densetsu - Map 2 - Dai-3-wa (Japan) (SoundLink)
+  english: none_known
+  sources: god-bird+kabe
+  notes: Second quest map, 4 weeks (kabe 1996-03).
+- title: BS Super Mario USA Power Challenge
+  ja_title: BSスーパーマリオUSA パワーチャレンジ
+  type: soundlink_game
+  first_aired: '1996-03-31'
+  last_seen: '1996-06-29'
+  dumped: 'yes'
+  nointro_entries: 4
+  in_catalog:
+  - bs_bs_super_mario_usa_power_challenge_dai_1_kai
+  - bs_bs_super_mario_usa_power_challenge_dai_2_kai
+  - bs_bs_super_mario_usa_power_challenge_dai_3_kai
+  - bs_bs_super_mario_usa_power_challenge_dai_4_kai
+  catalog_match: hash
+  english: 'yes'
+  translations:
+  - name: BS Super Mario USA Power Challenge - Part 4 (English)
+    in_catalog: tr_bs_super_mario_usa_power_challenge_part_4
+  - name: BS Super Mario USA Power Challenge - Part 3 (English)
+    in_catalog: tr_bs_super_mario_usa_power_challenge_part_3
+  - name: BS Super Mario USA Power Challenge - Part 1 (English)
+    in_catalog: tr_bs_super_mario_usa_power_challenge_part_1
+  - name: BS Super Mario USA Power Challenge - Part 2 (English)
+    in_catalog: tr_bs_super_mario_usa_power_challenge_part_2
+  - name: BS Super Mario USA Power Challenge (English, rev 1.1, derived)
+    url: https://www.romhacking.net/hacks/2634/
+    authors:
+    - Conn
+    - Duke Serkol
+    - pacnsacdave
+    base: bs_dump
+    bundle: included
+  sources: god-bird+kabe
+  notes: 4 episodes + reruns.
+- title: 'BS Fuurai no Shiren: Surara wo Sukue'
+  ja_title: BS風来のシレン スララを救え
+  type: soundlink_game
+  first_aired: '1996-04-22'
+  last_seen: '1996-07-27'
+  dumped: 'yes'
+  nointro_entries: 3
+  in_catalog:
+  - bs_bs_fuurai_no_shiren_surara_o_sukue_dai_2_shuu
+  - bs_bs_fuurai_no_shiren_surara_o_sukue_dai_4_shuu
+  catalog_match: hash
+  english: none_known
+  sources: god-bird+kabe
+  notes: 4 weeks + reruns.
+- title: BS Spriggan Powered
+  ja_title: BSスプリガン・パワード
+  type: soundlink_game
+  first_aired: '1996-05-20'
+  last_seen: '1996-09-28'
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_spriggan_powered_bs_prelude
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Spriggan Powered BS - Dai-3-wa (Japan) (SoundLink)
+  english: none_known
+  sources: god-bird+kabe
+  notes: Prelude + 4 episodes + reruns.
+- title: Takara-Hai Oozumou Eisei Bashou
+  ja_title: タカラ杯 大相撲 衛星場所
+  type: soundlink_game
+  first_aired: '1996-05-27'
+  last_seen: '1996-08-31'
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Takara-Hai Oozumou Eisei Bashou (Hatsuba) (Japan) (SoundLink)
+  - Takara-Hai Oozumou Eisei Bashou (Natsuba) (Japan) (SoundLink)
+  english: none_known
+  sources: god-bird+kabe
+  notes: 4 basho.
+- title: 'BS SimCity: Machizukuri Taikai'
+  ja_title: BSシムシティ 街作り大会
+  type: soundlink_game
+  first_aired: '1996-07-29'
+  last_seen: '1996-10-26'
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - BS Sim City - Scenario 3 (Japan) (SoundLink)
+  english: none_known
+  sources: god-bird+kabe
+  notes: Scenarios 1-4 + reruns.
+- title: Derby Stallion 96 Nintendo BC 'Zenkoku Baken Ouja Ketteisen'
+  ja_title: 第1回BSサテラビュー杯ダビスタ96・任天堂BC
+  type: soundlink_game
+  first_aired: '1996-08-26'
+  last_seen: '1996-09-22'
+  dumped: 'yes'
+  nointro_entries: 3
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Derby Stallion 96 - Nintendo Breeders' Cup National Betting Championship - Tournament 1 (Japan) (SoundLink)
+  - DerbyStal 96 - Taiou 97-nendo Ban (Japan) (Data Pack)
+  - DerbyStal 96 - Taiou 97-nendo Ban (Japan) (Data Pack)
+  english: none_known
+  sources: god-bird+kabe
+  notes: SoundLink finals with race data packs.
+- title: 'BS Bokujou Monogatari: Watashi no Bokujou Taikenki'
+  ja_title: BS牧場物語
+  type: soundlink_game
+  first_aired: '1996-08-27'
+  last_seen: '1996-11-30'
+  dumped: 'yes'
+  nointro_entries: 3
+  in_catalog:
+  - bs_bokujou_monogatari_dai_2_wa
+  - bs_bokujou_monogatari_dai_4_wa
+  catalog_match: hash
+  english: none_known
+  sources: god-bird+kabe
+  notes: 4 episodes (No-Intro files under 'Bokujou Monogatari').
+- title: BS Shin Onigashima
+  ja_title: BS新・鬼ヶ島
+  type: soundlink_game
+  first_aired: '1996-09-23'
+  last_seen: '1996-12-28'
+  dumped: 'yes'
+  nointro_entries: 7
+  in_catalog:
+  - bs_bs_shin_onigashima_dai_1_wa_kataribe_no_koya
+  - bs_bs_shin_onigashima_dai_2_wa_kataribe_no_koya
+  - bs_bs_shin_onigashima_dai_3_wa_kataribe_no_koya
+  - bs_bs_shin_onigashima_dai_4_wa_kataribe_no_koya
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - BS Shin Onigashima - Dai-1-wa (Japan) (SoundLink)
+  - BS Shin Onigashima - Dai-3-wa (Japan) (SoundLink)
+  - BS Shin Onigashima - Dai-4-wa (Japan) (SoundLink)
+  english: none_known
+  sources: god-bird+kabe
+  notes: 4 episodes.
+- title: 'BS Marvelous: Camp Arnold'
+  ja_title: BSマーヴェラス キャンプアーノルド
+  type: soundlink_game
+  first_aired: '1996-10-28'
+  last_seen: '1997-02-01'
+  dumped: 'yes'
+  nointro_entries: 4
+  in_catalog:
+  - bs_bs_marvelous_camp_arnold_course_dai_1_shuu
+  - bs_bs_marvelous_camp_arnold_course_dai_2_shuu
+  - bs_bs_marvelous_camp_arnold_course_dai_3_shuu
+  - bs_bs_marvelous_camp_arnold_course_dai_4_shuu
+  catalog_match: hash
+  english: none_known
+  sources: god-bird+kabe
+  notes: Courses 1-4 + reruns.
+- title: BS F-Zero Grand Prix
+  ja_title: BS F-ZEROグランプリ
+  type: soundlink_game
+  first_aired: '1996-12-23'
+  last_seen: '1997-03-18'
+  dumped: 'yes'
+  nointro_entries: 7
+  in_catalog:
+  - bs_bs_f_zero_grand_prix_dai_1_shuu_knight_league
+  - bs_bs_f_zero_grand_prix_dai_2_shuu_queen_league
+  - bs_bs_f_zero_grand_prix_dai_3_shuu_king_league
+  - bs_bs_f_zero_grand_prix_dai_4_shuu_ace_league
+  catalog_match: hash
+  english: none_known
+  sources: god-bird+kabe
+  notes: Knight/Queen/King/Ace league + reruns.
+- title: 'BS Fire Emblem: Akaneia Senki Hen'
+  ja_title: BSファイアーエムブレム アカネイア戦記編
+  type: soundlink_game
+  first_aired: '1997'
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 8
+  in_catalog:
+  - bs_bs_fire_emblem_akaneia_senki_hen_dai_1_wa_palace_kanraku
+  - bs_bs_fire_emblem_akaneia_senki_hen_dai_2_wa_akai_ryuu_kishi
+  - bs_bs_fire_emblem_akaneia_senki_hen_dai_3_wa_seigi_no_touzok
+  - bs_bs_fire_emblem_akaneia_senki_hen_dai_4_wa_hajimari_no_tok
+  catalog_match: hash
+  english: 'yes'
+  translations:
+  - name: BS Fire Emblem - Akaneia Senki Hen - Akai Ryuu Kishi (English)
+    in_catalog: tr_bs_fire_emblem_akaneia_senki_hen_akai_ryuu_kishi
+  - name: BS Fire Emblem - Akaneia Senki Hen - Hajimari no Toki (English)
+    in_catalog: tr_bs_fire_emblem_akaneia_senki_hen_hajimari_no_toki
+  - name: BS Fire Emblem - Akaneia Senki Hen - Seigi no Touzokudan (English)
+    in_catalog: tr_bs_fire_emblem_akaneia_senki_hen_seigi_no_touzokudan
+  - name: BS Fire Emblem - Akaneia Senki Hen - Palace Kanraku (English)
+    in_catalog: tr_bs_fire_emblem_akaneia_senki_hen_palace_kanraku
+  - name: 'BS Fire Emblem: Akaneia Saga - English'
+    url: https://github.com/Darrman/BSFETranslation
+    authors:
+    - Darrman
+    base: bs_dump
+    bundle: excluded
+  - name: 'BS Fire Emblem: Akaneia Senkihen (English patched)'
+    url: https://retrogametalk.com/repo/snes-rom/bs-fire-emblem-akaneia-senkihen-english-patched/
+    base: bs_dump
+    note: retrogametalk
+    same_as_catalog_translation: true
+  sources: god-bird+kabe
+  notes: 4 episodes.
+- title: BS Parlor! Parlor!
+  ja_title: BS Parlor! パーラー!
+  type: soundlink_game
+  first_aired: '1997'
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_bs_parlor_parlor_dai_2_shuu
+  catalog_match: hash
+  english: none_known
+  sources: god-bird+kabe
+- title: BS Super Mario Collection
+  ja_title: BSスーパーマリオコレクション
+  type: soundlink_game
+  first_aired: '1997'
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_bs_super_mario_collection_dai_3_shuu
+  catalog_match: hash
+  english: none_known
+  sources: god-bird+kabe
+- title: Bakushou Mondai no Totsugeki! Star Pirates
+  ja_title: 爆笑問題の突撃スターパイレーツ
+  type: soundlink_game
+  first_aired: '1997'
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Bakushow Mondai no Totsugeki! Star Pirates - Dai-1-wa (Japan) (SoundLink)
+  english: none_known
+  sources: god-bird+kabe
+- title: Bass Tsuri No.1 Zenkoku Tournament
+  ja_title: バス釣りNo.1 全国トーナメント
+  type: soundlink_game
+  first_aired: '1997'
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Weekly Bass Tsuri No.1 Magazine - Vol.24 (Japan) (Magazine)
+  english: none_known
+  sources: god-bird+kabe
+  notes: Spring/summer/autumn/winter tournaments (god-bird).
+- title: 'Excitebike: Bunbun Mario Battle Stadium'
+  ja_title: エキサイトバイク ぶんぶんマリオバトル
+  type: soundlink_game
+  first_aired: '1997'
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 11
+  in_catalog:
+  - bs_excitebike_bunbun_mario_battle_stadium_1
+  - bs_excitebike_bunbun_mario_battle_stadium_2
+  - bs_excitebike_bunbun_mario_battle_stadium_3_xxxx_02_08
+  - bs_excitebike_bunbun_mario_battle_stadium_4
+  catalog_match: hash
+  english: none_known
+  sources: god-bird+kabe
+  notes: 4 stadiums.
+- title: R no Shosai
+  ja_title: Rの書斎
+  type: soundlink_game
+  first_aired: '1997'
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+  notes: god-bird SoundLink list. No dump known.
+- title: Satella Walker / Satella Walker 2
+  ja_title: サテラウォーカー／2
+  type: soundlink_game
+  first_aired: '1997'
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_satella_walker_2_dai_1_wa_mokumoku_kemuri_panic
+  - bs_satella_walker_2_sate_bou_o_sukuidase
+  catalog_match: hash
+  english: none_known
+  sources: god-bird+kabe
+- title: BS Nichibutsu Mahjong
+  ja_title: BSニチブツマージャン
+  type: soundlink_game
+  first_aired: '1997-01-20'
+  last_seen: '1997-03-31'
+  dumped: 'yes'
+  nointro_entries: 5
+  in_catalog:
+  - bs_bs_nichibutsu_mahjong_mahjong_taikai
+  - bs_bs_nichibutsu_mahjong_renshuu_mahjong_ichimantou
+  - bs_bs_nichibutsu_mahjong_renshuu_mahjong_nimantou
+  catalog_match: hash
+  english: none_known
+  sources: god-bird+kabe
+  notes: 2 weeks + reruns.
+- title: 'BS Tantei Club: Yuki ni Kieta Kako'
+  ja_title: BS探偵倶楽部 雪に消えた過去
+  type: soundlink_game
+  first_aired: '1997-02-03'
+  last_seen: '1997-02-28'
+  dumped: 'yes'
+  nointro_entries: 8
+  in_catalog:
+  - bs_bs_tantei_club_yuki_ni_kieta_kako_chuuhen
+  - bs_bs_tantei_club_yuki_ni_kieta_kako_kouhen
+  - bs_bs_tantei_club_yuki_ni_kieta_kako_zenpen
+  catalog_match: hash
+  english: 'yes'
+  translations:
+  - name: BS Tantei Club - Yuki ni Kieta Kako - Chuuhen (English)
+    in_catalog: tr_bs_tantei_club_yuki_ni_kieta_kako_chuuhen
+  - name: BS Tantei Club - Yuki ni Kieta Kako - Zenpen (English)
+    in_catalog: tr_bs_tantei_club_yuki_ni_kieta_kako_zenpen
+  - name: BS Detective Club ~Memories Lost in the Snow~ English Patch
+    url: https://github.com/MoonlightAegis/BS-Detective-Club-Memories-Lost-in-the-Snow---English-Patch
+    authors:
+    - MoonlightAegis
+    base: bs_dump
+    bundle: included
+  - name: 'BS Tantei Club: Yuki ni Kieta Kako (English patched)'
+    url: https://retrogametalk.com/repo/snes-rom/bs-tantei-club-yuki-ni-kieta-kako-english-patched/
+    base: bs_dump
+    note: retrogametalk
+    same_as_catalog_translation: true
+  sources: god-bird+kabe
+  notes: Zenpen/Chuuhen/Kouhen.
+- title: BS Ihatovo Monogatari
+  ja_title: BSイーハトーヴォ物語
+  type: soundlink_game
+  first_aired: '1997-02-24'
+  last_seen: '1997-03-28'
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - BS Ihatovo Monogatari - Dai-2-wa (Japan) (SoundLink)
+  - Ihatovo Monogatari (Japan)
+  english: patch_known
+  translations:
+  - name: Ihatovo Monogatari (English patched)
+    url: https://retrogametalk.com/repo/snes-rom/ihatovo-monogatari-english-patched/
+    base: sfc_cartridge
+    note: retrogametalk; SFC game, the BS SoundLink version differs
+  sources: god-bird+kabe
+  notes: 4 nights.
+- title: 'BS Zelda no Densetsu: Inishie no Sekiban'
+  ja_title: BSゼルダの伝説 古代の石盤
+  type: soundlink_game
+  first_aired: '1997-03-30'
+  last_seen: '1997-04-20'
+  dumped: 'yes'
+  nointro_entries: 5
+  in_catalog:
+  - bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_1_wa
+  - bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_2_wa
+  - bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_3_wa
+  - bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_4_wa
+  catalog_match: hash
+  english: 'yes'
+  translations:
+  - name: BS Zelda - Ancient Stone Tablets 3 (English)
+    in_catalog: tr_bs_zelda_ancient_stone_tablets_3
+  - name: BS Zelda - Ancient Stone Tablets 2 (English)
+    in_catalog: tr_bs_zelda_ancient_stone_tablets_2
+  - name: BS Zelda - Ancient Stone Tablets 4 (English)
+    in_catalog: tr_bs_zelda_ancient_stone_tablets_4
+  - name: BS Zelda - Ancient Stone Tablets 1 (English)
+    in_catalog: tr_bs_zelda_ancient_stone_tablets_1
+  - name: BS Zelda - Ancient Stone Tablets (English, MSU-1)
+    url: https://www.tapatalk.com/groups/bszelda/ast-msu1-is-done-t1404.html
+    authors:
+    - David
+    - Euclid
+    - Duke Serkol
+    - Beno
+    - Conn (MSU-1 hack)
+    base: bs_combined_restoration
+    bundle: excluded
+  - name: 'BS The Legend of Zelda: Ancient Stone Tablets (English patched)'
+    url: https://retrogametalk.com/repo/snes-rom/bs-the-legend-of-zelda-ancient-stone-tablets-english-patched/
+    base: bs_combined_restoration
+    note: retrogametalk
+    same_as_catalog_translation: true
+  sources: god-bird+kabe
+  notes: 4 weeks.
+- title: BS F-Zero Grand Prix 2
+  ja_title: BS F-ZEROグランプリ2
+  type: soundlink_game
+  first_aired: 1997-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 6
+  in_catalog:
+  - bs_bs_f_zero_grand_prix_2_practice
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - BS F-Zero Grand Prix 2 - Dai-1-shuu (Japan) (SoundLink)
+  english: none_known
+  sources: god-bird+kabe
+  notes: god-bird; after the kabe range.
+- title: Ken-chan to Chie Asobi / Yocchan to Chie Asobi
+  ja_title: ケンちゃんとちえあそび／よっちゃんとちえあそび
+  type: soundlink_game
+  first_aired: '1998'
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+  notes: god-bird SoundLink list. No dump known.
+- title: Kodomo Chousadan Mighty Pockets
+  ja_title: 子供調査団 Mighty Pockets
+  type: soundlink_game
+  first_aired: '1998'
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 4
+  in_catalog:
+  - bs_kodomo_chousadan_mighty_pockets_chousa_1_junk_ya_black_no
+  - bs_kodomo_chousadan_mighty_pockets_chousa_2_hanzai_toshi_big
+  - bs_kodomo_chousadan_mighty_pockets_chousa_3_kyakusen_queen_p
+  catalog_match: hash
+  english: none_known
+  sources: god-bird+kabe
+  notes: Krokodyl asks for a transcription (2024-11).
+- title: Tamori no Picross
+  ja_title: タモリのピクロス
+  type: game
+  first_aired: '1995-04-23'
+  last_seen: '1996-03-30'
+  dumped: 'yes'
+  nointro_entries: 8
+  in_catalog:
+  - bs_bakushow_mondai_no_houkago_ousama_kayoubi
+  - bs_tamori_no_picross_6_13
+  - bs_tamori_no_picross_8_13_bakushow_mondai_no_houkago_ousama
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Tamori no Picross (Japan)
+  - Tamori no Picross (Japan)
+  - Tamori no Picross (Japan)
+  - Tamori no Picross (Japan)
+  - Tamori no Picross + AK LIVE Hit Gang (1995-5-30) (Japan) (Game, Magazine)
+  - Tamori no Picross + Game Tora no Ooana (1995-5-3) (Japan) (Game, SoundLink Magazine)
+  - Tamori no Picross + Waiwai Check (1995-8-26, 8-26) (Japan)
+  english: none_known
+  sources: god-bird+kabe
+  notes: Daily puzzle editions; most dates undumped.
+- title: UNDAKE30 Same Game Daisakusen (Mario version, etc.)
+  ja_title: UNDAKE30 鮫亀大作戦
+  type: game
+  first_aired: '1995-04-23'
+  last_seen: '1996-06-01'
+  dumped: 'yes'
+  nointro_entries: 12
+  in_catalog:
+  - bs_same_game_chara_cassette_bsrom
+  - bs_same_game_chara_data_shuu_bsrom
+  - bs_undake_30_same_game_daisakusen_mario_version
+  catalog_match: hash+name
+  nointro_not_in_catalog:
+  - Same Game - Koma Editor 3 (Japan)
+  - Same Game - Koma Editor 4 (Japan)
+  - Undake 30 - Same Game Daisakusen - Mario Version + Waiwai Check (Rerun) (1995-11-22, 11-24) (Japan)
+  - Undake 30 - Uragame Daisakusen (Japan)
+  - Undake 30 - Uragame Daisakusen + Kouryaku Casino Bar Kinyoubi - Slots (10-13) (Japan)
+  - User Same Game (Japan) (Data Pack)
+  - User Same Game (Japan) (Data Pack)
+  english: none_known
+  sources: god-bird+kabe
+- title: Wario no Mori (event versions)
+  ja_title: ワリオの森 イベントバージョン他
+  type: game
+  first_aired: '1995-04-23'
+  last_seen: '1996-04-13'
+  dumped: 'yes'
+  nointro_entries: 24
+  in_catalog:
+  - bs_wario_no_mori_futatabi
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Wario no Mori - Bakushou Version (Japan)
+  - Wario no Mori - Event Version 1 (Japan) (Premiere)
+  - Wario no Mori - Event Version 1 (Japan) (Rev 1)
+  - Wario no Mori - Event Version 1 (Japan) (Rev 2)
+  - Wario no Mori - Event Version 1 (Rev 2) + BS KureKure Mou Race - 4 Tsuki-Gou (1996-4-9) (Japan) (Game, Data)
+  - Wario no Mori - Event Version 2 (Japan)
+  - Wario no Mori - Event Version 2 (Japan) (Rev 1)
+  - Wario no Mori - Futatabi (Japan) (12-24)
+  - Wario no Mori - Futatabi (Japan) (12-9)
+  - Wario no Mori - Futatabi (Japan) (5-27)
+  - Wario no Mori - Futatabi (Japan) (6-14)
+  - Wario no Mori - Futatabi (Japan) (6-16)
+  - Wario no Mori - Futatabi (Japan) (6-30)
+  - Wario no Mori - Futatabi (Japan) (7-12)
+  - Wario no Mori - Futatabi (Japan) (7-28)
+  - Wario no Mori - Futatabi (Japan) (8-11)
+  english: none_known
+  sources: god-bird+kabe
+- title: Yuki no Jigsaw Kids
+  ja_title: 有紀のジグソーキッズ
+  type: game
+  first_aired: '1995-04-23'
+  last_seen: '1996-02-03'
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Yuki no Jigsaw Kids (Japan) (Rerun) (5-10)
+  english: none_known
+  sources: god-bird+kabe
+- title: Chrono Trigger Special (Music Library / Character Library / Jet Bike Special)
+  ja_title: クロノ・トリガー スペシャル版
+  type: game
+  first_aired: '1995-04-24'
+  last_seen: '1996-01-07'
+  dumped: 'yes'
+  nointro_entries: 3
+  in_catalog:
+  - bs_chrono_trigger_character_zukan
+  - bs_chrono_trigger_jet_bike_special
+  - bs_chrono_trigger_music_library
+  catalog_match: hash
+  english: 'yes'
+  translations:
+  - name: Chrono Trigger - Music Library (English)
+    in_catalog: tr_chrono_trigger_music_library
+  - name: 'Chrono Trigger: Music Library - English (derived)'
+    url: https://romhack.ing/database/content/entry/vtNv5JQBNs8FWu0C3IGX/chrono-trigger-music-library-english-translation
+    authors:
+    - Terminus Traduction
+    - Neo Mithrandil
+    base: bs_dump
+    bundle: included
+  - name: 'BS Chrono Trigger: Music Library'
+    url: https://retrogametalk.com/repo/snes-rom/bs-chrono-trigger-music-library/
+    base: bs_dump
+    note: retrogametalk
+    same_as_catalog_translation: true
+  sources: god-bird+kabe
+  notes: Music, Character, Bike.
+- title: Sugoi RPG / RPG Tsukuru games (Jewel of Live, Umatarou...)
+  ja_title: RPGツクール製ゲーム
+  type: game
+  first_aired: '1995-06-03'
+  last_seen: '1996-08-03'
+  dumped: 'yes'
+  nointro_entries: 4
+  in_catalog:
+  - bs_jewel_of_live
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Jewel of Live II (Japan)
+  - Sugoi RPG - Kouhen (Japan)
+  - Umatarou Gennarin Daibouken (Japan)
+  english: none_known
+  sources: god-bird+kabe
+- title: Waiwai Check
+  ja_title: わいわいチェック
+  type: game
+  first_aired: '1995-07-22'
+  last_seen: '1996-03-30'
+  dumped: 'yes'
+  nointro_entries: 8
+  in_catalog:
+  - bs_waiwai_check_3_21_saihousou_yuki_no_waiwai_kids_3_16_ban
+  - bs_waiwai_check_3_7_gou
+  - bs_yuki_no_waiwai_kids_3_16_ban
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Waiwai Check (Japan) (1995-8-26, 8-26)
+  - Waiwai Check (Japan) (Rerun) (1995-11-15, 11-17)
+  - Waiwai Check (Japan) (Rerun) (1995-11-22, 11-22)
+  - Waiwai Check (Japan) (Rerun) (1995-11-22, 11-24)
+  - Waiwai Check (Japan) (Rerun) (1996-3-7, 3-9)
+  - Waiwai Check (Rerun) (1995-11-15, 11-17) + Kouryaku Casino Bar Nichiyoubi - Roulette (10-22) (Japan)
+  - Waiwai Check (Rerun) (1996-3-21, 3-21) + Game Tora no Chou Ooana (1996-3-31, Part 2) (Japan) (Game, SoundLink Magazine)
+  english: 'yes'
+  translations:
+  - name: Waiwai Check 3-21 Saihousou (English)
+    in_catalog: tr_waiwai_check_3_21_saihousou_yuki_no_waiwai_kids_3_16_ban
+  - name: Yuki no Waiwai Kids 3-16 Ban (English)
+    in_catalog: tr_yuki_no_waiwai_kids_3_16_ban
+  - name: WaiWai Check 3-21 + WaiWai Kids 3-16 - English
+    url: https://github.com/Krokodyl/waiwai-check
+    authors:
+    - Krokodyl
+    base: bs_dump
+    bundle: included
+  - name: WaiWai Check 8/26 (English), Krokodyl
+    url: https://krokodyl.github.io/post/2024/03/waiwai-check-8-26/
+    base: bs_dump
+  - name: WaiWai Check 11/15 (English), Krokodyl
+    url: https://krokodyl.github.io/post/2023/07/waiwai-check-11-15/
+    base: bs_dump
+  - name: WaiWai Check 11/22 (English), Krokodyl
+    url: https://krokodyl.github.io/post/2024/03/waiwai-check-11-22/
+    base: bs_dump
+  sources: god-bird+kabe
+  notes: Dated editions; Krokodyl translated 3/21, 8/26, 11/15, 11/22. Yuki no Waiwai Kids (1996-02/03) is dumped together with it.
+- title: Pico Pico Pirates
+  ja_title: ピコピコパイレーツ
+  type: game
+  first_aired: '1995-08-02'
+  last_seen: '1996-07-20'
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog:
+  - bs_pico_pico_pirates
+  catalog_match: name (other dump)
+  english: none_known
+  sources: god-bird+kabe
+- title: Casino Nichibutsu / Kouryaku Casino Bar
+  ja_title: カジノニチブツ／攻略カジノバー
+  type: game
+  first_aired: '1995-10-01'
+  last_seen: '1997-03-31'
+  dumped: 'yes'
+  nointro_entries: 5
+  in_catalog:
+  - bs_casino_bar_mokuyoubi
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Kouryaku Casino Bar Kinyoubi - Slots (Japan) (10-13)
+  - Kouryaku Casino Bar Nichiyoubi - Roulette (10-15) + Game Tora no Ooana Special (Japan)
+  - Kouryaku Casino Bar Nichiyoubi - Roulette (10-15) + Kouryaku Casino Bar Kinyoubi - Slots (10-13) (Japan)
+  - Kouryaku Casino Bar Suiyoubi - Poker (10-4) + Kouryaku Casino Bar Kinyoubi - Slots (10-6) (Japan)
+  english: none_known
+  sources: god-bird+kabe
+  notes: Nichibutsu casino games by weekday (video poker, roulette, blackjack, 7-stud, slots, dai-shou); No-Intro names them Kouryaku Casino Bar
+    <weekday>.
+- title: Konae-chan no Dokidoki Penguin Kazoku
+  ja_title: KONAEちゃんのどきどきペンギン家族
+  type: game
+  first_aired: '1995-11-13'
+  last_seen: '1996-02-29'
+  dumped: 'yes'
+  nointro_entries: 5
+  in_catalog:
+  - bs_konae_chan_no_dokidoki_penguin_kazoku
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Konae-chan no Dokidoki Penguin Kazoku - Event-ban (Japan)
+  - St. GIGA Choujou Kessen + Konae-chan no Dokidoki Penguin Kazoku (1996-12-22) (Japan) (SoundLink Magazine, Game)
+  - Yuuki Nae no GE-MU no Tsubo + Konae-chan no Dokidoki Penguin Kazoku (1996-12-22) (Japan) (SoundLink Magazine, Game)
+  english: patch_known
+  translations:
+  - name: KONAE's Penguin Family Frenzy
+    url: https://project.satellaview.org/games/konaepenguin.html
+    authors:
+    - vervalkon
+    - LuigiBlood
+    base: bs_dump
+    bundle: excluded
+  - name: KONAE's Penguin Family Frenzy (English), vervalkon/LuigiBlood
+    url: https://project.satellaview.org/news/2026-09-01-penguinEN.html
+    base: bs_dump
+    note: pre-patched ROM only (excluded from bundling)
+  sources: god-bird+kabe
+- title: Dynami Tracer
+  ja_title: ダイナマイ・トレーサー
+  type: game
+  first_aired: '1996-01-27'
+  last_seen: '1996-03-08'
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog:
+  - bs_dynami_tracer
+  catalog_match: hash
+  english: 'yes'
+  translations:
+  - name: Dynami Tracer (English)
+    in_catalog: tr_dynami_tracer
+  - name: Dynami Tracer (English) (derived)
+    url: https://krokodyl.github.io/post/2023/08/dynami-tracer/
+    authors:
+    - Krokodyl
+    base: bs_dump
+    bundle: included
+  - name: Dynami Tracer (English)
+    url: https://retrogametalk.com/repo/snes-rom/dynami-tracer-japan/
+    base: bs_dump
+    note: retrogametalk
+    same_as_catalog_translation: true
+  sources: god-bird+kabe
+- title: Koi wa Balance
+  ja_title: 恋はバランス
+  type: game
+  first_aired: '1996-01-27'
+  last_seen: '1996-02-25'
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog:
+  - bs_koi_wa_balance_tatoeba_k_kun_no_tabou_na_ichinichi_hen
+  catalog_match: hash
+  english: 'yes'
+  translations:
+  - name: Koi wa Balance - Tatoeba K-kun no Tabou na Ichinichi Hen (English)
+    in_catalog: tr_koi_wa_balance_tatoeba_k_kun_no_tabou_na_ichinichi_hen
+  - name: Koi wa Balance - Battle of Lovers - English (derived)
+    url: https://github.com/Krokodyl/koi-wa-balance
+    authors:
+    - Krokodyl
+    base: bs_dump
+    bundle: included
+  - name: Koi wa Balance (English patched)
+    url: https://retrogametalk.com/repo/snes-rom/koi-wa-balance-english-patched/
+    base: bs_dump
+    note: retrogametalk
+    same_as_catalog_translation: true
+  sources: god-bird+kabe
+- title: 'Radical Dreamers: Nusumenai Houseki'
+  ja_title: ラジカル・ドリーマーズ
+  type: game
+  first_aired: '1996-02-03'
+  last_seen: '1996-03-02'
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog:
+  - bs_radical_dreamers_nusume_nai_houseki
+  catalog_match: hash
+  english: 'yes'
+  translations:
+  - name: BS Radical Dreamers - Le Tresor Interdit (English)
+    in_catalog: tr_bs_radical_dreamers_le_tresor_interdit
+  - name: Radical Dreamers - Le Tresor Interdit (English, MSU-1 build)
+    url: https://www.romhacking.net/translations/403/
+    authors:
+    - Demiforce (Demi, translation and hacking)
+    - MO
+    - Loek van Kooten
+    - Datenshi
+    - Akujin
+    - Radical R
+    - 'MSU-1 build: author not stated in the pack'
+    base: bs_dump
+    bundle: included
+  sources: god-bird+kabe
+- title: Kirby no Omochabako
+  ja_title: カービィのおもちゃ箱
+  type: game
+  first_aired: '1996-02-08'
+  last_seen: '1996-05-04'
+  dumped: 'yes'
+  nointro_entries: 8
+  in_catalog:
+  - bs_kirby_no_omochabako_hoshi_kuzushi
+  - bs_kirby_no_omochabako_baseball
+  - bs_kirby_no_omochabako_guruguru_ball
+  - bs_kirby_no_omochabako_pinball
+  catalog_match: hash+name
+  nointro_not_in_catalog:
+  - Kirby no Omochabako - Arrange Ball (Japan)
+  - Kirby no Omochabako - Ball Rally + Waiwai Check (1996-3-28, 3-30) (Japan)
+  - Kirby no Omochabako - Cannon Ball (Japan)
+  - Kirby no Omochabako - Pachinko (Japan)
+  english: none_known
+  sources: god-bird+kabe
+  notes: Kabe lists 'Hoshi no Kirby Super DX minigame 1-10'.
+- title: Treasure Conflix
+  ja_title: トレジャー・コンフリクス
+  type: game
+  first_aired: '1996-02-10'
+  last_seen: '1996-03-08'
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog:
+  - bs_treasure_conflix
+  catalog_match: hash
+  english: 'yes'
+  translations:
+  - name: Treasure Conflix (English)
+    in_catalog: tr_treasure_conflix
+  - name: BS Treasure Conflix (English) (derived)
+    url: https://github.com/Krokodyl/treasure-conflix
+    authors:
+    - Krokodyl
+    base: bs_dump
+    bundle: included
+  - name: Treasure Conflix (English patched)
+    url: https://retrogametalk.com/repo/snes-rom/treasure-conflix-english-patched/
+    base: bs_dump
+    note: retrogametalk
+    same_as_catalog_translation: true
+  sources: god-bird+kabe
+- title: Dezaemon BS-X / Sugoi STG
+  ja_title: デザエモン製ゲーム
+  type: game
+  first_aired: '1996-02-29'
+  last_seen: '1996-12-28'
+  dumped: 'yes'
+  nointro_entries: 5
+  in_catalog:
+  - bs_dezaemon_bsx_version_bs_x_shooting
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Dezaemon BSX Version - Sugoi STG - Jintai (Japan) (En)
+  - Dezaemon BSX Version - Sugoi STG 2 - Crystal Guardian (Japan) (En)
+  - Dezaemon BSX Version - Sugoi STG 2 - Crystal Guardian (Japan) (En)
+  english: native
+  sources: god-bird+kabe
+  notes: BS-X Shooting, Sugoi STG 1/2.
+- title: Yoshi no Panepon BS Ban
+  ja_title: ヨッシーのパネポンBS版
+  type: game
+  first_aired: '1996-11-03'
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 23
+  in_catalog:
+  - bs_yoshi_no_panepon_bs_ban_en_ja
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Yoshi no Panepon - BS Ban (Japan) (En,Ja) (10-14)
+  - Yoshi no Panepon - BS Ban (Japan) (En,Ja) (10-30)
+  - Yoshi no Panepon - BS Ban (Japan) (En,Ja) (11-3)
+  - Yoshi no Panepon - BS Ban (Japan) (En,Ja) (12-29)
+  - Yoshi no Panepon - BS Ban (Japan) (En,Ja) (3-14)
+  - Yoshi no Panepon - BS Ban (Japan) (En,Ja) (3-15)
+  - Yoshi no Panepon - BS Ban (Japan) (En,Ja) (3-21)
+  - Yoshi no Panepon - BS Ban (Japan) (En,Ja) (4-18)
+  - Yoshi no Panepon - BS Ban (Japan) (En,Ja) (5-20)
+  - Yoshi no Panepon - BS Ban (Japan) (En,Ja) (5-27)
+  - Yoshi no Panepon - BS Ban (Japan) (En,Ja) (5-30)
+  - Yoshi no Panepon - BS Ban (Japan) (En,Ja) (6-11)
+  - Yoshi no Panepon - BS Ban (Japan) (En,Ja) (6-14)
+  - Yoshi no Panepon - BS Ban (Japan) (En,Ja) (6-28)
+  - Yoshi no Panepon - BS Ban (Japan) (En,Ja) (7-12)
+  - Yoshi no Panepon - BS Ban (Japan) (En,Ja) (7-21)
+  - Yoshi no Panepon - BS Ban (Japan) (En,Ja) (7-25)
+  - Yoshi no Panepon - BS Ban (Japan) (En,Ja) (8-14)
+  - Yoshi no Panepon - BS Ban (Japan) (En,Ja) (8-29)
+  english: native
+  sources: god-bird+kabe
+- title: Special Tee Shot
+  ja_title: スペシャルティーショット
+  type: game
+  first_aired: '1996-11-25'
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 5
+  in_catalog:
+  - bs_special_tee_shot
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Special Tee Shot (Japan) (En) (4-25)
+  - Special Tee Shot (Japan) (En) (4-29)
+  - Special Tee Shot (Japan) (En) (5-27)
+  - Special Tee Shot (Japan) (En) (8-16)
+  english: native
+  sources: god-bird+kabe
+- title: Dr. Mario BS
+  ja_title: Dr.マリオBS版
+  type: game
+  first_aired: '1997-03-30'
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 11
+  in_catalog:
+  - bs_dr_mario
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Dr. Mario BS (Japan) (En) (1-8)
+  - Dr. Mario BS (Japan) (En) (10-2)
+  - Dr. Mario BS (Japan) (En) (11-9)
+  - Dr. Mario BS (Japan) (En) (3-29)
+  - Dr. Mario BS (Japan) (En) (3-30)
+  - Dr. Mario BS (Japan) (En) (3-9)
+  - Dr. Mario BS (Japan) (En) (4-15)
+  - Dr. Mario BS (Japan) (En) (4-20)
+  - Dr. Mario BS (Japan) (En) (6-16)
+  - Dr. Mario BS (Japan) (En) (6-29)
+  english: native
+  sources: god-bird+kabe
+- title: Kaizou Choujin Shubibinman Zero
+  ja_title: 改造町人シュビビンマン零
+  type: game
+  first_aired: '1997-03-30'
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 3
+  in_catalog:
+  - bs_kaizou_chounin_shubibinman_zero
+  catalog_match: name (other dump)
+  english: 'yes'
+  translations:
+  - name: Kaizou Choujin Shubibinman Zero (English)
+    in_catalog: tr_kaizou_choujin_shubibinman_zero
+  - name: Kaizou Choujin Shubibinman Zero - English (derived)
+    url: https://cdromance.com/translations/kaizou-choujin-shubibinman-zero-english-translation
+    authors:
+    - Svambo
+    - Anonymousse
+    base: bs_dump
+    bundle: included
+  - name: Kaizou Choujin Shubibinman Zero (English patched)
+    url: https://retrogametalk.com/repo/snes-rom/kaizou-choujin-shubibinman-zero-english-patched/
+    base: bs_dump
+    note: retrogametalk
+    same_as_catalog_translation: true
+  sources: god-bird+kabe
+- title: Nichibutsu Mahjong (game)
+  ja_title: ニチブツマージャン
+  type: game
+  first_aired: '1997-04-27'
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+  notes: Non-SoundLink original (god-bird).
+- title: BS F-Zero 2 Practice
+  ja_title: BS F-ZERO2プラクティス
+  type: game
+  first_aired: '1997-06-01'
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+  notes: god-bird originals list. Not a separate No-Intro entry.
+- title: Cu-On-Pa BS Ban
+  ja_title: クオンパBS版
+  type: game
+  first_aired: '1997-06-29'
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 7
+  in_catalog:
+  - bs_cu_on_pa_sfc
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Cu-On-Pa BS Ban (Japan) (10-27)
+  - Cu-On-Pa BS Ban (Japan) (12-7)
+  - Cu-On-Pa BS Ban (Japan) (5-31)
+  - Cu-On-Pa BS Ban (Japan) (6-15)
+  - Cu-On-Pa BS Ban (Japan) (6-25)
+  - Cu-On-Pa BS Ban (Japan) (6-7)
+  - Cu-On-Pa BS Ban (Japan) (8-20)
+  english: patch_known
+  translations:
+  - name: Cu-On-Pa SFC
+    url: https://www.romhacking.net/translations/303/
+    authors:
+    - Aeon Genesis
+    base: sfc_cartridge
+    bundle: not_obtained
+  sources: god-bird+kabe
+- title: Mario Paint BS Ban
+  ja_title: マリオペイントBS版
+  type: game
+  first_aired: '1997-08-03'
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 3
+  in_catalog:
+  - bs_mario_paint_bs_ban
+  - bs_mario_paint_yuushou_naizou_ban
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Mario Paint - BS Ban (Japan) (8-14)
+  english: none_known
+  sources: god-bird+kabe
+- title: Kugatsu no Yoru ni Tsume Shougi
+  ja_title: 9月の夜に詰め将棋
+  type: game
+  first_aired: '1997-08-31'
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+  notes: No dump known.
+- title: Golf Daisuki! O.B. Club
+  ja_title: ゴルフ大好き！O.B.倶楽部
+  type: game
+  first_aired: '1997-11-23'
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_golf_daisuki_o_b_club
+  catalog_match: hash
+  english: patch_known
+  translations:
+  - name: 'I Love Golf!: Out of Bounds Club'
+    url: https://www.romhacking.net/translations/2583/
+    authors:
+    - Dynamic-Designs
+    base: bs_dump
+    bundle: not_obtained
+  sources: god-bird+kabe
+- title: Sutte Hakkun BS Version
+  ja_title: すってはっくんBSバージョン
+  type: game
+  first_aired: '1997-11-23'
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 18
+  in_catalog:
+  - bs_sutte_hakkun_98_fuyu_event_version
+  - bs_sutte_hakkun_bs_version_2_xxxx_06_03
+  - bs_sutte_hakkun_bs_version_2_xxxx_10_08
+  - bs_sutte_hakkun_event_version
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Sutte Hakkun - BS Version 2 (Japan) (10-18)
+  - Sutte Hakkun - BS Version 2 (Japan) (10-25)
+  - Sutte Hakkun - BS Version 2 (Japan) (10-6)
+  - Sutte Hakkun - BS Version 2 (Japan) (11-25)
+  - Sutte Hakkun - BS Version 2 (Japan) (3-22)
+  - Sutte Hakkun - BS Version 2 (Japan) (6-17)
+  - Sutte Hakkun - Event Version (Japan) (11-24)
+  english: patch_known
+  translations:
+  - name: Sutte Hakkun BS Version 2 menu patch
+    url: https://www.romhacking.net/translations/293/
+    authors:
+    - sl1me
+    base: bs_dump
+    bundle: not_obtained
+  - name: Sutte Hakkun English translation
+    url: https://www.romhacking.net/translations/3280/
+    authors:
+    - Raccoon Sam
+    - Veal Gins
+    base: sfc_cartridge
+    bundle: not_obtained
+  - name: Sutte Hakkun (English)
+    url: https://retrogametalk.com/repo/snes-rom/sutte-hakkun-japan/
+    base: sfc_cartridge
+    note: retrogametalk
+  sources: god-bird+kabe
+- title: Satella de Picross
+  ja_title: サテラdeピクロス
+  type: game
+  first_aired: '1997-11-30'
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+  notes: No dump known.
+- title: Panel de Pon Event '98
+  ja_title: パネルでポン イベント'98
+  type: game
+  first_aired: '1997-12-28'
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 4
+  in_catalog:
+  - bs_panel_de_pon_event_98
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Panel de Pon - BS Ban (Japan)
+  - Panel de Pon - Event Version 2 (Japan)
+  english: patch_known
+  translations:
+  - name: Panel de Pon (English patched)
+    url: https://retrogametalk.com/repo/snes-rom/panel-de-pon-english-patched/
+    base: sfc_cartridge
+    note: retrogametalk; SFC cartridge
+  sources: god-bird+kabe
+  notes: Also Event Version 1/2 in 1995-96.
+- title: Let's Pachinko Nante Gindama
+  ja_title: Let'sパチンコ なんて銀玉
+  type: game
+  first_aired: '1998-02-01'
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 9
+  in_catalog:
+  - bs_let_s_pachinko_nante_gindama_1
+  - bs_let_s_pachinko_nante_gindama_2
+  - bs_let_s_pachinko_nante_gindama_3
+  - bs_let_s_pachinko_nante_gindama_4
+  catalog_match: hash
+  english: none_known
+  sources: god-bird+kabe
+- title: Super Famicom Wars BS Ban
+  ja_title: スーパーファミコンウォーズ
+  type: game
+  first_aired: '1998-03-15'
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 3
+  in_catalog:
+  - bs_super_famicom_wars_bs_ban_tsukinowa_jima
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Super Famicom Wars BS Ban - Hagoromo-jima (Japan)
+  - Super Famicom Wars BS Ban - Noakazantou (Japan)
+  english: patch_known
+  translations:
+  - name: Super Famicom Wars English translation
+    url: https://www.romhacking.net/translations/3354/
+    authors:
+    - Optiroc
+    - Sky Yoshi
+    base: sfc_cartridge
+    bundle: included
+  - name: Super Famicom Wars (English)
+    url: https://retrogametalk.com/repo/snes-rom/super-famicom-wars-japan-np/
+    base: sfc_cartridge
+    note: retrogametalk (NP version)
+  - name: Super Famicom Wars (First Strike)
+    url: https://retrogametalk.com/repo/snes-rom/super-famicom-wars-first-strike/
+    base: sfc_cartridge
+    note: retrogametalk
+  sources: god-bird+kabe
+- title: BS Supercooked!
+  ja_title: null
+  type: game
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - BS Supercooked! (World)
+  english: none_known
+  sources: no-intro
+  notes: Known from the No-Intro DAT only (no matching entry in the god-bird/kabe lists yet).
+- title: F-Zero
+  ja_title: null
+  type: game
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 7
+  in_catalog:
+  - bs_f_zero
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - F-Zero (Japan) (10-30)
+  - F-Zero (Japan) (2-17)
+  - F-Zero (Japan) (2-20)
+  - F-Zero (Japan) (4-4)
+  - F-Zero (Japan) (8-16)
+  - F-Zero (Japan) (8-4)
+  english: none_known
+  sources: no-intro
+  notes: Known from the No-Intro DAT only (no matching entry in the god-bird/kabe lists yet).
+- title: New 3D Golf Simulation
+  ja_title: null
+  type: game
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog:
+  - bs_new_3d_golf_simulation_waialae_no_kiseki
+  catalog_match: hash
+  english: none_known
+  sources: no-intro
+  notes: Known from the No-Intro DAT only (no matching entry in the god-bird/kabe lists yet).
+- title: Zapping Gekijou Zenpen + Zapping Gekijou Kouhen + Sofcon Remake
+  ja_title: null
+  type: game
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Zapping Gekijou Zenpen + Zapping Gekijou Kouhen + Sofcon Remake (Japan) (Game, Data)
+  english: none_known
+  sources: no-intro
+  notes: Known from the No-Intro DAT only (no matching entry in the god-bird/kabe lists yet).
+- title: Zootto Mahjong!
+  ja_title: null
+  type: game
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 4
+  in_catalog:
+  - bs_zootto_mahjong_event_version
+  - bs_zootto_mahjong_preview_ban
+  catalog_match: hash+name
+  english: none_known
+  sources: no-intro
+  notes: Known from the No-Intro DAT only (no matching entry in the god-bird/kabe lists yet).
+- title: MARIA
+  ja_title: null
+  type: soundlink_magazine
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog:
+  - bs_maria_part_1
+  catalog_match: hash
+  english: none_known
+  sources: no-intro
+  notes: Known from the No-Intro DAT only (no matching entry in the god-bird/kabe lists yet).
+- title: Mirai-gata Idol Kaihatsu System
+  ja_title: null
+  type: soundlink_magazine
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_media_strawberry_volume_12
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Mirai-gata Idol Kaihatsu System - Media Strawberry (Japan) (SoundLink Magazine)
+  english: none_known
+  sources: no-intro
+  notes: Known from the No-Intro DAT only (no matching entry in the god-bird/kabe lists yet).
+- title: Satella Yokochou
+  ja_title: null
+  type: soundlink_magazine
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Satella Yokochou - 8-24 Gou (Japan) (SoundLink Magazine)
+  - Satella Yokochou - 8-24 Gou + Super Soukoban (4-4) (Japan) (SoundLink Magazine, Game)
+  english: none_known
+  sources: no-intro
+  notes: Known from the No-Intro DAT only (no matching entry in the god-bird/kabe lists yet).
+- title: St. GIGA Choujou Kessen
+  ja_title: null
+  type: soundlink_magazine
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - St. GIGA Choujou Kessen (Japan) (SoundLink Magazine)
+  english: none_known
+  sources: no-intro
+  notes: Known from the No-Intro DAT only (no matching entry in the god-bird/kabe lists yet).
+- title: Super Famicom Housou Special
+  ja_title: スーパーファミコン放送スペシャル
+  type: voice_programme
+  first_aired: '1995-04-23'
+  last_seen: '1995-04-23'
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+  notes: Opening-day special (Bakushou Mondai).
+- title: AK-LIVE Hit Gang
+  ja_title: AK-LIVEヒット・ギャング
+  type: voice_programme
+  first_aired: '1995-04-24'
+  last_seen: '1996-03-30'
+  dumped: 'yes'
+  nointro_entries: 3
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - AK LIVE Hit Gang (Japan) (Magazine)
+  - AK LIVE Hit Gang (Japan) (SoundLink Magazine)
+  - AK LIVE Hit Gang + Game Tora no Ooana (1995-4-28) (Japan) (SoundLink Magazine)
+  english: none_known
+  sources: god-bird+kabe
+- title: Game Tora no (Chou) Ooana
+  ja_title: ゲーム虎の(超)大穴
+  type: voice_programme
+  first_aired: '1995-04-24'
+  last_seen: '1997-03-29'
+  dumped: 'yes'
+  nointro_entries: 12
+  in_catalog:
+  - bs_game_tora_no_taikoban_5_17_gou
+  - bs_game_tora_no_taikoban_5_31_gou
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Game Tora no Chou Ooana (1995-6-23, Part 2) + Undake 30 - Same Game Daisakusen - Mario Version (Japan) (SoundLink Magazine, Game)
+  - Game Tora no Chou Ooana (1996-9-8, Part 2) + SateSupo DX - Dai-2-gou (Japan) (SoundLink Magazine, Magazine)
+  - Game Tora no Chou Ooana (Japan) (1996-4-7, Part 2) (SoundLink Magazine)
+  - Game Tora no Ooana + Uchida Yuki (1995-7-22) (Japan) (SoundLink Magazine)
+  - Game Tora no Ooana Special (Japan) (1995-9-16, Part 1) (SoundLink Magazine)
+  - Game Tora no Ooana Special (Japan) (SoundLink Magazine)
+  - Game Tora no Ooana Special (Japan) (SoundLink Magazine)
+  - Game Tora no Taikoban No. 25 + Game Tora no Taikoban No. 26 (1998-9-20) (Japan) (Magazine)
+  - Game Tora no Taikoban No. 51 (Japan) (Magazine)
+  - Game Tora no Taikoban No. 52 + Game Tora no Taikoban No. 53 (1999-3-28) (Japan) (Magazine)
+  english: none_known
+  sources: god-bird+kabe
+  notes: Weekday game-news show; magazines partly dumped.
+- title: Getsuyou-Doyou Wide (Houkago no Ousama)
+  ja_title: 月曜～土曜ワイド（放課後の王様）
+  type: voice_programme
+  first_aired: '1995-04-24'
+  last_seen: '1996-03-30'
+  dumped: 'yes'
+  nointro_entries: 4
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Bakushow Mondai no Natsuyasumi no Ousama (Japan) (SoundLink Magazine)
+  - Houkago no Ousama + AK LIVE Hit Gang (1995-10-9) (Japan) (SoundLink Magazine)
+  - Ijuin Hikaru no Houkago no Ousama (Japan) (SoundLink Magazine)
+  - Ijuin Hikaru no Houkago no Ousama + Game Tora no Ooana Special (1996-3-7) (Japan) (SoundLink Magazine)
+  english: none_known
+  sources: god-bird+kabe
+- title: Suteki ni Kataomoi (Hosokawa Fumie)
+  ja_title: 素敵に片思い
+  type: voice_programme
+  first_aired: '1995-04-27'
+  last_seen: '1996-03-30'
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+- title: Ashita ni Nareba... (Yuuki Nae)
+  ja_title: 明日になれば…
+  type: voice_programme
+  first_aired: '1995-04-28'
+  last_seen: '1996-03-30'
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+- title: Yuugure Street Kids (Uchida Yuki)
+  ja_title: 夕暮れストリートキッズ
+  type: voice_programme
+  first_aired: '1995-04-29'
+  last_seen: '1996-03-30'
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Uchida Yuki Yuugure Street Kids (Japan) (1995-8-12 + 1995-8-5) (SoundLink Magazine)
+  - Uchida Yuki Yuugure Street Kids (Japan) (SoundLink Magazine)
+  english: none_known
+  sources: god-bird+kabe
+- title: Izumiya, Ayumi no Ookami ga Kita!
+  ja_title: 泉谷、あゆみの狼が来た！
+  type: voice_programme
+  first_aired: '1995-04-30'
+  last_seen: '1995-10-07'
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Izumiya Shigeru & Hamasaki Ayumi - Okami Ga Kita!! (Japan) (SoundLink Magazine)
+  english: none_known
+  sources: god-bird+kabe
+- title: Sabachichi College (Tamori)
+  ja_title: サバチーチ・カレッジ
+  type: voice_programme
+  first_aired: '1995-04-30'
+  last_seen: '1996-03-30'
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+- title: Anai Yuko no Uchi ni Oide yo!
+  ja_title: 穴井夕子のウチにおいでヨ！
+  type: voice_programme
+  first_aired: '1995-07-17'
+  last_seen: '1996-03-30'
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+- title: FF Club
+  ja_title: FFクラブ
+  type: voice_programme
+  first_aired: '1995-07-19'
+  last_seen: '1995-10-01'
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+- title: Rika & Hitomi / Shimashimanzu / S.O.S. corners
+  ja_title: 梨香&瞳 ほか
+  type: voice_programme
+  first_aired: '1995-07-19'
+  last_seen: '1996-03-29'
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Rika & Hitomi + Tamori no Picross (1995-8-1) (Japan) (SoundLink Magazine, Game)
+  english: none_known
+  sources: god-bird+kabe
+- title: Natsuyasumi no Ousama Game Special
+  ja_title: 夏休みの王様ゲームスペシャル
+  type: voice_programme
+  first_aired: '1995-07-23'
+  last_seen: '1995-08-27'
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+  notes: Incl. 'Natsuyasumi Dragon Quest Special'.
+- title: Enix Jouhoukyoku
+  ja_title: エニックス情報局
+  type: voice_programme
+  first_aired: '1995-09-03'
+  last_seen: '1996-03-30'
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+- title: Square Magazine
+  ja_title: スクウェアまがじん
+  type: voice_programme
+  first_aired: '1995-09-03'
+  last_seen: '1996-03-30'
+  dumped: 'yes'
+  nointro_entries: 4
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Square Magazine (Japan) (SoundLink Magazine) (Standalone Fix)
+  - Square Magazine (Japan) (SoundLink Magazine) (Standalone Fix)
+  - Square Magazine + Lily Franky Theater - Live Action Version (1995-12-4) (Japan) (SoundLink Magazine)
+  - Square Magazine + Square Magazine (1995-11-21) (Japan) (SoundLink Magazine)
+  english: none_known
+  sources: god-bird+kabe
+- title: Kiiteru Land Housoukyoku
+  ja_title: きいてるランド放送局
+  type: voice_programme
+  first_aired: '1995-10-08'
+  last_seen: '1996-03-30'
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+- title: Bakushou Mondai no Silicon Chounaikai
+  ja_title: 爆笑問題のシリコン町内会
+  type: voice_programme
+  first_aired: '1996-03-31'
+  last_seen: '1997-03-29'
+  dumped: 'yes'
+  nointro_entries: 6
+  in_catalog:
+  - bs_bakushow_mondai_no_silicon_chounaikai
+  - bs_bakushow_mondai_no_silicon_chounaikai_2_8
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Bakushow Mondai no Silicon Chounaikai (Japan) (1997-2-1 + 1997-2-8) (SoundLink Magazine)
+  - Bakushow Mondai no Silicon Chounaikai + Super Formation Soccer (9-22) (Japan) (SoundLink Magazine, Game)
+  english: none_known
+  sources: god-bird+kabe
+- title: Ijuin Hikaru no Kai Denpa Hasshin Kichi
+  ja_title: 伊集院光の怪電波発信基地
+  type: voice_programme
+  first_aired: '1996-03-31'
+  last_seen: '1997-02-22'
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Ijuin Hikaru no Kai Denpa Hasshin Kichi (Japan) (SoundLink Magazine)
+  - Sound Novel 1 + Ijuin Hikaru no Kai Denpa Hasshin Kichi (Japan) (Data, SoundLink Magazine)
+  english: none_known
+  sources: god-bird+kabe
+- title: Yuuki Nae no GE-MU no Tsubo
+  ja_title: 裕木奈江のGE-MUの壺
+  type: voice_programme
+  first_aired: '1996-03-31'
+  last_seen: '1997-03-29'
+  dumped: 'yes'
+  nointro_entries: 5
+  in_catalog:
+  - bs_yuuki_nae_no_ge_mu_no_tsubo
+  catalog_match: name (other dump)
+  nointro_not_in_catalog:
+  - Yuuki Nae no GE-MU no Tsubo + Game Tora no Chou Ooana (1996-6-2, Part 1) (Japan) (SoundLink Magazine)
+  - Yuuki Nae no GE-MU no Tsubo + Yuuki Nae no GE-MU no Tsubo (1997-3-23) (Japan) (SoundLink Magazine)
+  english: none_known
+  sources: god-bird+kabe
+- title: 'Sound Journal: J-Pop Graffiti'
+  ja_title: サウンドジャーナル Jポップ・グラフィティー
+  type: voice_programme
+  first_aired: '1996-10-21'
+  last_seen: '1996-11-01'
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_sound_journal_for_lovers_valentine_special_vol_1
+  catalog_match: hash
+  english: none_known
+  sources: god-bird+kabe
+  notes: 6 nights.
+- title: Bangumi Shoukai
+  ja_title: 番組紹介
+  type: magazine
+  first_aired: '1995-04-23'
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+- title: Lily Franky Gekijou
+  ja_title: リリー・フランキー劇場
+  type: magazine
+  first_aired: '1995-04-23'
+  last_seen: '1996-03-30'
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Lily Franky Theater - Live Action Version (Japan) (SoundLink Magazine)
+  - Lily Franky Theater - Manga (Japan) (SoundLink Magazine)
+  english: none_known
+  sources: god-bird+kabe
+- title: NABA-chan no Ongaku Jouhou Chousashitsu
+  ja_title: NABAちゃんの音楽情報調査室
+  type: magazine
+  first_aired: '1995-04-23'
+  last_seen: '1996-03-30'
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+- title: Wagaya no Kodomo Jiman
+  ja_title: 我が家の子供自慢
+  type: magazine
+  first_aired: '1995-04-23'
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+- title: Kowai Hanashi Hyaku Monogatari
+  ja_title: 怖い話百物語
+  type: magazine
+  first_aired: '1995-05-24'
+  last_seen: '1995-09-02'
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+  notes: Episodes 1-10.
+- title: Machi Neta Magazine
+  ja_title: 街ねたマガジン
+  type: magazine
+  first_aired: '1995-05-29'
+  last_seen: '1995-12-02'
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Machi Magazine (Japan) (SoundLink Magazine)
+  english: none_known
+  sources: god-bird+kabe
+- title: UP TO BOY
+  ja_title: UP TO BOY
+  type: magazine
+  first_aired: '1995-05-29'
+  last_seen: '1995-07-16'
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+- title: Kabe Shinbun News
+  ja_title: かべ新聞ニュース
+  type: magazine
+  first_aired: '1995-06-09'
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+- title: Game Torisetsu Magazine
+  ja_title: ゲーム取説マガジン
+  type: magazine
+  first_aired: '1995-07-17'
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+  notes: Manuals aired 10 min before each game.
+- title: 'Namae wo Nusumareta Machi: Rekishi Nenpyou'
+  ja_title: 名前を盗まれた街 歴史年表
+  type: magazine
+  first_aired: '1995-07-17'
+  last_seen: '1996-03-30'
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+- title: Sayonara Magazine
+  ja_title: さよならマガジン
+  type: magazine
+  first_aired: '1995-07-17'
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+- title: Wani no Esa (Media Chimpanzee)
+  ja_title: ワニのエサ
+  type: magazine
+  first_aired: '1995-07-17'
+  last_seen: '1996-03-25'
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+- title: Ai no Senshi Otakuman Beauty
+  ja_title: 愛の戦士オタクマン・ビューティー
+  type: magazine
+  first_aired: '1995-07-20'
+  last_seen: '1995-11-30'
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Otakuman wa do Itsuda! + Game Tora no Ooana (1995-5-19) (Japan) (SoundLink Magazine)
+  english: none_known
+  sources: god-bird+kabe
+- title: DAYS (Akamatsu Yusuke Gekijou)
+  ja_title: DAYS 赤松祐介劇場
+  type: magazine
+  first_aired: '1995-07-26'
+  last_seen: '1996-06-30'
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Yusuke Akamatsu Theater (Japan) (SoundLink Magazine)
+  - Yusuke Akamatsu Theater (Japan) (SoundLink Magazine)
+  english: none_known
+  sources: god-bird+kabe
+- title: Zelda Tokuten Hyouji Magazine / BS Zelda no Asobikata
+  ja_title: ゼルダ得点表示マガジン／BSゼルダの遊び方
+  type: magazine
+  first_aired: '1995-08-06'
+  last_seen: '1996-03-27'
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+- title: Shuukan BUSS
+  ja_title: 週刊BUSS
+  type: magazine
+  first_aired: '1995-08-29'
+  last_seen: '1996-03-27'
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+- title: Hudson Shinsaku Soft Jouhou / Ten-Zero Jouhou
+  ja_title: ハドソン新作ソフト情報／天ゼロ情報
+  type: magazine
+  first_aired: '1995-10-02'
+  last_seen: '1996-03-25'
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+- title: Aniki no Kaori
+  ja_title: 兄キの香り
+  type: magazine
+  first_aired: '1995-12-01'
+  last_seen: '1996-03-26'
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+- title: Machi Maga Idol Nikki Media Strawberry
+  ja_title: 街マガアイドル日記 メディアストロベリー
+  type: magazine
+  first_aired: '1995-12-01'
+  last_seen: '1996-06-30'
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+- title: Monopoly Torisetsu Magazine
+  ja_title: モノポリー取説マガジン
+  type: magazine
+  first_aired: '1995-12-01'
+  last_seen: '1996-01-31'
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+- title: BS Marvelous Yoshuu Kouza
+  ja_title: BSマーヴェラス予習講座
+  type: magazine
+  first_aired: '1996-01-14'
+  last_seen: '1996-04-27'
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+- title: Okiraku Kouza
+  ja_title: お気楽講座
+  type: magazine
+  first_aired: '1996-06-24'
+  last_seen: '1997-03-01'
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Okirakukouza + Kanaderu Score + Satesupo DX - Dai-5-gou (Japan) (Data, Magazine)
+  english: none_known
+  sources: god-bird+kabe
+  notes: Sound Novel Tsukuru data.
+- title: Ranking Magazine
+  ja_title: ランキングマガジン
+  type: magazine
+  first_aired: '1996-06-29'
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Ranking Magazine - 3 Tsuki-gou (Japan) (Magazine)
+  english: none_known
+  sources: god-bird+kabe
+- title: SateSupo (Satellaview Sports)
+  ja_title: サテスポ
+  type: magazine
+  first_aired: '1997'
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 9
+  in_catalog:
+  - bs_satespo_dx_dai_4_gou
+  - bs_satespo_hachi_gatsu_itsuka_gou
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - SateSupo 7-22 Gou + SateSupo 8-19 Gou (Japan) (Magazine)
+  - SateSupo 8-5 Gou (Japan) (Magazine)
+  - SateSupo DX - Dai-1-gou + SateSupo DX - Dai-4-gou (1996-9-21) (Japan) (Magazine)
+  english: none_known
+  sources: god-bird+kabe
+  notes: Sports magazine; dated issues + DX.
+- title: BS Famitsu Kawara-ban
+  ja_title: BSファミ通かわら版
+  type: magazine
+  first_aired: 1997-05
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_famitsu_magazine_karara_ban_4_27
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - BS Famitsu Magazine Kawara-ban 5-24 Gou (Japan) (Magazine)
+  english: none_known
+  sources: god-bird+kabe
+- title: BS GoodsPress
+  ja_title: BSグッズプレス
+  type: magazine
+  first_aired: 1997-05
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 3
+  in_catalog:
+  - bs_goodspress_3_gatsugou
+  - bs_goodspress_6_gatsugou
+  - bs_goodspress_7_gatsugou
+  catalog_match: hash
+  english: none_known
+  sources: god-bird+kabe
+- title: Do-Re-Mi de Faa~!
+  ja_title: ドレミでふぁ～！
+  type: magazine
+  first_aired: 1997-05
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 6
+  in_catalog:
+  - bs_do_re_mi_de_faa_2_5_10_gou
+  - bs_do_re_mi_de_faa_2_5_25_gou
+  - bs_do_re_mi_de_faa_volume_6_5_4_gou
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Do-Re-Mi de Faa~! Vol. 1 (Japan) (SoundLink Magazine)
+  - Do-Re-Mi de Faa~! Vol. 3 + Mini Yonku Suta Jiamu (1997-4-13) (Japan) (SoundLink Magazine, Magazine)
+  - Do-Re-Mi de Faa~! Vol. 6 (Japan) (SoundLink Magazine)
+  - Do-Re-Mi de Faa~! Vol. 9 (Japan) (SoundLink Magazine)
+  english: none_known
+  sources: god-bird+kabe
+- title: Tora Maga Daisakusen
+  ja_title: 虎マガ大作戦
+  type: magazine
+  first_aired: 1997-05
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog:
+  - bs_tora_maga_daisakusen_12_21_1997
+  catalog_match: hash
+  english: none_known
+  sources: god-bird+kabe
+- title: Digital Magazine Busters BS
+  ja_title: Digital Magazine Busters BS
+  type: magazine
+  first_aired: '1997-10-19'
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 6
+  in_catalog:
+  - bs_digital_magazine_busters_bs_5_10_gou
+  - bs_digital_magazine_busters_bs_5_24_gou
+  - bs_digital_magazine_busters_bs_8_23_gou
+  - bs_digital_magazine_busters_bs_4_12_gou
+  catalog_match: hash+name
+  english: none_known
+  sources: god-bird+kabe
+- title: Oryouri Pon!
+  ja_title: お料理ポン！
+  type: magazine
+  first_aired: '1997-11-30'
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Oryouri Pon 12 Tsuki-gou (Japan) (Magazine)
+  english: none_known
+  sources: god-bird+kabe
+- title: BS-FENEK
+  ja_title: BS-FENEK
+  type: magazine
+  first_aired: '1997-12-14'
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog:
+  - bs_fenek_6_gatsugou
+  catalog_match: hash
+  english: none_known
+  sources: god-bird+kabe
+- title: Freud no Chousenjou
+  ja_title: フロイトの挑戦状
+  type: magazine
+  first_aired: '1997-12-14'
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 7
+  in_catalog:
+  - bs_freud_no_chousenjou_dai_1_gou
+  - bs_freud_no_chousenjou_dai_2_gou
+  - bs_freud_no_chousenjou_dai_3_gou
+  - bs_freud_no_chousenjou_dai_4_gou
+  - bs_freud_no_chousenjou_dai_5_gou
+  - bs_freud_no_chousenjou_dai_6_gou
+  catalog_match: hash
+  english: none_known
+  sources: god-bird+kabe
+- title: Tabi Magazine
+  ja_title: 旅マガジン
+  type: magazine
+  first_aired: '1997-12-14'
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Tabi Magazine - Tokoton Travel - Dai-5-gou - Roma-hen (Japan) (Magazine)
+  - Tabi Magazine - Tokoton Travel - Dai-6-gou - Indo-hen (Japan) (Magazine)
+  english: none_known
+  sources: god-bird+kabe
+- title: Pocket Camera Magazine
+  ja_title: ポケットカメラマガジン
+  type: magazine
+  first_aired: '1998'
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog:
+  - bs_pokekame_magazine
+  catalog_match: hash
+  english: none_known
+  sources: god-bird+kabe
+  notes: god-bird dates it 1995-03-29, a typo (Pocket Camera is 1998).
+- title: Pokemon Card Magazine
+  ja_title: ポケモンカードマガジン
+  type: magazine
+  first_aired: '1998-04-12'
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+- title: 3-ji no Wide Shou
+  ja_title: null
+  type: magazine
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 3
+  in_catalog:
+  - bs_3_ji_no_wide_shou_6_gatsugou
+  - bs_3_ji_no_wide_shou_5_gatsugou
+  catalog_match: hash+name
+  english: none_known
+  sources: no-intro
+  notes: Known from the No-Intro DAT only (no matching entry in the god-bird/kabe lists yet).
+- title: B Dash
+  ja_title: null
+  type: magazine
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_b_dash_2_gatsugou
+  - bs_b_dash_3_gatsugou
+  catalog_match: hash
+  english: none_known
+  sources: no-intro
+  notes: Known from the No-Intro DAT only (no matching entry in the god-bird/kabe lists yet).
+- title: BS Nintendo HP
+  ja_title: null
+  type: magazine
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 5
+  in_catalog:
+  - bs_bs_nintendo_hp_5_17_gou
+  - bs_bs_nintendo_hp_5_31_gou
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - BS Nintendo HP - 10-18 Gou (Japan) (Magazine)
+  english: none_known
+  sources: no-intro
+  notes: Known from the No-Intro DAT only (no matching entry in the god-bird/kabe lists yet).
+- title: BS St. Giga PG
+  ja_title: null
+  type: magazine
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog:
+  - bs_bs_st_giga_pg_10_gatsugou
+  catalog_match: hash
+  english: none_known
+  sources: no-intro
+  notes: Known from the No-Intro DAT only (no matching entry in the god-bird/kabe lists yet).
+- title: Cheap de Gorgeous Vol. 1
+  ja_title: null
+  type: magazine
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog:
+  - bs_cheap_de_gorgeous_vol_1
+  catalog_match: hash
+  english: none_known
+  sources: no-intro
+  notes: Known from the No-Intro DAT only (no matching entry in the god-bird/kabe lists yet).
+- title: Cheap de Gorgeous Vol. 4
+  ja_title: null
+  type: magazine
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog:
+  - bs_cheap_de_gorgeous_vol_1
+  catalog_match: name (other dump)
+  english: none_known
+  sources: no-intro
+  notes: Known from the No-Intro DAT only (no matching entry in the god-bird/kabe lists yet).
+- title: Cheap de Gorgeous Vol. 5
+  ja_title: null
+  type: magazine
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog:
+  - bs_cheap_de_gorgeous_vol_1
+  catalog_match: name (other dump)
+  english: none_known
+  sources: no-intro
+  notes: Known from the No-Intro DAT only (no matching entry in the god-bird/kabe lists yet).
+- title: Columbus no Tamagoyaki
+  ja_title: null
+  type: magazine
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 8
+  in_catalog:
+  - bs_columbus_no_tamagoyaki_dai_1_kai
+  - bs_columbus_no_tamagoyaki_dai_2_kai
+  - bs_columbus_no_tamagoyaki_dai_3_kai
+  catalog_match: hash
+  english: none_known
+  sources: no-intro
+  notes: Known from the No-Intro DAT only (no matching entry in the god-bird/kabe lists yet).
+- title: Dandan Belt Conveyor
+  ja_title: null
+  type: magazine
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog:
+  - bs_dandan_belt_conveyor_gyuunyuu_no_maki
+  catalog_match: hash
+  english: none_known
+  sources: no-intro
+  notes: Known from the No-Intro DAT only (no matching entry in the god-bird/kabe lists yet).
+- title: Gal Kan Bazooka!
+  ja_title: null
+  type: magazine
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_gal_kan_bazooka_dai_5_kan
+  catalog_match: name (other dump)
+  nointro_not_in_catalog:
+  - Gal Kan Bazooka! - Saishuu Kan (Japan) (Magazine)
+  english: none_known
+  sources: no-intro
+  notes: Known from the No-Intro DAT only (no matching entry in the god-bird/kabe lists yet).
+- title: Gekkan Coin Toss
+  ja_title: 月刊コイントス
+  type: magazine
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog:
+  - bs_gekkan_coin_toss_deck_1
+  catalog_match: hash
+  english: none_known
+  sources: god-bird+kabe
+  notes: Known from our catalog dump only.
+- title: Nintendo Power Magazine 107
+  ja_title: null
+  type: magazine
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog:
+  - bs_nintendo_power_magazine_107
+  catalog_match: hash
+  english: none_known
+  sources: no-intro
+  notes: Known from the No-Intro DAT only (no matching entry in the god-bird/kabe lists yet).
+- title: Nintendo Power Magazine 111
+  ja_title: null
+  type: magazine
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog:
+  - bs_nintendo_power_magazine_107
+  catalog_match: name (other dump)
+  english: none_known
+  sources: no-intro
+  notes: Known from the No-Intro DAT only (no matching entry in the god-bird/kabe lists yet).
+- title: Sousa Sentai Wappers
+  ja_title: null
+  type: magazine
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 3
+  in_catalog:
+  - bs_sousa_sentai_wappers_mission_01
+  - bs_sousa_sentai_wappers_mission_02
+  - bs_sousa_sentai_wappers_soushuuhen
+  catalog_match: hash
+  english: none_known
+  sources: no-intro
+  notes: Known from the No-Intro DAT only (no matching entry in the god-bird/kabe lists yet).
+- title: View Cinema Paradise
+  ja_title: null
+  type: magazine
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - View Cinema Paradise - Vol. 4 (Japan) (Magazine)
+  english: none_known
+  sources: no-intro
+  notes: Known from the No-Intro DAT only (no matching entry in the god-bird/kabe lists yet).
+- title: Yung Hakase no Shinsatsushitsu
+  ja_title: null
+  type: magazine
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_yung_hakase_no_shinsatsushitsu_dai_1_gou
+  - bs_yung_hakase_no_shinsatsushitsu_dai_2_gou
+  catalog_match: hash
+  english: none_known
+  sources: no-intro
+  notes: Known from the No-Intro DAT only (no matching entry in the god-bird/kabe lists yet).
+- title: Zubari
+  ja_title: null
+  type: magazine
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Zubari - 3 Gatsugou (Japan) (Magazine)
+  english: none_known
+  sources: no-intro
+  notes: Known from the No-Intro DAT only (no matching entry in the god-bird/kabe lists yet).
+- title: Jousho Mahjong Tenpai kansen data
+  ja_title: 常勝麻雀 天牌 観戦データ
+  type: data
+  first_aired: '1995-10-13'
+  last_seen: '1996-08-03'
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+  notes: Rounds 1-12 (1995-96) and 1-12 again (1996).
+- title: RPG Tsukuru 2 games (Organic Stone, Ryouma de Yuku, Alf, KureKure)
+  ja_title: RPGツクール2製ゲーム
+  type: data
+  first_aired: '1995-10-14'
+  last_seen: '1997-03-01'
+  dumped: 'yes'
+  nointro_entries: 12
+  in_catalog:
+  - bs_ryouma_de_yuku_data_pack
+  catalog_match: name (other dump)
+  nointro_not_in_catalog:
+  - BS KureKure Mou Race - 2 Tsuki-Gou (Japan) (Data Pack)
+  - BS KureKure Mou Race - 2 Tsuki-Gou + RPG Tsukuru 2 (Japan) (Data Pack)
+  - BS KureKure Mou Race - 3 Tsuki-Gou (Japan) (Data Pack)
+  - BS KureKure Mou Race - 4 Tsuki-Gou + Alf to Hakase no Daibouken (6-17) (Japan) (Data Pack)
+  - Organic Stone - Honpen (Japan) (Data Pack)
+  - RPG Tsukuru 2 + Bakushow Mondai no Houkago no Ousama (Japan) (Data, SoundLink Magazine)
+  - RPG Tsukuru 2 Collection (Japan) (Data Pack)
+  - Ryouma de Yuku - Graphics (Japan) (Data Pack)
+  - Ryouma de Yuku - Kanaderu Score (5-7) + Yusuke Akamatsu Theater (Japan) (Data, SoundLink Magazine)
+  - Ryouma de Yuku - Kanaderu Score (6-30) + Ryouma de Yuku - Kanaderu Score (8-4) (Japan) (Data Pack)
+  english: none_known
+  sources: god-bird+kabe
+  notes: Data for the RPG Tsukuru 2 cartridge.
+- title: SD Gundam G NEXT unit & map data
+  ja_title: SDガンダム G NEXT 追加ユニット・マップデータ
+  type: data
+  first_aired: '1996-01-16'
+  last_seen: '1997-03-01'
+  dumped: 'yes'
+  nointro_entries: 13
+  in_catalog:
+  - bs_sd_gundam_g_next_unit_map_collection_bsrom
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - SD Gundam G Next - MS Data (Japan) (Data Pack)
+  - SD Gundam G Next - MS Data (Japan) (Data Pack)
+  - SD Gundam G Next - Map Data (Japan) (2-11) (Data Pack)
+  - SD Gundam G Next - Map Data (Japan) (2-15) (Data Pack)
+  - SD Gundam G Next - Map Data (Japan) (2-25) (Data Pack)
+  - SD Gundam G Next - Map Data (Japan) (2-7) (Data Pack)
+  - SD Gundam G Next - Map Data (Japan) (2-9) (Data Pack)
+  - SD Gundam G Next - Map Data (Japan) (3-14) (Data Pack)
+  - SD Gundam G Next - Map Data (Japan) (3-16) (Data Pack)
+  - SD Gundam G Next - Map Data (Japan) (3-25) (Data Pack)
+  - SD Gundam G Next - Map Data (Japan) (3-30) (Data Pack)
+  - SD Gundam G Next - Map Data (Japan) (4-20) (Data Pack)
+  english: none_known
+  sources: god-bird+kabe
+- title: Same Game koma data / koma editor
+  ja_title: 鮫亀 駒データ／駒エディター
+  type: data
+  first_aired: '1996-03-04'
+  last_seen: '1996-08-31'
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+  notes: For the Same Game cartridge.
+- title: Derby Stallion 96 data (stallions, G1 races, BC data)
+  ja_title: ダービースタリオン96対応データ
+  type: data
+  first_aired: '1996-04-07'
+  last_seen: '1997-03-31'
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+  notes: Many weekly packs.
+- title: Ongaku Tsukuru Kanaderu score data
+  ja_title: 音楽ツクール かなでーる 専用スコアデータ
+  type: data
+  first_aired: '1996-04-25'
+  last_seen: '1996-08-31'
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+- title: Sound Novel Tsukuru data
+  ja_title: サウンドノベルツクール対応データ
+  type: data
+  first_aired: '1996-06-24'
+  last_seen: '1997-03-01'
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Sound Novel Tsukuru Data - Okirakukouza (Japan) (Data Pack)
+  english: none_known
+  sources: god-bird+kabe
+- title: Weekly Bass Tsuri No.1 Magazine
+  ja_title: 週刊バス釣りNo.1マガジン
+  type: data
+  first_aired: '1997-02-24'
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird+kabe
+  notes: Issues 1-6+.
+- title: Akumajou Dracula XX (demo)
+  ja_title: 悪魔城ドラキュラXX 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Alice no Paint Adventure (demo)
+  ja_title: アリスのペイントアドベンチャー 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: American Battle Dome (demo)
+  ja_title: アメリカン バトルドーム 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Ball Bullet Gun (demo)
+  ja_title: ボール・ブレット・ガン 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Battle Submarine (demo)
+  ja_title: バトルサブマリン 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Battle Submarine (Japan)
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Big Ichigeki! Pachi-Slot Daikouryaku 2 (demo)
+  ja_title: ビッグ一撃 パチスロ大攻略2 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Bokujou Monogatari (demo) (demo)
+  ja_title: 牧場物語 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Bounty Sword (demo)
+  ja_title: バウンティ・ソード 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Bounty Sword - Satellaview Special Time Attack Version (Japan)
+  english: patch_known
+  translations:
+  - name: Bounty Sword (English, game-translate)
+    url: https://retrogametalk.com/repo/snes-rom/bounty-sword-english-patched-game-translate/
+    base: sfc_cartridge
+    note: retrogametalk; demo only aired
+  - name: Bounty Sword (English MTL)
+    url: https://retrogametalk.com/repo/snes-rom/bounty-sword-english-mtl/
+    base: sfc_cartridge
+    note: retrogametalk
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Caravan Shooting Collection (Star Soldier 2-min) (demo)
+  ja_title: キャラバンシューティングコレクション 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Star Soldier - 2 Minute Mode (Japan) (En)
+  english: native
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Chaos Seed (demo)
+  ja_title: カオスシード 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Chaos Seed BS Ban (Japan)
+  english: patch_known
+  translations:
+  - name: Chaos Seed (English patched)
+    url: https://retrogametalk.com/repo/snes-rom/chaos-seed-english-patched/
+    base: sfc_cartridge
+    note: retrogametalk
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Chibi Maruko-chan Mezase! Minami no Island!! (demo)
+  ja_title: ちびまる子ちゃん めざせ!南のアイランド!! 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: 'Chou Aniki: Bakuretsu Rantou Hen (demo)'
+  ja_title: 超兄貴 爆裂乱闘篇 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog:
+  - bs_chou_aniki_bakuretsu_rantou_hen
+  catalog_match: hash
+  english: patch_known
+  translations:
+  - name: 'Cho Aniki: Buff Battle Ballad'
+    url: https://www.romhacking.net/translations/7047/
+    authors:
+    - Stardust Crusaders
+    base: sfc_cartridge
+    bundle: not_obtained
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Chou Genjin 2 (demo)
+  ja_title: 超原人2 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Clock Works (demo)
+  ja_title: クロックワークス 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Cock-a-Doodle-Do (Kick Off) (demo)
+  ja_title: クック・ドゥ・ドゥル・ドゥー 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_cock_a_doodle_do
+  catalog_match: hash
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Cooly Skunk (demo)
+  ja_title: クーリースカンク 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Dokapon Gaiden (demo)
+  ja_title: ドカポン外伝 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 3
+  in_catalog:
+  - bs_dokapon_gaiden_honoo_no_audition
+  catalog_match: hash
+  english: patch_known
+  translations:
+  - name: 'Dokapon Gaiden: Fiery Audition'
+    url: https://github.com/Krokodyl/dokapon-gaiden
+    authors:
+    - Krokodyl
+    base: sfc_cartridge
+    bundle: included
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Elfaria II (demo)
+  ja_title: エルファリアII 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Final Fight Tough (demo)
+  ja_title: ファイナルファイト タフ 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Gakkou de Atta Kowai Hanashi (demo)
+  ja_title: 学校であった怖い話 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Gambler Hourouki (demo)
+  ja_title: ギャンブル放浪記 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Game no Tetsujin The Shanghai (demo)
+  ja_title: ゲームの鉄人 THE上海 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Gan Gan Ganchan (demo)
+  ja_title: ガンガンガンチャン 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: GeGeGe no Kitarou Youkai Donjara (demo)
+  ja_title: ゲゲゲの鬼太郎 妖怪ドンジャラ 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Gokinjo Bouken Tai (demo)
+  ja_title: ごきんじょ冒険隊 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Hamelin no Violin Hiki (demo)
+  ja_title: ハーメルンのバイオリン弾き 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Heian Fuuunden (demo)
+  ja_title: 平安風雲伝 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Heisei Gunjin Shougi (demo)
+  ja_title: 平成軍人将棋 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog:
+  - bs_heisei_gunjin_shougi
+  catalog_match: hash
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Igo Club (demo)
+  ja_title: 囲碁倶楽部 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Ippatsu Gyakuten! Keiba Keirin Kyoutei (demo)
+  ja_title: 一発逆転！！競馬・競輪・競艇 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Jissen Pachi-Slot Hisshouhou! Classic (demo)
+  ja_title: 実践パチスロ必勝法クラシック 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Jissen Pachi-Slot Hisshouhou! Twin (demo)
+  ja_title: 実戦パチスロ必勝法！TWIN 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Jissen Pachi-Slot Hisshouhou! Twin (Japan)
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Joushou Mahjong Tenpai (demo)
+  ja_title: 常勝麻雀・天牌 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Koronland (demo)
+  ja_title: ころんらんど 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Kouryaku Casino Bar (demo)
+  ja_title: 攻略カジノバー 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Leading Jockey 2 (demo)
+  ja_title: リーディングジョッキー2 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Lodoss-tou Senki (demo)
+  ja_title: ロードス島戦記 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Logos Panic Goaisatsu (demo)
+  ja_title: ロゴスパニック 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog:
+  - bs_logos_panic_goaisatsu_bs_ban
+  catalog_match: hash
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: 'Madou Monogatari: Hanamaru Daiyouchienji (demo)'
+  ja_title: 魔導物語～はなまる大幼稚園児～ 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Magical Drop (demo)
+  ja_title: マジカルドロップ 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Mahjong Hishouden Shin Naki no Ryuu (demo)
+  ja_title: 麻雀飛翔伝 真 哭きの竜 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Mahoujin Guru Guru (demo)
+  ja_title: 魔法陣グルグル 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Majo-tachi no Nemuri (demo)
+  ja_title: 魔女たちの眠り 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Mickey to Donald Magical Adventure 3 (demo)
+  ja_title: ミッキーとドナルド マジカルアドベンチャー3 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Motteke Oh! Dorobou (demo)
+  ja_title: もってけ Oh！ドロボー 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Mystic Ark (demo)
+  ja_title: ミスティックアーク 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: New Yatterman Nandai Kandai Yajirobee (demo)
+  ja_title: NEWヤッターマン 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Ninja Ryuukenden Tomoe (demo)
+  ja_title: 忍者龍剣伝 巴 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Nintama Rantarou (demo)
+  ja_title: 忍たま乱太郎 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Nintama Rantarou 2 (demo)
+  ja_title: 忍たま乱太郎2 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 3
+  in_catalog:
+  - bs_nintama_rantarou_2
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Nintama Rantarou 2 (Japan) (1-29)
+  - Nintama Rantarou 2 (Japan) (3-22)
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Nintama Rantarou Special (demo)
+  ja_title: 忍たま乱太郎 すぺしゃる 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Nintama Rantarou Special (Japan)
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: 'Nintama Rantarou: Ninjutsu Gakuen Puzzle Taikai no Dan (demo)'
+  ja_title: 忍たま乱太郎 忍術学園パズル大会の段 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: No Mark Bakuhai Tou (demo)
+  ja_title: ノーマーク爆牌党 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Ongaku Tsukuru Kanaderu (demo)
+  ja_title: 音楽ツクール かなでーる 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Panel de Pon (demo) (demo)
+  ja_title: パネルでポン 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Panic Bomber W (demo)
+  ja_title: ぱにっくボンバーW 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Parlor! Mini 4 (demo)
+  ja_title: Parlor！Mini4 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Parlor! Mini 5 (demo)
+  ja_title: Parlor！Mini5 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Parlor! Parlor! 2 (demo)
+  ja_title: Parlor！パーラー！2 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Parlor! Parlor! IV CR (demo)
+  ja_title: Parlor！パーラー！IVCR 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Pro Mahjong Kiwame III (demo)
+  ja_title: プロ麻雀 極III 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Pro Mahjong Kiwame III (Japan) (10-22)
+  - Pro Mahjong Kiwame III (Japan) (10-4)
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Ranma 1/2 Okuihi Jaanken (demo)
+  ja_title: らんま1/2奥義邪暗拳 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Ruin Arm (demo)
+  ja_title: ルインアーム 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Sakurai Shouichi no Jankiryuu Mahjong Hisshouhou (demo)
+  ja_title: 桜井章一の雀鬼流麻雀必勝法 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Seiken Densetsu 3 (demo)
+  ja_title: 聖剣伝説3 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Shougi Zanmai (demo)
+  ja_title: 将棋三昧 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Shougi Zanmai BS-X Ban (Japan)
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Soreyuke Ebisumaru Karakuri Meiro (demo)
+  ja_title: それゆけエビス丸 からくり迷路 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Soreyuke Ebisumaru Karakuri Meiro - Kieta Goemon no Nazo!! (Japan)
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Spa Pon (demo)
+  ja_title: すぱぽ～ん 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Spa Pon DX (demo)
+  ja_title: すぱぽ～んDX 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Sugoroku Ginga Senki (demo)
+  ja_title: すごろく銀河戦記 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Super Chinese World 3 (demo)
+  ja_title: スーパーチャイニーズワールド3 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Super Gussun Oyoyo 2 (demo)
+  ja_title: す～ぱ～ぐっすんおよよ2 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Super Hanafuda 2 (demo)
+  ja_title: スーパー花札2 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: 'Super Nazo Puyo Tsuu: Rulue no Tetsuwan Hanjouki (demo)'
+  ja_title: す～ぱ～なぞぷよ通 ルルーの鉄腕繁盛記 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog:
+  - bs_super_nazo_puyo_tsuu_rulue_no_tetsuwan_hanjouki
+  catalog_match: hash
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: 'Super Nazo Puyo: Rulue no Roux (demo)'
+  ja_title: す～ぱ～なぞぷよ ルルーのルー 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_super_nazo_puyo_rulue_no_roux
+  catalog_match: name (other dump)
+  english: patch_known
+  translations:
+  - name: 'Super Nazo Puyo: Rulue''s Roux'
+    url: https://www.romhacking.net/translations/5563/
+    authors:
+    - Momochi
+    base: sfc_cartridge
+    bundle: not_obtained
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Super Okuman Chouja Game (demo)
+  ja_title: スーパー億万長者ゲーム 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Super Puyo Puyo Tsuu (demo)
+  ja_title: す～ぱ～ぷよぷよ通 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_super_puyo_puyo_tsuu_bs_ban
+  catalog_match: hash
+  english: patch_known
+  translations:
+  - name: Super Puyo Puyo Tsuu (English)
+    url: https://retrogametalk.com/repo/snes-rom/super-puyo-puyo-tsuu-japan/
+    base: sfc_cartridge
+    note: retrogametalk
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Super Puyo Puyo Tsuu Remix (demo)
+  ja_title: す～ぱ～ぷよぷよ通リミックス 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_super_puyo_puyo_tsuu_remix
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Super Puyo Puyo Tsuu Remix (3-4) + Bakushow Mondai no Silicon Chounaikai (1997-2-1 + 1997-2-8) (Japan) (Game, SoundLink Magazine)
+  - Super Puyo Puyo Tsuu Remix (5-16) + Game Tora no Chou Ooana (1996-5-19, Part 2) (Japan) (Game, SoundLink Magazine)
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Super Trump Collection 2 (demo)
+  ja_title: スーパートランプコレクション2 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Table Game Daishuugou!! (demo)
+  ja_title: テーブルゲーム大集合! 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_table_game_daisyugo_shougi_mahjong_hanafuda
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Table Game Daishuugou!! (Japan) (6-14)
+  - Table Game Daishuugou!! (Japan) (6-2)
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Tactics Ogre (demo)
+  ja_title: タクティクスオウガ 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Tekichuu Keiba Juku (demo)
+  ja_title: 的中競馬塾 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Tenchi Souzou (demo)
+  ja_title: 天地創造 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: The Shinri Game 3 (demo)
+  ja_title: ザ・心理ゲーム3 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Tsukikomori (demo)
+  ja_title: 晦 つきこもり 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Ultra Baseball Jitsumei Ban 3 (demo)
+  ja_title: ウルトラベースボール 実名版 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Umi no Nushi Tsuri (demo)
+  ja_title: 海のぬし釣り 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Wedding Peach (demo)
+  ja_title: ウェディングピーチ 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Wizardry VI (demo)
+  ja_title: ウィザードリィVI 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Ys V (demo)
+  ja_title: イースV 失われた砂の都ケフィン 体験版
+  type: demo
+  first_aired: null
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: Playable demo of a retail SFC game (god-bird list).
+- title: Actraiser
+  ja_title: アクトレイザー
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_actraiser
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Actraiser (Japan) (5-14)
+  - Actraiser (Japan) (9-12)
+  english: patch_known
+  translations:
+  - name: ActRaiser
+    url: https://www.romhacking.net/translations/1063/
+    authors:
+    - Aeon Genesis
+    - Ian Kelley
+    base: sfc_cartridge
+    bundle: not_obtained
+  - name: ActRaiser (English)
+    url: https://retrogametalk.com/repo/snes-rom/actraiser-japan/
+    base: sfc_cartridge
+    note: retrogametalk
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Air Management II
+  ja_title: エアーマネジメントII
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Air Management II - Koukuu Ou o Mezase (Japan) (4-14)
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Albert Odyssey
+  ja_title: アルバートオデッセイ
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_albert_odyssey
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Albert Odyssey (Japan) (8-23)
+  english: patch_known
+  translations:
+  - name: Albert Odyssey Japanese To English Translation
+    url: https://github.com/PeterLemon/SNES/tree/master/Translate/Albert%20Odyssey
+    authors:
+    - krom (Peter Lemon)
+    base: sfc_cartridge
+    bundle: included
+  - name: Albert Odyssey (English patched, MTL)
+    url: https://retrogametalk.com/repo/snes-rom/albert-odyssey-english-patched-mtl/
+    base: sfc_cartridge
+    note: retrogametalk
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: 'Arkanoid: Doh It Again'
+  ja_title: アルカノイド
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog:
+  - bs_arkanoid_doh_it_again
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Arkanoid - Doh It Again (Japan) (En) (4-10)
+  english: native
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Cameltry
+  ja_title: キャメルトライ
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Cameltry (Japan)
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Chou Makai Taisen! Dorabocchan
+  ja_title: 超魔界大戦どらぼっちゃん
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Chou Makai Taisen! Dorabocchan (Japan)
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: 'Daibakushou Jinsei Gekijou: Ooedo Nikki'
+  ja_title: 大爆笑人生劇場 大江戸日記
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_daibakushou_jinsei_gekijou
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Daibakushou Jinsei Gekijou - Ooedo Nikki (Japan)
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Darius Force
+  ja_title: ダライアスフォース
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 3
+  in_catalog:
+  - bs_darius_force
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Darius Force (Japan) (En) (3-15)
+  - Darius Force (Japan) (En) (3-26)
+  - Darius Force (Japan) (En) (3-3)
+  english: native
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Dragon Slayer Eiyuu Densetsu
+  ja_title: ドラゴンスレイヤー英雄伝説
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_dragon_slayer_eiyuu_densetsu
+  catalog_match: hash
+  english: patch_known
+  translations:
+  - name: 'Dragon Slayer: The Legend of Heroes English Patch'
+    url: https://gametranslate.us/translations/dragon-slayer-legend-of-heroes-english-patch/
+    authors:
+    - Game Translate
+    base: sfc_cartridge
+    bundle: excluded
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Estpolis Denki
+  ja_title: エストポリス伝記
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Estpolis Denki (Japan)
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Gambler Jiko Chuushinha
+  ja_title: ぎゅわんぶらあ自己中心派
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Gambler Jiko Chuushinha 2
+  ja_title: ぎゅわんぶらあ自己中心派2
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_gambler_jiko_chuushinha_2_dorapon_quest
+  catalog_match: hash
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Honke Hanafuda
+  ja_title: 本家 花札
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Human Baseball
+  ja_title: ヒューマン ベースボール
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Ikari no Yousai
+  ja_title: 怒りの要塞
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 3
+  in_catalog:
+  - bs_ikari_no_yousai
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Ikari no Yousai (Japan) (1-10)
+  - Ikari no Yousai (Japan) (7-12)
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Jissen! Pachi-Slot Hisshouhou! Yamasa Densetsu
+  ja_title: 実戦パチスロ必勝法！山佐伝説
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Jissen! Pachi-Slot Hisshouhou! Yamasa Densetsu (Japan)
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Juusou Kihei Valken
+  ja_title: 重装機兵ヴァルケン
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Kessen! Dokapon Oukoku IV
+  ja_title: 決戦！ドカポン王国IV
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_kessen_dokapon_oukoku_iv_densetsu_no_yuusha_tachi
+  catalog_match: hash
+  english: patch_known
+  translations:
+  - name: Kessen! Dokapon Kingdom IV - English
+    url: https://github.com/Krokodyl/kessen-english
+    authors:
+    - Krokodyl
+    base: sfc_cartridge
+    bundle: included
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Kid Klown no Crazy Chase
+  ja_title: キッドクラウンのクレイジーチェイス
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_kid_klown_no_crazy_chase
+  catalog_match: name (other dump)
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: 'Kiki Kaikai: Nazo no Kuro Manto'
+  ja_title: 奇々怪界 謎の黒マント
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_kikikai_kai_nazo_no_kuro_manteau
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Kiki Kaikai - Nazo no Kuro Manteau (Japan) (11-29)
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Lemmings
+  ja_title: レミングス
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog:
+  - bs_lemmings
+  catalog_match: hash
+  english: native
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Lord Monarch
+  ja_title: ロードモナーク
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_lord_monarch
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Lord Monarch (Japan) (8-2)
+  english: patch_known
+  translations:
+  - name: Lord Monarch (English Translation)
+    url: https://romhackplaza.org/translations/lord-monarch-english-translation-super-nintendo
+    authors:
+    - Gan
+    base: sfc_cartridge
+    bundle: included
+  - name: Lord Monarch (English)
+    url: https://retrogametalk.com/repo/snes-rom/lord-monarch-japan/
+    base: sfc_cartridge
+    note: retrogametalk
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Monopoly
+  ja_title: モノポリー
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Otogirisou
+  ja_title: 弟切草
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Puzzle Bobble
+  ja_title: パズルボブル
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: SANKYO Fever! Fever!
+  ja_title: SANKYO Fever！フィーバー！
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Septentrion
+  ja_title: セプテントリオン
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Septentrion (Japan)
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Shanghai Banri no Choujou
+  ja_title: 上海 万里の長城
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_shanghai_banri_no_choujou
+  catalog_match: hash
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Shodan Morita Shougi
+  ja_title: 初段 森田将棋
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Shodan Morita Shougi (Japan)
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Ski Paradise with Snowboard
+  ja_title: スキーパラダイスwithスノーボード
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Ski Paradise with Snowboard (Japan)
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Sonic Blast Man
+  ja_title: ソニックブラストマン
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog:
+  - bs_sonic_blast_man
+  catalog_match: name (other dump)
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Soul Blader
+  ja_title: ソウルブレイダー
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Soul Blader (Japan)
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Space Invaders
+  ja_title: SPACE INVADERS
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_space_invaders_the_original_game
+  catalog_match: hash
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Super Aleste
+  ja_title: スーパーアレスタ
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog:
+  - bs_super_aleste
+  catalog_match: hash
+  english: 'yes'
+  translations:
+  - name: Super Aleste (English)
+    in_catalog: tr_super_aleste
+  - name: BS Super Aleste - English (derived)
+    url: https://www.romhacking.net/translations/2564/
+    authors:
+    - tettsui77
+    base: bs_dump
+    bundle: included
+  - name: Super Aleste (English)
+    url: https://retrogametalk.com/repo/snes-rom/super-aleste-japan/
+    base: sfc_cartridge
+    note: retrogametalk
+    same_as_catalog_translation: true
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Super Bomberman
+  ja_title: スーパーボンバーマン
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 3
+  in_catalog:
+  - bs_super_bomber_man
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Super Bomberman (Japan) (En) (4-15)
+  - Super Bomberman (Japan) (En) (5-20)
+  - Super Bomberman (Japan) (En) (5-3)
+  english: native
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Super Bomberman 2
+  ja_title: スーパーボンバーマン2
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_super_bomber_man_2
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Super Bomberman 2 (Japan) (En) (5-25)
+  english: native
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Super Bowling
+  ja_title: スーパーボウリング
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Super Bowling (Japan) (En) (10-10)
+  - Super Bowling (Japan) (En) (6-30)
+  english: native
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Super E.D.F.
+  ja_title: SUPER E.D.F.
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog:
+  - bs_super_e_d_f
+  catalog_match: hash
+  english: native
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Super Final Match Tennis
+  ja_title: スーパーファイナルマッチテニス
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Super Final Match Tennis (Japan) (3-30)
+  - Super Final Match Tennis (Japan) (4-24)
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Super Fire Pro Wrestling
+  ja_title: スーパーファイヤープロレスリング
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog:
+  - bs_super_fire_pro_wrestling
+  catalog_match: hash
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Super Fire Pro Wrestling 2
+  ja_title: スーパーファイヤープロレスリング2
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Super Formation Soccer
+  ja_title: スーパーフォーメーションサッカー
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog:
+  - bs_super_formation_soccer
+  catalog_match: hash
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Super Gomoku Narabe Renju
+  ja_title: スーパー五目ならべ 連珠
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Super Gomoku Narabe - Renju (Japan)
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Super Mahjong Taikai
+  ja_title: スーパー麻雀大会
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_super_mahjong_taikai
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Super Mahjong Taikai (9-27) + Super Bowling (9-27) (Japan)
+  - Super Mahjong Taikai (Japan) (5-27)
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Super Momotarou Dentetsu II
+  ja_title: スーパー桃太郎電鉄II
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Super Momotarou Dentetsu II (Japan)
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Super Ninja-kun
+  ja_title: す～ぱ～忍者くん
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_super_ninja_kun
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Super Ninja-kun (Japan) (6-29)
+  english: patch_known
+  translations:
+  - name: Super Ninja-kun - English Translation
+    url: https://romhack.ing/database/content/entry/jtNv5JQBNs8FWu0C-4kD/super-ninja-kun-english-translation
+    authors:
+    - Diogo Ribeiro (4lorn)
+    base: sfc_cartridge
+    bundle: excluded
+  - name: Super Ninja-kun (English)
+    url: https://retrogametalk.com/repo/snes-rom/super-ninja-kun-japan/
+    base: sfc_cartridge
+    note: retrogametalk
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: 'Super Pinball: Behind the Mask'
+  ja_title: スーパーピンボール ビハインドザマスク
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Super Pinball - Behind the Mask (Japan) (En)
+  english: native
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Super Puyo Puyo
+  ja_title: す～ぱ～ぷよぷよ
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_super_puyo_puyo
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Super Puyo Puyo (Japan) (11-24)
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Super Soukoban
+  ja_title: スーパー倉庫番
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Super Soukoban (Japan) (2-8)
+  - Super Soukoban (Japan) (4-4)
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Super Tsume Shougi 1000
+  ja_title: スーパー詰将棋1000
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_super_tsumeshougi_1000
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Super Tsumeshougi 1000 (Japan) (7-15)
+  - Super Tsumeshougi 1000 (Japan) (8-30)
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Super Volley II
+  ja_title: スーパーバレーII
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 2
+  in_catalog:
+  - bs_super_volley_ii
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Super Volley II (Japan) (11-3)
+  - Super Volley II (Japan) (12-10)
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Takahashi Meijin no Daibouken-jima
+  ja_title: 高橋名人の大冒険島
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Takahashi Meijin no Daibouken-jima (Japan) (En)
+  english: native
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: The Firemen
+  ja_title: ザ・ファイヤーメン
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 3
+  in_catalog:
+  - bs_firemen_the
+  catalog_match: hash
+  nointro_not_in_catalog:
+  - Firemen, The (Japan) (2-27)
+  - Firemen, The (Japan) (8-7)
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Top Racer 2
+  ja_title: トップレーサー2
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Top Racer 2 (Japan) (En)
+  english: native
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Tsuri Tarou
+  ja_title: つり太郎
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog: 'no'
+  nointro_not_in_catalog:
+  - Tsuri Tarou (Japan)
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Wailae no Kiseki
+  ja_title: ワイアラエの奇蹟
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'no'
+  nointro_entries: 0
+  in_catalog: 'no'
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Wild Guns
+  ja_title: ワイルドガンズ
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog:
+  - bs_wild_guns
+  catalog_match: hash
+  english: none_known
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: Wizardry V
+  ja_title: ウィザードリィV
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 1
+  in_catalog:
+  - bs_wizardry_v_saika_no_chuushin
+  catalog_match: hash
+  english: native
+  translations:
+  - name: 'Wizardry V: Heart of the Maelstrom (switch screen translation)'
+    url: https://romhackplaza.org/translations/wizardry-v-heart-of-the-maelstrom-english-translation-super-nintendo/
+    authors:
+    - darkmoon2321
+    base: sfc_cartridge
+    bundle: included
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
+- title: 'Zelda no Densetsu: Kamigami no Triforce'
+  ja_title: ゼルダの伝説 神々のトライフォース
+  type: best_selection
+  first_aired: 1996-08
+  last_seen: null
+  dumped: 'yes'
+  nointro_entries: 9
+  in_catalog:
+  - bs_zelda_no_densetsu_kamigami_no_triforce
+  catalog_match: name (other dump)
+  english: patch_known
+  translations:
+  - name: The Legend of Zelda - Triforce of the Gods English re-localization
+    url: https://retro-replay.com/romhacking/hacks/the-legend-of-zelda-triforce-of-the-gods-english-re-localization/
+    authors:
+    - oldmanoftheSEA
+    - Monolith Traveler
+    base: sfc_cartridge
+    bundle: not_obtained
+  sources: god-bird
+  notes: 'Game Best Selection: full retail game re-broadcast (god-bird list).'
