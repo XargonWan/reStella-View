@@ -1,0 +1,59 @@
+{
+  "protocol_version": 1,
+  "id": "tr_bs_tantei_club_yuki_ni_kieta_kako_kouhen",
+  "title": "BS Tantei Club - Yuki ni Kieta Kako - Kouhen (English)",
+  "description": "Fan English translation by MoonlightAegis (part 3). The author's own Part 3 BPS targets another dump, so reStella derived a BPS from our Japanese dump to the author's translated ROM (station/translation-patches/bs_tantei_club_kouhen_moonlightaegis_derived). The ROM itself is never distributed.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview",
+    "translation"
+  ],
+  "duration_minutes": 60,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "BS Tantei Club - Yuki ni Kieta Kako - Kouhen (Japan) (BS SoundLink) [T-En].sfc",
+      "size": 1048576,
+      "sha256": "a6f21223eaa63556703ccc6533c92a19aa1b5db8d2017bec220e26e2be47ad01",
+      "sha1": "fef63427701595fc44421c4dbd2d1eb8275e6bd9",
+      "crc32": "8f9cb6a8",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original broadcast dump supplied by the user, patched on the user's machine; matched and verified by hash only.",
+  "scheduling": {
+    "slot": "broadcast_station",
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": false,
+    "daypart": "soundlink",
+    "auto": false
+  },
+  "languages": [
+    "en"
+  ],
+  "translation_of": "bs_bs_tantei_club_yuki_ni_kieta_kako_kouhen",
+  "patches": [
+    {
+      "id": "bs_tantei_club_kouhen_moonlightaegis_derived",
+      "format": "bps",
+      "sha256": "d10d4ae6fdde972e7d3795fa688b706e59997c3c5c19d7c2b894cc72f34ebf53",
+      "url": "https://github.com/XargonWan/reStella-View/blob/main/station/translation-patches/bs_tantei_club_kouhen_moonlightaegis_derived/BS%20Tantei%20Club%20Memories%20Lost%20in%20the%20Snow%20-%20Part%203%20%28derived%29.bps",
+      "license": "No licence found (see station/translation-patches/bs_tantei_club_kouhen_moonlightaegis_derived/LICENSE-NOTICE.md)",
+      "applies_to_sha256": "3a9f819cc0576bc23f9e2e85c6fbe5f3f0d36d5fc6042050371449328189c835",
+      "result_sha256": "a6f21223eaa63556703ccc6533c92a19aa1b5db8d2017bec220e26e2be47ad01"
+    }
+  ]
+}
