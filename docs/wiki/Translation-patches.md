@@ -386,6 +386,12 @@ content depends on the lost voice/audio are deferred (they need voice/audio mode
 | Wild Guns, Ikari no Yousai (`bs_wild_guns`, `bs_ikari_no_yousai`) | checked, no work needed for menus | Booted in the real BIOS: title and menus already in English (only the logo carries a katakana/kanji subtitle). Not yet marked `en` in the catalog: needs a full play-through check first. |
 | Pico Pico Pirates (`bs_pico_pico_pirates`) | not checked | Did not start from the Memory Pack with the default recipe. |
 | SoundLink titles (Shin Onigashima, Satella Walker 2, Sound Journal, ...) | deferred | Need the lost broadcast voice/audio. |
+| BS Fire Emblem Akaneia Senki 1-4, BS Zelda Ancient Stone Tablets 1-4 | end of the queue (user decision) | Existing fan translations need the author's permission (Darrman, Fire Emblem) or would embed unprovable data (Zelda MSU-1). When we do them we translate independently from the Japanese originals and never copy or consult those fan translations' English text. |
+
+Queue order (user decision, 2026-12-23): famous titles and missing chapters first, then simple, then complex, then
+language-independent titles; SoundLink deferred; the two titles above last. After each finished translation (`tr_*`
+wired and boot-verified) run `uv run restella generate`, `validate`, pytest, and commit the re-derived
+`station/schedules/world/*.json` with it, so World airs it at once.
 
 ## Sources
 
