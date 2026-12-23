@@ -15,6 +15,7 @@
 * [Native reception acceptance](Native-reception-acceptance)
 * [RetroXR porting guide](RetroXR-porting)
 * [BIOS patches](BIOS-patches)
+* [Translation patches](Translation-patches)
 * [Native economy research](Native-economy-research)
 * [GIGA earning feasibility](GIGA-earning-feasibility)
 * [Build your own client](Build-your-own-client)

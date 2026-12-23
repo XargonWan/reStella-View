@@ -1,0 +1,228 @@
+# Translation patches
+
+What English fan translations already exist for the Japanese-only programmes of the catalog, and which titles have
+none. The data is `station/translation-patches.yml` (schema `protocol/schemas/translation-patches.schema.json`,
+checked by `restella validate`). It holds facts about patches (author, version, official page, format, input ROM
+hashes, licence), never patch bytes or ROMs; nothing is mirrored. Patches already imported as translations
+(`station/translations.yml`, `tr_*.json`) are not repeated here.
+
+## Coverage (checked 2026-12-23)
+
+The scope is every `station/catalog/bs_*.json` whose `languages` lacks `en` and that has no link in
+`station/translations.yml`: **173 titles**.
+
+| | titles |
+|---|---|
+| a patch exists (any kind) | 25 (20 patches) |
+| ... made for a Satellaview dump or restoration | 9 |
+| ... complete and made for a Satellaview dump or restoration | 8 |
+| ... published input hash equals the catalog file (applies as is) | 2 (one combined dump) |
+| ... only for the Super Famicom cartridge release of the same game | 16 |
+| no patch found | 148 |
+| ... of which already playable without the language (language-independent.yml) | 36 |
+| ... left for our own patches (text heavy / medium / light / unknown) | 112 (70 / 21 / 15 / 6) |
+
+How to read it:
+
+- **Cartridge patches do not make a broadcast English.** Sixteen titles are Super Famicom games the Satellaview
+  re-broadcast. Their patches target the cartridge ROM (No-Intro SNES hashes); the broadcast file has a BS header, often a
+  different size and sometimes different content, and none of the published hashes equals a catalog file. They are listed
+  because the script, tables and tools are reusable for a BS port of the same patch, not because a client can apply them.
+- **Only one patch is hash-verified against our catalog**: Krokodyl's WaiWai Check 3-21 + WaiWai Kids 3-16 (SHA-1
+  `fe67f409...` equals our combined dump, which airs as two programmes). The BS Detective Club and Konae patches state no
+  input hash; Golf Daisuki and the 1999 Sutte Hakkun menu patch were made on older dumps whose hashes differ from ours.
+- **No patch carries a licence.** 19 of 20 have no licence file or statement (romhacking.net shows "License N/A"); one
+  (Super Ninja-kun) was withdrawn by its author. So reStella can only point to the official page and verify the
+  result by hash on the user's machine; rehosting or bundling any of them needs the author's permission first.
+- **No MSU-1 patch exists for any of these titles.** The MSU-1 packs in the user's collection (Radical Dreamers, BS
+  Zelda, BS Super Mario USA) are already linked translations.
+
+## Patches found
+
+`match` = the published input hash equals the catalog file (`yes`), is of another file (`no`) or is not stated
+(`unknown`). `base` = what the patch was made for (see the yml header).
+
+| catalog id(s) | patch | version | author(s) | format | base | match | completeness | redistribution | MSU-1 |
+|---|---|---|---|---|---|---|---|---|---|
+| `bs_bs_tantei_club_yuki_ni_kieta_kako_zenpen`, `bs_bs_tantei_club_yuki_ni_kieta_kako_chuuhen`, `bs_bs_tantei_club_yuki_ni_kieta_kako_kouhen` | [BS Detective Club ~Memories Lost in the Snow~ English Patch](https://github.com/MoonlightAegis/BS-Detective-Club-Memories-Lost-in-the-Snow---English-Patch) | 1.0.0 | MoonlightAegis | bps | bs_dump | unknown | complete | not_stated | no |
+| `bs_waiwai_check_3_21_saihousou_yuki_no_waiwai_kids_3_16_ban`, `bs_yuki_no_waiwai_kids_3_16_ban` | [WaiWai Check 3-21 + WaiWai Kids 3-16 - English](https://github.com/Krokodyl/waiwai-check) | 1.0 | Krokodyl | bps | bs_dump | yes | complete | not_stated | no |
+| `bs_golf_daisuki_o_b_club` | [I Love Golf!: Out of Bounds Club](https://www.romhacking.net/translations/2583/) | 1.00 | Dynamic-Designs | unknown | bs_dump | no | complete | not_stated | no |
+| `bs_sutte_hakkun_bs_version_2_xxxx_10_08` | [Sutte Hakkun BS Version 2 menu patch](https://www.romhacking.net/translations/293/) | beta menu patch | sl1me | unknown | bs_dump | no | menus_only | not_stated | no |
+| `bs_konae_chan_no_dokidoki_penguin_kazoku` | [KONAE's Penguin Family Frenzy](https://project.satellaview.org/games/konaepenguin.html) | - | vervalkon, LuigiBlood | unknown | bs_dump | unknown | complete | not_stated | no |
+| `bs_bs_zelda_no_densetsu_dai_3_wa` | [BS Legend of Zelda, The (restoration, T-En)](https://bszelda.zeldalegends.net/rh.shtml) | 0.95 | MottZilla, Duke Serkol, Bumpus | unknown | bs_combined_restoration | no | complete | not_stated | no |
+| `bs_actraiser` | [ActRaiser](https://www.romhacking.net/translations/1063/) | 1.00 | Aeon Genesis, Ian Kelley | unknown | sfc_cartridge | no | complete | not_stated | no |
+| `bs_albert_odyssey` | [Albert Odyssey Japanese To English Translation](https://github.com/PeterLemon/SNES/tree/master/Translate/Albert%20Odyssey) | - | krom (Peter Lemon) | ips | sfc_cartridge | unknown | partial | not_stated | no |
+| `bs_chou_aniki_bakuretsu_rantou_hen` | [Cho Aniki: Buff Battle Ballad](https://www.romhacking.net/translations/7047/) | 1.01 | Stardust Crusaders | unknown | sfc_cartridge | no | complete | not_stated | no |
+| `bs_dokapon_gaiden_honoo_no_audition` | [Dokapon Gaiden: Fiery Audition](https://github.com/Krokodyl/dokapon-gaiden) | 1.0 | Krokodyl | bps | sfc_cartridge | no | complete | not_stated | no |
+| `bs_kessen_dokapon_oukoku_iv_densetsu_no_yuusha_tachi` | [Kessen! Dokapon Kingdom IV - English](https://github.com/Krokodyl/kessen-english) | 1.0 | Krokodyl | unknown | sfc_cartridge | no | complete | not_stated | no |
+| `bs_super_ninja_kun` | [Super Ninja-kun - English Translation](https://romhack.ing/database/content/entry/jtNv5JQBNs8FWu0C-4kD/super-ninja-kun-english-translation) | 1.0 | Diogo Ribeiro (4lorn) | ips | sfc_cartridge | no | complete | withdrawn | no |
+| `bs_wizardry_v_saika_no_chuushin` | [Wizardry V: Heart of the Maelstrom (switch screen translation)](https://romhackplaza.org/translations/wizardry-v-heart-of-the-maelstrom-english-translation-super-nintendo/) | 1.1 | darkmoon2321 | unknown | sfc_cartridge | no | menus_only | not_stated | no |
+| `bs_super_nazo_puyo_rulue_no_roux` | [Super Nazo Puyo: Rulue's Roux](https://www.romhacking.net/translations/5563/) | 1.1 | Momochi | unknown | sfc_cartridge | no | complete | not_stated | no |
+| `bs_super_famicom_wars_bs_ban_tsukinowa_jima` | [Super Famicom Wars English translation](https://www.romhacking.net/translations/3354/) | 1.1 | Optiroc, Sky Yoshi | unknown | sfc_cartridge | no | complete | not_stated | no |
+| `bs_lord_monarch` | [Lord Monarch (English Translation)](https://romhackplaza.org/translations/lord-monarch-english-translation-super-nintendo) | 1.0 | Gan | unknown | sfc_cartridge | no | complete | not_stated | no |
+| `bs_dragon_slayer_eiyuu_densetsu` | [Dragon Slayer: The Legend of Heroes English Patch](https://gametranslate.us/translations/dragon-slayer-legend-of-heroes-english-patch/) | 1.1 | Game Translate | unknown | sfc_cartridge | unknown | complete | not_stated | no |
+| `bs_sutte_hakkun_98_fuyu_event_version`, `bs_sutte_hakkun_bs_version_2_xxxx_06_03`, `bs_sutte_hakkun_bs_version_2_xxxx_10_08`, `bs_sutte_hakkun_event_version` | [Sutte Hakkun English translation](https://www.romhacking.net/translations/3280/) | 1.0 | Raccoon Sam, Veal Gins | unknown | sfc_cartridge | no | complete | not_stated | no |
+| `bs_cu_on_pa_sfc` | [Cu-On-Pa SFC](https://www.romhacking.net/translations/303/) | 1.00 | Aeon Genesis | unknown | sfc_cartridge | no | complete | not_stated | no |
+| `bs_zelda_no_densetsu_kamigami_no_triforce` | [The Legend of Zelda - Triforce of the Gods English re-localization](https://retro-replay.com/romhacking/hacks/the-legend-of-zelda-triforce-of-the-gods-english-re-localization/) | 1.0 | oldmanoftheSEA, Monolith Traveler | html_patcher | sfc_cartridge | no | complete | not_stated | no |
+
+Notable:
+
+- **BS Tantei Club - Yuki ni Kieta Kako** (all three parts), MoonlightAegis, December 2026: the first English version of
+  the biggest text-heavy Satellaview adventure in the catalog. BPS per part, needs the BS-X BIOS, music and voice not
+  restored. Linking it as a real translation needs the patched hashes (apply to the user's dumps and run
+  `scripts/import_translations.py`).
+- **Wizardry V**: the Japanese game already has an English text mode behind a Japanese switch screen (that is what
+  darkmoon2321's patch translates), so the broadcast may be playable in English as it is. Worth an in-game check.
+- **Special Tee Shot** (not a patch): Project Satellaview says the game is already in English. The catalog has it as
+  Japanese and `language-independent.yml` excludes it for "Japanese golf menus"; if confirmed in-game, its manifest
+  should gain `en`.
+- **BS Zelda Dai-3-wa**: the MottZilla restoration is one ROM for all four weeks built from the Dai-1-wa rerun dump,
+  which the catalog lacks; the user's collection already has an English "Map 1" (`tr_bs_zelda_no_densetsu_map_1`),
+  deliberately not linked to a broadcast.
+- **BS Marvelous** (Camp Arnold, Time Athletic): LuigiBlood started a translation in 2020 (tools and research in
+  `LuigiBlood/Translate`, no release). All four courses of each share one script, so one translation covers eight
+  catalog titles.
+- **Super Famicom Wars**: Optiroc published the whole source of the cartridge translation, the best starting point for
+  an English BS Ban (Tsukinowa-jima).
+- Not listed for lack of a page: a BS-specific "T-En by SeafarersWind" for Kamigami no Triforce named by a LaunchBox
+  community list; partial cartridge patches for Super Puyo Puyo Tsuu (J2e, 2001) and Panel de Pon, whose BS versions are
+  language-independent anyway.
+
+## No patch found, ranked for our own English patches
+
+Heaviest reading first. `text`: heavy = story, dialogue or articles; medium = menus and rules over a game that can be
+learnt; light = a few menu words; unknown = genre not checked. This is a judgement by game type, **not checked in-game**,
+the same caveat as `language-independent.yml`. Within a level, games come before digital magazines (magazines are pages
+of text tied to a date, games air again and again). The 36 titles already in `language-independent.yml` are left out
+of the ranking (`text: none` in the yml).
+
+| # | catalog id | title | text | official English release | notes |
+|---|---|---|---|---|---|
+| 1 | `bs_bs_marvelous_camp_arnold_course_dai_1_shuu` | BS Marvelous - Camp Arnold Course - Dai-1-shuu | heavy |  | Adventure; LuigiBlood started a translation in 2020 (github.com/LuigiBlood/Translate, research and tools only, no release). |
+| 2 | `bs_bs_marvelous_camp_arnold_course_dai_2_shuu` | BS Marvelous - Camp Arnold Course - Dai-2-shuu | heavy |  | Adventure; LuigiBlood started a translation in 2020 (github.com/LuigiBlood/Translate, research and tools only, no release). |
+| 3 | `bs_bs_marvelous_camp_arnold_course_dai_3_shuu` | BS Marvelous - Camp Arnold Course - Dai-3-shuu | heavy |  | Adventure; LuigiBlood started a translation in 2020 (github.com/LuigiBlood/Translate, research and tools only, no release). |
+| 4 | `bs_bs_marvelous_camp_arnold_course_dai_4_shuu` | BS Marvelous - Camp Arnold Course - Dai-4-shuu | heavy |  | Adventure; LuigiBlood started a translation in 2020 (github.com/LuigiBlood/Translate, research and tools only, no release). |
+| 5 | `bs_bs_marvelous_time_athletic_course_dai_1_shuu` | BS Marvelous - Time Athletic Course - Dai-1-shuu | heavy |  | Adventure; LuigiBlood started a translation in 2020 (github.com/LuigiBlood/Translate, research and tools only, no release). |
+| 6 | `bs_bs_marvelous_time_athletic_course_dai_2_shuu` | BS Marvelous - Time Athletic Course - Dai-2-shuu | heavy |  | Adventure; LuigiBlood started a translation in 2020 (github.com/LuigiBlood/Translate, research and tools only, no release). |
+| 7 | `bs_bs_marvelous_time_athletic_course_dai_3_shuu` | BS Marvelous - Time Athletic Course - Dai-3-shuu | heavy |  | Adventure; LuigiBlood started a translation in 2020 (github.com/LuigiBlood/Translate, research and tools only, no release). |
+| 8 | `bs_bs_marvelous_time_athletic_course_dai_4_shuu` | BS Marvelous - Time Athletic Course - Dai-4-shuu | heavy |  | Adventure; LuigiBlood started a translation in 2020 (github.com/LuigiBlood/Translate, research and tools only, no release). |
+| 9 | `bs_bs_shin_onigashima_dai_1_wa_kataribe_no_koya` | BS Shin Onigashima - Dai-1-wa - Kataribe no Koya | heavy |  | Text adventure (Famicom Mukashibanashi series) driven by narration and SoundLink voice. |
+| 10 | `bs_bs_shin_onigashima_dai_2_wa_kataribe_no_koya` | BS Shin Onigashima - Dai-2-wa - Kataribe no Koya | heavy |  | Text adventure (Famicom Mukashibanashi series) driven by narration and SoundLink voice. |
+| 11 | `bs_bs_shin_onigashima_dai_3_wa_kataribe_no_koya` | BS Shin Onigashima - Dai-3-wa - Kataribe no Koya | heavy |  | Text adventure (Famicom Mukashibanashi series) driven by narration and SoundLink voice. |
+| 12 | `bs_bs_shin_onigashima_dai_4_wa_kataribe_no_koya` | BS Shin Onigashima - Dai-4-wa - Kataribe no Koya | heavy |  | Text adventure (Famicom Mukashibanashi series) driven by narration and SoundLink voice. |
+| 13 | `bs_chrono_trigger_character_zukan` | Chrono Trigger - Character Zukan | heavy |  | Character encyclopaedia; an English script FAQ exists (GameFAQs, kobun2), no patch. |
+| 14 | `bs_daibakushou_jinsei_gekijou` | Daibakushou Jinsei Gekijou | heavy |  | Life board game: event squares are text. |
+| 15 | `bs_gambler_jiko_chuushinha_2_dorapon_quest` | Gambler Jiko Chuushinha 2 - Dorapon Quest | heavy |  | Mahjong RPG with story text. |
+| 16 | `bs_jewel_of_live` | Jewel of Live | heavy |  | RPG made with RPG Tsukuuru Super Dante. |
+| 17 | `bs_kodomo_chousadan_mighty_pockets_chousa_1_junk_ya_black_no` | Kodomo Chousadan Mighty Pockets - Chousa 1 - Junk-ya Black no Ie | heavy |  | Detective board game with clues to read. |
+| 18 | `bs_kodomo_chousadan_mighty_pockets_chousa_2_hanzai_toshi_big` | Kodomo Chousadan Mighty Pockets - Chousa 2 - Hanzai Toshi Big Apple | heavy |  | Detective board game with clues to read. |
+| 19 | `bs_kodomo_chousadan_mighty_pockets_chousa_3_kyakusen_queen_p` | Kodomo Chousadan Mighty Pockets - Chousa 3 - Kyakusen Queen Patra no Nazo | heavy |  | Detective board game with clues to read. |
+| 20 | `bs_logos_panic_goaisatsu_bs_ban` | Logos Panic Goaisatsu BS Ban | heavy |  | Word puzzle built on reading Japanese kana. |
+| 21 | `bs_satella_walker_2_dai_1_wa_mokumoku_kemuri_panic` | Satella Walker 2 - Dai-1-wa - Mokumoku Kemuri Panic | heavy |  | SoundLink adventure with story text. |
+| 22 | `bs_satella_walker_2_sate_bou_o_sukuidase` | Satella Walker 2 - Sate Bou o Sukuidase! | heavy |  | SoundLink adventure with story text. |
+| 23 | `bs_sound_journal_for_lovers_valentine_special_vol_1` | Sound Journal for Lovers - Valentine Special Vol. 1 | heavy |  | Audio/text programme (SoundLink). |
+| 24 | `bs_3_ji_no_wide_shou_5_gatsugou` | 3-ji no Wide Shou - 5 Gatsugou | heavy |  | Digital magazine: pages of text. |
+| 25 | `bs_3_ji_no_wide_shou_6_gatsugou` | 3-ji no Wide Shou - 6 Gatsugou | heavy |  | Digital magazine: pages of text. |
+| 26 | `bs_b_dash_2_gatsugou` | B Dash - 2 Gatsugou | heavy |  | Digital magazine: pages of text. |
+| 27 | `bs_b_dash_3_gatsugou` | B Dash - 3 Gatsugou | heavy |  | Digital magazine: pages of text. |
+| 28 | `bs_bakushow_mondai_no_silicon_chounaikai` | Bakushow Mondai no Silicon Chounaikai | heavy |  | Digital magazine: pages of text. |
+| 29 | `bs_bakushow_mondai_no_silicon_chounaikai_2_8` | Bakushow Mondai no Silicon Chounaikai (2-8) | heavy |  | Digital magazine: pages of text. |
+| 30 | `bs_bs_nintendo_hp_5_17_gou` | BS Nintendo HP - 5-17 Gou | heavy |  | Digital magazine: pages of text. |
+| 31 | `bs_bs_nintendo_hp_5_31_gou` | BS Nintendo HP - 5-31 Gou | heavy |  | Digital magazine: pages of text. |
+| 32 | `bs_bs_st_giga_pg_10_gatsugou` | BS St. Giga PG - 10 Gatsugou | heavy |  | Digital magazine: pages of text. |
+| 33 | `bs_cheap_de_gorgeous_vol_1` | Cheap de Gorgeous Vol. 1 | heavy |  | Digital magazine: pages of text. |
+| 34 | `bs_columbus_no_tamagoyaki_dai_1_kai` | Columbus no Tamagoyaki - Dai-1-kai | heavy |  | Digital magazine: pages of text. |
+| 35 | `bs_columbus_no_tamagoyaki_dai_2_kai` | Columbus no Tamagoyaki - Dai-2-kai | heavy |  | Digital magazine: pages of text. |
+| 36 | `bs_columbus_no_tamagoyaki_dai_3_kai` | Columbus no Tamagoyaki - Dai-3-kai | heavy |  | Digital magazine: pages of text. |
+| 37 | `bs_dandan_belt_conveyor_gyuunyuu_no_maki` | Dandan Belt Conveyor - Gyuunyuu no Maki | heavy |  | Digital magazine: pages of text. |
+| 38 | `bs_digital_magazine_busters_bs_4_12_gou` | Digital Magazine Busters BS - 4-12 Gou | heavy |  | Digital magazine: pages of text. |
+| 39 | `bs_digital_magazine_busters_bs_5_10_gou` | Digital Magazine Busters BS - 5-10 Gou | heavy |  | Digital magazine: pages of text. |
+| 40 | `bs_digital_magazine_busters_bs_5_24_gou` | Digital Magazine Busters BS - 5-24 Gou | heavy |  | Digital magazine: pages of text. |
+| 41 | `bs_digital_magazine_busters_bs_8_23_gou` | Digital Magazine Busters BS - 8-23 Gou | heavy |  | Digital magazine: pages of text. |
+| 42 | `bs_do_re_mi_de_faa_2_5_10_gou` | Do-Re-Mi de Faa 2~! - 5-10 Gou | heavy |  | Digital magazine: pages of text. |
+| 43 | `bs_do_re_mi_de_faa_2_5_25_gou` | Do-Re-Mi de Faa 2~! - 5-25 Gou | heavy |  | Digital magazine: pages of text. |
+| 44 | `bs_do_re_mi_de_faa_volume_6_5_4_gou` | Do-Re-Mi de Faa Volume 6 - 5-4 Gou | heavy |  | Digital magazine: pages of text. |
+| 45 | `bs_famitsu_magazine_karara_ban_4_27` | Famitsu Magazine Karara Ban (4-27) | heavy |  | Digital magazine: pages of text. |
+| 46 | `bs_fenek_6_gatsugou` | Fenek - 6 Gatsugou | heavy |  | Digital magazine: pages of text. |
+| 47 | `bs_freud_no_chousenjou_dai_1_gou` | Freud no Chousenjou - Dai-1-gou | heavy |  | Digital magazine: pages of text. |
+| 48 | `bs_freud_no_chousenjou_dai_2_gou` | Freud no Chousenjou - Dai-2-gou | heavy |  | Digital magazine: pages of text. |
+| 49 | `bs_freud_no_chousenjou_dai_3_gou` | Freud no Chousenjou - Dai-3-gou | heavy |  | Digital magazine: pages of text. |
+| 50 | `bs_freud_no_chousenjou_dai_4_gou` | Freud no Chousenjou - Dai-4-gou | heavy |  | Digital magazine: pages of text. |
+| 51 | `bs_freud_no_chousenjou_dai_5_gou` | Freud no Chousenjou - Dai-5-gou | heavy |  | Digital magazine: pages of text. |
+| 52 | `bs_freud_no_chousenjou_dai_6_gou` | Freud no Chousenjou - Dai-6-gou | heavy |  | Digital magazine: pages of text. |
+| 53 | `bs_game_tora_no_taikoban_5_17_gou` | Game Tora no Taikoban - 5-17 Gou | heavy |  | Digital magazine: pages of text. |
+| 54 | `bs_game_tora_no_taikoban_5_31_gou` | Game Tora no Taikoban - 5-31 Gou | heavy |  | Digital magazine: pages of text. |
+| 55 | `bs_gekkan_coin_toss_deck_1` | Gekkan Coin Toss - Deck 1 | heavy |  | Digital magazine: pages of text. |
+| 56 | `bs_goodspress_3_gatsugou` | GoodsPress - 3 Gatsugou | heavy |  | Digital magazine: pages of text. |
+| 57 | `bs_goodspress_6_gatsugou` | GoodsPress - 6 Gatsugou | heavy |  | Digital magazine: pages of text. |
+| 58 | `bs_goodspress_7_gatsugou` | GoodsPress - 7 Gatsugou | heavy |  | Digital magazine: pages of text. |
+| 59 | `bs_media_strawberry_volume_12` | Media Strawberry Volume 12 | heavy |  | Digital magazine: pages of text. |
+| 60 | `bs_nintendo_power_magazine_107` | Nintendo Power Magazine 107 | heavy |  | Digital magazine: pages of text. |
+| 61 | `bs_pokekame_magazine` | Pokekame Magazine | heavy |  | Digital magazine: pages of text. |
+| 62 | `bs_satespo_dx_dai_4_gou` | Satespo DX - Dai-4-gou | heavy |  | Digital magazine: pages of text. |
+| 63 | `bs_satespo_hachi_gatsu_itsuka_gou` | Satespo Hachi-gatsu Itsuka Gou | heavy |  | Digital magazine: pages of text. |
+| 64 | `bs_sousa_sentai_wappers_mission_01` | Sousa Sentai Wappers - Mission 01 | heavy |  | Digital magazine: pages of text. |
+| 65 | `bs_sousa_sentai_wappers_mission_02` | Sousa Sentai Wappers - Mission 02 | heavy |  | Digital magazine: pages of text. |
+| 66 | `bs_sousa_sentai_wappers_soushuuhen` | Sousa Sentai Wappers - Soushuuhen | heavy |  | Digital magazine: pages of text. |
+| 67 | `bs_tora_maga_daisakusen_12_21_1997` | Tora Maga Daisakusen (12-21-1997) | heavy |  | Digital magazine: pages of text. |
+| 68 | `bs_waiwai_check_3_7_gou` | Waiwai Check - 3-7 Gou | heavy |  | Digital magazine: pages of text. |
+| 69 | `bs_yung_hakase_no_shinsatsushitsu_dai_1_gou` | Yung Hakase no Shinsatsushitsu - Dai-1-gou | heavy |  | Digital magazine: pages of text. |
+| 70 | `bs_yung_hakase_no_shinsatsushitsu_dai_2_gou` | Yung Hakase no Shinsatsushitsu - Dai-2-gou | heavy |  | Digital magazine: pages of text. |
+| 71 | `bs_bokujou_monogatari_dai_2_wa` | Bokujou Monogatari - Dai-2-wa | medium | Harvest Moon (SNES) is the related English cartridge game | Farming sim built on Harvest Moon: menus and townsfolk dialogue. |
+| 72 | `bs_bokujou_monogatari_dai_4_wa` | Bokujou Monogatari - Dai-4-wa | medium | Harvest Moon (SNES) is the related English cartridge game | Farming sim built on Harvest Moon: menus and townsfolk dialogue. |
+| 73 | `bs_bs_fuurai_no_shiren_surara_o_sukue_dai_2_shuu` | BS Fuurai no Shiren - Surara o Sukue - Dai-2-shuu | medium |  | Roguelike: item names, messages and story; gameplay itself is learnable. |
+| 74 | `bs_bs_fuurai_no_shiren_surara_o_sukue_dai_4_shuu` | BS Fuurai no Shiren - Surara o Sukue - Dai-4-shuu | medium |  | Roguelike: item names, messages and story; gameplay itself is learnable. |
+| 75 | `bs_bs_nichibutsu_mahjong_mahjong_taikai` | BS Nichibutsu Mahjong - Mahjong Taikai | medium |  | Mahjong: tiles are universal, menus and yaku names Japanese. |
+| 76 | `bs_bs_nichibutsu_mahjong_renshuu_mahjong_ichimantou` | BS Nichibutsu Mahjong - Renshuu Mahjong - Ichimantou | medium |  | Mahjong: tiles are universal, menus and yaku names Japanese. |
+| 77 | `bs_bs_nichibutsu_mahjong_renshuu_mahjong_nimantou` | BS Nichibutsu Mahjong - Renshuu Mahjong - Nimantou | medium |  | Mahjong: tiles are universal, menus and yaku names Japanese. |
+| 78 | `bs_firemen_the` | Firemen, The | medium | The Firemen (SNES, Europe 1994) | Story and mission text. |
+| 79 | `bs_heisei_gunjin_shougi` | Heisei Gunjin Shougi | medium |  | Military shogi: piece names are kanji. |
+| 80 | `bs_monopoly_2_bs_red_cup` | Monopoly 2 BS - Red Cup | medium |  | Board game: rules known, but cards, trades and menus are Japanese; said to be online versus only. |
+| 81 | `bs_monopoly_2_bs_yellow_cup` | Monopoly 2 BS - Yellow Cup | medium |  | Board game: rules known, but cards, trades and menus are Japanese; said to be online versus only. |
+| 82 | `bs_new_3d_golf_simulation_waialae_no_kiseki` | New 3D Golf Simulation - Waialae no Kiseki | medium | True Golf Classics: Waialae Country Club (SNES) | Golf menus. |
+| 83 | `bs_ryouma_de_yuku_data_pack` | Ryouma de Yuku (Data Pack) | medium |  | Data pack for a cartridge game. |
+| 84 | `bs_sd_gundam_g_next_unit_map_collection_bsrom` | SD Gundam G Next - Unit & Map Collection (BSROM) | medium |  | Unit and map data for the SD Gundam G Next cartridge. |
+| 85 | `bs_super_fire_pro_wrestling` | Super Fire Pro Wrestling | medium |  | Wrestling: menus and wrestler edit in Japanese; matches playable. |
+| 86 | `bs_super_mahjong_taikai` | Super Mahjong Taikai | medium |  | Mahjong with character creation in Japanese. |
+| 87 | `bs_super_nazo_puyo_tsuu_rulue_no_tetsuwan_hanjouki` | Super Nazo Puyo Tsuu - Rulue no Tetsuwan Hanjouki | medium |  | Puzzle with story and rules text (the first game has a patch, this sequel none found). |
+| 88 | `bs_super_tsumeshougi_1000` | Super Tsumeshougi 1000 | medium |  | Shogi problems: kanji pieces. |
+| 89 | `bs_table_game_daisyugo_shougi_mahjong_hanafuda` | Table Game Daisyugo!! Shougi Mahjong Hanafuda | medium |  | Shogi, mahjong, hanafuda collection. |
+| 90 | `bs_zootto_mahjong_event_version` | Zootto Mahjong! - Event Version | medium |  | Mahjong. |
+| 91 | `bs_zootto_mahjong_preview_ban` | Zootto Mahjong! - Preview Ban | medium |  | Mahjong. |
+| 92 | `bs_bakushow_mondai_no_houkago_ousama_kayoubi` | Bakushow Mondai no Houkago Ousama - Kayoubi | unknown |  | Second programme of a combined dump with Tamori no Picross; not identified. |
+| 93 | `bs_cock_a_doodle_do` | Cock-A-Doodle-Do | unknown |  | Genre not checked. |
+| 94 | `bs_gal_kan_bazooka_dai_5_kan` | Gal Kan Bazooka - Dai-5-kan | unknown |  | Not identified. |
+| 95 | `bs_maria_part_1` | MARIA - Part 1 | unknown |  | Not identified. |
+| 96 | `bs_nintama_rantarou_2` | Nintama Rantarou 2 | unknown |  | Licensed anime game, genre not checked. |
+| 97 | `bs_yuuki_nae_no_ge_mu_no_tsubo` | Yuuki Nae no GE-MU no Tsubo | unknown |  | Not identified. |
+| 98 | `bs_bs_parlor_parlor_dai_2_shuu` | BS Parlor! Parlor! - Dai-2-shuu | light |  | Pachinko/slot. |
+| 99 | `bs_casino_bar_mokuyoubi` | Casino Bar Mokuyoubi | light |  | Poker; menus Japanese. |
+| 100 | `bs_ikari_no_yousai` | Ikari no Yousai | light | Operation Logic Bomb (SNES, 1993) |  |
+| 101 | `bs_let_s_pachinko_nante_gindama_1` | Let's Pachinko Nante Gindama 1 | light |  | Pachinko. |
+| 102 | `bs_let_s_pachinko_nante_gindama_2` | Let's Pachinko Nante Gindama 2 | light |  | Pachinko. |
+| 103 | `bs_let_s_pachinko_nante_gindama_3` | Let's Pachinko Nante Gindama 3 | light |  | Pachinko. |
+| 104 | `bs_let_s_pachinko_nante_gindama_4` | Let's Pachinko Nante Gindama 4 | light |  | Pachinko. |
+| 105 | `bs_mario_paint_bs_ban` | Mario Paint - BS Ban | light | Mario Paint (SNES, 1992) | Paint tool; few words. |
+| 106 | `bs_mario_paint_yuushou_naizou_ban` | Mario Paint - Yuushou Naizou Ban | light | Mario Paint (SNES, 1992) | Paint tool; few words. |
+| 107 | `bs_pico_pico_pirates` | Pico Pico Pirates | light |  | Mini-game; a community list calls it playable without Japanese. |
+| 108 | `bs_same_game_chara_cassette_bsrom` | Same Game - Chara Cassette (BSROM) | light |  | Character data for the Same Game cartridge. |
+| 109 | `bs_same_game_chara_data_shuu_bsrom` | Same Game - Chara Data Shuu (BSROM) | light |  | Character data for the Same Game cartridge. |
+| 110 | `bs_space_invaders_the_original_game` | Space Invaders - The Original Game | light | Space Invaders (SNES, 1997) |  |
+| 111 | `bs_special_tee_shot` | Special Tee Shot | light | game text reported as English | Project Satellaview says the game is already in English (not checked here): if true, its catalog languages should gain 'en'. |
+| 112 | `bs_wild_guns` | Wild Guns | light | Wild Guns (SNES, 1995) |  |
+
+Language-independent titles with no patch (no work needed for World): 36, listed in the yml under `untranslated` with
+`text: none`; ten of them also had an official English cartridge release (`official_english`).
+
+## Sources
+
+Searched on 2026-12-23. romhacking.net (translations, read through the Wayback Machine because the live site shows a
+bot check), romhack.ing (its successor database), Romhack Plaza, CDRomance, Retro Replay, Game Translate,
+Project Satellaview (project.satellaview.org, LuigiBlood), Satellablog (superfamicom.org), the English Satellaview
+Wiki, GitHub (Krokodyl, MoonlightAegis, LuigiBlood/Translate, PeterLemon/SNES, Optiroc), the
+videogame-archive/romhack-archive database (its Satellaview rows are the titles already linked plus BS Zelda) and the
+LaunchBox "Nintendo Satellaview Organised & Functional Games List" (2025). Every hash in the yml is copied from the
+patch page; `match` was computed by us against `station/catalog/*.json` (SHA-1, CRC32, MD5, SHA-256).
+
+To add a patch: append an entry to `patches` (move its ids out of `untranslated`), fill `checked` with the day you read
+the page, run `uv run restella validate`.
