@@ -26,6 +26,13 @@ Every patch below is the author's unchanged work. **No licence was found for any
 | Albert Odyssey (cartridge) | Albert Odyssey Japanese To English Translation (IPS, partial) | krom (Peter Lemon) | https://github.com/PeterLemon/SNES/tree/master/Translate/Albert%20Odyssey | No licence found |
 | Lord Monarch (cartridge) | Lord Monarch (English Translation) 1.0 (IPS) | Gan | https://romhackplaza.org/translations/lord-monarch-english-translation-super-nintendo | No licence found |
 | Wizardry V - Saika no Chuushin (cartridge) | Wizardry V: Heart of the Maelstrom, English uncensored 1.1 (IPS) | darkmoon2321 | https://romhackplaza.org/translations/wizardry-v-heart-of-the-maelstrom-english-translation-super-nintendo/ | No licence found |
+| ActRaiser (cartridge) | ActRaiser English Translation 1.00 (IPS) | Aeon Genesis: Gideon Zhi, Ian Kelley | https://www.romhacking.net/translations/1063/ | No licence found |
+| Chou Aniki - Bakuretsu Rantou Hen (cartridge) | Cho Aniki: Buff Battle Ballad 1.01 (BPS) | Stardust Crusaders: Pennywise, Ryusui, sharksnack, FlashPV | https://www.romhacking.net/translations/7047/ | No licence found |
+| Cu-On-Pa SFC (cartridge, headered) | Cu-On-Pa SFC English Translation 1.00 (IPS) | Aeon Genesis: Gideon Zhi, Akujin | https://www.romhacking.net/translations/303/ | No licence found |
+| Super Nazo Puyo - Rulue no Roux (cartridge) | Super Nazo Puyo: Rulue's Roux (IPS) | Momochi | https://www.romhacking.net/translations/5563/ | No licence found |
+| Sutte Hakkun (3 MiB cartridge) | Sutte Hakkun English Translation 1.0 (IPS) | Raccoon Sam, Veal Gins | https://www.romhacking.net/translations/3280/ | No licence found |
+| Golf Daisuki! O.B. Club (another BS dump) | I Love Golf! - Out of Bounds Club 1.00 (IPS) | Dynamic-Designs: Bongo`, Phioxuesle, Taskforce, Draken | https://www.romhacking.net/translations/2583/ | No licence found (readme: not to be sold) |
+| Sutte Hakkun BS Version 2 10-08 (another dump) | BS Suck and Blow 2 menu patch (IPS, menus only) | sl1me | https://www.romhacking.net/translations/293/ | No licence found |
 | BS-X BIOS (Japanese Rev 1) | BS-X BIOS English Patch 2016 v1.3, English + Anti-DRM (BPS) | LuigiBlood (BS-X Project) | https://project.satellaview.org/downloads.htm | No licence found |
 
 Every kept file was inspected: all BPS (source-copy based, fine by construction); the IPS files have no literal
@@ -57,7 +64,11 @@ Verified on the user's dumps: both BS Tantei Club parts boot from a Memory Pack 
 (`client/cmd/probe -pack`) and show English text ("[BS Detective Club Part 1] The next start time is in ..."), and
 the World town built by `probe` exports the English Zenpen and Kids from the patched copies. **BS Tantei Club Kouhen
 stays Japanese**: MoonlightAegis' part 3 was made on another dump (source CRC32 `834055a7`; ours is `b5fd446d`, no 1-2
-byte header difference explains it), so it does not apply to the catalog file. The cartridge patches are kept for
+byte header difference explains it), so it does not apply to the catalog file. **Kouhen is English now too**: the
+user supplied MoonlightAegis' pre-patched Kouhen (CRC32 `8f9cb6a8`, the target CRC32 of the author's Part 3 BPS), so a
+BPS from our dump to it was derived (`bs_tantei_club_kouhen_moonlightaegis_derived`, 58,654 bytes, 35,868 new) and wired
+as `tr_bs_tantei_club_yuki_ni_kieta_kako_kouhen` (`3a9f819c...89c835` -> `a6f21223...47ad01`); it boots from a
+Memory Pack in the real English BIOS ("[BS Detective Club Part 3] The next start time is in ..."). The cartridge patches are kept for
 credit and as material for BS ports; none applies to a broadcast dump as is.
 
 ### Derived from the user's translated ROMs
@@ -80,6 +91,7 @@ says so, credits the translators and carries the notice above.
 | `tr_koi_wa_balance_tatoeba_k_kun_no_tabou_na_ichinichi_hen` | `bs_koi_wa_balance_krokodyl` | Krokodyl | 52,137 | 45,231 | 1 MiB |
 | `tr_super_aleste` | `bs_super_aleste_tettsui77` | tettsui77 (romhacking.net: Unfinished) | 970 | 533 | 1 MiB |
 | `tr_treasure_conflix` | `bs_treasure_conflix_krokodyl` | Krokodyl | 51,480 | 48,106 | 1 MiB |
+| `tr_bs_tantei_club_yuki_ni_kieta_kako_kouhen` | `bs_tantei_club_kouhen_moonlightaegis_derived` | MoonlightAegis (from the author's pre-patched Kouhen, supplied by the user) | 58,654 | 35,868 | 1 MiB |
 
 "New bytes" = the TargetRead data, the only content not taken from the original. `analyze.py` found none of it in
 the other ROMs of the collection except 448 bytes for Radical Dreamers (its 3 MiB output re-uses the original through
@@ -104,12 +116,32 @@ Japanese original in the catalog). Their translated ROMs stay user-provided.
 | BS Zelda restoration v0.95 (MottZilla et al.) | game-data rule: the 400 KB IPS writes 343,055 literal bytes (8,726 records) to build a 2 MiB ROM, i.e. restored broadcast data from other weeks; its input dump is not in the catalog either | to translate (ours) |
 | KONAE's Penguin Family Frenzy (vervalkon, LuigiBlood) | the download is only a pre-patched ROM plus a 32-byte info file: no patch to take | to translate (ours) |
 
-### Not obtained
+### Kept for credit, not applicable to our dumps
 
-The romhacking.net patches (I Love Golf! O.B. Club, Sutte Hakkun BS2 menu patch, ActRaiser, Cho Aniki, Super Nazo
-Puyo, Sutte Hakkun, Cu-On-Pa SFC) sit behind an interactive Cloudflare check and the Wayback Machine was offline on
-2026-12-23; Triforce of the Gods is an HTML patcher needing two cartridge ROMs, with no standalone patch file. They
-stay listed with their official pages and can be added the same way later.
+The user supplied the romhacking.net patches that were not reachable (2026-12-23). They are kept unchanged with their
+readmes, but none turns a catalog dump English, so no manifest uses them. Each was boot-tested in the real core with the
+English BS-X BIOS (`client/cmd/probe -pack`), against the unpatched dump booting with the same recipe:
+
+| patch | why it does not apply |
+|---|---|
+| ActRaiser (Aeon Genesis) | rewrites the BS header and the 0xFFB0 block; patched (also with the BS header restored) the pack starts and falls back to the town |
+| Cho Aniki (Stardust Crusaders) | BPS for the 2 MiB cartridge (CRC32 `70f5d440`) writing 2.5 MiB; the BS file is a different 1 MiB dump |
+| Cu-On-Pa SFC (Aeon Genesis) | headered cartridge patch; patched the pack falls back to the town (unpatched: title screen) |
+| Super Nazo Puyo (Momochi) | cartridge patch; patched the pack falls back to the town (unpatched: title and play) |
+| Sutte Hakkun (Raccoon Sam, Veal Gins) | 3 MiB cartridge vs 1 MiB broadcasts; on the cartridge it rebuilds the circulating pre-patched `Sutte Hakkun (EPv1.0).sfc` exactly |
+| I Love Golf! O.B. Club (Dynamic-Designs) | made on another BS dump and grows the ROM to 1.5 MiB, more than a 1 MiB Memory Pack ("no stored data") |
+| Sutte Hakkun BS2 menu patch (sl1me) | made on another 10-08 dump; patched the pack falls back to the town |
+
+They are the base for our own BS ports (same script, new offsets). Largest IPS literal records: ActRaiser 22,386 bytes,
+Golf 24,406, Super Nazo Puyo 19,162, Sutte Hakkun 12,480, Cu-On-Pa 496, sl1me 95 (all under the 64 KiB rule). Triforce
+of the Gods is an HTML patcher needing two cartridge ROMs, with no standalone patch file: still not obtained.
+
+Also checked in the same downloads and not added: the BS Tantei Club Zenpen/Chuuhen pre-patched ROMs (identical to the
+existing outputs), Super Famicom Wars `mb-sfwe-v1.1` (identical to the bundled copy), `Chrono Trigger - Character
+Zukan (Japan)` and `SD Gundam G-Next - Unit & Map Collection (Japan) (BS)` (Japanese dumps: the first differs from the
+catalog file only at 0xFFD6-7, the second is the catalog file), and the standalone `Satellaview Super Mario Bros. 2
+(English v1.0) (MSU-1)` by LuigiBlood and team (one 2 MiB ROM combining all four episodes with new English voice
+audio: no patch, and a BPS from one episode would carry the other three, so it stays a user-provided ROM).
 
 ## Coverage (checked 2026-12-23)
 
@@ -140,7 +172,7 @@ How to read it:
   because the script, tables and tools are reusable for a BS port of the same patch, not because a client can apply them.
 - **Hash-verified against our catalog**: Krokodyl's WaiWai Check 3-21 + WaiWai Kids 3-16 (SHA-1 `fe67f409...` equals
   our combined dump, which airs as two programmes) and, from the BPS footers, BS Detective Club parts 1 and 2 (part 3
-  targets another Kouhen dump). Golf Daisuki and the 1999 Sutte Hakkun menu patch were made on older dumps whose
+  targets another Kouhen dump; it is covered by a BPS derived from the author's pre-patched ROM). Golf Daisuki and the 1999 Sutte Hakkun menu patch were made on older dumps whose
   hashes differ from ours.
 - **No patch carries a licence.** 19 of 20 have no licence file or statement (romhacking.net shows "License N/A"); one
   (Super Ninja-kun) was withdrawn by its author, and Game Translate forbids re-uploads of Dragon Slayer. The ones kept
