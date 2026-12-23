@@ -190,6 +190,25 @@ Shoes item descriptions the translation left as "?????"; three records, port the
 Tests: `TestApplyIPS*`, `TestApplyOnlyToMatchingHash`, `TestBootBIOSPatchesOnlyMatchingHash`,
 `TestBIOSPatchButtonTogglesSetting`. Details: [BIOS patches](BIOS-patches).
 
+## 15. English BIOS from a Japanese one (fan translation, in memory)
+
+`station/bios-patches/fan-translations.json` names LuigiBlood's "BS-X BIOS English Patch 2016 v1.3" (English +
+Anti-DRM). The patch is **not** in this repo and must not be bundled in RetroXR either (no licence stated): download
+`url` (the author's own zip on project.satellaview.org), require `archive_sha256`, extract `member`, require
+`patch_sha256`, cache the patch (e.g. `user://cache/fan-patches/<patch_sha256>.bps`) so later boots are offline.
+When the user's BIOS SHA-256 is `source_sha256` (Japanese No-Intro Rev 1) and the setting is on: apply the BPS (check
+its source/target/patch CRC32s), require `output_sha256`, rewrite the SNES header checksum (0x7FDC = sum ^ 0xFFFF,
+0x7FDE = 16-bit byte sum with those four bytes taken as FF FF 00 00), require `checksum_fixed_sha256` (= BS-X (En)
+(DRM-Free) `35a2a862...`), then run item 14 on that result. Any failure: boot the original bytes and tell the user
+one sentence. Setting "English BIOS (fan translation)": auto/on/off, auto = on for World, off for Japan. Variant
+auto rule: a Japanese BIOS with a known fan translation counts as English unless the setting is off
+(`station.BiosLanguage`). Credit LuigiBlood (BS-X Project) next to the setting. Note: the `bsx_jp` row of
+`station.bios` (`a49827b4...`) is really English (the uncorrected v1.3 output) but still says `ja`. Go: `biospatch.Translate`,
+`ApplyBPS`, `FixChecksum`, `town.Options.BIOSTranslation`, `station.TranslationOn`; Python: `bios_patch.translate`.
+Tests: `TestTranslate*`, `TestApplyBPSRejectsWrongSourceAndDamage`, `TestFixChecksumOnTheRealDump`,
+`TestBootBIOSFallsBackAndNeverWritesTheUserFile`, `TestBiosLanguageFollowsTheFanTranslationSetting`,
+`TestTranslationButtonCyclesSetting`.
+
 ## Not to port
 
 The SatellaWave XML interop (`satellawave.*`, `sw-import`) and the scheduler are station-side. Anything in

@@ -19,6 +19,44 @@ repository.
 - Code: Go `internal/biospatch` (`ApplyIPS`, `Apply`), `town.BootBIOS` (used by `PrepareBroadcastWith` and the live
   swap); Python `bios_patch.py` (`apply_ips`, `apply`), used by `cmd_town`.
 
+## English BIOS from a Japanese BIOS (fan translation)
+
+If the user only has the original Japanese BIOS (No-Intro *BS-X - Sore wa Namae o Nusumareta Machi no Monogatari
+(Japan) (Rev 1)*, SHA-256 `3ce32149...984d`), the clients can boot it in English with **LuigiBlood's BS-X BIOS English
+Patch 2016 v1.3** (BS-X Project, <https://project.satellaview.org/downloads.htm>; thanks list in the patch readme:
+MadHatter, GlitterBerri, Vehiek, DarknessSavior and others).
+
+- **Licence:** none stated (readme has none; romhacking.net entry 1791 says "License: N/A"). So the patch is **not**
+  redistributed here: the client downloads the author's own archive
+  `https://project.satellaview.org/download/BSXBIOSEnglish2016v13.zip` (SHA-256 `25400281...cbca7`), extracts
+  `BS-X BIOS English Patch 2016 v1.3.bps` (SHA-256 `4da66e97...5b04`) and caches only that file
+  (`cache/fan-patches/<sha256>.bps`); later boots need no network. Table: `station/bios-patches/fan-translations.json`.
+- **Variant chosen: English + Anti-DRM** (the author's recommended one of his three BPS files). The Anti-DRM part
+  only removes the BIOS's check of a downloaded game's **limited run count** ("Some games has limited runs. Once it
+  can't be run, it's not detected by the BS-X. This patch removes any detection of limited runs"). It does not touch
+  reception: downloads, the directory, the town and time windows work the same (our broadcast never relies on run
+  limits). It is a plain public fan patch from the same author and archive.
+- **Hash chain**, each step kept only if its output hash is the expected one: Japanese `3ce32149...` -> BPS (its own
+  source/target CRC32s checked) -> `a49827b4...f008f` (CRC32 `e5a91ad4`) -> header checksum rewritten (our own
+  computation: the v1.3 BPS leaves a wrong checksum) -> `35a2a862...a88e` = **BS-X (En) (DRM-Free)**, the dump the
+  text fix below targets -> `bsx-en-drmfree-viewnow` -> `a9f32dab...705d`. Proof without a Japanese dump: the BPS's
+  literal (TargetRead) bytes all equal the user's DRM-Free dump except 0x7FDC-0x7FDF; putting the BPS's header bytes
+  back gives exactly CRC32 `e5a91ad4` = the BPS target CRC (`TestFixChecksumOnTheRealDump`). So the RetroBIOS row
+  `bsx_jp` (`a49827b4...`) in `station.yml` is in fact English, not Japanese (still listed as `ja`: changing the
+  table re-derives the World week on air, so it is left for a separate change). `BS-X (En)` (`24638c10...`, CRC32
+  `347e1c4e`) matches none of LuigiBlood's published outputs (2013 v0.1 to 2016 v1.3); it is presumably the English-only
+  patch with a corrected checksum, unverified, so the clients never produce it.
+- **Setting** "English BIOS (fan translation)": auto (default) = on for the World schedule, off for Japan; on; off. Go
+  Settings row (config `bios_translation`), Python Settings combobox (same key). Variant auto rule: a Japanese BIOS with
+  a known translation counts as English unless the setting is off, so auto + Japanese BIOS = World + English BIOS;
+  choosing the Japan schedule turns the automatic translation off.
+- **Fallback:** no network on the first use, a changed archive/patch, or any hash mismatch boots the original bytes
+  and the client says why ("English BIOS not applied (...): booting your Japanese BIOS as it is"). The user's
+  `BS-X.bin` is never written.
+- **Tested:** unit fixtures only (synthetic 1 MiB source and a generated BPS: chain, cache, every mismatch, offline,
+  user file untouched, Settings click). No Japanese BIOS exists locally, so the real end-to-end translation and a
+  real-BIOS probe run are **not** verified; the hash chain rests on the evidence above.
+
 ## bsx-en-drmfree-viewnow
 
 | | |
