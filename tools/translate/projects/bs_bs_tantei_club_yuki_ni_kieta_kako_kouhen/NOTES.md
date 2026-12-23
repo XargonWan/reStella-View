@@ -1,7 +1,9 @@
 # BS Tantei Club - Yuki ni Kieta Kako - Kouhen (`bs_bs_tantei_club_yuki_ni_kieta_kako_kouhen`)
 
-Status: **blocked (needs a script port)**. Goal: English Kouhen from MoonlightAegis' part 3 (credited), retargeted to
-the catalog dump.
+Status: **done another way**: `tr_bs_tantei_club_yuki_ni_kieta_kako_kouhen` uses a BPS derived from the author's
+pre-patched Kouhen (supplied by the user; `station/translation-patches/bs_tantei_club_kouhen_moonlightaegis_derived`).
+The notes below explain why the author's part 3 BPS itself cannot be retargeted by a small fix; the port plan is only
+needed if a pure-translation patch on the rerun is ever wanted.
 
 ## Facts (checked 2026-12-23 on the user's dump)
 
