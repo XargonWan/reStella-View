@@ -81,8 +81,10 @@ def cmd_validate(root: Path, _a) -> int:
         print(f"ERROR {exc}"); bad += 1; tp = None
     if tp:
         patched = {t for x in tp["patches"] for t in x["targets"]}
-        print(f"translation patches: {len(tp['patches'])} patch(es) covering {len(patched)} title(s), "
-              f"{len(tp['untranslated'])} title(s) with none found")
+        ours = sum(1 for u in tp["untranslated"].values() if u.get("status") == "to_translate_ours")
+        kept = sum(len(x["bundle"]["files"]) for x in tp["patches"] if x.get("bundle", {}).get("status") == "included")
+        print(f"translation patches: {len(tp['patches'])} patch(es) covering {len(patched)} title(s), {kept} patch file(s) "
+              f"kept, {len(tp['untranslated']) - ours} title(s) with none found, {ours} to translate (ours)")
     files = 0
     base = _base_variant(station)
     base_docs: dict[str, dict] = {}

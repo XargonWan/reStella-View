@@ -82,3 +82,51 @@ def test_translation_patches_list_checks_ids_and_forbids_patch_bytes(tmp_path):
         write(doc)
         with pytest.raises(L.DataError):
             L.load_translation_patches(root, catalog)
+
+
+def test_translation_patch_bundles_are_checked_against_the_files_and_excluded_ones_become_ours(tmp_path):
+    import hashlib
+    import json
+    import shutil
+    from pathlib import Path
+    import pytest
+    from restella_scheduler import loader as L
+    root = tmp_path
+    shutil.copytree(Path(__file__).parent / "fixtures" / "station", root / "station")
+    catalog = L.load_catalog(root)
+    a, b = sorted(catalog)[:2]
+    d = root / "station" / "translation-patches" / "p1"
+    d.mkdir(parents=True)
+    data = b"BPS1" + bytes(20)
+    (d / "x.bps").write_bytes(data)
+    (d / "LICENSE-NOTICE.md").write_text("No licence found")
+    base = {"targets": [a], "name": "n", "authors": ["a"], "url": "https://example.com/p", "format": "bps",
+            "base": "bs_dump", "source_rom": {}, "source_matches_catalog": "yes", "licence": "none",
+            "redistribution": "not_stated", "msu1": False, "completeness": "complete", "checked": "2026-12-23"}
+    files = [{"name": "x.bps", "format": "bps", "size": len(data), "sha256": hashlib.sha256(data).hexdigest()}]
+    inc = {**base, "id": "p1", "bundle": {"status": "included", "dir": "station/translation-patches/p1",
+                                          "licence": "No licence found", "files": files}}
+    exc = {**base, "id": "p2", "targets": [b], "redistribution": "withdrawn",
+           "bundle": {"status": "excluded", "reason": "withdrawn by the author"}}
+    ours = {b: {"text": "heavy", "status": "to_translate_ours", "excluded_patch": "p2"}}
+    f = root / "station" / "translation-patches.yml"
+    write = lambda doc: f.write_text(json.dumps(doc))
+    write({"version": 1, "patches": [inc, exc], "untranslated": ours})
+    assert L.load_translation_patches(root, catalog)
+    wrong_sha = {**inc, "bundle": {**inc["bundle"], "files": [{**files[0], "sha256": "0" * 64}]}}
+    unlisted = {**inc, "bundle": {**inc["bundle"], "files": []}}
+    bad = [
+        {"version": 1, "patches": [wrong_sha, exc], "untranslated": ours},                  # file changed on disk
+        {"version": 1, "patches": [unlisted, exc], "untranslated": ours},                   # a patch file nobody listed
+        {"version": 1, "patches": [inc, {**exc, "bundle": {"status": "included"}}], "untranslated": ours},
+        {"version": 1, "patches": [inc, exc], "untranslated": {a: {"text": "heavy", "status": "to_translate_ours",
+                                                                  "excluded_patch": "p1"}}},   # p1 is not excluded
+    ]
+    for doc in bad:
+        write(doc)
+        with pytest.raises(L.DataError):
+            L.load_translation_patches(root, catalog)
+    (d / "LICENSE-NOTICE.md").unlink()
+    write({"version": 1, "patches": [inc, exc], "untranslated": ours})
+    with pytest.raises(L.DataError):
+        L.load_translation_patches(root, catalog)

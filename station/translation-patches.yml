@@ -1,7 +1,9 @@
 # Catalogue of EXISTING third-party English fan translation patches for the Japanese-only titles of the catalog
-# (station/catalog/bs_*.json without `en` and without a link in station/translations.yml). Research data only:
-# no patch bytes, no ROMs, no download links to either. Clients and people fetch a patch from the official page in
-# `url`, apply it to their own dump and keep the result only if its hash is right.
+# (station/catalog/bs_*.json without `en` and without a link in station/translations.yml). No ROMs, ever. By the
+# user's decision (2026-12-23) the patch files themselves are kept in station/translation-patches/<id>/ with the
+# author's readme and a LICENSE-NOTICE.md (licence found, or "No licence found" plus the notice that the author may open
+# a GitHub issue to confirm, set terms or have the file withdrawn). Clients apply a patch only to a dump whose SHA-256 is
+# the recorded source and keep the result only if it is the recorded output.
 #
 # Fields
 #   targets                 catalog ids the patch makes English (one patch may cover several programmes).
@@ -15,6 +17,11 @@
 #   redistribution          what the author says about rehosting: not_stated = no licence and no permission, so
 #                           reStella never mirrors it; withdrawn = the author asked for downloads to be taken down.
 #   checked                 the day the page was read.
+#   bundle                  what reStella keeps: status included (files with patch sha256, the BPS footer CRCs, and for
+#                           a source that is a catalog file its sha256 plus the output sha256 we computed on the user's
+#                           own dump; outputs are never committed), excluded (withdrawn by the author, redistribution
+#                           forbidden, or rejected because it carries game data / is only a pre-patched ROM: those titles
+#                           are "to translate (ours)" in `untranslated`) or not_obtained (with the reason).
 # The patch list is complete as far as the sources in docs/wiki/Translation-patches.md go; a missing title is "none
 # found there", not "none exists". `untranslated` lists every other Japanese-only title with a judgement of how much
 # Japanese a player has to READ (by game type, not checked in-game), as input for our own English patches.
@@ -35,13 +42,46 @@ patches:
     format: bps
     base: bs_dump
     source_rom:
-      name: "clean Japanese ROMs of Zenpen, Chuuhen, Kouhen (no hashes stated)"
-    source_matches_catalog: unknown
+      name: "clean Japanese ROMs of Zenpen, Chuuhen, Kouhen (no hashes stated; the BPS footers give CRC32s)"
+    source_matches_catalog: "yes"
     licence: "none (GitHub repository without a licence file)"
     redistribution: not_stated
     msu1: false
     completeness: complete
     checked: "2026-12-23"
+    bundle:
+      status: included
+      dir: station/translation-patches/bs_tantei_club_moonlightaegis
+      licence: "No licence found"
+      files:
+      - name: "BS Tantei Club Memories Lost in the Snow - Part 1.bps"
+        format: bps
+        size: 92835
+        sha256: "21b509ce204aca046ae365cd6738aef12c56d884f800f9551b60602ba84f4eb9"
+        source_crc32: "dc3354e8"
+        target_crc32: "5ee37629"
+        target_size: 1048576
+        catalog_source: bs_bs_tantei_club_yuki_ni_kieta_kako_zenpen
+        source_sha256: "3aa00fe6a820255dd98b1f655e7295de3d323c693e8aeb04550c64c8e85c2fab"
+        output_sha256: "3a1bf8b6cdf5cdd9d2979c3738a307c279ed1bd6bb20b5adca89bc92c8ab14a3"
+      - name: "BS Tantei Club Memories Lost in the Snow - Part 2.bps"
+        format: bps
+        size: 107078
+        sha256: "68f4c9b74876124230c114228ba7160ed685122148c83e10c04a77685e3d518a"
+        source_crc32: "67568b74"
+        target_crc32: "c5117ec8"
+        target_size: 1048576
+        catalog_source: bs_bs_tantei_club_yuki_ni_kieta_kako_chuuhen
+        source_sha256: "0779a32b31809c32dec351884f2fab7d55e70512635f9d167bce01ad5e459e69"
+        output_sha256: "36db1b60bdf83cbc7b4a0d1f8b23543a0d5314ac5f3c0c99e369887313ce821b"
+      - name: "BS Tantei Club Memories Lost in the Snow - Part 3.bps"
+        format: bps
+        size: 84568
+        sha256: "43a551226cc301239b0d7c933f1cbcc112f71e1205f14949b41c864f35d85ba0"
+        source_crc32: "834055a7"
+        target_crc32: "8f9cb6a8"
+        target_size: 1048576
+        notes: "source CRC32 834055a7 is another Kouhen dump: the catalog file is b5fd446d, so it does not apply to it (no 1-2 byte header difference explains it either)"
     notes: >-
       One BPS per part (release sha256 of the patches: part 1 21b509ce..., part 2 68f4c9b7..., part 3 43a55122...).
       Needs the BS-X BIOS; the timed start is bypassed. Music and voice (SoundLink) not restored; the author says
@@ -71,6 +111,21 @@ patches:
     msu1: false
     completeness: complete
     checked: "2026-12-23"
+    bundle:
+      status: included
+      dir: station/translation-patches/bs_waiwai_check_3_21_krokodyl
+      licence: "No licence found"
+      files:
+      - name: "WaiWai Check 3-21 + WaiWai Kids 3-16 - English 1.0.bps"
+        format: bps
+        size: 46852
+        sha256: "97c8260f5adbf11a51cd702c247f7d2d63956237a7fdc9b6b7921f3ce2a5682d"
+        source_crc32: "17239e91"
+        target_crc32: "917bb6a0"
+        target_size: 1048576
+        catalog_source: bs_waiwai_check_3_21_saihousou_yuki_no_waiwai_kids_3_16_ban
+        source_sha256: "362775bffa9cee687080b5109b2f214d839b517687e41d439102b1645324d0a5"
+        output_sha256: "f16df436fc1bbbc68ad1dff15485882cc4a31e31c9b78bce0f5abed9c4b054ba"
     notes: >-
       One patch for the combined pack, so both catalog programmes of that dump become English. The same author also
       made a patch for Waiwai Check 11-15 (not in the catalog) and says the 3-7 dump that circulates misses about a
@@ -96,6 +151,9 @@ patches:
     msu1: false
     completeness: complete
     checked: "2026-12-23"
+    bundle:
+      status: not_obtained
+      reason: "romhacking.net download sits behind an interactive Cloudflare check and the Wayback Machine was offline on 2026-12-23."
     notes: >-
       Made on an older Satellaview dump (CRC32 ba9c98d3; the catalog's No-Intro file is fb1a2e4d), so it may need
       that dump or a re-based patch. romhacking.net read through the Wayback Machine (the live site sits behind a
@@ -123,6 +181,9 @@ patches:
     msu1: false
     completeness: menus_only
     checked: "2026-12-23"
+    bundle:
+      status: not_obtained
+      reason: "romhacking.net download behind an interactive Cloudflare check; Wayback Machine offline on 2026-12-23."
     notes: "Old dump (1999). Translates the menus only (save/load), not the tutorial. The game is already in the language-independent set."
 
   - id: konae_penguin_vervalkon
@@ -143,6 +204,9 @@ patches:
     msu1: false
     completeness: complete
     checked: "2026-12-23"
+    bundle:
+      status: excluded
+      reason: "The download holds only a pre-patched ROM ('KONAE's Penguin Family Frenzy (Satellaview).bs') and a 32-byte info file, no patch file: nothing can be taken without taking ROM data."
     notes: >-
       Translation by vervalkon, standalone SNES modification by LuigiBlood. The download is a zip whose contents were
       not inspected (may be a prepatched ROM; reStella would only take a patch). A 5-stage arcade game: a candidate for
@@ -170,6 +234,9 @@ patches:
     msu1: false
     completeness: complete
     checked: "2026-12-23"
+    bundle:
+      status: excluded
+      reason: "Rejected by the game-data rule: the 400 KB IPS writes 343,055 literal bytes in 8,726 records to build a 2 MiB ROM, i.e. it carries restored broadcast data copied from other weeks, not only a translation (its readme would allow unmodified redistribution with the readme). Its input, the Dai-1-wa rerun dump, is not in the catalog either."
     notes: >-
       One standalone ROM restoring all four weeks of the 1995 BS Zelda (map 1), built from the Dai-1-wa rerun dump,
       which the catalog does not have; it is a whole-game replacement for the Dai-3-wa episode rather than a patch of
@@ -203,6 +270,9 @@ patches:
     msu1: false
     completeness: complete
     checked: "2026-12-23"
+    bundle:
+      status: not_obtained
+      reason: "romhacking.net download behind an interactive Cloudflare check; Wayback Machine offline on 2026-12-23."
     notes: "An official English release (ActRaiser, SNES 1991) also exists."
 
   - id: sfc_albert_odyssey_krom
@@ -223,6 +293,15 @@ patches:
     msu1: false
     completeness: partial
     checked: "2026-12-23"
+    bundle:
+      status: included
+      dir: station/translation-patches/sfc_albert_odyssey_krom
+      licence: "No licence found"
+      files:
+      - name: "Albert Odyssey.ips"
+        format: ips
+        size: 8434
+        sha256: "b3601fa23022b2051ca7691ec5e1ab0bd1c21d9eda48b13ca3958fdf7d9586ac"
     notes: >-
       Intro, menus, items, spells, monsters, shops done; town dialogue only for the first towns. CDRomance also lists a
       newer complete AI-assisted patch by 'Squirrel' (vRC1, 2026-12-13), not checked here.
@@ -248,6 +327,9 @@ patches:
     msu1: false
     completeness: complete
     checked: "2026-12-23"
+    bundle:
+      status: not_obtained
+      reason: "romhacking.net download behind an interactive Cloudflare check; Wayback Machine offline on 2026-12-23."
 
   - id: sfc_dokapon_gaiden_krokodyl
     targets: [bs_dokapon_gaiden_honoo_no_audition]
@@ -271,6 +353,18 @@ patches:
     msu1: false
     completeness: complete
     checked: "2026-12-23"
+    bundle:
+      status: included
+      dir: station/translation-patches/sfc_dokapon_gaiden_krokodyl
+      licence: "No licence found"
+      files:
+      - name: "Dokapon Gaiden - Honoo no Audition (English).bps"
+        format: bps
+        size: 75733
+        sha256: "a59fdb68b0c6d944393e15d00599358a38141024143c7f5d5a1dc7371247c6d4"
+        source_crc32: "a1684b6c"
+        target_crc32: "94c83422"
+        target_size: 2097152
     notes: "A LaunchBox community list says the BS broadcast looks identical to the cartridge game (not verified by hash)."
 
   - id: sfc_kessen_dokapon_iv_krokodyl
@@ -297,6 +391,18 @@ patches:
     msu1: false
     completeness: complete
     checked: "2026-12-23"
+    bundle:
+      status: included
+      dir: station/translation-patches/sfc_kessen_dokapon_iv_krokodyl
+      licence: "No licence found"
+      files:
+      - name: "Kessen! Dokapon Oukoku IV - English v1.0.bps"
+        format: bps
+        size: 70013
+        sha256: "aba1757bf1ff7ed861158c0050a50aeead71f4fe62d75093f31ee6ced07eac80"
+        source_crc32: "9ba1f895"
+        target_crc32: "d74bc24f"
+        target_size: 2097152
 
   - id: sfc_super_ninja_kun_diogo_ribeiro
     targets: [bs_super_ninja_kun]
@@ -320,6 +426,9 @@ patches:
     msu1: false
     completeness: complete
     checked: "2026-12-23"
+    bundle:
+      status: excluded
+      reason: "The author withdrew the patch (asked romhacking.net in 2023-07 to stop offering it)."
     notes: "The author asked romhacking.net (2023-07) to stop offering the download. Action game, already language-independent."
 
   - id: sfc_wizardry_v_darkmoon2321
@@ -341,6 +450,15 @@ patches:
     msu1: false
     completeness: menus_only
     checked: "2026-12-23"
+    bundle:
+      status: included
+      dir: station/translation-patches/sfc_wizardry_v_darkmoon2321
+      licence: "No licence found"
+      files:
+      - name: "WizardryVEnglishUncensored1.1.ips"
+        format: ips
+        size: 30271
+        sha256: "34e2092479b6b5d54a4bd645aafac6ce398b44b251afc7c9a796407aa93f4d77"
     notes: >-
       The Japanese game can already show its text in English; the patch translates the Japanese switch (options)
       screen, makes English the default and fixes grammar. So the BS broadcast may be playable in English by its own
@@ -367,6 +485,9 @@ patches:
     msu1: false
     completeness: complete
     checked: "2026-12-23"
+    bundle:
+      status: not_obtained
+      reason: "romhacking.net download behind an interactive Cloudflare check; Wayback Machine offline on 2026-12-23."
 
   - id: sfc_super_famicom_wars_optiroc
     targets: [bs_super_famicom_wars_bs_ban_tsukinowa_jima]
@@ -391,6 +512,18 @@ patches:
     msu1: false
     completeness: complete
     checked: "2026-12-23"
+    bundle:
+      status: included
+      dir: station/translation-patches/sfc_super_famicom_wars_optiroc
+      licence: "No licence found"
+      files:
+      - name: "mb-sfwe-v1.1.bps"
+        format: bps
+        size: 79771
+        sha256: "9d8f8ce03037bfabf8b21d76c4d5fac415ce721f2958f904fbbcc0fca50f92cf"
+        source_crc32: "d6eacbea"
+        target_crc32: "45cbdf8d"
+        target_size: 2097152
     notes: >-
       Patch for the full Nintendo Power game. The BS Ban is a one-map slice (1 MiB vs 2 MiB), so it needs its own
       patch; the published source and text tables make that the most reusable starting point in this list.
@@ -415,6 +548,15 @@ patches:
     msu1: false
     completeness: complete
     checked: "2026-12-23"
+    bundle:
+      status: included
+      dir: station/translation-patches/sfc_lord_monarch_gan
+      licence: "No licence found"
+      files:
+      - name: "Lord Monarch_English.ips"
+        format: ips
+        size: 96796
+        sha256: "16cf2c32c8a92687ca442661ed85751b8f4e3f37bd3ab5c51112ccc4c5baa56c"
     notes: "Hand translation (the author states no AI). The BS file is 512 KiB."
 
   - id: sfc_dragon_slayer_game_translate
@@ -435,6 +577,9 @@ patches:
     msu1: false
     completeness: complete
     checked: "2026-12-23"
+    bundle:
+      status: excluded
+      reason: "The official page forbids re-uploading the patch anywhere without written permission from Game Translate."
     notes: "AI-assisted drafts, checked by hand per the authors; expands the ROM from 1 MiB to 2 MiB; Rev 0 does not match."
 
   - id: sfc_sutte_hakkun_raccoon_sam
@@ -463,6 +608,9 @@ patches:
     msu1: false
     completeness: complete
     checked: "2026-12-23"
+    bundle:
+      status: not_obtained
+      reason: "romhacking.net download behind an interactive Cloudflare check; Wayback Machine offline on 2026-12-23."
     notes: "Cartridge game; the four BS versions are event/broadcast variants (puzzle, already language-independent)."
 
   - id: sfc_cu_on_pa_aeon_genesis
@@ -487,6 +635,9 @@ patches:
     msu1: false
     completeness: complete
     checked: "2026-12-23"
+    bundle:
+      status: not_obtained
+      reason: "romhacking.net download behind an interactive Cloudflare check; Wayback Machine offline on 2026-12-23."
     notes: "Patch for a headered cartridge dump. Puzzle game, already language-independent."
 
   - id: sfc_triforce_of_the_gods_relocalization
@@ -508,6 +659,9 @@ patches:
     msu1: false
     completeness: complete
     checked: "2026-12-23"
+    bundle:
+      status: not_obtained
+      reason: "Distributed as an HTML patcher that needs both the Japanese and the US cartridge ROM; there is no standalone patch file to keep."
     notes: >-
       Needs both the Japanese 1.0 cartridge and the US ROM. A LaunchBox community list (2025) names a BS-specific
       'T-En by SeafarersWind v1.0' for the broadcast; no page for it was found, so it is not listed. The game also had
@@ -517,6 +671,27 @@ patches:
 # text: heavy = story/dialogue/articles; medium = menus and rules text over a known game; light = a few menu words;
 # none = playable without the language (mirrors language-independent.yml); unknown = genre not checked.
 untranslated:
+  # To translate (ours): an English patch exists but reStella cannot keep it (bundle.status excluded on that patch).
+  bs_bs_zelda_no_densetsu_dai_3_wa:
+    text: heavy
+    status: to_translate_ours
+    excluded_patch: bs_zelda_restoration_mottzilla
+    notes: "Adventure with SoundLink narration. The MottZilla restoration is excluded: its IPS carries ~343 KB of restored game data, and it needs the Dai-1-wa rerun dump the catalog lacks."
+  bs_dragon_slayer_eiyuu_densetsu:
+    text: heavy
+    status: to_translate_ours
+    excluded_patch: sfc_dragon_slayer_game_translate
+    notes: "RPG. Game Translate's patch is excluded: its page forbids re-uploading without written permission (and it targets the cartridge Rev 1)."
+  bs_konae_chan_no_dokidoki_penguin_kazoku:
+    text: light
+    status: to_translate_ours
+    excluded_patch: konae_penguin_vervalkon
+    notes: "5-stage arcade game. The vervalkon/LuigiBlood English version is excluded: it is published only as a pre-patched ROM, no patch file."
+  bs_super_ninja_kun:
+    text: light
+    status: to_translate_ours
+    excluded_patch: sfc_super_ninja_kun_diogo_ribeiro
+    notes: "Action game (already language-independent). Diogo Ribeiro's patch is excluded: the author withdrew it in 2023."
   bs_3_ji_no_wide_shou_5_gatsugou:
     text: heavy
     notes: "Digital magazine: pages of text."

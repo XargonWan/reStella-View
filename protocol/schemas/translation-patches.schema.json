@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://restella-view.example/protocol/v1/translation-patches.schema.json",
-  "title": "reStella catalogue of third-party English fan translation patches (research data, no patch bytes)",
+  "title": "reStella catalogue of third-party English fan translation patches (facts plus the bundled patch files under station/translation-patches)",
   "type": "object",
   "additionalProperties": false,
   "required": ["version", "patches", "untranslated"],
@@ -51,7 +51,42 @@
           "msu1": {"type": "boolean"},
           "completeness": {"enum": ["complete", "partial", "menus_only", "unfinished"]},
           "checked": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
-          "notes": {"type": "string"}
+          "notes": {"type": "string"},
+          "bundle": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["status"],
+            "properties": {
+              "status": {"enum": ["included", "excluded", "not_obtained"]},
+              "reason": {"type": "string"},
+              "dir": {"type": "string", "pattern": "^station/translation-patches/[a-z0-9_]+$"},
+              "licence": {"type": "string"},
+              "files": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["name", "format", "size", "sha256"],
+                  "properties": {
+                    "name": {"type": "string"},
+                    "format": {"enum": ["ips", "bps", "ups", "xdelta"]},
+                    "size": {"type": "integer", "minimum": 1},
+                    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                    "source_crc32": {"type": "string", "pattern": "^[0-9a-f]{8}$"},
+                    "target_crc32": {"type": "string", "pattern": "^[0-9a-f]{8}$"},
+                    "target_size": {"type": "integer", "minimum": 1},
+                    "catalog_source": {"$ref": "#/$defs/id"},
+                    "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                    "output_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+                    "notes": {"type": "string"}
+                  }
+                }
+              }
+            },
+            "if": {"properties": {"status": {"const": "included"}}},
+            "then": {"required": ["dir", "licence", "files"]},
+            "else": {"required": ["reason"]}
+          }
         }
       }
     },
@@ -65,6 +100,8 @@
         "properties": {
           "text": {"enum": ["heavy", "medium", "light", "none", "unknown"]},
           "official_english": {"type": "string"},
+          "status": {"const": "to_translate_ours"},
+          "excluded_patch": {"$ref": "#/$defs/id"},
           "notes": {"type": "string"}
         }
       }

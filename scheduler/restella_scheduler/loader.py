@@ -86,7 +86,7 @@ def load_catalog(root: Path) -> dict[str, dict]:
 
 
 def load_translation_patches(root: Path, catalog: dict[str, dict]) -> dict | None:
-    """station/translation-patches.yml: research list of third-party English patches (no patch bytes)."""
+    """station/translation-patches.yml: third-party English patches; the kept files live in station/translation-patches."""
     p = root / "station" / "translation-patches.yml"
     if not p.exists():
         return None
@@ -99,11 +99,39 @@ def load_translation_patches(root: Path, catalog: dict[str, dict]) -> dict | Non
     unknown = sorted((targets | set(doc["untranslated"])) - catalog.keys())
     if unknown:
         raise DataError(f"translation-patches.yml: unknown content IDs: {unknown}")
-    if targets & set(doc["untranslated"]):
-        raise DataError(f"translation-patches.yml: listed as patched and untranslated: {sorted(targets & set(doc['untranslated']))}")
+    by_id = {x["id"]: x for x in doc["patches"]}
+    ours = {}
+    for t, u in doc["untranslated"].items():
+        if u.get("status") != "to_translate_ours":
+            continue
+        x = by_id.get(u.get("excluded_patch", ""))
+        if not x or x.get("bundle", {}).get("status") != "excluded" or t not in x["targets"]:
+            raise DataError(f"translation-patches.yml: {t} is to translate (ours) but names no excluded patch of it")
+        ours[t] = x["id"]
+    if (targets & set(doc["untranslated"])) - ours.keys():
+        raise DataError("translation-patches.yml: listed as patched and untranslated: "
+                        f"{sorted((targets & set(doc['untranslated'])) - ours.keys())}")
     english = sorted(t for t in targets | set(doc["untranslated"]) if "en" in catalog[t].get("languages", ["ja"]))
     if english:
         raise DataError(f"translation-patches.yml: already English in the catalog: {english}")
+    for x in doc["patches"]:
+        b = x.get("bundle", {})
+        if b.get("status") != "included":
+            continue
+        d = root / b["dir"]
+        if d.name != x["id"] or not (d / "LICENSE-NOTICE.md").is_file():
+            raise DataError(f"translation-patches.yml: {x['id']}: {b['dir']} needs to be named after the patch and hold LICENSE-NOTICE.md")
+        listed = {f["name"] for f in b["files"]}
+        on_disk = {q.name for q in d.iterdir() if q.suffix.lower() in (".ips", ".bps", ".ups", ".xdelta", ".vcdiff")}
+        if listed != on_disk:
+            raise DataError(f"translation-patches.yml: {x['id']}: patch files listed {sorted(listed)} but found {sorted(on_disk)}")
+        for f in b["files"]:
+            data = (d / f["name"]).read_bytes()
+            if len(data) != f["size"] or hashlib.sha256(data).hexdigest() != f["sha256"]:
+                raise DataError(f"translation-patches.yml: {x['id']}: {f['name']} does not match its recorded size/sha256")
+            src = f.get("catalog_source")
+            if src and not any(c.get("sha256") == f.get("source_sha256") for c in catalog.get(src, {}).get("files", [])):
+                raise DataError(f"translation-patches.yml: {x['id']}: {f['name']} source_sha256 is not a file of {src}")
     return doc
 
 
