@@ -87,6 +87,44 @@ patches:
       Needs the BS-X BIOS; the timed start is bypassed. Music and voice (SoundLink) not restored; the author says
       not every timed event was tested. Save data carries over by renaming the save to the next part.
 
+  - id: bs_tantei_club_kouhen_moonlightaegis_derived
+    targets:
+      - bs_bs_tantei_club_yuki_ni_kieta_kako_kouhen
+    name: "BS Detective Club ~Memories Lost in the Snow~ Part 3 (Kouhen) (derived)"
+    version: "1.0.0"
+    authors: ["MoonlightAegis"]
+    url: "https://github.com/MoonlightAegis/BS-Detective-Club-Memories-Lost-in-the-Snow---English-Patch"
+    format: bps
+    base: bs_dump
+    source_rom:
+      name: "the catalog Kouhen dump (patch derived by reStella from the author's pre-patched Kouhen ROM supplied by the user)"
+    source_matches_catalog: "yes"
+    licence: "none (GitHub repository without a licence file)"
+    redistribution: not_stated
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    bundle:
+      status: included
+      dir: station/translation-patches/bs_tantei_club_kouhen_moonlightaegis_derived
+      licence: "No licence found"
+      files:
+      - name: "BS Tantei Club Memories Lost in the Snow - Part 3 (derived).bps"
+        format: bps
+        size: 58654
+        sha256: "d10d4ae6fdde972e7d3795fa688b706e59997c3c5c19d7c2b894cc72f34ebf53"
+        source_crc32: "b5fd446d"
+        target_crc32: "8f9cb6a8"
+        target_size: 1048576
+        catalog_source: bs_bs_tantei_club_yuki_ni_kieta_kako_kouhen
+        source_sha256: "3a9f819cc0576bc23f9e2e85c6fbe5f3f0d36d5fc6042050371449328189c835"
+        output_sha256: "a6f21223eaa63556703ccc6533c92a19aa1b5db8d2017bec220e26e2be47ad01"
+        notes: "derived: 35868 new bytes (TargetRead), 91145 source-copied, 58635 target-copied"
+    notes: >-
+      The author's Part 3 BPS targets another Kouhen dump (834055a7). The user supplied the author's pre-patched Kouhen
+      (CRC32 8f9cb6a8, equal to that BPS's target CRC32), so reStella derived this BPS from our catalog dump to it.
+      Verified in the real English BIOS: the pack boots and shows "[BS Detective Club Part 3] The next start time is ...".
+
   - id: bs_waiwai_check_3_21_krokodyl
     targets:
       - bs_waiwai_check_3_21_saihousou_yuki_no_waiwai_kids_3_16_ban
@@ -138,7 +176,7 @@ patches:
     released: "2016-02-17"
     authors: ["Dynamic-Designs"]
     url: "https://www.romhacking.net/translations/2583/"
-    format: unknown
+    format: ips
     base: bs_dump
     source_rom:
       name: "Golf(J).smc"
@@ -152,8 +190,15 @@ patches:
     completeness: complete
     checked: "2026-12-23"
     bundle:
-      status: not_obtained
-      reason: "romhacking.net download sits behind an interactive Cloudflare check and the Wayback Machine was offline on 2026-12-23."
+      status: included
+      dir: station/translation-patches/bs_golf_daisuki_ob_club_dynamic_designs
+      licence: "No licence found"
+      reason: "Does not apply as a BS-X download: made on another dump (ba9c98d3 vs fb1a2e4d) and it grows the ROM to 1.5 MiB (reset vector moved into the added space), more than a 1 MiB Memory Pack; the real BIOS shows 'This Memory Pack has no stored data'."
+      files:
+      - name: "I Love Golf! - Out Of Bounds Club V1.00.ips"
+        format: ips
+        size: 71361
+        sha256: "1c406bd32091543e074a114c01c79a912f2f3c9ef30f0e9a006a3f296c243c26"
     notes: >-
       Made on an older Satellaview dump (CRC32 ba9c98d3; the catalog's No-Intro file is fb1a2e4d), so it may need
       that dump or a re-based patch. romhacking.net read through the Wayback Machine (the live site sits behind a
@@ -166,7 +211,7 @@ patches:
     released: "1999-07-28"
     authors: ["sl1me"]
     url: "https://www.romhacking.net/translations/293/"
-    format: unknown
+    format: ips
     base: bs_dump
     source_rom:
       name: "BS Sutte Hakkun 2 10-8 (J).smc"
@@ -182,8 +227,15 @@ patches:
     completeness: menus_only
     checked: "2026-12-23"
     bundle:
-      status: not_obtained
-      reason: "romhacking.net download behind an interactive Cloudflare check; Wayback Machine offline on 2026-12-23."
+      status: included
+      dir: station/translation-patches/bs_sutte_hakkun_bs2_sl1me
+      licence: "No licence found"
+      reason: "Does not apply to the catalog dump (another 10-08 dump): the patched pack starts and falls back to the BS-X town in the real BIOS (probe -pack, 2026-12-23); the unpatched dump boots."
+      files:
+      - name: "SUCK.IPS"
+        format: ips
+        size: 2115
+        sha256: "6ffd3b6e1fa8108e1c3bd69a3d8d73ed0e4f16c0921be885a7f1b33130b959ae"
     notes: "Old dump (1999). Translates the menus only (save/load), not the tutorial. The game is already in the language-independent set."
 
   - id: konae_penguin_vervalkon
@@ -254,7 +306,7 @@ patches:
     authors: ["Aeon Genesis", "Ian Kelley"]
     url: "https://www.romhacking.net/translations/1063/"
     other_urls: ["https://aeongenesis.net/projects/actraiser"]
-    format: unknown
+    format: ips
     base: sfc_cartridge
     source_rom:
       name: "Actraiser (Japan).sfc"
@@ -271,8 +323,15 @@ patches:
     completeness: complete
     checked: "2026-12-23"
     bundle:
-      status: not_obtained
-      reason: "romhacking.net download behind an interactive Cloudflare check; Wayback Machine offline on 2026-12-23."
+      status: included
+      dir: station/translation-patches/sfc_actraiser_aeon_genesis
+      licence: "No licence found"
+      reason: "Does not apply to the BS dump: the patched pack (also with the BS header restored) starts and falls back to the BS-X town in the real BIOS (probe -pack, 2026-12-23); the unpatched dump boots."
+      files:
+      - name: "actraiser.ips"
+        format: ips
+        size: 59317
+        sha256: "9797fc320ff3778c84ea11193c0270d81c34bee57c60ee4cefae20343129a6c5"
     notes: "An official English release (ActRaiser, SNES 1991) also exists."
 
   - id: sfc_albert_odyssey_krom
@@ -311,9 +370,9 @@ patches:
     name: "Cho Aniki: Buff Battle Ballad"
     version: "1.01"
     released: "2023-09-26"
-    authors: ["Stardust Crusaders"]
+    authors: ["Stardust Crusaders: Pennywise (hacking), Ryusui (translation), sharksnack (endings), FlashPV (graphics)"]
     url: "https://www.romhacking.net/translations/7047/"
-    format: unknown
+    format: bps
     base: sfc_cartridge
     source_rom:
       name: "Chou Aniki - Bakuretsu Rantou Hen (Japan)"
@@ -328,8 +387,18 @@ patches:
     completeness: complete
     checked: "2026-12-23"
     bundle:
-      status: not_obtained
-      reason: "romhacking.net download behind an interactive Cloudflare check; Wayback Machine offline on 2026-12-23."
+      status: included
+      dir: station/translation-patches/sfc_chou_aniki_stardust_crusaders
+      licence: "No licence found"
+      reason: "Does not apply to the BS dump: the BPS checks for the 2 MiB cartridge (CRC32 70f5d440) and writes 2.5 MiB; the BS file is a 1 MiB dump (0f68f2d4)."
+      files:
+      - name: "Chou Aniki.bps"
+        format: bps
+        size: 70347
+        sha256: "2268e77990ea7197535c839039a313a80acdc058344c178a48d1ceb27ac41dda"
+        source_crc32: "70f5d440"
+        target_crc32: "e6cbafe9"
+        target_size: 2621440
 
   - id: sfc_dokapon_gaiden_krokodyl
     targets: [bs_dokapon_gaiden_honoo_no_audition]
@@ -471,7 +540,7 @@ patches:
     released: "2020-07-04"
     authors: ["Momochi"]
     url: "https://www.romhacking.net/translations/5563/"
-    format: unknown
+    format: ips
     base: sfc_cartridge
     source_rom:
       name: "Super Nazo Puyo - Rulue no Roux (Japan)"
@@ -486,8 +555,15 @@ patches:
     completeness: complete
     checked: "2026-12-23"
     bundle:
-      status: not_obtained
-      reason: "romhacking.net download behind an interactive Cloudflare check; Wayback Machine offline on 2026-12-23."
+      status: included
+      dir: station/translation-patches/sfc_super_nazo_puyo_momochi
+      licence: "No licence found"
+      reason: "Does not apply to the BS dump: the patched pack starts and falls back to the BS-X town in the real BIOS (probe -pack, 2026-12-23); the unpatched dump boots and plays."
+      files:
+      - name: "Super Nazo Puyo.ips"
+        format: ips
+        size: 98707
+        sha256: "99b6c5898e3493353fc92e187c3f22461843f5735d9cd33d192fc988121d13e3"
 
   - id: sfc_super_famicom_wars_optiroc
     targets: [bs_super_famicom_wars_bs_ban_tsukinowa_jima]
@@ -593,7 +669,7 @@ patches:
     released: "2017-11-09"
     authors: ["Raccoon Sam", "Veal Gins"]
     url: "https://www.romhacking.net/translations/3280/"
-    format: unknown
+    format: ips
     base: sfc_cartridge
     source_rom:
       name: "Sutte Hakkun (Japan)"
@@ -609,8 +685,15 @@ patches:
     completeness: complete
     checked: "2026-12-23"
     bundle:
-      status: not_obtained
-      reason: "romhacking.net download behind an interactive Cloudflare check; Wayback Machine offline on 2026-12-23."
+      status: included
+      dir: station/translation-patches/sfc_sutte_hakkun_raccoon_sam
+      licence: "No licence found"
+      reason: "Does not apply to the BS versions (3 MiB cartridge vs 1 MiB broadcasts). On the cartridge Sutte Hakkun (Japan) (CRC32 dc173550) it reproduces the circulating pre-patched 'Sutte Hakkun (EPv1.0).sfc' (sha256 ca2639e38bbf789dc9f1edeb3f5016d7b948894b1f86f4e4aca8e4f35a5e8f6f) exactly."
+      files:
+      - name: "Sutte_Hakkun_translation.ips"
+        format: ips
+        size: 244371
+        sha256: "3356f704b2481dffecfb6a40385cde8c06793e106190a2b16a7fac75036cd806"
     notes: "Cartridge game; the four BS versions are event/broadcast variants (puzzle, already language-independent)."
 
   - id: sfc_cu_on_pa_aeon_genesis
@@ -620,7 +703,7 @@ patches:
     released: "2001-10-06"
     authors: ["Aeon Genesis"]
     url: "https://www.romhacking.net/translations/303/"
-    format: unknown
+    format: ips
     base: sfc_cartridge
     source_rom:
       name: "Cu-On-Pa SFC (J).smc"
@@ -636,8 +719,15 @@ patches:
     completeness: complete
     checked: "2026-12-23"
     bundle:
-      status: not_obtained
-      reason: "romhacking.net download behind an interactive Cloudflare check; Wayback Machine offline on 2026-12-23."
+      status: included
+      dir: station/translation-patches/sfc_cu_on_pa_aeon_genesis
+      licence: "No licence found"
+      reason: "Does not apply to the BS dump: patched (headered as the readme asks) it starts and falls back to the BS-X town in the real BIOS (probe -pack, 2026-12-23); the unpatched dump boots to its title."
+      files:
+      - name: "cuonpa.ips"
+        format: ips
+        size: 41602
+        sha256: "91849d05689c40314e0cd113d0f5368fdc2e2c827a335b178b999fe5d04f644a"
     notes: "Patch for a headered cartridge dump. Puzzle game, already language-independent."
 
   - id: sfc_triforce_of_the_gods_relocalization
