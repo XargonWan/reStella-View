@@ -118,6 +118,53 @@ def test_world_independent_rotation_uses_accepted_programmes(data):
     assert w["entries"] != doc["entries"]
 
 
+def _magazine_setup(data):
+    st, cat, ev = _setup(data)
+    for cid in ("demo_orbit_racer", "demo_comet_quest"):
+        cat[cid]["category"] = "magazine"
+    return st, cat, ev
+
+
+def test_world_caps_magazine_repeats_and_leaves_the_rest_to_the_idle_text(data):
+    from datetime import timedelta
+    st, cat, ev = _magazine_setup(data)
+    doc, _ = g.generate_week(st, cat, ev, WEEK)
+    w = V.localize(doc, cat, st, WORLD)
+    assert g.check_schedule(w, cat) == []
+    for cid in ("demo_orbit_racer", "demo_comet_quest"):
+        per_slot: dict = {}
+        for e in w["entries"]:
+            if e["content_id"] == cid:
+                per_slot.setdefault(e.get("slot"), []).append(e)
+        assert per_slot, cid
+        for rows in per_slot.values():
+            rows = [r for r in rows if r["source"] == "auto"]  # events/overrides are editorial and keep their time
+            for a, b in zip(rows, rows[1:]):
+                assert L.parse_utc(b["start"]) - L.parse_utc(a["end"]) >= timedelta(hours=8)
+            days: dict = {}
+            for e in rows:
+                days[e["start"][:10]] = days.get(e["start"][:10], 0) + 1
+            assert max(days.values()) <= 3
+    assert any(e["source"] == "filler" for e in w["entries"]), "the gaps must be filler (idle text in the town)"
+    assert json.dumps(w, sort_keys=True) == json.dumps(V.localize(doc, cat, st, WORLD), sort_keys=True)
+
+
+def test_japan_keeps_the_relaxed_repeat_for_magazines(data):
+    from datetime import timedelta
+    st, cat, ev = _magazine_setup(data)
+    doc, _ = g.generate_week(st, cat, ev, WEEK)
+    assert V.localize(doc, cat, st, JP)["entries"] == [dict(e) for e in doc["entries"]]
+    last: dict = {}
+    close = 0
+    for e in doc["entries"]:
+        if e["content_id"] in ("demo_orbit_racer", "demo_comet_quest"):
+            k = (e["content_id"], e.get("slot"))
+            if k in last and L.parse_utc(e["start"]) - last[k] < timedelta(hours=8):
+                close += 1
+            last[k] = L.parse_utc(e["end"])
+    assert close > 0, "the cap is World-only: Japan may repeat a magazine within 8 h"
+
+
 def test_live_catalog_languages_and_bios_table():
     station = L.load_station(L.__file__ and __import__("pathlib").Path(__file__).resolve().parents[2])
     ids = {b["id"] for b in station["bios"]}

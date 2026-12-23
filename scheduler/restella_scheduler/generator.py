@@ -200,6 +200,12 @@ def _autoschedulable(m: dict) -> bool:
     return m.get("scheduling", {}).get("auto", True)
 
 
+# World repeat cap for magazines (docs/wiki/Scheduler.md): while only a few are in English, the same issue would
+# otherwise fill its building all week. Japan is unaffected.
+WORLD_CAPPED_CATEGORIES = ("magazine",)
+WORLD_MAGAZINE_GAP = timedelta(hours=8)
+
+
 class _Filler:
     def __init__(self, station, catalog, rng, week_start, slot, default_slot, ignore_season=False, fallback_only=False):
         self.st, self.cat, self.rng, self.ws = station, catalog, rng, week_start
@@ -212,6 +218,23 @@ class _Filler:
     def note(self, e: dict) -> None:
         self.last_end[e["content_id"]] = parse_utc(e["end"])
         self.prev_category = e["category"]
+
+    def _world_held(self, m: dict, now: datetime) -> bool:
+        """World only: a magazine may air again in its slot only WORLD_MAGAZINE_GAP after its last airing (at most three
+        times a day, the World 8 h repeat). Unlike min_repeat_hours this is never relaxed: with few English magazines
+        the slot airs the filler instead, so the building shows its idle text (News Wall: the news stand)."""
+        if not self.st.get("_world") or m.get("category") not in WORLD_CAPPED_CATEGORIES:
+            return False
+        last = self.last_end.get(m["id"])
+        return last is not None and now - last < WORLD_MAGAZINE_GAP
+
+    def next_release(self, now: datetime) -> datetime | None:
+        """World only: the first instant after `now` when a held magazine of this slot may air again."""
+        if not self.st.get("_world"):
+            return None
+        out = [self.last_end[cid] + WORLD_MAGAZINE_GAP for cid, m in self.cat.items()
+               if cid in self.last_end and item_slot(m, self.default_slot) == self.slot and self._world_held(m, now)]
+        return min(out) if out else None
 
     def _candidates(self, now: datetime, remaining: timedelta, strict: bool, dp: dict | None = None) -> list[dict]:
         out = []
@@ -240,6 +263,8 @@ class _Filler:
                 continue
             if not _episode_allowed(m, self.cat, self.ws):
                 continue
+            if self._world_held(m, now):
+                continue                      # World magazine repeat cap: never relaxed, the news stand fills in
             if strict:
                 gap = timedelta(hours=sc.get("min_repeat_hours", self.st.get("default_min_repeat_hours", 6)))
                 last = self.last_end.get(cid)
@@ -322,6 +347,9 @@ def _fill(fl: _Filler, filler_item: dict, a: datetime, b: datetime) -> list[dict
             seg_b = b
         m = fl.pick(cur, seg_b - cur, dp)
         if m is None:
+            rel = fl.next_release(cur)
+            if rel is not None and cur < rel < seg_b:
+                seg_b = rel               # World: filler only until a held magazine may air again
             extra = {"daypart": dp["id"]} if dp else {}
             e = _entry(filler_item, cur, seg_b, "filler", fl.slot, truncated=True, **extra)
             out.append(e); fl.note(e)
