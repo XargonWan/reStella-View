@@ -371,6 +371,22 @@ of the ranking (`text: none` in the yml).
 Language-independent titles with no patch (no work needed for World): 36, listed in the yml under `untranslated` with
 `text: none`; ten of them also had an official English cartridge release (`official_english`).
 
+## Our translations: progress
+
+Our own English patches ("reStella View translation") are built with `tools/translate/` (BPS writer, BS checksum fix,
+real-BIOS boot check, graphics-text locators; see its README). Order (user decision): famous titles and missing
+chapters first, then light-text titles, then complex ones, language-independent titles last. SoundLink titles whose
+content depends on the lost voice/audio are deferred (they need voice/audio models). Status on 2026-12-23:
+
+| title (catalog id) | status | detail |
+|---|---|---|
+| BS Tantei Club Kouhen (`bs_bs_tantei_club_yuki_ni_kieta_kako_kouhen`) | blocked: needs a script port | Our dump is the 1998-06-22 rerun (`b5fd446d`); MoonlightAegis' part 3 targets the 1997-02-24 premiere (`834055a7`, No-Intro). Applied leniently + checksum fixed it loads but drops to the BIOS at the first script: the rerun relocates the script and bank-0 tables. Plan and offsets in `tools/translate/projects/bs_bs_tantei_club_yuki_ni_kieta_kako_kouhen/NOTES.md`. |
+| Space Invaders - The Original Game (`bs_space_invaders_the_original_game`) | in progress | Light text; menus are pre-drawn 4bpp graphics (no strings). Title-menu asset located and decoded; select/versus/options assets located, sub-map list not decoded. Notes in `tools/translate/projects/bs_space_invaders_the_original_game/NOTES.md`. |
+| BS Marvelous (8 courses), BS Zelda Dai-3-wa, Super Famicom Wars BS Ban, BS Fuurai no Shiren, Firemen, other "to translate" titles | not started | Ranked list below. Super Famicom Wars: Optiroc's cartridge source is the base (no Super Famicom Wars cartridge dump in the user's collection to diff against). |
+| Wild Guns, Ikari no Yousai (`bs_wild_guns`, `bs_ikari_no_yousai`) | checked, no work needed for menus | Booted in the real BIOS: title and menus already in English (only the logo carries a katakana/kanji subtitle). Not yet marked `en` in the catalog: needs a full play-through check first. |
+| Pico Pico Pirates (`bs_pico_pico_pirates`) | not checked | Did not start from the Memory Pack with the default recipe. |
+| SoundLink titles (Shin Onigashima, Satella Walker 2, Sound Journal, ...) | deferred | Need the lost broadcast voice/audio. |
+
 ## Sources
 
 Searched on 2026-12-23. romhacking.net (translations, read through the Wayback Machine because the live site shows a
