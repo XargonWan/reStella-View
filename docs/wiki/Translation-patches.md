@@ -364,7 +364,7 @@ of the ranking (`text: none` in the yml).
 | 107 | `bs_pico_pico_pirates` | Pico Pico Pirates | light |  | Mini-game; a community list calls it playable without Japanese. |
 | 108 | `bs_same_game_chara_cassette_bsrom` | Same Game - Chara Cassette (BSROM) | light |  | Character data for the Same Game cartridge. |
 | 109 | `bs_same_game_chara_data_shuu_bsrom` | Same Game - Chara Data Shuu (BSROM) | light |  | Character data for the Same Game cartridge. |
-| 110 | `bs_space_invaders_the_original_game` | Space Invaders - The Original Game | light | Space Invaders (SNES, 1997) |  |
+| 110 | `bs_space_invaders_the_original_game` | Space Invaders - The Original Game | light | Space Invaders (SNES, 1997) | done: our patch `bs_space_invaders_restella` |
 | 111 | `bs_special_tee_shot` | Special Tee Shot | light | game text reported as English | Project Satellaview says the game is already in English (not checked here): if true, its catalog languages should gain 'en'. |
 | 112 | `bs_wild_guns` | Wild Guns | light | Wild Guns (SNES, 1995) |  |
 
@@ -381,7 +381,7 @@ content depends on the lost voice/audio are deferred (they need voice/audio mode
 | title (catalog id) | status | detail |
 |---|---|---|
 | BS Tantei Club Kouhen (`bs_bs_tantei_club_yuki_ni_kieta_kako_kouhen`) | done (derived BPS, see above) | Covered by `tr_bs_tantei_club_yuki_ni_kieta_kako_kouhen` (BPS derived from the author's pre-patched ROM). Why the author's own part 3 BPS cannot simply be retargeted: our dump is the 1998-06-22 rerun (`b5fd446d`), the BPS targets the 1997-02-24 premiere (`834055a7`, No-Intro); applied leniently + checksum fixed it drops to the BIOS at the first script (the rerun relocates script and bank-0 tables). Notes: `tools/translate/projects/bs_bs_tantei_club_yuki_ni_kieta_kako_kouhen/NOTES.md`. |
-| Space Invaders - The Original Game (`bs_space_invaders_the_original_game`) | in progress | Light text; menus are pre-drawn 4bpp graphics (no strings). Title-menu asset located and decoded; select/versus/options assets located, sub-map list not decoded. Notes in `tools/translate/projects/bs_space_invaders_the_original_game/NOTES.md`. |
+| Space Invaders - The Original Game (`bs_space_invaders_the_original_game`) | done (ours) | `tr_bs_space_invaders_the_original_game`, BPS `station/translation-patches/bs_space_invaders_restella` (4.3 KB, only our tiles/maps). Menus (pre-drawn graphics) redrawn with the game's own 8x8 font: title, game select, versus, player panels, options. Boot-checked in the real BIOS on every screen; airs in World at the Game Museum. Notes in `tools/translate/projects/bs_space_invaders_the_original_game/NOTES.md`. |
 | BS Marvelous (8 courses), BS Zelda Dai-3-wa, Super Famicom Wars BS Ban, BS Fuurai no Shiren, Firemen, other "to translate" titles | not started | Ranked list below. Super Famicom Wars: Optiroc's cartridge source is the base (no Super Famicom Wars cartridge dump in the user's collection to diff against). |
 | Wild Guns, Ikari no Yousai (`bs_wild_guns`, `bs_ikari_no_yousai`) | checked, no work needed for menus | Booted in the real BIOS: title and menus already in English (only the logo carries a katakana/kanji subtitle). Not yet marked `en` in the catalog: needs a full play-through check first. |
 | Pico Pico Pirates (`bs_pico_pico_pirates`) | not checked | Did not start from the Memory Pack with the default recipe. |

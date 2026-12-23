@@ -1,0 +1,58 @@
+{
+  "protocol_version": 1,
+  "id": "tr_bs_space_invaders_the_original_game",
+  "title": "Space Invaders - The Original Game (English)",
+  "description": "reStella View English translation of the menus (title, game select, versus and options screens), drawn with the game's own 8x8 arcade font; the arcade screens were already in English. Built on the user's machine from their Japanese original with the bundled BPS (station/translation-patches/bs_space_invaders_restella). The ROM itself is never distributed.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview",
+    "translation"
+  ],
+  "duration_minutes": 20,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Space Invaders - The Original Game (Japan) [T-En by reStella View].bs",
+      "size": 1048576,
+      "sha256": "3f3f11b1a9eb42b57b5b3e4d211a23fbe3f49e08097e0c393429a924a763d802",
+      "sha1": "7d4a67a1e802858c4af4fe21906274caa6e40579",
+      "crc32": "6c9f8f09",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original broadcast dump supplied by the user, patched on the user's machine; matched and verified by hash only.",
+  "scheduling": {
+    "slot": "game_museum",
+    "weight": 1.0,
+    "min_repeat_hours": 3,
+    "fallback_eligible": false,
+    "auto": false
+  },
+  "languages": [
+    "en"
+  ],
+  "translation_of": "bs_space_invaders_the_original_game",
+  "patches": [
+    {
+      "id": "bs_space_invaders_restella",
+      "format": "bps",
+      "sha256": "98477f183acd56772fe91b9977d1376dac4bb7fde8b27065a544890d74107b09",
+      "url": "https://github.com/XargonWan/reStella-View/blob/main/station/translation-patches/bs_space_invaders_restella/Space%20Invaders%20-%20The%20Original%20Game%20%28reStella%20English%29.bps",
+      "license": "reStella View translation, repository licence (see station/translation-patches/bs_space_invaders_restella/LICENSE-NOTICE.md)",
+      "applies_to_sha256": "a7ce2926ffa11ca14c35e10283ae7dff7fe3288d99dd97535fcb635d0c38710b",
+      "result_sha256": "3f3f11b1a9eb42b57b5b3e4d211a23fbe3f49e08097e0c393429a924a763d802"
+    }
+  ]
+}

@@ -125,6 +125,47 @@ patches:
       (CRC32 8f9cb6a8, equal to that BPS's target CRC32), so reStella derived this BPS from our catalog dump to it.
       Verified in the real English BIOS: the pack boots and shows "[BS Detective Club Part 3] The next start time is ...".
 
+  - id: bs_space_invaders_restella
+    targets:
+      - bs_space_invaders_the_original_game
+    name: "Space Invaders - The Original Game (reStella View English)"
+    version: "1.0"
+    authors: ["reStella View contributors"]
+    url: "https://github.com/XargonWan/reStella-View/tree/main/tools/translate/projects/bs_space_invaders_the_original_game"
+    format: bps
+    base: bs_dump
+    source_rom:
+      name: "Space Invaders - The Original Game (Japan).bs (the catalog dump)"
+      sha256: "a7ce2926ffa11ca14c35e10283ae7dff7fe3288d99dd97535fcb635d0c38710b"
+    source_matches_catalog: "yes"
+    output_rom:
+      name: "Space Invaders - The Original Game (Japan) [T-En by reStella View].bs"
+      size: 1048576
+      crc32: "6c9f8f09"
+      sha256: "3f3f11b1a9eb42b57b5b3e4d211a23fbe3f49e08097e0c393429a924a763d802"
+    licence: "MIT (repository licence; our own work)"
+    redistribution: allowed
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    bundle:
+      status: included
+      dir: station/translation-patches/bs_space_invaders_restella
+      licence: "MIT (repository licence)"
+      files:
+      - name: "Space Invaders - The Original Game (reStella English).bps"
+        format: bps
+        size: 4307
+        sha256: "98477f183acd56772fe91b9977d1376dac4bb7fde8b27065a544890d74107b09"
+        target_size: 1048576
+        catalog_source: bs_space_invaders_the_original_game
+        source_sha256: "a7ce2926ffa11ca14c35e10283ae7dff7fe3288d99dd97535fcb635d0c38710b"
+        output_sha256: "3f3f11b1a9eb42b57b5b3e4d211a23fbe3f49e08097e0c393429a924a763d802"
+    notes: >-
+      Our own translation: the pre-drawn menu labels (title, game select, versus, options) redrawn with the game's
+      8x8 arcade font by tools/translate/projects/bs_space_invaders_the_original_game/build.py; the arcade screens
+      were already English. Boot-checked in the real BS-X BIOS.
+
   - id: bs_waiwai_check_3_21_krokodyl
     targets:
       - bs_waiwai_check_3_21_saihousou_yuki_no_waiwai_kids_3_16_ban
@@ -1657,9 +1698,6 @@ untranslated:
   bs_same_game_chara_data_shuu_bsrom:
     text: light
     notes: "Character data for the Same Game cartridge."
-  bs_space_invaders_the_original_game:
-    text: light
-    official_english: "Space Invaders (SNES, 1997)"
   bs_special_tee_shot:
     text: light
     official_english: "game text reported as English"
