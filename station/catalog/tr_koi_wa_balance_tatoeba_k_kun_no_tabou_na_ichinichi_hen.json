@@ -2,7 +2,7 @@
   "protocol_version": 1,
   "id": "tr_koi_wa_balance_tatoeba_k_kun_no_tabou_na_ichinichi_hen",
   "title": "Koi wa Balance - Tatoeba K-kun no Tabou na Ichinichi Hen (English)",
-  "description": "Fan English translation. Supplied by the user: reStella View does not distribute it.",
+  "description": "Fan English translation by Krokodyl. Found as the user's translated ROM, or made on the user's own Japanese dump with a patch reStella derived from that ROM (station/translation-patches/bs_koi_wa_balance_krokodyl). The ROM itself is never distributed.",
   "category": "satellaview_original",
   "genres": [
     "satellaview",
@@ -43,5 +43,16 @@
     "name": "BS-X.bin",
     "region": "NTSC-J"
   },
-  "translation_of": "bs_koi_wa_balance_tatoeba_k_kun_no_tabou_na_ichinichi_hen"
+  "translation_of": "bs_koi_wa_balance_tatoeba_k_kun_no_tabou_na_ichinichi_hen",
+  "patches": [
+    {
+      "id": "bs_koi_wa_balance_krokodyl",
+      "format": "bps",
+      "sha256": "a6159fd47f5793f38e1c9446c5f31176b9501f9addd6d53dd201c216edb42064",
+      "url": "https://github.com/XargonWan/reStella-View/blob/main/station/translation-patches/bs_koi_wa_balance_krokodyl/Koi%20wa%20Balance%20-%20Battle%20of%20Lovers%20%28English%29%20%28derived%29.bps",
+      "license": "No licence found (see station/translation-patches/bs_koi_wa_balance_krokodyl/LICENSE-NOTICE.md)",
+      "applies_to_sha256": "5e9e4eb7d9e11c74e132312cd250c5ec6f22adeb0e4332fd5158d873c90e9705",
+      "result_sha256": "77096ef741e5f206b62effa9296566b57536bcb8b93ab89862292b1582856ee1"
+    }
+  ]
 }

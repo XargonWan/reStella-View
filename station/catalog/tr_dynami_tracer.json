@@ -2,7 +2,7 @@
   "protocol_version": 1,
   "id": "tr_dynami_tracer",
   "title": "Dynami Tracer (English)",
-  "description": "Fan English translation. Supplied by the user: reStella View does not distribute it.",
+  "description": "Fan English translation by Krokodyl. Found as the user's translated ROM, or made on the user's own Japanese dump with a patch reStella derived from that ROM (station/translation-patches/bs_dynami_tracer_krokodyl). The ROM itself is never distributed.",
   "category": "satellaview_original",
   "genres": [
     "satellaview",
@@ -43,5 +43,16 @@
     "name": "BS-X.bin",
     "region": "NTSC-J"
   },
-  "translation_of": "bs_dynami_tracer"
+  "translation_of": "bs_dynami_tracer",
+  "patches": [
+    {
+      "id": "bs_dynami_tracer_krokodyl",
+      "format": "bps",
+      "sha256": "9fb905ef3a6893bdd9cd3a5ddb7512d0969b80950b834aac9b1e8ed53172ebff",
+      "url": "https://github.com/XargonWan/reStella-View/blob/main/station/translation-patches/bs_dynami_tracer_krokodyl/Dynami%20Tracer%20%28English%201.0%29%20%28derived%29.bps",
+      "license": "No licence found (see station/translation-patches/bs_dynami_tracer_krokodyl/LICENSE-NOTICE.md)",
+      "applies_to_sha256": "5a12f060edf4f43fb97fe8571f39a1c4aca2e828e53824ac845b638773810998",
+      "result_sha256": "6e1c5e562986cbc1dc49baed85f626642d564207b86897df68a2beb61b13652f"
+    }
+  ]
 }

@@ -2,7 +2,7 @@
   "protocol_version": 1,
   "id": "tr_chrono_trigger_music_library",
   "title": "Chrono Trigger - Music Library (English)",
-  "description": "Fan English translation. Supplied by the user: reStella View does not distribute it.",
+  "description": "Fan English translation by Terminus Traduction, Neo Mithrandil. Found as the user's translated ROM, or made on the user's own Japanese dump with a patch reStella derived from that ROM (station/translation-patches/bs_chrono_trigger_music_library_terminus). The ROM itself is never distributed.",
   "category": "data_broadcast",
   "genres": [
     "satellaview",
@@ -43,5 +43,16 @@
     "name": "BS-X.bin",
     "region": "NTSC-J"
   },
-  "translation_of": "bs_chrono_trigger_music_library"
+  "translation_of": "bs_chrono_trigger_music_library",
+  "patches": [
+    {
+      "id": "bs_chrono_trigger_music_library_terminus",
+      "format": "bps",
+      "sha256": "ede21f75d282993ce29e5a858300602254994680eefb8fc19b31f85680fe85c2",
+      "url": "https://github.com/XargonWan/reStella-View/blob/main/station/translation-patches/bs_chrono_trigger_music_library_terminus/Chrono%20Trigger%20-%20Music%20Library%20%28English%201.00e%29%20%28derived%29.bps",
+      "license": "No licence found (see station/translation-patches/bs_chrono_trigger_music_library_terminus/LICENSE-NOTICE.md)",
+      "applies_to_sha256": "59bfcfade50cf886f7338ac84a7608cd8b78ee32c2e3625dc61fa3c5d1bd386f",
+      "result_sha256": "8aadbd9b817b3ac358741ca8f851bff0f925c584f0d626223ecfa56d787ac292"
+    }
+  ]
 }

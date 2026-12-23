@@ -667,6 +667,393 @@ patches:
       'T-En by SeafarersWind v1.0' for the broadcast; no page for it was found, so it is not listed. The game also had
       an official English release (A Link to the Past).
 
+  - id: bs_radical_dreamers_demiforce_msu1
+    targets:
+      - bs_radical_dreamers_nusume_nai_houseki
+    name: "Radical Dreamers - Le Tresor Interdit (English, MSU-1 build)"
+    version: "1.4 (translation)"
+    authors: ["Demiforce (Demi, translation and hacking)", "MO", "Loek van Kooten", "Datenshi", "Akujin", "Radical R", "MSU-1 build: author not stated in the pack"]
+    url: "https://www.romhacking.net/translations/403/"
+    other_urls:
+      - "https://www.zeldix.net/t2690-radical-dreamers"
+    format: bps
+    base: bs_dump
+    source_rom:
+      name: "the catalog dump of each target (patch derived by reStella from the user's translated ROM)"
+    source_matches_catalog: "yes"
+    licence: "none found"
+    redistribution: not_stated
+    msu1: true
+    completeness: complete
+    checked: "2026-12-23"
+    bundle:
+      status: included
+      dir: station/translation-patches/bs_radical_dreamers_demiforce_msu1
+      licence: "No licence found"
+      files:
+      - name: "Radical Dreamers - Le Tresor Interdit (MSU-1) (derived).bps"
+        format: bps
+        size: 348809
+        sha256: "b34562b180575ba3a0255a2bb9175e19623891852fd0fd11f7c3b3f5df3c3e16"
+        source_crc32: "660b8cc4"
+        target_crc32: "b36121af"
+        target_size: 3145728
+        catalog_source: bs_radical_dreamers_nusume_nai_houseki
+        source_sha256: "3b3b8ea66eba1b3c29ee420835c6f6776421e7e5c724ac93ecebc7b109dd08aa"
+        output_sha256: "e5cff9df2908f45e09600d4dcb327a617213951dd9cf181b1a2ed8d0b6ba215b"
+        notes: "derived: 103352 new bytes (TargetRead), 1424539 source-copied, 572414 target-copied"
+    notes: >-
+      Derived by reStella from the author's translated ROM (tools/derive-patches); credit: Demiforce English translation v1.4 (Demi with MO, Loek van Kooten, Datenshi, Akujin; Radical R for the 1.4 source update), MSU-1 build of the user's pack (tag [n]; its author is not named in the pack: a 2023 MSU-1 patch for v1.4 by Cubear is the likely source, not confirmed). MSU-1: the .msu and the .pcm audio tracks of the pack are NOT patchable and stay user-provided; the patched ROM booted without them in the real core (no MSU-1 music).
+
+  - id: bs_super_mario_usa_conn_pacnsacdave
+    targets:
+      - bs_bs_super_mario_usa_power_challenge_dai_1_kai
+      - bs_bs_super_mario_usa_power_challenge_dai_2_kai
+      - bs_bs_super_mario_usa_power_challenge_dai_3_kai
+      - bs_bs_super_mario_usa_power_challenge_dai_4_kai
+    name: "BS Super Mario USA Power Challenge (English, rev 1.1, derived)"
+    version: "hack 1.1 + T-En 1.0"
+    authors: ["Conn", "Duke Serkol", "pacnsacdave"]
+    url: "https://www.romhacking.net/hacks/2634/"
+    other_urls:
+      - "https://www.romhacking.net/translations/"
+    format: bps
+    base: bs_dump
+    source_rom:
+      name: "the catalog dump of each target (patch derived by reStella from the user's translated ROM)"
+    source_matches_catalog: "yes"
+    licence: "none found"
+    redistribution: not_stated
+    msu1: false
+    completeness: menus_only
+    checked: "2026-12-23"
+    bundle:
+      status: included
+      dir: station/translation-patches/bs_super_mario_usa_conn_pacnsacdave
+      licence: "No licence found"
+      files:
+      - name: "BS Super Mario USA Power Challenge - Part 1 (derived).bps"
+        format: bps
+        size: 4094
+        sha256: "7d71d5ffe813030586974e154e42157f53f654df006a47a255d88a6cb4fa13aa"
+        source_crc32: "88fa31cc"
+        target_crc32: "c1a531d6"
+        target_size: 1048576
+        catalog_source: bs_bs_super_mario_usa_power_challenge_dai_1_kai
+        source_sha256: "39f948b19a6c526dc4b5a78d2a64f31c848ac0a7d58b3f545b5cec18dec64766"
+        output_sha256: "b19f7f7adeb6f2a40d1c7d6940074c80d6c54e51de700723cd4ab9625fa9b298"
+        notes: "derived: 1305 new bytes (TargetRead), 5940 source-copied, 3777 target-copied"
+      - name: "BS Super Mario USA Power Challenge - Part 2 (derived).bps"
+        format: bps
+        size: 4854
+        sha256: "0f4d283912c3eef9890102eb251ba2118983011f6ea0505da0f4e51baa55ba31"
+        source_crc32: "dedb049d"
+        target_crc32: "442cee8b"
+        target_size: 1048576
+        catalog_source: bs_bs_super_mario_usa_power_challenge_dai_2_kai
+        source_sha256: "2acf62fefebbd8557794c5c779b4081a4bf9479c8f70888037cf17907d692daf"
+        output_sha256: "8d2e154c768d0d02c26fd601924818bc71e10490c876e4cd1bce5818b210865f"
+        notes: "derived: 1771 new bytes (TargetRead), 5373 source-copied, 4356 target-copied"
+      - name: "BS Super Mario USA Power Challenge - Part 3 (derived).bps"
+        format: bps
+        size: 4221
+        sha256: "282b5c6beeea4bdf366306391c6fae58cf5a381e091d32e6a0d8834fb7f28cce"
+        source_crc32: "c0c90a80"
+        target_crc32: "3c173ee1"
+        target_size: 1048576
+        catalog_source: bs_bs_super_mario_usa_power_challenge_dai_3_kai
+        source_sha256: "63276959bf888d159983350157199b325a5ef1b58d4b3b8d2b4b0bf9b4ac59db"
+        output_sha256: "51098840ed56d9676dc900c3e040719c2f2828d23df9f1cb9753d1ed87a726d8"
+        notes: "derived: 1246 new bytes (TargetRead), 6130 source-copied, 3838 target-copied"
+      - name: "BS Super Mario USA Power Challenge - Part 4 (derived).bps"
+        format: bps
+        size: 4515
+        sha256: "2639a68a4baf2010bdaa4b5455466e9d8352be11e96ebca873186493611dc4b5"
+        source_crc32: "d05b537c"
+        target_crc32: "ae5fb9b5"
+        target_size: 1048576
+        catalog_source: bs_bs_super_mario_usa_power_challenge_dai_4_kai
+        source_sha256: "4b550501f40ce3184b8d856d3695517bf5dba128aca16b82971012444d6c35d5"
+        output_sha256: "45525fcfd1eca5e5d483e68f3615c15accb7e88ab34f98dbdd4cf2335990f806"
+        notes: "derived: 1462 new bytes (TargetRead), 6414 source-copied, 3734 target-copied"
+    notes: >-
+      Derived by reStella from the author's translated ROM (tools/derive-patches); credit: base patch v1.1 by Conn & Duke Serkol (BS-X skip, artwork and music) with the English menus by pacnsacdave v1.0. Attribution from the file names (rev-1.1, size); the CRC32s of the user's files differ from the libretro DAT entries of that release, so it is probable, not hash-confirmed.
+
+  - id: bs_chrono_trigger_music_library_terminus
+    targets:
+      - bs_chrono_trigger_music_library
+    name: "Chrono Trigger: Music Library - English (derived)"
+    version: "1.00e"
+    authors: ["Terminus Traduction", "Neo Mithrandil"]
+    url: "https://romhack.ing/database/content/entry/vtNv5JQBNs8FWu0C3IGX/chrono-trigger-music-library-english-translation"
+    format: bps
+    base: bs_dump
+    source_rom:
+      name: "the catalog dump of each target (patch derived by reStella from the user's translated ROM)"
+    source_matches_catalog: "yes"
+    licence: "none found"
+    redistribution: not_stated
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    bundle:
+      status: included
+      dir: station/translation-patches/bs_chrono_trigger_music_library_terminus
+      licence: "No licence found"
+      files:
+      - name: "Chrono Trigger - Music Library (English 1.00e) (derived).bps"
+        format: bps
+        size: 3191
+        sha256: "ede21f75d282993ce29e5a858300602254994680eefb8fc19b31f85680fe85c2"
+        source_crc32: "f268dc1b"
+        target_crc32: "2f3075a0"
+        target_size: 524288
+        catalog_source: bs_chrono_trigger_music_library
+        source_sha256: "59bfcfade50cf886f7338ac84a7608cd8b78ee32c2e3625dc61fa3c5d1bd386f"
+        output_sha256: "8aadbd9b817b3ac358741ca8f851bff0f925c584f0d626223ecfa56d787ac292"
+        notes: "derived: 2179 new bytes (TargetRead), 1571 source-copied, 1769 target-copied"
+    notes: >-
+      Derived by reStella from the author's translated ROM (tools/derive-patches); credit: English version 1.00e by Terminus Traduction (hacking credited to Neo Mithrandil), 2003.
+
+  - id: bs_dynami_tracer_krokodyl
+    targets:
+      - bs_dynami_tracer
+    name: "Dynami Tracer (English) (derived)"
+    version: "1.0"
+    authors: ["Krokodyl"]
+    url: "https://krokodyl.github.io/post/2023/08/dynami-tracer/"
+    other_urls:
+      - "https://www.romhacking.net/translations/7053/"
+    format: bps
+    base: bs_dump
+    source_rom:
+      name: "the catalog dump of each target (patch derived by reStella from the user's translated ROM)"
+    source_matches_catalog: "yes"
+    licence: "none found"
+    redistribution: not_stated
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    bundle:
+      status: included
+      dir: station/translation-patches/bs_dynami_tracer_krokodyl
+      licence: "No licence found"
+      files:
+      - name: "Dynami Tracer (English 1.0) (derived).bps"
+        format: bps
+        size: 85450
+        sha256: "9fb905ef3a6893bdd9cd3a5ddb7512d0969b80950b834aac9b1e8ed53172ebff"
+        source_crc32: "f8c2024a"
+        target_crc32: "27704932"
+        target_size: 1048576
+        catalog_source: bs_dynami_tracer
+        source_sha256: "5a12f060edf4f43fb97fe8571f39a1c4aca2e828e53824ac845b638773810998"
+        output_sha256: "6e1c5e562986cbc1dc49baed85f626642d564207b86897df68a2beb61b13652f"
+        notes: "derived: 67400 new bytes (TargetRead), 7090 source-copied, 43488 target-copied"
+    notes: >-
+      Derived by reStella from the author's translated ROM (tools/derive-patches); credit: English translation and hacking by Krokodyl (VWF, longer names), v1.0 (Satellaview build).
+
+  - id: bs_shubibinman_zero_svambo
+    targets:
+      - bs_kaizou_chounin_shubibinman_zero
+    name: "Kaizou Choujin Shubibinman Zero - English (derived)"
+    version: "1.0"
+    authors: ["Svambo", "Anonymousse"]
+    url: "https://cdromance.com/translations/kaizou-choujin-shubibinman-zero-english-translation"
+    format: bps
+    base: bs_dump
+    source_rom:
+      name: "the catalog dump of each target (patch derived by reStella from the user's translated ROM)"
+    source_matches_catalog: "yes"
+    licence: "none found"
+    redistribution: not_stated
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    bundle:
+      status: included
+      dir: station/translation-patches/bs_shubibinman_zero_svambo
+      licence: "No licence found"
+      files:
+      - name: "Kaizou Choujin Shubibinman Zero (English 1.0) (derived).bps"
+        format: bps
+        size: 65834
+        sha256: "076aefcd903e8549c29fe8000dab48e1b4decb9d86398b994b2a9ab2dedbbe2a"
+        source_crc32: "231875fa"
+        target_crc32: "75d84c0f"
+        target_size: 1572864
+        catalog_source: bs_kaizou_chounin_shubibinman_zero
+        source_sha256: "9d4204afa19b32c40476fbaeb918862fc0fbacc91dbde87e1f5b39518c5886bd"
+        output_sha256: "c888a363a665d6c80b494cc1540436ab350436446d5e90adcf74b714cc60adc4"
+        notes: "derived: 14638 new bytes (TargetRead), 513061 source-copied, 20598 target-copied"
+    notes: >-
+      Derived by reStella from the author's translated ROM (tools/derive-patches); credit: English translation by Svambo and Anonymousse (named on the title screen), v1.0 (2023-01-29).
+
+  - id: bs_koi_wa_balance_krokodyl
+    targets:
+      - bs_koi_wa_balance_tatoeba_k_kun_no_tabou_na_ichinichi_hen
+    name: "Koi wa Balance - Battle of Lovers - English (derived)"
+    version: "1.1 (per file name)"
+    authors: ["Krokodyl"]
+    url: "https://github.com/Krokodyl/koi-wa-balance"
+    other_urls:
+      - "https://www.romhacking.net/translations/6647/"
+    format: bps
+    base: bs_dump
+    source_rom:
+      name: "the catalog dump of each target (patch derived by reStella from the user's translated ROM)"
+    source_matches_catalog: "yes"
+    licence: "none found"
+    redistribution: not_stated
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    bundle:
+      status: included
+      dir: station/translation-patches/bs_koi_wa_balance_krokodyl
+      licence: "No licence found"
+      files:
+      - name: "Koi wa Balance - Battle of Lovers (English) (derived).bps"
+        format: bps
+        size: 52137
+        sha256: "a6159fd47f5793f38e1c9446c5f31176b9501f9addd6d53dd201c216edb42064"
+        source_crc32: "60293e16"
+        target_crc32: "3f6c0f1c"
+        target_size: 1048576
+        catalog_source: bs_koi_wa_balance_tatoeba_k_kun_no_tabou_na_ichinichi_hen
+        source_sha256: "5e9e4eb7d9e11c74e132312cd250c5ec6f22adeb0e4332fd5158d873c90e9705"
+        output_sha256: "77096ef741e5f206b62effa9296566b57536bcb8b93ab89862292b1582856ee1"
+        notes: "derived: 45231 new bytes (TargetRead), 6568 source-copied, 11782 target-copied"
+    notes: >-
+      Derived by reStella from the author's translated ROM (tools/derive-patches); credit: English translation and hacking by Krokodyl.
+
+  - id: bs_super_aleste_tettsui77
+    targets:
+      - bs_super_aleste
+    name: "BS Super Aleste - English (derived)"
+    version: "1.0"
+    authors: ["tettsui77"]
+    url: "https://www.romhacking.net/translations/2564/"
+    format: bps
+    base: bs_dump
+    source_rom:
+      name: "the catalog dump of each target (patch derived by reStella from the user's translated ROM)"
+    source_matches_catalog: "yes"
+    licence: "none found"
+    redistribution: not_stated
+    msu1: false
+    completeness: unfinished
+    checked: "2026-12-23"
+    bundle:
+      status: included
+      dir: station/translation-patches/bs_super_aleste_tettsui77
+      licence: "No licence found"
+      files:
+      - name: "BS Super Aleste (English 1.0) (derived).bps"
+        format: bps
+        size: 970
+        sha256: "299102482343ea5c405f7b4d8139d8d2a2f887fdf682b339b095a29b7399a068"
+        source_crc32: "75993866"
+        target_crc32: "bb6e62d1"
+        target_size: 1048576
+        catalog_source: bs_super_aleste
+        source_sha256: "9e8d92f486ec10609a83e7bff6337d61953ec0cea53919c9a790f82ea624e440"
+        output_sha256: "5f91d6793cda5d1ec60a7d6e1127448a15b286c6942a864e961cf98c11c0e9ec"
+        notes: "derived: 533 new bytes (TargetRead), 696 source-copied, 318 target-copied"
+    notes: >-
+      Derived by reStella from the author's translated ROM (tools/derive-patches); credit: English translation by tettsui77, v1.0 (2016); romhacking.net lists it as Unfinished (the ending stays Japanese). The user's file matches the libretro DAT entry 'BS Super Aleste (Japan) [T-En by Tettsui77 v1.0] [i] [Splash screen removed]'.
+
+  - id: bs_treasure_conflix_krokodyl
+    targets:
+      - bs_treasure_conflix
+    name: "BS Treasure Conflix (English) (derived)"
+    version: "1.1"
+    authors: ["Krokodyl"]
+    url: "https://github.com/Krokodyl/treasure-conflix"
+    other_urls:
+      - "https://www.romhacking.net/translations/6786/"
+    format: bps
+    base: bs_dump
+    source_rom:
+      name: "the catalog dump of each target (patch derived by reStella from the user's translated ROM)"
+    source_matches_catalog: "yes"
+    licence: "none found"
+    redistribution: not_stated
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    bundle:
+      status: included
+      dir: station/translation-patches/bs_treasure_conflix_krokodyl
+      licence: "No licence found"
+      files:
+      - name: "BS Treasure Conflix (English 1.1) (derived).bps"
+        format: bps
+        size: 51480
+        sha256: "f25a7d429ae44d4f223b00dcbb2b4fbde9d4b119c3a24ae07f41ba271514a653"
+        source_crc32: "f50fb0b7"
+        target_crc32: "ed9a97c1"
+        target_size: 1048576
+        catalog_source: bs_treasure_conflix
+        source_sha256: "e13da225fb5b72f3b694d68a478a58a9f6e594a2ecb52e9c8cefdee0b60fd567"
+        output_sha256: "2d3806fdf930f207110659fd0fbcbba521d62905eb562b4b9681f66252a2c0cd"
+        notes: "derived: 48106 new bytes (TargetRead), 7776 source-copied, 1512 target-copied"
+    notes: >-
+      Derived by reStella from the author's translated ROM (tools/derive-patches); credit: English translation and hacking by Krokodyl, v1.1 (2023-02).
+
+  # Derived-patch candidates NOT kept (the user's translated ROMs exist, but a patch from them may not be bundled).
+  - id: bs_fire_emblem_akaneia_darrman
+    targets:
+      - bs_bs_fire_emblem_akaneia_senki_hen_dai_1_wa_palace_kanraku
+      - bs_bs_fire_emblem_akaneia_senki_hen_dai_2_wa_akai_ryuu_kishi
+      - bs_bs_fire_emblem_akaneia_senki_hen_dai_3_wa_seigi_no_touzok
+      - bs_bs_fire_emblem_akaneia_senki_hen_dai_4_wa_hajimari_no_tok
+    name: "BS Fire Emblem: Akaneia Saga - English"
+    version: "1.01"
+    released: "2020-08-20"
+    authors: ["Darrman"]
+    url: "https://github.com/Darrman/BSFETranslation"
+    other_urls:
+      - "https://www.romhacking.net/translations/5650/"
+      - "https://feuniverse.us/t/bs-fire-emblem-akaneia-saga-complete-english-translation/9146"
+    format: ips
+    base: bs_dump
+    source_rom:
+      name: "headerless dumps of the four episodes"
+    source_matches_catalog: "yes"
+    licence: "LICENCE.TXT: 'Please ask for permission before using this. I will most likely grant it if the intended purpose is to develop a full restoration. Otherwise, I reserve the right to refuse permission.'"
+    redistribution: forbidden
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    bundle:
+      status: excluded
+      reason: "The author's licence requires asking permission before using the work. Derived BPS from the user's v1.01 ROMs apply and reproduce them (7,012-7,986 bytes each), but they are not kept; the translated ROMs stay user-provided. Can be added if Darrman grants permission."
+
+  - id: bs_zelda_ast_msu1_conn
+    targets:
+      - bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_1_wa
+      - bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_2_wa
+      - bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_3_wa
+      - bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_4_wa
+    name: "BS Zelda - Ancient Stone Tablets (English, MSU-1)"
+    version: "1.0 (MSU-1 hack)"
+    authors: ["David", "Euclid", "Duke Serkol", "Beno", "Conn (MSU-1 hack)"]
+    url: "https://www.tapatalk.com/groups/bszelda/ast-msu1-is-done-t1404.html"
+    format: unknown
+    base: bs_combined_restoration
+    source_rom:
+      name: "the four 1 MiB chapter dumps, expanded by the hack to 4 MiB ROMs"
+    source_matches_catalog: "yes"
+    licence: "none found"
+    redistribution: not_stated
+    msu1: true
+    completeness: complete
+    checked: "2026-12-23"
+    bundle:
+      status: excluded
+      reason: "Game-data rule: the BPS derived from the user's 4 MiB ROMs (784,991-857,110 bytes, over the 512 KiB limit) must write 415,334-490,255 new bytes per chapter, high-entropy data (about 7 bits/byte) that cannot be shown to be the translators' own text or graphics (restored or borrowed game data is likely). Not kept; the translated ROMs and the .msu/.pcm audio stay user-provided."
+
 # Japanese-only titles with no English patch found, heaviest reading first (input for our own patches).
 # text: heavy = story/dialogue/articles; medium = menus and rules text over a known game; light = a few menu words;
 # none = playable without the language (mirrors language-independent.yml); unknown = genre not checked.

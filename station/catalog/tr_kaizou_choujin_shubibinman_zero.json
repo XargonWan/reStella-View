@@ -2,7 +2,7 @@
   "protocol_version": 1,
   "id": "tr_kaizou_choujin_shubibinman_zero",
   "title": "Kaizou Choujin Shubibinman Zero (English)",
-  "description": "Fan English translation. Supplied by the user: reStella View does not distribute it.",
+  "description": "Fan English translation by Svambo and Anonymousse. Found as the user's translated ROM, or made on the user's own Japanese dump with a patch reStella derived from that ROM (station/translation-patches/bs_shubibinman_zero_svambo). The ROM itself is never distributed.",
   "category": "satellaview_original",
   "genres": [
     "satellaview",
@@ -39,5 +39,16 @@
     "auto": false,
     "fallback_eligible": false
   },
-  "translation_of": "bs_kaizou_chounin_shubibinman_zero"
+  "translation_of": "bs_kaizou_chounin_shubibinman_zero",
+  "patches": [
+    {
+      "id": "bs_shubibinman_zero_svambo",
+      "format": "bps",
+      "sha256": "076aefcd903e8549c29fe8000dab48e1b4decb9d86398b994b2a9ab2dedbbe2a",
+      "url": "https://github.com/XargonWan/reStella-View/blob/main/station/translation-patches/bs_shubibinman_zero_svambo/Kaizou%20Choujin%20Shubibinman%20Zero%20%28English%201.0%29%20%28derived%29.bps",
+      "license": "No licence found (see station/translation-patches/bs_shubibinman_zero_svambo/LICENSE-NOTICE.md)",
+      "applies_to_sha256": "9d4204afa19b32c40476fbaeb918862fc0fbacc91dbde87e1f5b39518c5886bd",
+      "result_sha256": "c888a363a665d6c80b494cc1540436ab350436446d5e90adcf74b714cc60adc4"
+    }
+  ]
 }

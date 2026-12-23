@@ -2,7 +2,7 @@
   "protocol_version": 1,
   "id": "tr_super_aleste",
   "title": "Super Aleste (English)",
-  "description": "Fan English translation. Supplied by the user: reStella View does not distribute it.",
+  "description": "Fan English translation by tettsui77. Found as the user's translated ROM, or made on the user's own Japanese dump with a patch reStella derived from that ROM (station/translation-patches/bs_super_aleste_tettsui77). The ROM itself is never distributed.",
   "category": "satellaview_original",
   "genres": [
     "satellaview",
@@ -39,5 +39,16 @@
     "auto": false,
     "fallback_eligible": false
   },
-  "translation_of": "bs_super_aleste"
+  "translation_of": "bs_super_aleste",
+  "patches": [
+    {
+      "id": "bs_super_aleste_tettsui77",
+      "format": "bps",
+      "sha256": "299102482343ea5c405f7b4d8139d8d2a2f887fdf682b339b095a29b7399a068",
+      "url": "https://github.com/XargonWan/reStella-View/blob/main/station/translation-patches/bs_super_aleste_tettsui77/BS%20Super%20Aleste%20%28English%201.0%29%20%28derived%29.bps",
+      "license": "No licence found (see station/translation-patches/bs_super_aleste_tettsui77/LICENSE-NOTICE.md)",
+      "applies_to_sha256": "9e8d92f486ec10609a83e7bff6337d61953ec0cea53919c9a790f82ea624e440",
+      "result_sha256": "5f91d6793cda5d1ec60a7d6e1127448a15b286c6942a864e961cf98c11c0e9ec"
+    }
+  ]
 }

@@ -2,7 +2,7 @@
   "protocol_version": 1,
   "id": "tr_treasure_conflix",
   "title": "Treasure Conflix (English)",
-  "description": "Fan English translation. Supplied by the user: reStella View does not distribute it.",
+  "description": "Fan English translation by Krokodyl. Found as the user's translated ROM, or made on the user's own Japanese dump with a patch reStella derived from that ROM (station/translation-patches/bs_treasure_conflix_krokodyl). The ROM itself is never distributed.",
   "category": "satellaview_original",
   "genres": [
     "satellaview",
@@ -43,5 +43,16 @@
     "name": "BS-X.bin",
     "region": "NTSC-J"
   },
-  "translation_of": "bs_treasure_conflix"
+  "translation_of": "bs_treasure_conflix",
+  "patches": [
+    {
+      "id": "bs_treasure_conflix_krokodyl",
+      "format": "bps",
+      "sha256": "f25a7d429ae44d4f223b00dcbb2b4fbde9d4b119c3a24ae07f41ba271514a653",
+      "url": "https://github.com/XargonWan/reStella-View/blob/main/station/translation-patches/bs_treasure_conflix_krokodyl/BS%20Treasure%20Conflix%20%28English%201.1%29%20%28derived%29.bps",
+      "license": "No licence found (see station/translation-patches/bs_treasure_conflix_krokodyl/LICENSE-NOTICE.md)",
+      "applies_to_sha256": "e13da225fb5b72f3b694d68a478a58a9f6e594a2ecb52e9c8cefdee0b60fd567",
+      "result_sha256": "2d3806fdf930f207110659fd0fbcbba521d62905eb562b4b9681f66252a2c0cd"
+    }
+  ]
 }

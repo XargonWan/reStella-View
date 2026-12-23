@@ -2,7 +2,7 @@
   "protocol_version": 1,
   "id": "tr_bs_radical_dreamers_le_tresor_interdit",
   "title": "BS Radical Dreamers - Le Tresor Interdit (English)",
-  "description": "Fan English translation with MSU-1 audio. Supplied by the user: reStella View does not distribute it.",
+  "description": "Fan English translation by Demiforce, MO, Loek van Kooten, Datenshi, Akujin, Radical R. Found as the user's translated ROM, or made on the user's own Japanese dump with a patch reStella derived from that ROM (station/translation-patches/bs_radical_dreamers_demiforce_msu1). The ROM itself is never distributed.",
   "category": "satellaview_original",
   "genres": [
     "satellaview",
@@ -183,5 +183,16 @@
     "auto": false,
     "fallback_eligible": false
   },
-  "translation_of": "bs_radical_dreamers_nusume_nai_houseki"
+  "translation_of": "bs_radical_dreamers_nusume_nai_houseki",
+  "patches": [
+    {
+      "id": "bs_radical_dreamers_demiforce_msu1",
+      "format": "bps",
+      "sha256": "b34562b180575ba3a0255a2bb9175e19623891852fd0fd11f7c3b3f5df3c3e16",
+      "url": "https://github.com/XargonWan/reStella-View/blob/main/station/translation-patches/bs_radical_dreamers_demiforce_msu1/Radical%20Dreamers%20-%20Le%20Tresor%20Interdit%20%28MSU-1%29%20%28derived%29.bps",
+      "license": "No licence found (see station/translation-patches/bs_radical_dreamers_demiforce_msu1/LICENSE-NOTICE.md)",
+      "applies_to_sha256": "3b3b8ea66eba1b3c29ee420835c6f6776421e7e5c724ac93ecebc7b109dd08aa",
+      "result_sha256": "e5cff9df2908f45e09600d4dcb327a617213951dd9cf181b1a2ed8d0b6ba215b"
+    }
+  ]
 }

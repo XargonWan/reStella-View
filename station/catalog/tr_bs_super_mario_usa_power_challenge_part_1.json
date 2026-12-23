@@ -2,7 +2,7 @@
   "protocol_version": 1,
   "id": "tr_bs_super_mario_usa_power_challenge_part_1",
   "title": "BS Super Mario USA Power Challenge - Part 1 (English)",
-  "description": "Fan English translation. Supplied by the user: reStella View does not distribute it.",
+  "description": "Fan English translation by Conn, Duke Serkol, pacnsacdave. Found as the user's translated ROM, or made on the user's own Japanese dump with a patch reStella derived from that ROM (station/translation-patches/bs_super_mario_usa_conn_pacnsacdave). The ROM itself is never distributed.",
   "category": "satellaview_original",
   "genres": [
     "satellaview",
@@ -44,5 +44,16 @@
     "name": "BS-X.bin",
     "region": "NTSC-J"
   },
-  "translation_of": "bs_bs_super_mario_usa_power_challenge_dai_1_kai"
+  "translation_of": "bs_bs_super_mario_usa_power_challenge_dai_1_kai",
+  "patches": [
+    {
+      "id": "bs_super_mario_usa_conn_pacnsacdave",
+      "format": "bps",
+      "sha256": "7d71d5ffe813030586974e154e42157f53f654df006a47a255d88a6cb4fa13aa",
+      "url": "https://github.com/XargonWan/reStella-View/blob/main/station/translation-patches/bs_super_mario_usa_conn_pacnsacdave/BS%20Super%20Mario%20USA%20Power%20Challenge%20-%20Part%201%20%28derived%29.bps",
+      "license": "No licence found (see station/translation-patches/bs_super_mario_usa_conn_pacnsacdave/LICENSE-NOTICE.md)",
+      "applies_to_sha256": "39f948b19a6c526dc4b5a78d2a64f31c848ac0a7d58b3f545b5cec18dec64766",
+      "result_sha256": "b19f7f7adeb6f2a40d1c7d6940074c80d6c54e51de700723cd4ab9625fa9b298"
+    }
+  ]
 }
