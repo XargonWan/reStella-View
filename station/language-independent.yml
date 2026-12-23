@@ -56,7 +56,7 @@ language_independent:
 # Reviewed and left out, with the reason. Not read by the scheduler; it keeps the decision visible.
 reviewed_excluded:
   bs_firemen_the: "story and mission text drive the game"
-  bs_ikari_no_yousai: "not sure what the game asks of a player; unchecked"
+  bs_ikari_no_yousai: "not language-independent by type (action with message windows), but its text is English: catalog languages en (real-BIOS check 2026-12-23)"
   bs_konae_chan_no_dokidoki_penguin_kazoku: "not sure of the genre (a children's title); unchecked"
   bs_nintama_rantarou_2: "not sure of the genre (licensed anime game); unchecked"
   bs_cock_a_doodle_do: "not sure of the genre; unchecked"

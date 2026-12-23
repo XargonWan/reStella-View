@@ -1666,9 +1666,6 @@ untranslated:
   bs_casino_bar_mokuyoubi:
     text: light
     notes: "Poker; menus Japanese."
-  bs_ikari_no_yousai:
-    text: light
-    official_english: "Operation Logic Bomb (SNES, 1993)"
   bs_let_s_pachinko_nante_gindama_1:
     text: light
     notes: "Pachinko."
@@ -1702,9 +1699,6 @@ untranslated:
     text: light
     official_english: "game text reported as English"
     notes: "Project Satellaview says the game is already in English (not checked here): if true, its catalog languages should gain 'en'."
-  bs_wild_guns:
-    text: light
-    official_english: "Wild Guns (SNES, 1995)"
   bs_arkanoid_doh_it_again:
     text: none
     official_english: "Arkanoid: Doh It Again (SNES)"

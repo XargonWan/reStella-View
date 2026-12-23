@@ -354,7 +354,7 @@ of the ranking (`text: none` in the yml).
 | 97 | `bs_yuuki_nae_no_ge_mu_no_tsubo` | Yuuki Nae no GE-MU no Tsubo | unknown |  | Not identified. |
 | 98 | `bs_bs_parlor_parlor_dai_2_shuu` | BS Parlor! Parlor! - Dai-2-shuu | light |  | Pachinko/slot. |
 | 99 | `bs_casino_bar_mokuyoubi` | Casino Bar Mokuyoubi | light |  | Poker; menus Japanese. |
-| 100 | `bs_ikari_no_yousai` | Ikari no Yousai | light | Operation Logic Bomb (SNES, 1993) |  |
+| 100 | `bs_ikari_no_yousai` | Ikari no Yousai | light | Operation Logic Bomb (SNES, 1993) | already English: catalog `en` since 2026-12-23 |
 | 101 | `bs_let_s_pachinko_nante_gindama_1` | Let's Pachinko Nante Gindama 1 | light |  | Pachinko. |
 | 102 | `bs_let_s_pachinko_nante_gindama_2` | Let's Pachinko Nante Gindama 2 | light |  | Pachinko. |
 | 103 | `bs_let_s_pachinko_nante_gindama_3` | Let's Pachinko Nante Gindama 3 | light |  | Pachinko. |
@@ -366,7 +366,7 @@ of the ranking (`text: none` in the yml).
 | 109 | `bs_same_game_chara_data_shuu_bsrom` | Same Game - Chara Data Shuu (BSROM) | light |  | Character data for the Same Game cartridge. |
 | 110 | `bs_space_invaders_the_original_game` | Space Invaders - The Original Game | light | Space Invaders (SNES, 1997) | done: our patch `bs_space_invaders_restella` |
 | 111 | `bs_special_tee_shot` | Special Tee Shot | light | game text reported as English | Project Satellaview says the game is already in English (not checked here): if true, its catalog languages should gain 'en'. |
-| 112 | `bs_wild_guns` | Wild Guns | light | Wild Guns (SNES, 1995) |  |
+| 112 | `bs_wild_guns` | Wild Guns | light | Wild Guns (SNES, 1995) | already English: catalog `en` since 2026-12-23 |
 
 Language-independent titles with no patch (no work needed for World): 36, listed in the yml under `untranslated` with
 `text: none`; ten of them also had an official English cartridge release (`official_english`).
@@ -383,7 +383,7 @@ content depends on the lost voice/audio are deferred (they need voice/audio mode
 | BS Tantei Club Kouhen (`bs_bs_tantei_club_yuki_ni_kieta_kako_kouhen`) | done (derived BPS, see above) | Covered by `tr_bs_tantei_club_yuki_ni_kieta_kako_kouhen` (BPS derived from the author's pre-patched ROM). Why the author's own part 3 BPS cannot simply be retargeted: our dump is the 1998-06-22 rerun (`b5fd446d`), the BPS targets the 1997-02-24 premiere (`834055a7`, No-Intro); applied leniently + checksum fixed it drops to the BIOS at the first script (the rerun relocates script and bank-0 tables). Notes: `tools/translate/projects/bs_bs_tantei_club_yuki_ni_kieta_kako_kouhen/NOTES.md`. |
 | Space Invaders - The Original Game (`bs_space_invaders_the_original_game`) | done (ours) | `tr_bs_space_invaders_the_original_game`, BPS `station/translation-patches/bs_space_invaders_restella` (4.3 KB, only our tiles/maps). Menus (pre-drawn graphics) redrawn with the game's own 8x8 font: title, game select, versus, player panels, options. Boot-checked in the real BIOS on every screen; airs in World at the Game Museum. Notes in `tools/translate/projects/bs_space_invaders_the_original_game/NOTES.md`. |
 | BS Marvelous (8 courses), BS Zelda Dai-3-wa, Super Famicom Wars BS Ban, BS Fuurai no Shiren, Firemen, other "to translate" titles | not started | Ranked list below. Super Famicom Wars: Optiroc's cartridge source is the base (no Super Famicom Wars cartridge dump in the user's collection to diff against). |
-| Wild Guns, Ikari no Yousai (`bs_wild_guns`, `bs_ikari_no_yousai`) | checked, no work needed for menus | Booted in the real BIOS: title and menus already in English (only the logo carries a katakana/kanji subtitle). Not yet marked `en` in the catalog: needs a full play-through check first. |
+| Wild Guns, Ikari no Yousai (`bs_wild_guns`, `bs_ikari_no_yousai`) | done: already English, catalog `languages: [en]` | Real-BIOS runs (2026-12-23): Wild Guns title, SELECT PLAYER, GOOD LUCK!, first stage under control, GAME OVER, CONTINUE? 1P/2P START; Ikari no Yousai title, first area under control, HUD and the map window ("NO DATA"): all English (only the logos carry a katakana/kanji subtitle). Not played to the end. Both air in World as English titles. |
 | Pico Pico Pirates (`bs_pico_pico_pirates`) | not checked | Did not start from the Memory Pack with the default recipe. |
 | SoundLink titles (Shin Onigashima, Satella Walker 2, Sound Journal, ...) | deferred | Need the lost broadcast voice/audio. |
 | BS Fire Emblem Akaneia Senki 1-4, BS Zelda Ancient Stone Tablets 1-4 | end of the queue (user decision) | Existing fan translations need the author's permission (Darrman, Fire Emblem) or would embed unprovable data (Zelda MSU-1). When we do them we translate independently from the Japanese originals and never copy or consult those fan translations' English text. |
