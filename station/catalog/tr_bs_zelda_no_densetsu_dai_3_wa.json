@@ -1,0 +1,58 @@
+{
+  "protocol_version": 1,
+  "id": "tr_bs_zelda_no_densetsu_dai_3_wa",
+  "title": "BS Zelda no Densetsu - Dai-3-wa (English)",
+  "description": "reStella View English translation of every in-game message, the inventory labels and the ZELDA TIME plate, with our own font. The SoundLink narration was broadcast audio and is not in the ROM. Built on the user's machine from their Japanese original with the bundled BPS (station/translation-patches/bs_zelda_dai_3_wa_restella). The ROM itself is never distributed.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview",
+    "translation"
+  ],
+  "duration_minutes": 60,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "BS Zelda no Densetsu - Dai-3-wa (Japan) [T-En by reStella View].bs",
+      "size": 1048576,
+      "sha256": "0404477f3e1bea7360f950d8336f7cf81313296a8fcd24ad191f87b7d2881454",
+      "sha1": "b417c2199ccbcf62d71c9352beaff62a4a2003cf",
+      "crc32": "ca3a52c2",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original broadcast dump supplied by the user, patched on the user's machine; matched and verified by hash only.",
+  "scheduling": {
+    "slot": "broadcast_station",
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": false,
+    "auto": false
+  },
+  "languages": [
+    "en"
+  ],
+  "translation_of": "bs_bs_zelda_no_densetsu_dai_3_wa",
+  "patches": [
+    {
+      "id": "bs_zelda_dai_3_wa_restella",
+      "format": "bps",
+      "sha256": "6f49a71270bd21b72668bdd5c392c777c57094f5d6b99dab95a14e8c1bf8c952",
+      "url": "https://github.com/XargonWan/reStella-View/blob/main/station/translation-patches/bs_zelda_dai_3_wa_restella/BS%20Zelda%20no%20Densetsu%20-%20Dai-3-wa%20%28reStella%20English%29.bps",
+      "license": "reStella View translation, repository licence (see station/translation-patches/bs_zelda_dai_3_wa_restella/LICENSE-NOTICE.md)",
+      "applies_to_sha256": "51202594b4cf39c2211ef6db6780e3fcb67222d819ec6f851d456523e6d673ec",
+      "result_sha256": "0404477f3e1bea7360f950d8336f7cf81313296a8fcd24ad191f87b7d2881454"
+    }
+  ]
+}

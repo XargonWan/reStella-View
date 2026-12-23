@@ -166,6 +166,48 @@ patches:
       8x8 arcade font by tools/translate/projects/bs_space_invaders_the_original_game/build.py; the arcade screens
       were already English. Boot-checked in the real BS-X BIOS.
 
+  - id: bs_zelda_dai_3_wa_restella
+    targets:
+      - bs_bs_zelda_no_densetsu_dai_3_wa
+    name: "BS Zelda no Densetsu - Dai-3-wa (reStella View English)"
+    version: "1.0"
+    authors: ["reStella View contributors"]
+    url: "https://github.com/XargonWan/reStella-View/tree/main/tools/translate/projects/bs_bs_zelda_no_densetsu_dai_3_wa"
+    format: bps
+    base: bs_dump
+    source_rom:
+      name: "BS Zelda no Densetsu - Dai-3-wa (Japan) (BS SoundLink).sfc (the catalog dump)"
+      sha256: "51202594b4cf39c2211ef6db6780e3fcb67222d819ec6f851d456523e6d673ec"
+    source_matches_catalog: "yes"
+    output_rom:
+      name: "BS Zelda no Densetsu - Dai-3-wa (Japan) [T-En by reStella View].bs"
+      size: 1048576
+      crc32: "ca3a52c2"
+      sha256: "0404477f3e1bea7360f950d8336f7cf81313296a8fcd24ad191f87b7d2881454"
+    licence: "MIT (repository licence; our own work)"
+    redistribution: allowed
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    bundle:
+      status: included
+      dir: station/translation-patches/bs_zelda_dai_3_wa_restella
+      licence: "MIT (repository licence)"
+      files:
+      - name: "BS Zelda no Densetsu - Dai-3-wa (reStella English).bps"
+        format: bps
+        size: 5195
+        sha256: "6f49a71270bd21b72668bdd5c392c777c57094f5d6b99dab95a14e8c1bf8c952"
+        target_size: 1048576
+        catalog_source: bs_bs_zelda_no_densetsu_dai_3_wa
+        source_sha256: "51202594b4cf39c2211ef6db6780e3fcb67222d819ec6f851d456523e6d673ec"
+        output_sha256: "0404477f3e1bea7360f950d8336f7cf81313296a8fcd24ad191f87b7d2881454"
+    notes: >-
+      Our own translation from the Japanese (no fan English consulted): all 56 in-game messages with our bold 8x8
+      capitals over kana tiles, inventory labels and the ZELDA TIME plate redrawn
+      (tools/translate/projects/bs_bs_zelda_no_densetsu_dai_3_wa/build.py). The SoundLink narration was audio and is
+      not covered. Boot-checked in the real BS-X BIOS.
+
   - id: bs_waiwai_check_3_21_krokodyl
     targets:
       - bs_waiwai_check_3_21_saihousou_yuki_no_waiwai_kids_3_16_ban
@@ -1417,11 +1459,6 @@ patches:
       English in the real BS-X BIOS (probe Memory Pack boot, 2026-12-23).
 untranslated:
   # To translate (ours): an English patch exists but reStella cannot keep it (bundle.status excluded on that patch).
-  bs_bs_zelda_no_densetsu_dai_3_wa:
-    text: heavy
-    status: to_translate_ours
-    excluded_patch: bs_zelda_restoration_mottzilla
-    notes: "Adventure with SoundLink narration. The MottZilla restoration is excluded: its IPS carries ~343 KB of restored game data, and it needs the Dai-1-wa rerun dump the catalog lacks."
   bs_dragon_slayer_eiyuu_densetsu:
     text: heavy
     status: to_translate_ours
