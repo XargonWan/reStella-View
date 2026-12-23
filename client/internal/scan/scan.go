@@ -31,6 +31,11 @@ type Hit struct {
 	SHA1   string `json:"sha1"`
 	CRC32  string `json:"crc32"`
 	Size   int    `json:"size"`
+	// A translation made from the user's dump (resolve.Check): Path/Member are the SOURCE file (hash SourceSHA256),
+	// SHA256 is the published result, and Materialize applies the embedded patch PatchSHA256 before handing it out.
+	PatchSHA256  string `json:"patch_sha256,omitempty"`
+	PatchFormat  string `json:"patch_format,omitempty"`
+	SourceSHA256 string `json:"source_sha256,omitempty"`
 }
 
 type cacheRow struct {

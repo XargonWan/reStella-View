@@ -74,7 +74,11 @@ func Check(m station.Manifest, ix *scan.Index, systemDir string) Result {
 		if f.Role == "data" || f.Role == "audio" {
 			continue // an MSU-1 companion: looked for beside the ROM below, never in the hash index
 		}
-		if h, ok := ix.Lookup(f.SHA256); ok {
+		h, ok := ix.Lookup(f.SHA256)
+		if !ok {
+			h, ok = patchSource(m, f, ix)
+		}
+		if ok {
 			if f.ProgramHeader > 0 || f.ProgramBlocks > 0 {
 				p, err := SelectProgram(h, f.ProgramHeader, f.ProgramBlocks)
 				if err != nil {
@@ -153,8 +157,11 @@ func SelectProgram(h scan.Hit, off, blocks int) (scan.Hit, error) {
 }
 
 // Materialize returns a file path the core can read. Zip members go to the cache (basename only, size capped,
-// atomic write); original files are never modified.
+// atomic write); original files are never modified. A translation hit (PatchSHA256) is made here, in the cache.
 func Materialize(h scan.Hit) (string, error) {
+	if h.PatchSHA256 != "" {
+		return materializePatched(h)
+	}
 	if h.Member == "" {
 		return h.Path, nil
 	}

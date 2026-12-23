@@ -28,13 +28,15 @@ def requirements(manifest: dict, local: dict[str, dict], cfg: Config, system_dir
             missing.append({"kind": "download", "name": f["name"]})   # authorised download: resolver, not yet implemented
             continue
         hit = local.get(f["sha256"])
+        if not hit:
+            hit = _patch_source(manifest, f, local)
         if hit and (f.get("program_header") or f.get("program_blocks")):
             try:                                          # one programme of a pack dump: it must be there
-                materialize({**f, "path": hit["path"], "member": hit["member"]})
-            except (ExportError, OSError, KeyError, zipfile.BadZipFile):
+                materialize({**f, **_where(hit)})
+            except (ExportError, OSError, KeyError, ValueError, zipfile.BadZipFile):
                 hit = None
         if hit:
-            files.append({**f, "path": hit["path"], "member": hit["member"]})
+            files.append({**f, **_where(hit)})
         else:
             missing.append({"kind": "rom", "name": f["name"], "title": manifest["title"], "region": manifest.get("region"),
                             "revision": manifest.get("revision"), "sha256": f["sha256"], "sha1": f.get("sha1"),
@@ -50,6 +52,62 @@ def requirements(manifest: dict, local: dict[str, dict], cfg: Config, system_dir
     elif missing:
         status = "download_required"
     return {"status": status, "missing": missing, "files": files}
+
+
+_WHERE = ("path", "member", "patch_sha256", "patch_format", "source_sha256")
+
+
+def _where(hit: dict) -> dict:
+    """Where a manifest file is: a local file (path, member) and, for a translation made from the user's original, the
+    patch to apply (patch_sha256, patch_format) and the original's hash (source_sha256)."""
+    return {k: hit[k] for k in _WHERE if k in hit}
+
+
+def _patched_path(result: str) -> Path:
+    return cache_dir() / "content" / result / "translated.sfc"
+
+
+def _patch_source(manifest: dict, f: dict, local: dict[str, dict]) -> dict | None:
+    """A translation (manifest `patches`) the user has only as the Japanese original: same rule as Go
+    resolve.patchSource. Cheap: hash lookups and one stat; the patch is applied by materialize."""
+    from . import fan_patch
+    for p in manifest.get("patches", []):
+        if p.get("result_sha256") != f["sha256"] or p["format"] not in ("bps", "ips") or not fan_patch.has(p["sha256"]):
+            continue
+        if _patched_path(f["sha256"]).is_file():
+            return {"path": str(_patched_path(f["sha256"])), "member": None}
+        src = local.get(p["applies_to_sha256"])
+        if src:
+            return {"path": src["path"], "member": src["member"], "patch_sha256": p["sha256"],
+                    "patch_format": p["format"], "source_sha256": p["applies_to_sha256"]}
+    return None
+
+
+def _materialize_patched(file_info: dict) -> Path:
+    import hashlib
+    from . import fan_patch
+    from .scan import normalize
+    out = _patched_path(file_info["sha256"])
+    if out.exists():
+        return out
+    src = {"path": file_info["path"], "member": file_info.get("member"), "sha256": file_info["source_sha256"]}
+    data = normalize(materialize(src).read_bytes())
+    if hashlib.sha256(data).hexdigest() != file_info["source_sha256"]:
+        raise ValueError("the original ROM changed since it was scanned")
+    patch = fan_patch.get(file_info["patch_sha256"])
+    if patch is None:
+        raise ValueError("translation patch not available in this launcher")
+    try:
+        res = fan_patch.apply(file_info["patch_format"], patch, data)
+    except (RuntimeError, ValueError) as exc:          # BPS errors are TranslationError (RuntimeError)
+        raise ValueError(f"translation patch failed: {exc}") from exc
+    if hashlib.sha256(res).hexdigest() != file_info["sha256"]:
+        raise ValueError("the translated ROM has an unexpected hash")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_suffix(".part")
+    tmp.write_bytes(res)
+    tmp.replace(out)
+    return out
 
 
 def materialize(file_info: dict) -> Path:
@@ -72,6 +130,8 @@ def materialize(file_info: dict) -> Path:
             tmp.write_bytes(prog)
             tmp.replace(out)
         return out
+    if file_info.get("patch_sha256"):
+        return _materialize_patched(file_info)
     if not file_info.get("member"):
         return Path(file_info["path"])
     safe = os.path.basename(file_info["member"].replace("\\", "/"))

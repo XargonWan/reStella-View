@@ -242,7 +242,10 @@ def build(station: dict, catalog: dict, rows: list[dict], lang: str = "en", tz=N
             m = catalog.get(r["content_id"])
             if not m or m.get("load_mode") == "rom":
                 continue
-            path = str(materialize(r["requirements"]["files"][0]))
+            try:
+                path = str(materialize(r["requirements"]["files"][0]))
+            except (OSError, ValueError):
+                continue      # e.g. a translation whose patch result did not verify: offer nothing rather than crash
             s, e = _tm(r["start"], tz), _tm(r["end"], tz)
             end = end_clock(s, e)
             size = len(open(path, "rb").read())
