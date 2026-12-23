@@ -60,6 +60,41 @@ stays Japanese**: MoonlightAegis' part 3 was made on another dump (source CRC32 
 byte header difference explains it), so it does not apply to the catalog file. The cartridge patches are kept for
 credit and as material for BS ports; none applies to a broadcast dump as is.
 
+### Derived from the user's translated ROMs
+
+The translations imported from the user's collection (`tr_*` with `translation_of`) used to need the translated ROM
+itself. For each of them we derived a BPS from our catalog dump of the Japanese original to the user's translated ROM
+(`tools/derive-patches/`, a small stdlib BPS encoder: unchanged and moved original data become source reads/copies,
+only bytes not found in the original are stored), checked that both the Python and the Go applier rebuild the exact
+translated ROM hash, and wired it into the manifest like the patches above. A user with only the Japanese original now
+gets the English version. These BPS are **not** files published by the authors; each folder's `LICENSE-NOTICE.md`
+says so, credits the translators and carries the notice above.
+
+| translation manifest(s) | patch folder | author(s) | patch bytes | new bytes | output size |
+|---|---|---|---|---|---|
+| `tr_bs_radical_dreamers_le_tresor_interdit` | `bs_radical_dreamers_demiforce_msu1` | Demiforce et al. (v1.4); MSU-1 build author not stated | 348,809 | 103,352 | 3 MiB |
+| `tr_bs_super_mario_usa_power_challenge_part_1`..`_4` | `bs_super_mario_usa_conn_pacnsacdave` | Conn, Duke Serkol (hack 1.1), pacnsacdave (T-En; attribution by file name, CRC not in the DAT) | 4,094 / 4,854 / 4,221 / 4,515 | 1,246-1,771 | 1 MiB |
+| `tr_chrono_trigger_music_library` | `bs_chrono_trigger_music_library_terminus` | Terminus Traduction, Neo Mithrandil | 3,191 | 2,179 | 512 KiB |
+| `tr_dynami_tracer` | `bs_dynami_tracer_krokodyl` | Krokodyl | 85,450 | 67,400 | 1 MiB |
+| `tr_kaizou_choujin_shubibinman_zero` | `bs_shubibinman_zero_svambo` | Svambo, Anonymousse | 65,834 | 14,638 | 1.5 MiB |
+| `tr_koi_wa_balance_tatoeba_k_kun_no_tabou_na_ichinichi_hen` | `bs_koi_wa_balance_krokodyl` | Krokodyl | 52,137 | 45,231 | 1 MiB |
+| `tr_super_aleste` | `bs_super_aleste_tettsui77` | tettsui77 (romhacking.net: Unfinished) | 970 | 533 | 1 MiB |
+| `tr_treasure_conflix` | `bs_treasure_conflix_krokodyl` | Krokodyl | 51,480 | 48,106 | 1 MiB |
+
+"New bytes" = the TargetRead data, the only content not taken from the original. `analyze.py` found none of it in
+the other ROMs of the collection except 448 bytes for Radical Dreamers (its 3 MiB output re-uses the original through
+1.4 MB of source copies; the new 103 KB is the English script, entropy 6.0 bits/byte). MSU-1 companions (`.msu`,
+`.pcm`) are not patchable and stay user-provided. Boot-checked in the real core (snes9x fork, English BS-X BIOS):
+Treasure Conflix from a Memory Pack through the BIOS ("Now loading program..." then the English intro), Shockman Zero
+standalone (title screen "Fan translation by Svambo and Anonymousse", then gameplay), Radical Dreamers standalone
+(English save-slot screen).
+
+Not derived: **BS Fire Emblem: Akaneia Saga** (Darrman; the repository's `LICENCE.TXT` asks for permission before
+any use, so it is excluded until he grants it; derived BPS were 7.0-8.0 KB each), **BS Zelda - Ancient Stone Tablets
+1-4 (MSU-1)** (game-data rule: 415-490 KB of high-entropy new data per chapter that cannot be shown to be the
+translators' own, patches 785-857 KB, over the 512 KiB limit), and BS Zelda Map 1/2 and F-Zero Deluxe (no linked
+Japanese original in the catalog). Their translated ROMs stay user-provided.
+
 ### Excluded (not in the repository)
 
 | patch | reason | title is now |
@@ -91,6 +126,11 @@ The scope is every `station/catalog/bs_*.json` whose `languages` lacks `en` and 
 | no patch found | 148 |
 | ... of which already playable without the language (language-independent.yml) | 36 |
 | ... left for our own patches (text heavy / medium / light / unknown) | 112 (70 / 21 / 15 / 6) |
+
+Outside that scope, the programmes linked in `station/translations.yml` (19 links, 23 `translation_of` manifests
+with the bundled-patch ones): **11 now turn English from the Japanese original alone** with a derived patch, 4 from
+the bundled third-party patches (BS Tantei Club 1-2, the two WaiWai programmes); BS Fire Emblem 1-4 and BS Zelda
+Ancient Stone Tablets 1-4 still need the user's translated ROM (excluded above).
 
 How to read it:
 
