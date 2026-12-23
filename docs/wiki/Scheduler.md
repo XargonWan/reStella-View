@@ -65,5 +65,13 @@ timeline *localised* (`scheduler/restella_scheduler/variants.py`):
   until the first one is released, so the building is empty and shows its `idle` text (News Wall: the news stand).
   Events, replays and overrides keep their editorial times. Japan keeps the relaxed repeat. Changing this re-derives
   the World weeks that are not over (revision + 1); finished weeks stay as published.
+- **Small-pool rule (World only)**: a building whose World rotation has fewer than `WORLD_SMALL_POOL` (8) titles
+  (interludes and series parts not counted) would loop them every 10-20 minutes all week (2026-W52 before the rule:
+  Calculator Building 1008 entries of one title, Police Box and Bagpotamia Temple 504 entries of two). There every
+  programme airs for at least `WORLD_MIN_PROGRAMME` (60 min; the BS-X download window is longer, the game is the
+  same) and obeys the magazine gap above (8 h between airings of a title in its building, so at most three a day);
+  the rest of the day is station filler and the building shows its `idle` text. Deterministic (same seed, same file);
+  buildings with 8+ titles and Japan keep native lengths. More English content in a building lifts it out of the rule
+  with no code change.
 
 Files: `station/schedules/jp/` (base) and `station/schedules/world/` (derived).
