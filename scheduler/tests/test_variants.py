@@ -165,6 +165,49 @@ def test_japan_keeps_the_relaxed_repeat_for_magazines(data):
     assert close > 0, "the cap is World-only: Japan may repeat a magazine within 8 h"
 
 
+def _airings(w, cid):
+    return [e for e in w["entries"] if e["content_id"] == cid and e["source"] == "auto"]
+
+
+def test_world_small_pool_gets_long_programmes_a_daily_cap_and_idle_filler(data):
+    """Two English titles in the only building: without the rule World loops them every 20 min all week."""
+    from datetime import timedelta
+    st, cat, ev = _setup(data)
+    doc, _ = g.generate_week(st, cat, ev, WEEK)
+    w = V.localize(doc, cat, st, WORLD)
+    assert g.check_schedule(w, cat) == []
+    for cid in ("demo_orbit_racer", "demo_comet_quest"):
+        rows = _airings(w, cid)
+        assert rows, cid
+        for e in rows:
+            assert L.parse_utc(e["end"]) - L.parse_utc(e["start"]) >= g.WORLD_MIN_PROGRAMME
+        for a, b in zip(rows, rows[1:]):
+            assert L.parse_utc(b["start"]) - L.parse_utc(a["end"]) >= timedelta(hours=8)
+        days: dict = {}
+        for e in rows:
+            days[e["start"][:10]] = days.get(e["start"][:10], 0) + 1
+        assert max(days.values()) <= 3
+    assert any(e["source"] == "filler" for e in w["entries"])
+    assert json.dumps(w, sort_keys=True) == json.dumps(V.localize(doc, cat, st, WORLD), sort_keys=True)
+
+
+def test_world_large_pool_and_japan_keep_native_lengths(data, monkeypatch):
+    st, cat, ev = _setup(data)
+    doc, _ = g.generate_week(st, cat, ev, WEEK)
+    assert V.localize(doc, cat, st, JP)["entries"] == [dict(e) for e in doc["entries"]]
+    short = [e for e in doc["entries"] if e["content_id"] == "demo_orbit_racer" and e["source"] == "auto"]
+    assert short and all(L.parse_utc(e["end"]) - L.parse_utc(e["start"]) == timedelta_min(20) for e in short)
+    monkeypatch.setattr(g, "WORLD_SMALL_POOL", 2)
+    w = V.localize(doc, cat, st, WORLD)
+    assert all(L.parse_utc(e["end"]) - L.parse_utc(e["start"]) == timedelta_min(20)
+               for e in _airings(w, "demo_orbit_racer"))
+
+
+def timedelta_min(n):
+    from datetime import timedelta
+    return timedelta(minutes=n)
+
+
 def test_live_catalog_languages_and_bios_table():
     station = L.load_station(L.__file__ and __import__("pathlib").Path(__file__).resolve().parents[2])
     ids = {b["id"] for b in station["bios"]}

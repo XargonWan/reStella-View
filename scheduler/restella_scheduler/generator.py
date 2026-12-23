@@ -204,6 +204,12 @@ def _autoschedulable(m: dict) -> bool:
 # otherwise fill its building all week. Japan is unaffected.
 WORLD_CAPPED_CATEGORIES = ("magazine",)
 WORLD_MAGAZINE_GAP = timedelta(hours=8)
+# World small-pool rule (docs/wiki/Scheduler.md): a building whose World pool has fewer than WORLD_SMALL_POOL titles
+# would otherwise loop them every 10-20 minutes all week (Calculator Building: one title, 1008 entries). There every
+# programme lasts at least WORLD_MIN_PROGRAMME and obeys the same 8 h gap as magazines (at most three a day); the rest
+# of the day is station filler, so the building shows its idle text. Japan is unaffected.
+WORLD_SMALL_POOL = 8
+WORLD_MIN_PROGRAMME = timedelta(minutes=60)
 
 
 class _Filler:
@@ -214,16 +220,25 @@ class _Filler:
         self.ignore_season, self.fallback_only = ignore_season, fallback_only
         self.last_end: dict[str, datetime] = {}
         self.prev_category: str | None = None
+        pool = [cid for cid, m in catalog.items() if item_slot(m, default_slot) == slot and _autoschedulable(m)
+                and m.get("category") != "interlude" and m.get("scheduling", {}).get("weight", 1) > 0
+                and "series" not in m.get("scheduling", {})]
+        self.small = bool(station.get("_world")) and 0 < len(pool) < WORLD_SMALL_POOL
 
     def note(self, e: dict) -> None:
         self.last_end[e["content_id"]] = parse_utc(e["end"])
         self.prev_category = e["category"]
 
+    def length(self, m: dict) -> timedelta:
+        """Airing length: the programme's own duration, stretched to WORLD_MIN_PROGRAMME in a small World pool."""
+        d = m["duration_minutes"] * MIN
+        return max(d, WORLD_MIN_PROGRAMME) if self.small else d
+
     def _world_held(self, m: dict, now: datetime) -> bool:
-        """World only: a magazine may air again in its slot only WORLD_MAGAZINE_GAP after its last airing (at most three
-        times a day, the World 8 h repeat). Unlike min_repeat_hours this is never relaxed: with few English magazines
-        the slot airs the filler instead, so the building shows its idle text (News Wall: the news stand)."""
-        if not self.st.get("_world") or m.get("category") not in WORLD_CAPPED_CATEGORIES:
+        """World only: a magazine (or any title of a small-pool slot) may air again in its slot only WORLD_MAGAZINE_GAP
+        after its last airing (at most three times a day, the World 8 h repeat). Unlike min_repeat_hours this is never
+        relaxed: the slot airs the filler instead, so the building shows its idle text (News Wall: the news stand)."""
+        if not self.st.get("_world") or not (self.small or m.get("category") in WORLD_CAPPED_CATEGORIES):
             return False
         last = self.last_end.get(m["id"])
         return last is not None and now - last < WORLD_MAGAZINE_GAP
@@ -255,7 +270,7 @@ class _Filler:
                 continue                      # series parts only air in their consecutive blocks
             if self.fallback_only and not sc.get("fallback_eligible"):
                 continue
-            if m["duration_minutes"] * MIN > remaining:
+            if self.length(m) > remaining:
                 continue
             if not self.ignore_season and not _in_season(m, now):
                 continue
@@ -355,7 +370,7 @@ def _fill(fl: _Filler, filler_item: dict, a: datetime, b: datetime) -> list[dict
             out.append(e); fl.note(e)
             cur = seg_b
             continue
-        end = cur + m["duration_minutes"] * MIN
+        end = cur + fl.length(m)
         extra = {"daypart": dp["id"]} if dp else {}
         e = _entry(m, cur, end, "auto", fl.slot, **extra)
         out.append(e); fl.note(e)
