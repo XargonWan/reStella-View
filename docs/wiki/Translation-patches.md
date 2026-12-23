@@ -124,13 +124,13 @@ English BS-X BIOS (`client/cmd/probe -pack`), against the unpatched dump booting
 
 | patch | why it does not apply |
 |---|---|
-| ActRaiser (Aeon Genesis) | rewrites the BS header and the 0xFFB0 block; patched (also with the BS header restored) the pack starts and falls back to the town |
+| ActRaiser (Aeon Genesis) | now aired (2026-12-23) through the derived BPS `bs_actraiser_aeon_genesis_derived`: with the BS header block 0x7FB0-0x7FDF put back AND the checksum recomputed it boots in English (the earlier run had kept a stale checksum) |
 | Cho Aniki (Stardust Crusaders) | BPS for the 2 MiB cartridge (CRC32 `70f5d440`) writing 2.5 MiB; the BS file is a different 1 MiB dump |
-| Cu-On-Pa SFC (Aeon Genesis) | headered cartridge patch; patched the pack falls back to the town (unpatched: title screen) |
+| Cu-On-Pa SFC (Aeon Genesis) | headered cartridge patch; rechecked with header restore + checksum fix: boots to the title and mode menu, then a black screen where the Japanese dump shows its tutorial (some records write text over code bytes of the BS build: the layouts differ, a re-based patch is needed) |
 | Super Nazo Puyo (Momochi) | cartridge patch; patched the pack falls back to the town (unpatched: title and play) |
 | Sutte Hakkun (Raccoon Sam, Veal Gins) | 3 MiB cartridge vs 1 MiB broadcasts; on the cartridge it rebuilds the circulating pre-patched `Sutte Hakkun (EPv1.0).sfc` exactly |
 | I Love Golf! O.B. Club (Dynamic-Designs) | made on another BS dump and grows the ROM to 1.5 MiB, more than a 1 MiB Memory Pack ("no stored data") |
-| Sutte Hakkun BS2 menu patch (sl1me) | made on another 10-08 dump; patched the pack falls back to the town |
+| Sutte Hakkun BS2 menu patch (sl1me) | made on another 10-08 dump; with the checksum recomputed it boots (rechecked 2026-12-23), not wired until the translated save/load menu is seen in a run |
 
 They are the base for our own BS ports (same script, new offsets). Largest IPS literal records: ActRaiser 22,386 bytes,
 Golf 24,406, Super Nazo Puyo 19,162, Sutte Hakkun 12,480, Cu-On-Pa 496, sl1me 95 (all under the 64 KiB rule). Triforce

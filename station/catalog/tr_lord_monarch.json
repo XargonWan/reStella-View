@@ -1,0 +1,58 @@
+{
+  "protocol_version": 1,
+  "id": "tr_lord_monarch",
+  "title": "Lord Monarch (English)",
+  "description": "Fan English translation by Gan. Made on the user's own Japanese dump with a patch reStella derived from the author's cartridge patch (station/translation-patches/bs_lord_monarch_gan_derived). The ROM itself is never distributed.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview",
+    "translation"
+  ],
+  "duration_minutes": 20,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "languages": [
+    "en"
+  ],
+  "files": [
+    {
+      "role": "rom",
+      "name": "Lord Monarch (Japan) [T-En] (BS).sfc",
+      "size": 524288,
+      "sha256": "2434913d0e759f23fb910b8369741985dadc83e3861f6413c73f4158f022b178",
+      "sha1": "a21daa8bc334dbd5816816cb3afbd0a8204fcd94",
+      "crc32": "464a8dba",
+      "source": "user_provided"
+    }
+  ],
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original broadcast dump supplied by the user, patched on the user's machine; matched and verified by hash only.",
+  "scheduling": {
+    "slot": "game_museum",
+    "weight": 1.0,
+    "min_repeat_hours": 3,
+    "fallback_eligible": false,
+    "auto": false
+  },
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "translation_of": "bs_lord_monarch",
+  "patches": [
+    {
+      "id": "bs_lord_monarch_gan_derived",
+      "format": "bps",
+      "sha256": "7efdb1ebd1f3e19b74eb1664b41c0768ef35350f62fa9eb0ff2f1bf5c17d298f",
+      "url": "https://github.com/XargonWan/reStella-View/blob/main/station/translation-patches/bs_lord_monarch_gan_derived/Lord%20Monarch%20English%20%28BS%2C%20derived%29.bps",
+      "license": "No licence found (see station/translation-patches/bs_lord_monarch_gan_derived/LICENSE-NOTICE.md)",
+      "applies_to_sha256": "47331fabd782e61ffafdf28eac134a88d0e4c377a87524e469291aef9c7f4254",
+      "result_sha256": "2434913d0e759f23fb910b8369741985dadc83e3861f6413c73f4158f022b178"
+    }
+  ]
+}

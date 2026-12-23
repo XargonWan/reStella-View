@@ -275,7 +275,7 @@ patches:
       status: included
       dir: station/translation-patches/bs_sutte_hakkun_bs2_sl1me
       licence: "No licence found"
-      reason: "Does not apply to the catalog dump (another 10-08 dump): the patched pack starts and falls back to the BS-X town in the real BIOS (probe -pack, 2026-12-23); the unpatched dump boots."
+      reason: "Made on another 10-08 dump. Rechecked 2026-12-23: with the BS checksum recomputed the patched pack boots and reaches the controls screen in the real BIOS (the earlier fallback to the town was the stale checksum); not wired yet because its only change, the save/load menu, was not reached in the scripted run."
       files:
       - name: "SUCK.IPS"
         format: ips
@@ -371,7 +371,7 @@ patches:
       status: included
       dir: station/translation-patches/sfc_actraiser_aeon_genesis
       licence: "No licence found"
-      reason: "Does not apply to the BS dump: the patched pack (also with the BS header restored) starts and falls back to the BS-X town in the real BIOS (probe -pack, 2026-12-23); the unpatched dump boots."
+      reason: "Targets the cartridge; on the BS dump it works through the derived BPS bs_actraiser_aeon_genesis_derived (BS header restored + checksum fixed; the earlier failed run kept a stale checksum)."
       files:
       - name: "actraiser.ips"
         format: ips
@@ -678,7 +678,7 @@ patches:
         format: ips
         size: 96796
         sha256: "16cf2c32c8a92687ca442661ed85751b8f4e3f37bd3ab5c51112ccc4c5baa56c"
-    notes: "Hand translation (the author states no AI). The BS file is 512 KiB."
+    notes: "Hand translation (the author states no AI). The BS file is 512 KiB (HiROM header at 0xFFB0). Aired through the derived BPS bs_lord_monarch_gan_derived (BS header restored, checksum fixed). The pack seemed not to boot in probe because probe and libretro.LoadBSX replaced any Memory Pack image smaller than 1 MiB with a blank pack; padded to 1 MiB with 0xFF, both the Japanese and the English dump boot."
 
   - id: sfc_dragon_slayer_game_translate
     targets: [bs_dragon_slayer_eiyuu_densetsu]
@@ -767,7 +767,7 @@ patches:
       status: included
       dir: station/translation-patches/sfc_cu_on_pa_aeon_genesis
       licence: "No licence found"
-      reason: "Does not apply to the BS dump: patched (headered as the readme asks) it starts and falls back to the BS-X town in the real BIOS (probe -pack, 2026-12-23); the unpatched dump boots to its title."
+      reason: "Does not apply to the BS dump: rechecked 2026-12-23 with the BS header restored and the checksum fixed (header offset -512 as the readme asks): the pack now boots to the title and mode menu, then the screen stays black where the Japanese dump starts its tutorial text. Some records overwrite code bytes of the BS dump with text (e.g. 'UNUSED ' at 0x20240), so the BS build's layout differs from the cartridge's; it needs a re-based patch."
       files:
       - name: "cuonpa.ips"
         format: ips
@@ -1259,7 +1259,8 @@ patches:
     notes: >-
       The cartridge patch sfc_albert_odyssey_krom writes the same bytes on the BS dump; it only failed in the BIOS because the result kept
       a cartridge header / stale BS checksum. With the BS header restored and the checksum recomputed the pack boots in
-      English in the real BS-X BIOS (probe Memory Pack boot, 2026-12-23).
+      English in the real BS-X BIOS (probe Memory Pack boot, 2026-12-23). Kept for the record; tr_albert_odyssey now airs
+      bs_albert_odyssey_unknown_derived, which contains this patch and translates more text.
   - id: bs_super_nazo_puyo_momochi_derived
     targets: [bs_super_nazo_puyo_rulue_no_roux]
     name: "Super Nazo Puyo: Rulue's Roux (Satellaview dump, derived)"
@@ -1315,7 +1316,7 @@ patches:
   - id: bs_albert_odyssey_unknown_derived
     targets: [bs_albert_odyssey]
     name: "Albert Odyssey (English), translator unknown (Satellaview dump, derived)"
-    authors: ["unknown (as found: CDRomance 'Albert Odyssey (English)')"]
+    authors: ["krom (Peter Lemon) (base translation, contained byte for byte)", "unknown (completion; as found: CDRomance 'Albert Odyssey (English)')"]
     url: "https://cdromance.com"
     format: bps
     base: bs_dump
@@ -1342,7 +1343,78 @@ patches:
         output_sha256: "5a08a2b221f17a848781ffaec94a73fef288f6f4c76cf7b7d8fe51e1481ac3db"
     notes: >-
       Included under the user rule for patches with no licence and no stated author. Differs from krom's patch; boots in
-      English in the real BIOS. Not yet wired: tr_albert_odyssey keeps krom's derived patch.
+      English in the real BIOS. Aired by tr_albert_odyssey since 2026-12-23: it contains krom's patch (6,534 of its 6,538
+      changed bytes are identical) plus ~47 KB more (relocated script in bank 0, text in banks 0x0D-0x0F), so it is
+      krom's translation completed by someone else. Real-BIOS run (probe, 35,000 frames: prologue, 'Ten years later',
+      home, village, church) showed English on every text box for both patches; no Japanese line was reached.
+  - id: bs_actraiser_aeon_genesis_derived
+    targets: [bs_actraiser]
+    name: "ActRaiser (Aeon Genesis) (Satellaview dump, derived)"
+    authors: ["Aeon Genesis", "Ian Kelley"]
+    url: "https://www.romhacking.net/translations/1063/"
+    format: bps
+    base: bs_dump
+    source_rom:
+      name: "the catalog dump (patch derived by reStella: the author's cartridge patch applied, BS header restored, checksum fixed)"
+      crc32: "6b5f9845"
+    source_matches_catalog: "yes"
+    licence: "none found (as sfc_actraiser_aeon_genesis)"
+    redistribution: not_stated
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    bundle:
+      status: included
+      dir: station/translation-patches/bs_actraiser_aeon_genesis_derived
+      licence: "No licence found"
+      files:
+      - name: "Actraiser English (BS, derived).bps"
+        format: bps
+        size: 61377
+        sha256: "047421cd482a5c9ede8dfc95c5c8eefd80dcfb8caf599b252fc25b63117025c9"
+        target_size: 1048576
+        catalog_source: bs_actraiser
+        source_sha256: "9de3d593b8bfe7f22f45b514bb4de5319e08eee8f1baa09d60a032e8ea40858b"
+        output_sha256: "96b4104fe1a7603bfbeadebfecc1c0c7bf3d8072a2a8578c8ec34991a5c9e610"
+        notes: "derived: 59219 changed bytes, BS header restored, checksum fixed"
+    notes: >-
+      The cartridge patch sfc_actraiser_aeon_genesis writes its bytes on the BS dump; it only failed in the BIOS because the result kept
+      the cartridge header bytes / a stale BS checksum. With the BS header restored and the checksum recomputed the pack boots in
+      English in the real BS-X BIOS (probe Memory Pack boot, 2026-12-23).
+  - id: bs_lord_monarch_gan_derived
+    targets: [bs_lord_monarch]
+    name: "Lord Monarch (English Translation) (Satellaview dump, derived)"
+    authors: ["Gan"]
+    url: "https://romhackplaza.org/translations/lord-monarch-english-translation-super-nintendo"
+    format: bps
+    base: bs_dump
+    source_rom:
+      name: "the catalog dump (patch derived by reStella: the author's cartridge patch applied, BS header restored, checksum fixed)"
+      crc32: "d3dedfcc"
+    source_matches_catalog: "yes"
+    licence: "none found (as sfc_lord_monarch_gan)"
+    redistribution: not_stated
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    bundle:
+      status: included
+      dir: station/translation-patches/bs_lord_monarch_gan_derived
+      licence: "No licence found"
+      files:
+      - name: "Lord Monarch English (BS, derived).bps"
+        format: bps
+        size: 23996
+        sha256: "7efdb1ebd1f3e19b74eb1664b41c0768ef35350f62fa9eb0ff2f1bf5c17d298f"
+        target_size: 524288
+        catalog_source: bs_lord_monarch
+        source_sha256: "47331fabd782e61ffafdf28eac134a88d0e4c377a87524e469291aef9c7f4254"
+        output_sha256: "2434913d0e759f23fb910b8369741985dadc83e3861f6413c73f4158f022b178"
+        notes: "derived: 17713 changed bytes, BS header restored, checksum fixed"
+    notes: >-
+      The cartridge patch sfc_lord_monarch_gan writes its bytes on the BS dump; it only failed in the BIOS because the result kept
+      the cartridge header bytes / a stale BS checksum. With the BS header restored and the checksum recomputed the pack boots in
+      English in the real BS-X BIOS (probe Memory Pack boot, 2026-12-23).
 untranslated:
   # To translate (ours): an English patch exists but reStella cannot keep it (bundle.status excluded on that patch).
   bs_bs_zelda_no_densetsu_dai_3_wa:

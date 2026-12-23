@@ -1,0 +1,58 @@
+{
+  "protocol_version": 1,
+  "id": "tr_actraiser",
+  "title": "Actraiser (English)",
+  "description": "Fan English translation by Aeon Genesis (Ian Kelley). Made on the user's own Japanese dump with a patch reStella derived from the author's cartridge patch (station/translation-patches/bs_actraiser_aeon_genesis_derived). The ROM itself is never distributed.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview",
+    "translation"
+  ],
+  "duration_minutes": 20,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "languages": [
+    "en"
+  ],
+  "files": [
+    {
+      "role": "rom",
+      "name": "Actraiser (Japan) [T-En] (BS).sfc",
+      "size": 1048576,
+      "sha256": "96b4104fe1a7603bfbeadebfecc1c0c7bf3d8072a2a8578c8ec34991a5c9e610",
+      "sha1": "ed950fa3599e397d05ae42b8203fa1043a51c205",
+      "crc32": "7cdd7614",
+      "source": "user_provided"
+    }
+  ],
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original broadcast dump supplied by the user, patched on the user's machine; matched and verified by hash only.",
+  "scheduling": {
+    "slot": "game_museum",
+    "weight": 1.0,
+    "min_repeat_hours": 3,
+    "fallback_eligible": false,
+    "auto": false
+  },
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "translation_of": "bs_actraiser",
+  "patches": [
+    {
+      "id": "bs_actraiser_aeon_genesis_derived",
+      "format": "bps",
+      "sha256": "047421cd482a5c9ede8dfc95c5c8eefd80dcfb8caf599b252fc25b63117025c9",
+      "url": "https://github.com/XargonWan/reStella-View/blob/main/station/translation-patches/bs_actraiser_aeon_genesis_derived/Actraiser%20English%20%28BS%2C%20derived%29.bps",
+      "license": "No licence found (see station/translation-patches/bs_actraiser_aeon_genesis_derived/LICENSE-NOTICE.md)",
+      "applies_to_sha256": "9de3d593b8bfe7f22f45b514bb4de5319e08eee8f1baa09d60a032e8ea40858b",
+      "result_sha256": "96b4104fe1a7603bfbeadebfecc1c0c7bf3d8072a2a8578c8ec34991a5c9e610"
+    }
+  ]
+}
