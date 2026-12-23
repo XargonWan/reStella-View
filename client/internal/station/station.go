@@ -352,10 +352,7 @@ func load(l *loader, now time.Time, opt Options) (*Data, error) {
 			d.Variants = append(d.Variants, id)
 		}
 		sort.Strings(d.Variants)
-		biosLang := ""
-		if d.Bios != nil {
-			biosLang = d.Bios.Language
-		}
+		biosLang := BiosLanguage(d.Bios, opt.BIOSTranslation)
 		lang := opt.Lang
 		if lang == "" || lang == "en" { // "en" is the config default, not a statement: the environment may say Japanese
 			if env := SystemLanguage(); env != "" {

@@ -172,7 +172,7 @@ func (g *Game) refresh(network bool) bool {
 	g.mu.Unlock()
 	go func() {
 		now := time.Now().UTC()
-		d, err := station.LoadWith(g.cfg.BaseURL, now, network, station.Options{Setting: g.cfg.ScheduleVariant, Climate: g.cfg.Climate, Lang: g.cfg.Lang, SystemDir: g.systemDir()})
+		d, err := station.LoadWith(g.cfg.BaseURL, now, network, station.Options{Setting: g.cfg.ScheduleVariant, Climate: g.cfg.Climate, Lang: g.cfg.Lang, SystemDir: g.systemDir(), BIOSTranslation: g.cfg.BIOSTranslation})
 		if err == nil {
 			g.ix.Scan(g.cfg.EffectiveRomDirs())
 		}

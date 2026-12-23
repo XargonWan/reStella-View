@@ -63,6 +63,9 @@ type Config struct {
 	Climate string `json:"climate"`
 	// NoBIOSPatches turns off the in-memory BIOS text fixes (package biospatch); they are on by default.
 	NoBIOSPatches bool `json:"no_bios_patches"`
+	// BIOSTranslation: "auto" or "" (a Japanese BIOS with a known fan translation boots in English when the schedule
+	// is World), "on" or "off". The patch is downloaded from its author's site, never bundled (biospatch.Translate).
+	BIOSTranslation string `json:"bios_translation"`
 	// RomM: the user's own server and the client API token obtained by pairing (a secret: config.json is 0600).
 	RommURL   string `json:"romm_url"`
 	RommToken string `json:"romm_token"`

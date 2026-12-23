@@ -326,7 +326,7 @@ func (g *Game) drawSlotCard(dst *ebiten.Image, d *station.Data, i int, id string
 			c := statusColor(res.Status)
 			if res.Status == resolve.Ready {
 				if m.LoadMode == "rom" {
-					label, c = standaloneLabel(g.townOptions().Extended), colOrange
+					label, c = standaloneLabel(!g.bridgeOff), colOrange
 				} else {
 					label = "BS-X files ready"
 				}

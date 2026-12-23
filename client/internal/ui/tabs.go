@@ -124,6 +124,7 @@ func (g *Game) drawTabBody(dst *ebiten.Image, d *station.Data, x0, w, y, btnW fl
 		y = g.drawVariantRow(dst, d, x0, w, y+6, btnW)
 		y = g.drawClimateRow(dst, d, x0, w, y, btnW)
 		y = g.drawBIOSPatchRow(dst, x0, w, y, btnW)
+		y = g.drawTranslationRow(dst, d, x0, w, y, btnW)
 		return g.drawRommRow(dst, x0, w, y, btnW)
 	case tabLibrary:
 		return g.drawLibrary(dst, d, x0, w, y)
@@ -245,6 +246,64 @@ func (g *Game) drawBIOSPatchRow(dst *ebiten.Image, x0, w, y, btnW float64) float
 	drawText(dst, act, r.x+r.w/2-textWidth(act, 14, true)/2, r.y+6, 14, colGold, true)
 	g.addBtn(r, g.toggleBIOSPatches)
 	return y + float64(len(ls))*18 + 22
+}
+
+// drawTranslationRow: "English BIOS (fan translation)". Auto = on for the World schedule, off for Japan. It only acts on
+// a Japanese BIOS whose hash has a known fan translation; the patch is fetched from its author's site and credited.
+func (g *Game) drawTranslationRow(dst *ebiten.Image, d *station.Data, x0, w, y, btnW float64) float64 {
+	drawText(dst, "ENGLISH BIOS (FAN TRANSLATION)", x0, y, 16, colGold, true)
+	y += 26
+	variant := ""
+	if d != nil {
+		variant = d.Variant
+	}
+	on := station.TranslationOn(g.cfg.BIOSTranslation, variant)
+	setting := g.cfg.BIOSTranslation
+	if setting == "" {
+		setting = "auto"
+	}
+	s := "Off: a Japanese BS-X BIOS runs in Japanese"
+	state, col := "OFF", colOrange
+	if on {
+		s, state, col = "On: a Japanese BS-X BIOS boots in English (LuigiBlood's fan translation + Anti-DRM, downloaded from the BS-X Project; your file is not changed)", "ON", colGreen
+	}
+	if setting == "auto" {
+		s += " [auto: on for World, off for Japan]"
+	}
+	ls := wrap(s, 15, w-btnW-70, false, 4)
+	for i, ln := range ls {
+		drawText(dst, ln, x0+40, y+float64(i)*18, 15, colFG, false)
+	}
+	drawText(dst, state, x0, y, 15, col, true)
+	r := rect{x0 + w - btnW, y - 4, btnW, 30}
+	fillRect(dst, r.x, r.y, r.w, r.h, colPanel2)
+	strokeRect(dst, r.x, r.y, r.w, r.h, colGold)
+	act := "Set: " + nextTranslationSetting(setting)
+	drawText(dst, act, r.x+r.w/2-textWidth(act, 14, true)/2, r.y+6, 14, colGold, true)
+	g.addBtn(r, g.cycleTranslation)
+	return y + float64(len(ls))*18 + 22
+}
+
+func nextTranslationSetting(s string) string {
+	switch s {
+	case "on":
+		return "off"
+	case "off":
+		return "auto"
+	}
+	return "on"
+}
+
+// cycleTranslation saves auto -> on -> off; the variant may follow it (auto rule), so the data is reloaded.
+func (g *Game) cycleTranslation() {
+	cur := g.cfg.BIOSTranslation
+	if cur == "" {
+		cur = "auto"
+	}
+	g.cfg.BIOSTranslation = nextTranslationSetting(cur)
+	_ = g.cfg.Save()
+	g.say("English BIOS: %s (enter the town again to apply)", g.cfg.BIOSTranslation)
+	g.refreshWhenIdle(true)
 }
 
 // toggleBIOSPatches saves the setting; it takes effect the next time the town is entered (or reset).

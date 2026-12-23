@@ -6,6 +6,8 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+
+	"github.com/XargonWan/reStella-View/client/internal/biospatch"
 )
 
 // BiosInfo is one row of the station's BS-X BIOS table (hashes only; reStella never distributes the files).
@@ -25,6 +27,33 @@ type Options struct {
 	SystemDir string // where to look for the BS-X BIOS
 	Climate   string // town seasons: auto (OS timezone) | northern | southern | tropical (see season.go)
 	Zone      string // IANA zone for the auto climate; "" = LocalZone()
+	// BIOSTranslation is the "English BIOS (fan translation)" setting (auto|on|off, "" = auto). Unless it is "off", a
+	// Japanese BIOS that has a known fan translation counts as English for the automatic variant choice, because the
+	// client will boot it translated; with "off" (or schedule "jp") it stays Japanese.
+	BIOSTranslation string
+}
+
+// BiosLanguage is the language the BIOS will speak when booted: a Japanese BIOS with a known fan translation counts
+// as English unless the translation setting is "off". "" when b is nil (unknown hash: no language information).
+func BiosLanguage(b *BiosInfo, translation string) string {
+	if b == nil {
+		return ""
+	}
+	if b.Language == "ja" && translation != "off" && biospatch.TranslationFor(b.SHA256) != nil {
+		return "en"
+	}
+	return b.Language
+}
+
+// TranslationOn says whether the fan translation is applied for this setting and schedule variant.
+func TranslationOn(setting, variant string) bool {
+	switch setting {
+	case "on":
+		return true
+	case "off":
+		return false
+	}
+	return variant == "world"
 }
 
 // SystemLanguage is the two-letter language of the environment, "" when unknown.

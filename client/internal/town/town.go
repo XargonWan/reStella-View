@@ -37,11 +37,32 @@ type Options struct {
 	// NoBIOSPatches boots the user's BIOS exactly as it is, without the project's in-memory text patches
 	// (package biospatch; Settings "BIOS text fixes").
 	NoBIOSPatches bool
+	// BIOSTranslation turns a Japanese BIOS with a known fan translation into the English one in memory
+	// (biospatch.Translate; Settings "English BIOS (fan translation)"). The patch is downloaded into CacheDir.
+	BIOSTranslation bool
+	CacheDir        string
+	// Note, when set, receives a line for the user about the fan translation (applied, or why the original boots).
+	Note func(string)
 }
 
-// BootBIOS returns the bytes to write as the content to boot: the user's BIOS with the matching biospatch patches
-// applied (unless opt.NoBIOSPatches). The user's own file is never written.
+// BootBIOS returns the bytes to write as the content to boot: the user's BIOS, turned into English by its fan
+// translation when opt.BIOSTranslation asks for it and one is known for its hash, then with the matching biospatch
+// text fixes (unless opt.NoBIOSPatches). Any failure keeps the previous bytes. The user's own file is never written.
 func BootBIOS(bios []byte, opt Options) []byte {
+	note := func(s string) {
+		if opt.Note != nil {
+			opt.Note(s)
+		}
+	}
+	if opt.BIOSTranslation && biospatch.TranslationFor(biospatch.SHA256(bios)) != nil {
+		out, t, err := biospatch.Translate(bios, opt.CacheDir)
+		if err != nil {
+			note("English BIOS not applied (" + err.Error() + "): booting your Japanese BIOS as it is")
+		} else {
+			bios = out
+			note("English BIOS: " + t.Name + ", " + t.Credit)
+		}
+	}
 	if opt.NoBIOSPatches {
 		return bios
 	}

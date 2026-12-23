@@ -2,6 +2,7 @@ package ui
 
 import (
 	"github.com/XargonWan/reStella-View/client/internal/bsx"
+	"github.com/XargonWan/reStella-View/client/internal/config"
 	"github.com/XargonWan/reStella-View/client/internal/resolve"
 	"github.com/XargonWan/reStella-View/client/internal/station"
 	"github.com/XargonWan/reStella-View/client/internal/town"
@@ -26,7 +27,13 @@ func bridgeCapable(c interface {
 
 // townOptions is what this client asks the town to offer.
 func (g *Game) townOptions() town.Options {
-	return town.Options{Extended: !g.bridgeOff, NoBIOSPatches: g.cfg.NoBIOSPatches}
+	variant := ""
+	if d := g.snapshot(); d != nil {
+		variant = d.Variant
+	}
+	return town.Options{Extended: !g.bridgeOff, NoBIOSPatches: g.cfg.NoBIOSPatches,
+		BIOSTranslation: station.TranslationOn(g.cfg.BIOSTranslation, variant), CacheDir: config.Sub("cache"),
+		Note: func(s string) { g.say("%s", s) }}
 }
 
 // checkSelection runs after every frame of the town: a marker that has started is acted on once.
