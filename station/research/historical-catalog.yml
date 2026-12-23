@@ -5,7 +5,7 @@
 #       569 dumps. `dumped` = at least one No-Intro entry; `nointro_entries` = how many.
 #   KB  satella.kirara.st/kabe daily guides 1995-06 .. 1997-03 (fan transcription, may be incomplete).
 #   GB  god-bird.net research/satella* (originals, SoundLink, demos, Best Selection, voice shows, magazines).
-#   TP  station/translation-patches.yml, station/catalog/tr_*.json, retrogametalk saved pages (~/Downloads/ips/pages),
+#   TP  station/translation-patches.yml, station/catalog/tr_*.json, retrogametalk saved pages (/run/media/xargon/Cinema 4/satella/ips/pages),
 #       krokodyl.github.io, project.satellaview.org.
 # Fields
 #   type            soundlink_game | game (original) | soundlink_magazine | voice_programme (radio show with a magazine)
