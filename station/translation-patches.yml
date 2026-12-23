@@ -1271,6 +1271,37 @@ patches:
     bundle:
       status: excluded
       reason: "Game-data rule (same check as bs_zelda_restoration_mottzilla): a BPS derived from our closest dump (Dai-3-wa, 1 MiB) to this 2 MiB ROM must store 82,144 new high-entropy bytes (7.0 bits/byte; 102,595 from Map 2 Dai-4-wa, 277,451 from Inishie Dai-1-wa) and doubles the ROM: a rebuilt/restored ROM, not only a translation, and over a 1 MiB Memory Pack. Nothing kept."
+  - id: bs_albert_odyssey_unknown_derived
+    targets: [bs_albert_odyssey]
+    name: "Albert Odyssey (English), translator unknown (Satellaview dump, derived)"
+    authors: ["unknown (as found: CDRomance 'Albert Odyssey (English)')"]
+    url: "https://cdromance.com"
+    format: bps
+    base: bs_dump
+    source_rom:
+      name: "the catalog dump (BPS derived by reStella from the user's pre-patched ROM, BS header restored, checksum fixed)"
+      crc32: "0e89fa41"
+    source_matches_catalog: "yes"
+    licence: "none found"
+    redistribution: not_stated
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    bundle:
+      status: included
+      dir: station/translation-patches/bs_albert_odyssey_unknown_derived
+      licence: "No licence found"
+      files:
+      - name: "Albert Odyssey English (unknown translator, BS, derived).bps"
+        format: bps
+        size: 66546
+        sha256: "52cd5941e75b6c55b09a3a47d1356b101fb8d7e4b876ccce6c4b838ffbfab461"
+        catalog_source: bs_albert_odyssey
+        source_sha256: "0630875957b22898120ce51a5c7f5212e4ac68f81a52e952ecd40a5c732a5968"
+        output_sha256: "5a08a2b221f17a848781ffaec94a73fef288f6f4c76cf7b7d8fe51e1481ac3db"
+    notes: >-
+      Included under the user rule for patches with no licence and no stated author. Differs from krom's patch; boots in
+      English in the real BIOS. Not yet wired: tr_albert_odyssey keeps krom's derived patch.
 untranslated:
   # To translate (ours): an English patch exists but reStella cannot keep it (bundle.status excluded on that patch).
   bs_bs_zelda_no_densetsu_dai_3_wa:
