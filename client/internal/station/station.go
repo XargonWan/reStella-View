@@ -61,14 +61,27 @@ type File struct {
 	ProgramBlocks int `json:"program_blocks,omitempty"`
 }
 
+// Patch is one manifest `patches` entry: the ROM of this manifest is made on the user's machine by applying the patch
+// (embedded in the client, package fanpatch) to the file whose SHA-256 is AppliesToSHA256; ResultSHA256 must be the
+// manifest's ROM hash.
+type Patch struct {
+	ID              string `json:"id"`
+	Format          string `json:"format"`
+	SHA256          string `json:"sha256"`
+	License         string `json:"license"`
+	AppliesToSHA256 string `json:"applies_to_sha256"`
+	ResultSHA256    string `json:"result_sha256"`
+}
+
 type Manifest struct {
-	ID          string `json:"id"`
-	Title       string `json:"title"`
-	Description string `json:"description"`
-	Category    string `json:"category"`
-	Region      string `json:"region"`
-	Revision    string `json:"revision"`
-	Files       []File `json:"files"`
+	ID          string  `json:"id"`
+	Patches     []Patch `json:"patches,omitempty"`
+	Title       string  `json:"title"`
+	Description string  `json:"description"`
+	Category    string  `json:"category"`
+	Region      string  `json:"region"`
+	Revision    string  `json:"revision"`
+	Files       []File  `json:"files"`
 	Bios        *struct {
 		Name string `json:"name"`
 	} `json:"bios_required"`

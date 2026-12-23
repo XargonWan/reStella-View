@@ -153,6 +153,18 @@ func TestEmbeddedTranslationChainsIntoTheTextFixes(t *testing.T) {
 	}
 }
 
+// LuigiBlood's BPS is bundled: the real table entry gets its patch with the network down and nothing cached.
+func TestEmbeddedTranslationNeedsNoDownload(t *testing.T) {
+	ts, _ := embeddedTranslations()
+	old := Fetch
+	t.Cleanup(func() { Fetch = old })
+	Fetch = func(string) ([]byte, error) { t.Fatal("downloaded a bundled patch"); return nil, nil }
+	p, err := patchFile(&ts[0], t.TempDir())
+	if err != nil || sum(p) != ts[0].PatchSHA256 || string(p[:4]) != "BPS1" {
+		t.Fatal("bundled BIOS patch not used:", err)
+	}
+}
+
 // With the user's real 'BS-X (En) (DRM-Free)' dump (when present): putting back the header checksum that LuigiBlood's
 // BPS writes gives its declared output hash, and FixChecksum turns that back into the dump. Proves the second step.
 func TestFixChecksumOnTheRealDump(t *testing.T) {

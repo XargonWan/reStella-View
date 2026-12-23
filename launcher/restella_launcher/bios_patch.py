@@ -82,8 +82,8 @@ def apply(bios: bytes) -> tuple[bytes, list[str]]:
 
 
 # --- Fan translations (bios_patches/fan-translations.json): third-party patches turning a Japanese BS-X BIOS into the
-# English one. Never bundled (no redistribution licence is stated): downloaded from the author's site, every hash
-# checked, only the patch cached. Same rules as the Go client's biospatch.Translate.
+# English one. The patch is bundled (fan_patches/, from station/translation-patches with its licence notice); the
+# download from the author's site stays as a fallback, every hash checked. Same rules as Go biospatch.Translate.
 
 class TranslationError(RuntimeError):
     pass
@@ -196,6 +196,10 @@ def _patch_file(t: dict, cache: str) -> bytes:
     import io
     import os
     import zipfile
+    from . import fan_patch
+    bundled = fan_patch.get(t["patch_sha256"])   # kept in the repo (station/translation-patches), credited to the author
+    if bundled:
+        return bundled
     cached = os.path.join(cache, "fan-patches", t["patch_sha256"] + ".bps")
     try:
         b = open(cached, "rb").read()

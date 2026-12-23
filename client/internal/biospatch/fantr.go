@@ -13,11 +13,14 @@ import (
 	"os"
 	"path/filepath"
 	"time"
+
+	"github.com/XargonWan/reStella-View/client/internal/fanpatch"
 )
 
 // Fan translations (patches/fan-translations.json): third-party patches that turn a Japanese BS-X BIOS into an
-// English one. They are never embedded: no redistribution licence is stated, so Translate downloads the author's own
-// archive, verifies every hash and caches only the patch. The user's file is never written.
+// English one. The patch is embedded (package fanpatch; kept in station/translation-patches with its licence notice,
+// by the user's decision); the download of the author's archive stays only as a fallback, with every hash checked.
+// The user's file is never written.
 
 // Translation is one fan-translations.json entry.
 type Translation struct {
@@ -78,8 +81,12 @@ var Fetch = func(url string) ([]byte, error) {
 	return io.ReadAll(io.LimitReader(resp.Body, 8<<20))
 }
 
-// patchFile returns the verified patch, from cacheDir or downloaded (and then cached).
+// patchFile returns the verified patch: the copy embedded in the client (station/translation-patches, credited to its
+// author), else the cached or downloaded one (fallback for a translation listed before its patch was bundled).
 func patchFile(t *Translation, cacheDir string) ([]byte, error) {
+	if b, ok := fanpatch.Get(t.PatchSHA256); ok {
+		return b, nil
+	}
 	cached := filepath.Join(cacheDir, "fan-patches", t.PatchSHA256+".bps")
 	if b, err := os.ReadFile(cached); err == nil && sum(b) == t.PatchSHA256 {
 		return b, nil

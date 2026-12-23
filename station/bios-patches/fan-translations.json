@@ -1,12 +1,12 @@
 {
-  "comment": "Third-party fan translations the clients may apply IN MEMORY to the copy of a Japanese BS-X BIOS they boot (Settings 'English BIOS (fan translation)'). The patch itself is NOT in this repository (no redistribution licence is stated): the client downloads the author's own archive from url, checks archive_sha256 and patch_sha256, caches the patch, applies it only to a BIOS whose SHA-256 is source_sha256 and keeps the result only if it is output_sha256. Then it writes the correct SNES header checksum (our own computation) and keeps the result only if it is checksum_fixed_sha256, the 'BS-X (En) (DRM-Free)' dump the BIOS text fixes target. See docs/wiki/BIOS-patches.md.",
+  "comment": "Third-party fan translations the clients may apply IN MEMORY to the copy of a Japanese BS-X BIOS they boot (Settings 'English BIOS (fan translation)'). The patch is kept in this repository by the user's decision (station/translation-patches/luigiblood_bsx_bios_en, with the author's readme and a LICENSE-NOTICE.md) and embedded in both clients (Go package fanpatch, launcher fan_patches/); downloading the author's archive from url (checking archive_sha256 and patch_sha256) is only a fallback. The patch is applied only to a BIOS whose SHA-256 is source_sha256 and the result kept only if it is output_sha256. Then the clients write the correct SNES header checksum (our own computation) and keep the result only if it is checksum_fixed_sha256, the 'BS-X (En) (DRM-Free)' dump the BIOS text fixes target. See docs/wiki/BIOS-patches.md.",
   "translations": [
     {
       "id": "luigiblood-bsx-en-2016-v1.3",
       "name": "BS-X BIOS English Patch 2016 v1.3 (English + Anti-DRM)",
       "credit": "English translation and Anti-DRM patch by LuigiBlood (BS-X Project)",
       "homepage": "https://project.satellaview.org/downloads.htm",
-      "licence": "No licence stated by the author (romhacking.net entry 1791: 'License N/A'); not redistributed here, fetched from the author's site.",
+      "licence": "No licence found (romhacking.net entry 1791: 'License N/A'). Kept in station/translation-patches/luigiblood_bsx_bios_en with a notice: the author may open a GitHub issue to confirm, set terms or have it withdrawn.",
       "url": "https://project.satellaview.org/download/BSXBIOSEnglish2016v13.zip",
       "archive_sha256": "25400281436fcd9b1c712b18f6508f0851cb6b1b12cdbc78583b73a6193cbca7",
       "member": "BS-X BIOS English Patch 2016 v1.3.bps",
