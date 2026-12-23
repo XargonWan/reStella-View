@@ -19,7 +19,7 @@ def run(args, out):
     os.makedirs(out, exist_ok=True)
     env = dict(os.environ, RESTELLA_DATA_DIR=tempfile.mkdtemp(prefix="trdata", dir=SCRATCH))
     cmd = [PROBE, "-core", CORE, "-system", SYSTEM, "-roms", tempfile.mkdtemp(prefix="trroms", dir=SCRATCH),
-           "-base", os.environ.get("RESTELLA_BASE", "https://xargonwan.github.io/reStella-View/api/v1"), "-out", out] + args
+           "-base", os.environ.get("RESTELLA_BASE", "https://xargonwan.github.io/reStella-View/api/v1"), "-out", out] + args + os.environ.get("PROBEARGS", "").split()
     return subprocess.run(cmd, env=env, capture_output=True, text=True, timeout=900)
 
 
