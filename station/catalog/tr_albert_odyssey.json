@@ -1,0 +1,58 @@
+{
+  "protocol_version": 1,
+  "id": "tr_albert_odyssey",
+  "title": "Albert Odyssey (English)",
+  "description": "Fan English translation by krom (Peter Lemon). Made on the user's own Japanese dump with a patch reStella derived from the author's cartridge patch (station/translation-patches/bs_albert_odyssey_krom_derived). The ROM itself is never distributed.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview",
+    "translation"
+  ],
+  "duration_minutes": 20,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "languages": [
+    "en"
+  ],
+  "files": [
+    {
+      "role": "rom",
+      "name": "Albert Odyssey (Japan) [T-En] (BS).sfc",
+      "size": 1048576,
+      "sha256": "a42812a21c364f254e742daf7c6f257d6fae3abe127236fe9c5556cb959e3c56",
+      "sha1": "45c42e01cfa5bc951339927c3d918d13d45fbdd0",
+      "crc32": "7bedefee",
+      "source": "user_provided"
+    }
+  ],
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original broadcast dump supplied by the user, patched on the user's machine; matched and verified by hash only.",
+  "scheduling": {
+    "slot": "game_museum",
+    "weight": 1.0,
+    "min_repeat_hours": 3,
+    "fallback_eligible": false,
+    "auto": false
+  },
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "translation_of": "bs_albert_odyssey",
+  "patches": [
+    {
+      "id": "bs_albert_odyssey_krom_derived",
+      "format": "bps",
+      "sha256": "e8d0966998f491d2fe8194525955c7101ce4c32cb0242b745ca3506a49ecc887",
+      "url": "https://github.com/XargonWan/reStella-View/blob/main/station/translation-patches/bs_albert_odyssey_krom_derived/Albert%20Odyssey%20English%20%28BS%2C%20derived%29.bps",
+      "license": "No licence found (see station/translation-patches/bs_albert_odyssey_krom_derived/LICENSE-NOTICE.md)",
+      "applies_to_sha256": "0630875957b22898120ce51a5c7f5212e4ac68f81a52e952ecd40a5c732a5968",
+      "result_sha256": "a42812a21c364f254e742daf7c6f257d6fae3abe127236fe9c5556cb959e3c56"
+    }
+  ]
+}

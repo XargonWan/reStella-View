@@ -167,7 +167,11 @@ patches:
     notes: >-
       One patch for the combined pack, so both catalog programmes of that dump become English. The same author also
       made a patch for Waiwai Check 11-15 (not in the catalog) and says the 3-7 dump that circulates misses about a
-      quarter of its data (bs_waiwai_check_3_7_gou has no patch).
+      quarter of its data (bs_waiwai_check_3_7_gou has no patch). Also kept (2026-12-23, user-supplied, unchanged): his 8-26 and 11-22 BPS in
+      station/translation-patches/bs_waiwai_check_8_26_krokodyl (source CRC32 729f0d04, 512 KiB) and
+      bs_waiwai_check_11_22_krokodyl (source CRC32 701009f1, 1 MiB); their Japanese dumps are not in the catalog nor in the
+      user's collection (searched by CRC32), so no tr_* manifest and nothing airs until a dump is catalogued. 11-15 came
+      only as a pre-patched ROM (CRC32 44e594da) with no original to derive from: not kept.
 
   - id: bs_golf_daisuki_ob_club_dynamic_designs
     targets: [bs_golf_daisuki_o_b_club]
@@ -1147,6 +1151,126 @@ patches:
 # Japanese-only titles with no English patch found, heaviest reading first (input for our own patches).
 # text: heavy = story/dialogue/articles; medium = menus and rules text over a known game; light = a few menu words;
 # none = playable without the language (mirrors language-independent.yml); unknown = genre not checked.
+  - id: bs_wizardry_v_darkmoon2321_derived
+    targets: [bs_wizardry_v_saika_no_chuushin]
+    name: "Wizardry V: Heart of the Maelstrom (switch screen translation) (Satellaview dump, derived)"
+    authors: ["darkmoon2321"]
+    url: "https://romhackplaza.org/translations/wizardry-v-heart-of-the-maelstrom-english-translation-super-nintendo/"
+    format: bps
+    base: bs_dump
+    source_rom:
+      name: "the catalog dump (patch derived by reStella: the author's cartridge patch applied, BS header restored, checksum fixed)"
+      crc32: "a04f1544"
+    source_matches_catalog: "yes"
+    licence: "none found (as sfc_wizardry_v_darkmoon2321)"
+    redistribution: not_stated
+    msu1: false
+    completeness: menus_only
+    checked: "2026-12-23"
+    bundle:
+      status: included
+      dir: station/translation-patches/bs_wizardry_v_darkmoon2321_derived
+      licence: "No licence found"
+      files:
+      - name: "Wizardry V Uncensored English 1.1 (BS, derived).bps"
+        format: bps
+        size: 29599
+        sha256: "04914a50b11bf739f1a9d7a411b5612a4d92054428aa3f4655df2132ed7bea4f"
+        target_size: 1048576
+        catalog_source: bs_wizardry_v_saika_no_chuushin
+        source_sha256: "105ad027fabc604dde6a415c822e01ad912d54632e2cffd6731c4ddafdad8429"
+        output_sha256: "9b7b70cee60b31865c5c4090722e95b7b6a4d448591af9e043309dd045ddcf4e"
+        notes: "derived: 27882 changed bytes stored (TargetRead), the rest SourceRead"
+    notes: >-
+      The cartridge patch sfc_wizardry_v_darkmoon2321 writes the same bytes on the BS dump; it only failed in the BIOS because the result kept
+      a cartridge header / stale BS checksum. With the BS header restored and the checksum recomputed the pack boots in
+      English in the real BS-X BIOS (probe Memory Pack boot, 2026-12-23). The user-supplied pre-patched ROM Wizardry V - Saika no Chuushin (English).sfc equals the author patch output (header aside).
+  - id: bs_albert_odyssey_krom_derived
+    targets: [bs_albert_odyssey]
+    name: "Albert Odyssey Japanese To English Translation (Satellaview dump, derived)"
+    authors: ["krom (Peter Lemon)"]
+    url: "https://github.com/PeterLemon/SNES/tree/master/Translate/Albert%20Odyssey"
+    format: bps
+    base: bs_dump
+    source_rom:
+      name: "the catalog dump (patch derived by reStella: the author's cartridge patch applied, BS header restored, checksum fixed)"
+      crc32: "0e89fa41"
+    source_matches_catalog: "yes"
+    licence: "none found (as sfc_albert_odyssey_krom)"
+    redistribution: not_stated
+    msu1: false
+    completeness: partial
+    checked: "2026-12-23"
+    bundle:
+      status: included
+      dir: station/translation-patches/bs_albert_odyssey_krom_derived
+      licence: "No licence found"
+      files:
+      - name: "Albert Odyssey English (BS, derived).bps"
+        format: bps
+        size: 7958
+        sha256: "e8d0966998f491d2fe8194525955c7101ce4c32cb0242b745ca3506a49ecc887"
+        target_size: 1048576
+        catalog_source: bs_albert_odyssey
+        source_sha256: "0630875957b22898120ce51a5c7f5212e4ac68f81a52e952ecd40a5c732a5968"
+        output_sha256: "a42812a21c364f254e742daf7c6f257d6fae3abe127236fe9c5556cb959e3c56"
+        notes: "derived: 6538 changed bytes stored (TargetRead), the rest SourceRead"
+    notes: >-
+      The cartridge patch sfc_albert_odyssey_krom writes the same bytes on the BS dump; it only failed in the BIOS because the result kept
+      a cartridge header / stale BS checksum. With the BS header restored and the checksum recomputed the pack boots in
+      English in the real BS-X BIOS (probe Memory Pack boot, 2026-12-23).
+  - id: bs_super_nazo_puyo_momochi_derived
+    targets: [bs_super_nazo_puyo_rulue_no_roux]
+    name: "Super Nazo Puyo: Rulue's Roux (Satellaview dump, derived)"
+    authors: ["Momochi"]
+    url: "https://www.romhacking.net/translations/5563/"
+    format: bps
+    base: bs_dump
+    source_rom:
+      name: "the catalog dump (patch derived by reStella: the author's cartridge patch applied, BS header restored, checksum fixed)"
+      crc32: "b9c04215"
+    source_matches_catalog: "yes"
+    licence: "none found (as sfc_super_nazo_puyo_momochi)"
+    redistribution: not_stated
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    bundle:
+      status: included
+      dir: station/translation-patches/bs_super_nazo_puyo_momochi_derived
+      licence: "No licence found"
+      files:
+      - name: "Super Nazo Puyo English (BS, derived).bps"
+        format: bps
+        size: 112508
+        sha256: "a99fc235c38bc7fd7a8f48534632ce9eb94d4bd629035b13837df39200132334"
+        target_size: 1048576
+        catalog_source: bs_super_nazo_puyo_rulue_no_roux
+        source_sha256: "29118bfa6fe069daf06ef5af792d314b8cec9df256a1212b069207645dc178e8"
+        output_sha256: "663e9df36534b0e9d335ee0536b2631c208891d68ea39715de98d7a94c5eea91"
+        notes: "derived: 105619 changed bytes stored (TargetRead), the rest SourceRead"
+    notes: >-
+      The cartridge patch sfc_super_nazo_puyo_momochi writes the same bytes on the BS dump; it only failed in the BIOS because the result kept
+      a cartridge header / stale BS checksum. With the BS header restored and the checksum recomputed the pack boots in
+      English in the real BS-X BIOS (probe Memory Pack boot, 2026-12-23). The user-supplied pre-patched ROM Super Nazo Puyo - Rulue no Roux (English v1.1).sfc equals the author patch output (header aside).
+  - id: bs_zelda_3rd_quest_english_patched
+    targets: [bs_bs_zelda_no_densetsu_dai_3_wa]
+    name: "BS Zelda no Densetsu (3rd Quest) (English Patched)"
+    authors: ["not stated in the file (CDRomance download)"]
+    url: "https://cdromance.com"
+    format: prepatched
+    base: bs_combined_restoration
+    source_rom:
+      name: "none: the download holds only a pre-patched 2 MiB ROM (CRC32 075575a2)"
+    source_matches_catalog: "no"
+    licence: "not stated"
+    redistribution: not_stated
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    bundle:
+      status: excluded
+      reason: "Game-data rule (same check as bs_zelda_restoration_mottzilla): a BPS derived from our closest dump (Dai-3-wa, 1 MiB) to this 2 MiB ROM must store 82,144 new high-entropy bytes (7.0 bits/byte; 102,595 from Map 2 Dai-4-wa, 277,451 from Inishie Dai-1-wa) and doubles the ROM: a rebuilt/restored ROM, not only a translation, and over a 1 MiB Memory Pack. Nothing kept."
 untranslated:
   # To translate (ours): an English patch exists but reStella cannot keep it (bundle.status excluded on that patch).
   bs_bs_zelda_no_densetsu_dai_3_wa:
@@ -1168,7 +1292,7 @@ untranslated:
     text: light
     status: to_translate_ours
     excluded_patch: sfc_super_ninja_kun_diogo_ribeiro
-    notes: "Action game (already language-independent). Diogo Ribeiro's patch is excluded: the author withdrew it in 2023."
+    notes: "Action game (already language-independent). Diogo Ribeiro's patch is excluded: the author withdrew it in 2023. The user's 'Super Ninja-kun (English v1.0).sfc' (CRC32 dfb07904) is that withdrawn patch's output, so it is not used either."
   bs_3_ji_no_wide_shou_5_gatsugou:
     text: heavy
     notes: "Digital magazine: pages of text."
@@ -1582,7 +1706,7 @@ untranslated:
     notes: "In station/language-independent.yml."
   bs_panel_de_pon_event_98:
     text: none
-    notes: "In station/language-independent.yml."
+    notes: "In station/language-independent.yml. User-supplied 'Panel de Pon (Japan) [En by Zuqkeo v1.0]' is a pre-patched 1.5 MiB cartridge ROM (CRC32 214d7b39), no patch file: from the BS dump a BPS would store 135,251 new bytes (game-data rule), not kept; credited base (Zuqkeo) for our own port."
   bs_shanghai_banri_no_choujou:
     text: none
     notes: "In station/language-independent.yml."
@@ -1609,10 +1733,10 @@ untranslated:
     notes: "In station/language-independent.yml."
   bs_super_puyo_puyo_tsuu_bs_ban:
     text: none
-    notes: "In station/language-independent.yml."
+    notes: "In station/language-independent.yml. User-supplied 'Super Puyo Puyo Tsuu (English v1.1)' is a pre-patched 2 MiB cartridge ROM (CRC32 b425c47d, readme puyj2e11.txt), no patch file: from the BS dumps a BPS would store over 1 MB of new data, not kept; credited base for our own port."
   bs_super_puyo_puyo_tsuu_remix:
     text: none
-    notes: "In station/language-independent.yml."
+    notes: "In station/language-independent.yml. Same as bs_super_puyo_puyo_tsuu_bs_ban: the user's English cartridge ROM is not usable on the BS dump."
   bs_super_volley_ii:
     text: none
     official_english: "Hyper V-Ball (SNES)"

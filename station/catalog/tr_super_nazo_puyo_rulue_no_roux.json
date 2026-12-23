@@ -1,0 +1,58 @@
+{
+  "protocol_version": 1,
+  "id": "tr_super_nazo_puyo_rulue_no_roux",
+  "title": "Super Nazo Puyo - Rulue no Roux (English)",
+  "description": "Fan English translation by Momochi. Made on the user's own Japanese dump with a patch reStella derived from the author's cartridge patch (station/translation-patches/bs_super_nazo_puyo_momochi_derived). The ROM itself is never distributed.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview",
+    "translation"
+  ],
+  "duration_minutes": 20,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "languages": [
+    "en"
+  ],
+  "files": [
+    {
+      "role": "rom",
+      "name": "Super Nazo Puyo - Rulue no Roux (Japan) [T-En] (BS).sfc",
+      "size": 1048576,
+      "sha256": "663e9df36534b0e9d335ee0536b2631c208891d68ea39715de98d7a94c5eea91",
+      "sha1": "3f2be5d50b8d73322ec82602857bc65d5b78e11a",
+      "crc32": "70f56b30",
+      "source": "user_provided"
+    }
+  ],
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original broadcast dump supplied by the user, patched on the user's machine; matched and verified by hash only.",
+  "scheduling": {
+    "slot": "game_factory",
+    "weight": 1.0,
+    "min_repeat_hours": 3,
+    "fallback_eligible": false,
+    "auto": false
+  },
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "translation_of": "bs_super_nazo_puyo_rulue_no_roux",
+  "patches": [
+    {
+      "id": "bs_super_nazo_puyo_momochi_derived",
+      "format": "bps",
+      "sha256": "a99fc235c38bc7fd7a8f48534632ce9eb94d4bd629035b13837df39200132334",
+      "url": "https://github.com/XargonWan/reStella-View/blob/main/station/translation-patches/bs_super_nazo_puyo_momochi_derived/Super%20Nazo%20Puyo%20English%20%28BS%2C%20derived%29.bps",
+      "license": "No licence found (see station/translation-patches/bs_super_nazo_puyo_momochi_derived/LICENSE-NOTICE.md)",
+      "applies_to_sha256": "29118bfa6fe069daf06ef5af792d314b8cec9df256a1212b069207645dc178e8",
+      "result_sha256": "663e9df36534b0e9d335ee0536b2631c208891d68ea39715de98d7a94c5eea91"
+    }
+  ]
+}

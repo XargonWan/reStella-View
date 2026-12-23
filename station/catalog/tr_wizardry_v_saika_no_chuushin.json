@@ -1,0 +1,58 @@
+{
+  "protocol_version": 1,
+  "id": "tr_wizardry_v_saika_no_chuushin",
+  "title": "Wizardry V - Saika no Chuushin (English)",
+  "description": "Fan English translation by darkmoon2321. Made on the user's own Japanese dump with a patch reStella derived from the author's cartridge patch (station/translation-patches/bs_wizardry_v_darkmoon2321_derived). The ROM itself is never distributed.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview",
+    "translation"
+  ],
+  "duration_minutes": 20,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "languages": [
+    "en"
+  ],
+  "files": [
+    {
+      "role": "rom",
+      "name": "Wizardry V - Saika no Chuushin (Japan) [T-En] (BS).sfc",
+      "size": 1048576,
+      "sha256": "9b7b70cee60b31865c5c4090722e95b7b6a4d448591af9e043309dd045ddcf4e",
+      "sha1": "67dd13a872c77dc51c1fb79ec876ac0d16f5d084",
+      "crc32": "28079a92",
+      "source": "user_provided"
+    }
+  ],
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original broadcast dump supplied by the user, patched on the user's machine; matched and verified by hash only.",
+  "scheduling": {
+    "slot": "game_museum",
+    "weight": 1.0,
+    "min_repeat_hours": 3,
+    "fallback_eligible": false,
+    "auto": false
+  },
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "translation_of": "bs_wizardry_v_saika_no_chuushin",
+  "patches": [
+    {
+      "id": "bs_wizardry_v_darkmoon2321_derived",
+      "format": "bps",
+      "sha256": "04914a50b11bf739f1a9d7a411b5612a4d92054428aa3f4655df2132ed7bea4f",
+      "url": "https://github.com/XargonWan/reStella-View/blob/main/station/translation-patches/bs_wizardry_v_darkmoon2321_derived/Wizardry%20V%20Uncensored%20English%201.1%20%28BS%2C%20derived%29.bps",
+      "license": "No licence found (see station/translation-patches/bs_wizardry_v_darkmoon2321_derived/LICENSE-NOTICE.md)",
+      "applies_to_sha256": "105ad027fabc604dde6a415c822e01ad912d54632e2cffd6731c4ddafdad8429",
+      "result_sha256": "9b7b70cee60b31865c5c4090722e95b7b6a4d448591af9e043309dd045ddcf4e"
+    }
+  ]
+}
