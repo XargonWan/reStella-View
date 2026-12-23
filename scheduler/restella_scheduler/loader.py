@@ -82,7 +82,29 @@ def load_catalog(root: Path) -> dict[str, dict]:
         raise DataError(f"Unknown language-independent IDs: {sorted(independent - items.keys())}")
     if set(buildings) - items.keys():
         raise DataError(f"buildings.yml: unknown content IDs: {sorted(set(buildings) - items.keys())}")
+    check_patch_translations(root, items)
     return items
+
+
+def check_patch_translations(root: Path, catalog: dict[str, dict]) -> None:
+    """A manifest with `patches` is made by the clients from the original's ROM with a patch kept in
+    station/translation-patches: the patch file must be there, its input must be the ROM of `translation_of` and its
+    result the manifest's own ROM."""
+    kept = {hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in (root / "station" / "translation-patches").glob("*/*")
+            if p.suffix.lower() in (".ips", ".bps", ".ups", ".xdelta", ".vcdiff")}
+    for m in catalog.values():
+        for p in m.get("patches", []):
+            orig = catalog.get(m.get("translation_of", ""), {})
+            roms = [f for f in m.get("files", []) if f.get("role", "rom") == "rom"]
+            if p["sha256"] not in kept:
+                raise DataError(f"{m['id']}: patch {p['id']} ({p['sha256'][:12]}...) is not a file in station/translation-patches")
+            if p["format"] not in ("bps", "ips"):
+                raise DataError(f"{m['id']}: patch {p['id']}: clients apply only bps and ips")
+            if not any(f.get("sha256") == p["applies_to_sha256"] for f in orig.get("files", [])):
+                raise DataError(f"{m['id']}: patch {p['id']} must apply to the ROM of translation_of")
+            if not roms or p.get("result_sha256") != roms[0]["sha256"]:
+                raise DataError(f"{m['id']}: patch {p['id']} result_sha256 must be the manifest's ROM sha256")
 
 
 def load_translation_patches(root: Path, catalog: dict[str, dict]) -> dict | None:

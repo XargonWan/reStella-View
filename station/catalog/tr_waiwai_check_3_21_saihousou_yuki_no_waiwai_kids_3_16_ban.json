@@ -1,0 +1,58 @@
+{
+  "protocol_version": 1,
+  "id": "tr_waiwai_check_3_21_saihousou_yuki_no_waiwai_kids_3_16_ban",
+  "title": "Waiwai Check 3-21 Saihousou (English)",
+  "description": "Fan English translation by Krokodyl, made on the user's own Japanese dump with the patch kept in reStella View (station/translation-patches/bs_waiwai_check_3_21_krokodyl). The ROM itself is never distributed.",
+  "category": "magazine",
+  "genres": [
+    "satellaview",
+    "translation"
+  ],
+  "duration_minutes": 10,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Waiwai Check 3-21 Saihousou + Yuki no Waiwai Kids 3-16 Ban (Japan) (BS) [T-En].sfc",
+      "size": 1048576,
+      "sha256": "f16df436fc1bbbc68ad1dff15485882cc4a31e31c9b78bce0f5abed9c4b054ba",
+      "sha1": "15d6c5c2d269c08870cd3d67fd112826e59d998d",
+      "crc32": "917bb6a0",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original broadcast dump supplied by the user, patched on the user's machine; matched and verified by hash only.",
+  "scheduling": {
+    "slot": "news_wall",
+    "weight": 1.0,
+    "min_repeat_hours": 3,
+    "fallback_eligible": false,
+    "auto": false
+  },
+  "languages": [
+    "en"
+  ],
+  "translation_of": "bs_waiwai_check_3_21_saihousou_yuki_no_waiwai_kids_3_16_ban",
+  "patches": [
+    {
+      "id": "bs_waiwai_check_3_21_krokodyl",
+      "format": "bps",
+      "sha256": "97c8260f5adbf11a51cd702c247f7d2d63956237a7fdc9b6b7921f3ce2a5682d",
+      "url": "https://github.com/XargonWan/reStella-View/blob/main/station/translation-patches/bs_waiwai_check_3_21_krokodyl/WaiWai%20Check%203-21%20%2B%20WaiWai%20Kids%203-16%20-%20English%201.0.bps",
+      "license": "No licence found (see station/translation-patches/bs_waiwai_check_3_21_krokodyl/LICENSE-NOTICE.md)",
+      "applies_to_sha256": "362775bffa9cee687080b5109b2f214d839b517687e41d439102b1645324d0a5",
+      "result_sha256": "f16df436fc1bbbc68ad1dff15485882cc4a31e31c9b78bce0f5abed9c4b054ba"
+    }
+  ]
+}

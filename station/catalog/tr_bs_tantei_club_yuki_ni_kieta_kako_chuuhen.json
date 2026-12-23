@@ -1,0 +1,59 @@
+{
+  "protocol_version": 1,
+  "id": "tr_bs_tantei_club_yuki_ni_kieta_kako_chuuhen",
+  "title": "BS Tantei Club - Yuki ni Kieta Kako - Chuuhen (English)",
+  "description": "Fan English translation by MoonlightAegis, made on the user's own Japanese dump with the patch kept in reStella View (station/translation-patches/bs_tantei_club_moonlightaegis). The ROM itself is never distributed.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview",
+    "translation"
+  ],
+  "duration_minutes": 60,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "BS Tantei Club - Yuki ni Kieta Kako - Chuuhen (Japan) (BS SoundLink) [T-En].sfc",
+      "size": 1048576,
+      "sha256": "36db1b60bdf83cbc7b4a0d1f8b23543a0d5314ac5f3c0c99e369887313ce821b",
+      "sha1": "6174e175e593042742d9a0ac57c21ca9a9ffb89b",
+      "crc32": "c5117ec8",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original broadcast dump supplied by the user, patched on the user's machine; matched and verified by hash only.",
+  "scheduling": {
+    "slot": "broadcast_station",
+    "weight": 1.0,
+    "min_repeat_hours": 24,
+    "fallback_eligible": false,
+    "daypart": "soundlink",
+    "auto": false
+  },
+  "languages": [
+    "en"
+  ],
+  "translation_of": "bs_bs_tantei_club_yuki_ni_kieta_kako_chuuhen",
+  "patches": [
+    {
+      "id": "bs_tantei_club_moonlightaegis",
+      "format": "bps",
+      "sha256": "68f4c9b74876124230c114228ba7160ed685122148c83e10c04a77685e3d518a",
+      "url": "https://github.com/XargonWan/reStella-View/blob/main/station/translation-patches/bs_tantei_club_moonlightaegis/BS%20Tantei%20Club%20Memories%20Lost%20in%20the%20Snow%20-%20Part%202.bps",
+      "license": "No licence found (see station/translation-patches/bs_tantei_club_moonlightaegis/LICENSE-NOTICE.md)",
+      "applies_to_sha256": "0779a32b31809c32dec351884f2fab7d55e70512635f9d167bce01ad5e459e69",
+      "result_sha256": "36db1b60bdf83cbc7b4a0d1f8b23543a0d5314ac5f3c0c99e369887313ce821b"
+    }
+  ]
+}
