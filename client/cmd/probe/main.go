@@ -287,6 +287,11 @@ func runCore(core, system, path, keys, shots, out string, frames int, packIn str
 			fmt.Println("pack:", rerr)
 			os.Exit(2)
 		}
+		// A program smaller than the 1 MiB pack (e.g. a 512 KiB BS dump) fills the rest as erased flash; LoadBSX
+		// would otherwise replace the short image with a blank pack and the BIOS would find nothing to load.
+		for len(b) < libretro.PackSize {
+			b = append(b, 0xFF)
+		}
 		_ = os.WriteFile(filepath.Join(saves, "probe.bs"), b, 0o644)
 	}
 	if err = c.LoadBSX(path, filepath.Join(saves, "probe.bs")); err != nil {
