@@ -21,6 +21,17 @@ needed if a pure-translation patch on the rerun is ever wanted.
   English text calls `19 xx xx C0` entry points shifted by `+0x87` in the rerun near `$C0:7B2E`), and 3-byte script
   pointers (`$C2-$C8`) differ throughout. The English blocks are laid out for the premiere's pointers.
 
+## Review of the derived BPS's new data (2026-12-23)
+
+Question: do the derived patch's 35,868 TargetRead bytes carry original first-broadcast (premiere) data? Method
+(scratch script, rerun dump + both BPS): apply the derived BPS and the author's Part 3 BPS with a command trace and
+compare the target offsets written by TargetRead. 32,804 of the 35,868 bytes sit at offsets the author's own BPS
+writes (translator data, 83,051 bytes in that BPS). The other **3,064 bytes (8.5%)** are premiere bytes that the
+author's BPS copies unchanged from the premiere and that our rerun lacks: 769 separate runs, the longest 45 bytes,
+mostly 16-bit pointer tables in bank 0 (`0x7A33-0x7AA1`), script pointers (`0x2E0A0`) and scattered tile-data
+differences in `0x38000-0x39FFF`. Verdict: a small amount (0.3% of the ROM, no block of game data), so the derived
+patch stays; replacing it with a relocated port of the author's BPS (plan below) would remove these 3 KB.
+
 ## Port plan
 
 1. Tokenise the script bytecode (opcode lengths from the interpreter in bank 0; `0x19` = call with 3-byte pointer,
