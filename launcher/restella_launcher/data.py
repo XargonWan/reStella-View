@@ -249,7 +249,8 @@ class Station:
         bios = V.detect_bios(self.cfg.system_dir, self.station.get("bios", []))
         setting = forced or self.cfg.schedule_variant
         lang = self.cfg.language or V.system_language()
-        vid, why = V.choose(setting, lang, bios["language"] if bios else None)
+        from . import bios_patch
+        vid, why = V.choose(setting, lang, bios_patch.bios_language(bios, self.cfg.bios_translation))
         if vid not in offered:
             vid, why = index.get("default") or next(iter(offered)), "default"
         if isinstance(offered.get(vid), dict):

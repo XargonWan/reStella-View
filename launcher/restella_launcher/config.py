@@ -37,6 +37,7 @@ class Config:
     schedule_variant: str = "auto"            # auto | world | jp (auto: Japan if the language or the BS-X BIOS is Japanese)
     climate: str = "auto"                     # town seasons (World): auto (OS timezone) | northern | southern | tropical
     bios_patches: bool = True                 # in-memory BIOS text fixes (bios_patch.py); the BIOS file is never changed
+    bios_translation: str = "auto"            # English BIOS (fan translation) for a Japanese BIOS: auto (World) | on | off
     language: str = ""                        # overrides the environment language for the variant choice (e.g. "ja")
     core_path: str = ""                       # Libretro core, e.g. snes9x_libretro.so
     frontend_command: list[str] = field(default_factory=lambda: ["retroarch"])

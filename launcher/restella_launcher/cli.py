@@ -255,8 +255,14 @@ def cmd_town(a, cfg: Config) -> int:
         print(f"export failed: {exc}", file=sys.stderr); return E_NOT_READY
     content = os.path.join(out, "BS-X Town.sfc")
     data = open(bios, "rb").read()                       # BIOS as content: the core boots the BS-X town
+    from . import bios_patch
+    if bios_patch.translation_on(cfg.bios_translation, st.variant) and bios_patch.translation_for(bios_patch._sha(data)):
+        data, tr, err = bios_patch.translate(data, str(cache_dir()))   # in memory; never the user's file
+        if err:
+            print(f"English BIOS not applied ({err}): booting your Japanese BIOS as it is", file=sys.stderr)
+        else:
+            print(f"English BIOS: {tr['name']}, {tr['credit']}", file=sys.stderr)
     if cfg.bios_patches:                                 # in-memory text fixes; the user's BS-X.bin is never written
-        from . import bios_patch
         data, _ = bios_patch.apply(data)
     open(content, "wb").write(data)
     if a.xml:

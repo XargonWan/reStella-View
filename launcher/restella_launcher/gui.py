@@ -337,12 +337,20 @@ class App:
             self.cfg.base_url = vars_["base_url"].get().strip() or self.cfg.base_url
             self.cfg.rom_dirs = list(lb.get(0, "end"))
             self.cfg.bios_patches = patches.get()
+            self.cfg.bios_translation = translation.get()
             self.cfg.save(); d.destroy(); self.refresh(network=True, rescan=True)
         patches = tk.BooleanVar(value=self.cfg.bios_patches)
         ttk.Checkbutton(d, text="BIOS text fixes (English for lines left in Japanese by known English BIOS dumps; your file is not changed)",
                         variable=patches).grid(row=6, column=0, columnspan=3, sticky="w", padx=10, pady=(8, 0))
-        ttk.Button(d, text="Save", style="Accent.TButton", command=save).grid(row=7, column=1, sticky="e", pady=12)
-        ttk.Button(d, text="Cancel", command=d.destroy).grid(row=7, column=2, padx=6)
+        translation = tk.StringVar(value=self.cfg.bios_translation or "auto")
+        tr = ttk.Frame(d); tr.grid(row=7, column=0, columnspan=3, sticky="w", padx=10, pady=(8, 0))
+        ttk.Label(tr, text="English BIOS (fan translation):").pack(side="left")
+        ttk.Combobox(tr, textvariable=translation, values=("auto", "on", "off"), state="readonly", width=6).pack(side="left", padx=6)
+        ttk.Label(tr, text="auto = on for World, off for Japan. LuigiBlood's English + Anti-DRM patch (BS-X Project), "
+                           "downloaded from its author's site for a Japanese BIOS; your file is not changed.",
+                  wraplength=520).pack(side="left")
+        ttk.Button(d, text="Save", style="Accent.TButton", command=save).grid(row=8, column=1, sticky="e", pady=12)
+        ttk.Button(d, text="Cancel", command=d.destroy).grid(row=8, column=2, padx=6)
 
 
 def run(cfg: Config, now_override: str | None = None, auto_close_ms: int | None = None) -> int:
