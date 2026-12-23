@@ -15,7 +15,7 @@ import (
 	"fmt"
 )
 
-//go:embed patches/patches.json patches/*.ips
+//go:embed patches/patches.json patches/fan-translations.json patches/*.ips
 var files embed.FS
 
 // Patch is one manifest entry.
@@ -99,6 +99,9 @@ func ApplyIPS(data, ips []byte) ([]byte, error) {
 }
 
 func sum(b []byte) string { s := sha256.Sum256(b); return hex.EncodeToString(s[:]) }
+
+// SHA256 is the hex SHA-256 of b.
+func SHA256(b []byte) string { return sum(b) }
 
 // Apply patches bios with every embedded patch whose target hash matches. It returns the bytes to boot (bios itself
 // when nothing applies, never modified in place) and the ids applied.
