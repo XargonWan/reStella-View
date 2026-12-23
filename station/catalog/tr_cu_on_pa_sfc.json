@@ -1,0 +1,58 @@
+{
+  "protocol_version": 1,
+  "id": "tr_cu_on_pa_sfc",
+  "title": "Cu-On-Pa SFC (English)",
+  "description": "Fan English translation by Aeon Genesis (Gideon Zhi, Akujin). Made on the user's own Japanese dump with a patch reStella ported from the author's cartridge patch to the Satellaview build (station/translation-patches/bs_cu_on_pa_aeon_genesis_ported). The ROM itself is never distributed.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview",
+    "translation"
+  ],
+  "duration_minutes": 20,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "languages": [
+    "en"
+  ],
+  "files": [
+    {
+      "role": "rom",
+      "name": "Cu-On-Pa SFC (Japan) [T-En by Aeon Genesis] (BS).sfc",
+      "size": 1048576,
+      "sha256": "7b211588004e0431a116a572acbf501140764486936a30d8ecf679acc70dfb09",
+      "sha1": "2867ae5756086ca2f758226a3d655911f0c37eeb",
+      "crc32": "a84af220",
+      "source": "user_provided"
+    }
+  ],
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original broadcast dump supplied by the user, patched on the user's machine; matched and verified by hash only.",
+  "scheduling": {
+    "slot": "game_museum",
+    "weight": 1.0,
+    "min_repeat_hours": 3,
+    "fallback_eligible": false,
+    "auto": false
+  },
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "translation_of": "bs_cu_on_pa_sfc",
+  "patches": [
+    {
+      "id": "bs_cu_on_pa_aeon_genesis_ported",
+      "format": "bps",
+      "sha256": "362e289d590d8c7443a61d772de3ee41a66f77289258fde61fc221a17b06912f",
+      "url": "https://github.com/XargonWan/reStella-View/blob/main/station/translation-patches/bs_cu_on_pa_aeon_genesis_ported/Cu-On-Pa%20SFC%20English%20%28BS%2C%20ported%29.bps",
+      "license": "No licence found (see station/translation-patches/bs_cu_on_pa_aeon_genesis_ported/LICENSE-NOTICE.md)",
+      "applies_to_sha256": "d854ade5bfd63ce9fe1ba3e8beb298ecaad8c56d8cc668afed711ef113391974",
+      "result_sha256": "7b211588004e0431a116a572acbf501140764486936a30d8ecf679acc70dfb09"
+    }
+  ]
+}

@@ -809,7 +809,7 @@ patches:
       status: included
       dir: station/translation-patches/sfc_cu_on_pa_aeon_genesis
       licence: "No licence found"
-      reason: "Does not apply to the BS dump: rechecked 2026-12-23 with the BS header restored and the checksum fixed (header offset -512 as the readme asks): the pack now boots to the title and mode menu, then the screen stays black where the Japanese dump starts its tutorial text. Some records overwrite code bytes of the BS dump with text (e.g. 'UNUSED ' at 0x20240), so the BS build's layout differs from the cartridge's; it needs a re-based patch."
+      reason: "Targets the headered cartridge; on the BS dump it works through the ported BPS bs_cu_on_pa_aeon_genesis_ported (532 of 540 records at offset -512; the seven TECHNIC-name records and 'UNUSED ' at 0x20240, which hits BS code, are left out)."
       files:
       - name: "cuonpa.ips"
         format: ips
@@ -1389,6 +1389,42 @@ patches:
       changed bytes are identical) plus ~47 KB more (relocated script in bank 0, text in banks 0x0D-0x0F), so it is
       krom's translation completed by someone else. Real-BIOS run (probe, 35,000 frames: prologue, 'Ten years later',
       home, village, church) showed English on every text box for both patches; no Japanese line was reached.
+  - id: bs_cu_on_pa_aeon_genesis_ported
+    targets: [bs_cu_on_pa_sfc]
+    name: "Cu-On-Pa SFC (Aeon Genesis) (Satellaview dump, ported)"
+    version: "1.00"
+    authors: ["Aeon Genesis", "Gideon Zhi", "Akujin"]
+    url: "https://www.romhacking.net/translations/303/"
+    format: bps
+    base: bs_dump
+    source_rom:
+      name: "the catalog dump (patch ported by reStella: tools/translate/projects/bs_cu_on_pa_sfc/build.py)"
+      sha256: "d854ade5bfd63ce9fe1ba3e8beb298ecaad8c56d8cc668afed711ef113391974"
+    source_matches_catalog: "yes"
+    licence: "none found (as sfc_cu_on_pa_aeon_genesis)"
+    redistribution: not_stated
+    msu1: false
+    completeness: complete
+    checked: "2026-12-23"
+    bundle:
+      status: included
+      dir: station/translation-patches/bs_cu_on_pa_aeon_genesis_ported
+      licence: "No licence found"
+      files:
+      - name: "Cu-On-Pa SFC English (BS, ported).bps"
+        format: bps
+        size: 39420
+        sha256: "362e289d590d8c7443a61d772de3ee41a66f77289258fde61fc221a17b06912f"
+        target_size: 1048576
+        catalog_source: bs_cu_on_pa_sfc
+        source_sha256: "d854ade5bfd63ce9fe1ba3e8beb298ecaad8c56d8cc668afed711ef113391974"
+        output_sha256: "7b211588004e0431a116a572acbf501140764486936a30d8ecf679acc70dfb09"
+        notes: "ported: 532 of 540 records, 34461 changed bytes, checksum fixed"
+    notes: >-
+      Aeon Genesis' cartridge patch on the BS build: the graphics records (banks 0x05-0x07) land unchanged at offset
+      -512; the seven lesson-name records (the BS build already reads TECHNIC 1..5) and 'UNUSED ' at 0x20240 (BS code)
+      are left out. Real-BIOS run: title, mode menu, the whole Practice tutorial and Lesson 1 in English.
+
   - id: bs_actraiser_aeon_genesis_derived
     targets: [bs_actraiser]
     name: "ActRaiser (Aeon Genesis) (Satellaview dump, derived)"
