@@ -32,7 +32,7 @@ Japanese, so unchanged.
 
 | # | title | in World now? | text | Latin | volume | finding |
 |---|---|---|---|---|---|---|
-| 1 | Sonic Blast Man | yes (`any`) | BG lines | yes | ~10 lines (intro + stage captions) | intro line and "街の悪党を倒せ!!" per stage; menus English |
+| 1 | Sonic Blast Man | yes (`any`) | intro line is a tile canvas (map 0xA000 row 24 = sequential tiles 0xAC, 0x01...); trace 3200-3600 shows no string read, only a bulk read 0x81C3C-0x8F7A4 (PC 01:81B9) = likely compressed pre-rendered graphics | yes | ~10 lines (intro + stage captions) | menus English; first attempt (2026-12-24, ~20 min) stopped at the decompressor: needs a decompress/recompress pass before any text edit |
 | 2 | Kid Klown no Crazy Chase | yes (`any`) | BG lines under the intro picture | yes | intro story only | gameplay/HUD English |
 | 3 | Panel de Pon - Event '98 | yes (`any`) | BG | yes | St.GIGA postcard/password screen | game itself English |
 | 4 | Kikikai-kai - Nazo no Kuro Manteau | yes (`any`) | title logo + player select line | yes | few lines | |
@@ -58,3 +58,12 @@ need the Super Dante cartridge, blocked like the other data packs. Pico Pico Pir
 Note: every title ranked 1-11 already airs in World as language-independent, so a translation there is polish;
 the titles that would newly enter World (Fire Pro, Waialae, the mahjong/shogi group, the dialog games) are all
 medium or heavy.
+
+Pattern seen in this pass: of the titles probed with a VRAM dump (Jet Bike, Fire Pro, Sonic Blast Man) none keeps
+its Japanese text as BG map codes over a font; all three draw rendered glyphs into a tile canvas from compressed
+data. Before starting the next one (Kid Klown, then Panel de Pon, Kikikai-kai, Shanghai; Sonic Blast Man moves
+after them), dump VRAM first and drop it to the multi-session group at once if the map is a sequential canvas.
+
+Every translation we make from here on is documented as ours and machine-made: `tr_*` manifest / patch entry /
+NOTES / LICENSE-NOTICE say "machine translation by reStella View (AI), unreviewed" and carry `origin: restella`
+once the schema has it (docs/wiki/Translation-provenance.md).
