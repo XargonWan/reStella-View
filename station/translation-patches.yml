@@ -1539,7 +1539,7 @@ untranslated:
     text: light
     status: to_translate_ours
     excluded_patch: sfc_super_ninja_kun_diogo_ribeiro
-    notes: "Action game (already language-independent). Diogo Ribeiro's patch is excluded: the author withdrew it in 2023. The user's 'Super Ninja-kun (English v1.0).sfc' (CRC32 dfb07904) is that withdrawn patch's output, so it is not used either."
+    notes: "Action game (already language-independent). Diogo Ribeiro's patch is excluded: the author withdrew it in 2023. The user's 'Super Ninja-kun (English v1.0).sfc' (CRC32 dfb07904) is that withdrawn patch's output, so it is not used either. Triage (probe -oam, 2026-12-24): title logo = 'supa' plate as 16x16 sprites (tiles 0x80-0xCB, palette 7) + BG kanji 'ninja-kun'; menu 'hitori de asobu / futari de asobu / option' and stage cards ('ichi no maki: sarawarechatta Momoko-hime') to locate; multi-session."
   bs_3_ji_no_wide_shou_5_gatsugou:
     text: heavy
     notes: "Digital magazine: pages of text."
@@ -1856,7 +1856,7 @@ untranslated:
   bs_mario_paint_bs_ban:
     text: light
     official_english: "Mario Paint (SNES, 1992)"
-    notes: "Paint tool; few words."
+    notes: "Paint tool; few words. Real BIOS (probe, 2026-12-24): boots to the MARIOPAINT title, but the probe mouse (polled by the core, verified) did not move the glove under the BS-X boot; open."
   bs_mario_paint_yuushou_naizou_ban:
     text: light
     official_english: "Mario Paint (SNES, 1992)"
@@ -1873,7 +1873,7 @@ untranslated:
   bs_special_tee_shot:
     text: light
     official_english: "game text reported as English"
-    notes: "Project Satellaview says the game is already in English (not checked here): if true, its catalog languages should gain 'en'."
+    notes: "Real BIOS (probe, 2026-12-24): title, 1 PLAYER STROKE menu, MEMBERS LIST, NEW MEMBER, scorecard and SIGN HERE screen are English. The signature pen moves with the d-pad (A draws, X erases); pressing A/START on OK did not leave the screen, so no hole was seen and 'en' is not added yet. The probe mouse (-mouse-port 0/1) did not move the pen."
   bs_arkanoid_doh_it_again:
     text: none
     official_english: "Arkanoid: Doh It Again (SNES)"
