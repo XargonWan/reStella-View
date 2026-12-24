@@ -126,6 +126,9 @@ type Core struct {
 	pixFormat int
 	audio     func(samples []int16) // interleaved stereo at AV.SampleRate
 	input     [BtnCount]bool
+	mouseDX   int
+	mouseDY   int
+	mouseBtn  [2]bool
 
 	keep   [][]byte // keeps C strings alive
 	srmPth string
@@ -532,11 +535,17 @@ func audioBatchCallback(data, frames uintptr) uintptr {
 
 func inputCallback(port, device, index, id uintptr) uintptr {
 	c := current
-	if c == nil || port != 0 || device != 1 /* JOYPAD */ || id >= BtnCount {
+	if c == nil || port != 0 {
 		return 0
 	}
 	c.mu.Lock()
 	defer c.mu.Unlock()
+	if device == DeviceMouse {
+		return c.mouseState(id)
+	}
+	if device != DeviceJoypad || id >= BtnCount {
+		return 0
+	}
 	if c.input[id] {
 		return 1
 	}
