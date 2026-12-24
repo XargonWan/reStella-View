@@ -1878,9 +1878,6 @@ untranslated:
     text: none
     official_english: "Arkanoid: Doh It Again (SNES)"
     notes: "In station/language-independent.yml."
-  bs_bs_f_zero_grand_prix_2_practice:
-    text: none
-    notes: "In station/language-independent.yml."
   bs_bs_f_zero_grand_prix_dai_1_shuu_knight_league:
     text: none
     notes: "In station/language-independent.yml."
@@ -1899,14 +1896,6 @@ untranslated:
   bs_chrono_trigger_jet_bike_special:
     text: none
     notes: "In station/language-independent.yml."
-  bs_darius_force:
-    text: none
-    official_english: "Super Nova (SNES)"
-    notes: "In station/language-independent.yml."
-  bs_dr_mario:
-    text: none
-    official_english: "Tetris & Dr. Mario (SNES)"
-    notes: "In station/language-independent.yml."
   bs_excitebike_bunbun_mario_battle_stadium_1:
     text: none
     notes: "In station/language-independent.yml."
@@ -1917,9 +1906,6 @@ untranslated:
     text: none
     notes: "In station/language-independent.yml."
   bs_excitebike_bunbun_mario_battle_stadium_4:
-    text: none
-    notes: "In station/language-independent.yml."
-  bs_f_zero:
     text: none
     notes: "In station/language-independent.yml."
   bs_kid_klown_no_crazy_chase:
@@ -1954,14 +1940,6 @@ untranslated:
     notes: "In station/language-independent.yml."
   bs_spriggan_powered_bs_prelude:
     text: none
-    notes: "In station/language-independent.yml."
-  bs_super_bomber_man_2:
-    text: none
-    official_english: "Super Bomberman 2 (SNES)"
-    notes: "In station/language-independent.yml."
-  bs_super_e_d_f:
-    text: none
-    official_english: "Super E.D.F. Earth Defense Force (SNES)"
     notes: "In station/language-independent.yml."
   bs_super_formation_soccer:
     text: none
