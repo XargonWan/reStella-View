@@ -20,6 +20,23 @@ ROM, a patched ROM or a dump of game data** (`scripts/check_no_roms.py` enforces
 Env for `boot_check.py`: `RESTELLA_PROBE` (built `client/cmd/probe`), `RESTELLA_CORE` (the RetroXR/snes9x fork),
 `RESTELLA_SYSTEM` (folder with the user's `BS-X.bin`), files go to `$TMPDIR`.
 
+## probe flags for hard titles (sprites, mouse, compressed text)
+
+Pass them through `PROBEARGS` to `boot_check.py`:
+
+- `-oam`: at every screenshot frame also writes `f<frame>.oam.txt` (visible sprites: x, y, size, palette, the
+  9-bit tile of every cell), `.sprites.png` (sprites only, so sprite-drawn text is told apart from BG text) and
+  `.objsheet.png` (the 512 sprite tiles, tile t at column t%16, row t/16, 2x). OAM/CGRAM come from a savestate
+  (`internal/snesstate`, Snes9x snapshot v14; the parser cross-checks the layout and fails loudly if it moves).
+  Works with any Snes9x core.
+- `-mouse -move "frame:dx/dy,..."` plus `MLEFT`/`MRIGHT` in `-keys`: a SNES mouse in port 1 (Mario Paint, the
+  Special Tee Shot signature). Moves are delivered 4 px per frame per axis.
+- `-trace F1-F2[:LO-HI]`: every S-CPU byte/word read and general DMA in the bus range during frames F1-F2, with
+  PC and ROM (Memory Pack) offset, in `trace.tsv`; `trace-summary.txt` ranks PCs by ROM bytes read (a text
+  printer or decompressor is one PC reading a long run). Needs a core with `retro_restella_trace_*`: the patch
+  is `snes9x-read-trace.patch` (RetroXR/snes9x `retroxr` + one commit, branch `feat/restella-trace`, built
+  locally with `make -C libretro`; not in the published fork builds yet), set `RESTELLA_CORE` to that build.
+
 ## Per-title projects
 
 `projects/<catalog id>/` holds `NOTES.md` (encoding, font, offsets, status), the English script (`script.en.yml`:

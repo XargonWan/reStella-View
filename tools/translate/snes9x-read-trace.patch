@@ -1,0 +1,202 @@
+From c4023a635eae178c94a10af74f5d8a62cf8d092d Mon Sep 17 00:00:00 2001
+From: XargonWan <xargonwan@gmail.com>
+Date: Thu, 24 Dec 2026 04:13:27 +0100
+Subject: [PATCH] feat(debug): optional ROM/DMA read trace for frontend tooling
+ (retro_restella_trace_set/take)
+
+Off by default (one flag test per CPU read). When enabled, S-CPU byte/word
+reads and general DMAs in a bus address range are recorded with the PC and
+the Memory.ROM offset in a 64K ring, drained by the frontend. Used by
+reStella View's probe to find text printers and decompressors.
+---
+ dma.cpp                  |   3 ++
+ getset.h                 |   9 ++++
+ libretro/Makefile.common |   1 +
+ libretro/libretro.def    |   4 +-
+ restella_trace.cpp       | 101 +++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 117 insertions(+), 1 deletion(-)
+ create mode 100644 restella_trace.cpp
+
+diff --git a/dma.cpp b/dma.cpp
+index e1ad324c..06b19101 100644
+--- a/dma.cpp
++++ b/dma.cpp
+@@ -57,6 +57,9 @@ bool8 S9xDoDMA (uint8 Channel)
+ 
+     SDMA	*d = &DMA[Channel];
+ 
++	if (S9xTraceOn && !d->ReverseTransfer)
++		S9xTraceDMA((d->ABank << 16) | d->AAddress, d->BAddress, d->TransferBytes ? d->TransferBytes : 0x10000);
++
+ 	// Check invalid DMA first
+ 	if ((d->ABank == 0x7E || d->ABank == 0x7F) && d->BAddress == 0x80 && !d->ReverseTransfer)
+ 	{
+diff --git a/getset.h b/getset.h
+index ec55ea91..4485d528 100644
+--- a/getset.h
++++ b/getset.h
+@@ -34,6 +34,9 @@
+ 	}
+ 
+ extern uint8	OpenBus;
++extern bool8	S9xTraceOn;
++void S9xTraceRead (uint32, uint32);
++void S9xTraceDMA (uint32, uint8, uint32);
+ 
+ static inline int32 memory_speed (uint32 address)
+ {
+@@ -56,6 +59,9 @@ static inline int32 memory_speed (uint32 address)
+ 
+ inline uint8 S9xGetByte (uint32 Address)
+ {
++	if (S9xTraceOn)
++		S9xTraceRead(Address, 0);
++
+ 	int		block = (Address & 0xffffff) >> MEMMAP_SHIFT;
+ 	uint8	*GetAddress = Memory.Map[block];
+ 	int32	speed = memory_speed(Address);
+@@ -186,6 +192,9 @@ inline uint16 S9xGetWord (uint32 Address, enum s9xwrap_t w = WRAP_NONE)
+ 		}
+ 	}
+ 
++	if (S9xTraceOn)
++		S9xTraceRead(Address, 1);
++
+ 	int		block = (Address & 0xffffff) >> MEMMAP_SHIFT;
+ 	uint8	*GetAddress = Memory.Map[block];
+ 	int32	speed = memory_speed(Address);
+diff --git a/libretro/Makefile.common b/libretro/Makefile.common
+index ccb29c3f..5a53dd74 100644
+--- a/libretro/Makefile.common
++++ b/libretro/Makefile.common
+@@ -14,6 +14,7 @@ SOURCES_CXX := $(CORE_DIR)/apu/apu.cpp \
+ 				 $(CORE_DIR)/apu/bapu/smp/smp.cpp \
+ 				 $(CORE_DIR)/apu/bapu/smp/smp_state.cpp \
+ 				 $(CORE_DIR)/bsx.cpp \
++				 $(CORE_DIR)/restella_trace.cpp \
+ 				 $(CORE_DIR)/c4.cpp \
+ 				 $(CORE_DIR)/c4emu.cpp \
+ 				 $(CORE_DIR)/cheats.cpp \
+diff --git a/libretro/libretro.def b/libretro/libretro.def
+index 77094e74..e0ecc209 100644
+--- a/libretro/libretro.def
++++ b/libretro/libretro.def
+@@ -36,4 +36,6 @@ retro_load_game_special
+ 
+ retro_get_region
+ retro_get_memory_data
+-retro_get_memory_size
+\ No newline at end of file
++retro_get_memory_size
++retro_restella_trace_set
++retro_restella_trace_take
+diff --git a/restella_trace.cpp b/restella_trace.cpp
+new file mode 100644
+index 00000000..45a7b451
+--- /dev/null
++++ b/restella_trace.cpp
+@@ -0,0 +1,101 @@
++/* Developer read trace for reStella View's probe (translation tooling).
++ *
++ * Off by default: the only cost in a normal run is one test of S9xTraceOn per
++ * CPU read. When a frontend enables it, every S-CPU byte/word read and every
++ * general DMA whose address falls in [lo, hi] (24-bit bus address) is recorded
++ * into a fixed ring as four uint32: kind, pc, address, offset.
++ *   kind  0 = byte read, 1 = word read, 2 = DMA (bits 8-15 = B-bus register)
++ *   pc    PBPC of the instruction (for DMA: the byte count)
++ *   addr  24-bit bus address (DMA: A-bus source)
++ *   off   offset of the byte in Memory.ROM (the cartridge, or the BS-X Memory
++ *         Pack when the BS-X boots), 0xFFFFFFFF when it is not ROM.
++ * The frontend drains the ring with retro_restella_trace_take. */
++
++#include "snes9x.h"
++#include "memmap.h"
++#include "libretro/libretro.h"
++
++#define TRACE_RING 65536
++
++bool8 S9xTraceOn = FALSE;
++static uint32 trace_lo, trace_hi;
++static uint32 trace_ring[TRACE_RING][4];
++static uint32 trace_head, trace_count, trace_lost;
++
++static uint32 rom_offset(const uint8 *host)
++{
++	if (host && Memory.ROM && host >= Memory.ROM && host < Memory.ROM + Memory.CalculatedSize)
++		return (uint32) (host - Memory.ROM);
++	return 0xFFFFFFFF;
++}
++
++static void trace_put(uint32 kind, uint32 pc, uint32 addr, uint32 off)
++{
++	uint32 *r;
++	if (trace_count == TRACE_RING)
++	{
++		trace_lost++;
++		return;
++	}
++	r = trace_ring[(trace_head + trace_count) % TRACE_RING];
++	r[0] = kind;
++	r[1] = pc;
++	r[2] = addr;
++	r[3] = off;
++	trace_count++;
++}
++
++void S9xTraceRead(uint32 Address, uint32 kind)
++{
++	uint8 *base;
++	Address &= 0xffffff;
++	if (Address < trace_lo || Address > trace_hi)
++		return;
++	base = Memory.Map[Address >> MEMMAP_SHIFT];
++	trace_put(kind, Registers.PBPC, Address,
++		base >= (uint8 *) CMemory::MAP_LAST ? rom_offset(base + (Address & 0xffff)) : 0xFFFFFFFF);
++}
++
++void S9xTraceDMA(uint32 src, uint8 bReg, uint32 count)
++{
++	uint8 *base;
++	src &= 0xffffff;
++	if (src < trace_lo || src > trace_hi)
++		return;
++	base = Memory.Map[src >> MEMMAP_SHIFT];
++	trace_put(2 | ((uint32) bReg << 8), count, src,
++		base >= (uint8 *) CMemory::MAP_LAST ? rom_offset(base + (src & 0xffff)) : 0xFFFFFFFF);
++}
++
++extern "C" RETRO_API void retro_restella_trace_set(unsigned lo, unsigned hi, unsigned enable)
++{
++	trace_lo = lo;
++	trace_hi = hi;
++	trace_head = trace_count = trace_lost = 0;
++	S9xTraceOn = enable ? TRUE : FALSE;
++}
++
++/* Copies up to max records (4 uint32 each) into out, oldest first, and returns
++ * how many; *lost (if not NULL) receives the records dropped since the last take
++ * because the ring was full. */
++extern "C" RETRO_API unsigned retro_restella_trace_take(unsigned *out, unsigned max, unsigned *lost)
++{
++	unsigned n = 0;
++	while (n < max && trace_count)
++	{
++		uint32 *r = trace_ring[trace_head];
++		out[n * 4 + 0] = r[0];
++		out[n * 4 + 1] = r[1];
++		out[n * 4 + 2] = r[2];
++		out[n * 4 + 3] = r[3];
++		trace_head = (trace_head + 1) % TRACE_RING;
++		trace_count--;
++		n++;
++	}
++	if (lost)
++	{
++		*lost = trace_lost;
++		trace_lost = 0;
++	}
++	return n;
++}
+-- 
+2.56.1
+
