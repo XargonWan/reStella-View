@@ -14,6 +14,7 @@ ROM, a patched ROM or a dump of game data** (`scripts/check_no_roms.py` enforces
 | `smallfont.py` | Our own proportional 7-pixel capital font (`render(text)`), for labels too narrow for an 8x8 font (e.g. four letters in three cells). Used by `projects/bs_marvelous/build.py`. |
 | `boldfont.py`, `tinyfont.py` | Our own bold 8x8 capitals (for games whose font has no Latin letters: drawn over kana tiles) and a 3x5 font for tiny plates. Used by `projects/bs_bs_zelda_no_densetsu_dai_3_wa/build.py`. |
 | `gfxlabel.py` | Redraws pre-drawn 2bpp/4bpp menu labels in English with a font taken from the game (`font_from_vram`): label cells are re-rendered over the blank tile (optional outline, label colour auto-detected), identical tiles shared, new tiles go into values only the replaced labels used, map words rewritten. Used by `projects/bs_space_invaders_the_original_game/build.py`. |
+| `bgpaint.py` | Repaints a rectangle of a BG map as a pixel image (`read_rect`/`write_rect`, tiles shared, new tiles into caller-given free values) and draws scaled, outlined text (`text_layer`, `stamp`): for logos and big pre-drawn titles (Konae-chan title). |
 | `tilemap_locate.py`, `find_assets.py`, `asset_view.py` | For games whose text is pre-drawn graphics: find which VRAM tiles of a screen area are stored raw (4bpp) in the ROM, find their 16-bit maps, and render a ROM asset (tiles + map) to an image to read it. |
 
 Env for `boot_check.py`: `RESTELLA_PROBE` (built `client/cmd/probe`), `RESTELLA_CORE` (the RetroXR/snes9x fork),
