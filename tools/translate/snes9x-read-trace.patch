@@ -1,4 +1,4 @@
-From c4023a635eae178c94a10af74f5d8a62cf8d092d Mon Sep 17 00:00:00 2001
+From 70f8288c4ab5820b8e45464707d382e8f8562c32 Mon Sep 17 00:00:00 2001
 From: XargonWan <xargonwan@gmail.com>
 Date: Thu, 24 Dec 2026 04:13:27 +0100
 Subject: [PATCH] feat(debug): optional ROM/DMA read trace for frontend tooling
@@ -13,8 +13,8 @@ reStella View's probe to find text printers and decompressors.
  getset.h                 |   9 ++++
  libretro/Makefile.common |   1 +
  libretro/libretro.def    |   4 +-
- restella_trace.cpp       | 101 +++++++++++++++++++++++++++++++++++++++
- 5 files changed, 117 insertions(+), 1 deletion(-)
+ restella_trace.cpp       | 104 +++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 120 insertions(+), 1 deletion(-)
  create mode 100644 restella_trace.cpp
 
 diff --git a/dma.cpp b/dma.cpp
@@ -92,10 +92,10 @@ index 77094e74..e0ecc209 100644
 +retro_restella_trace_take
 diff --git a/restella_trace.cpp b/restella_trace.cpp
 new file mode 100644
-index 00000000..45a7b451
+index 00000000..8407fc63
 --- /dev/null
 +++ b/restella_trace.cpp
-@@ -0,0 +1,101 @@
+@@ -0,0 +1,104 @@
 +/* Developer read trace for reStella View's probe (translation tooling).
 + *
 + * Off by default: the only cost in a normal run is one test of S9xTraceOn per
@@ -105,8 +105,8 @@ index 00000000..45a7b451
 + *   kind  0 = byte read, 1 = word read, 2 = DMA (bits 8-15 = B-bus register)
 + *   pc    PBPC of the instruction (for DMA: the byte count)
 + *   addr  24-bit bus address (DMA: A-bus source)
-+ *   off   offset of the byte in Memory.ROM (the cartridge, or the BS-X Memory
-+ *         Pack when the BS-X boots), 0xFFFFFFFF when it is not ROM.
++ *   off   offset of the byte in the Memory.ROM buffer (see rom_offset),
++ *         0xFFFFFFFF when it is not there.
 + * The frontend drains the ring with retro_restella_trace_take. */
 +
 +#include "snes9x.h"
@@ -120,9 +120,12 @@ index 00000000..45a7b451
 +static uint32 trace_ring[TRACE_RING][4];
 +static uint32 trace_head, trace_count, trace_lost;
 +
++/* Offset in the Memory.ROM buffer: the cartridge ROM, or with the BS-X the
++ * Memory Pack at 0 and the PSRAM (BSRAM, where the BIOS copies a program it
++ * runs) at 0x400000, so a program's file offset is off - 0x400000. */
 +static uint32 rom_offset(const uint8 *host)
 +{
-+	if (host && Memory.ROM && host >= Memory.ROM && host < Memory.ROM + Memory.CalculatedSize)
++	if (host && Memory.ROM && host >= Memory.ROM && host < Memory.ROM + CMemory::MAX_ROM_SIZE)
 +		return (uint32) (host - Memory.ROM);
 +	return 0xFFFFFFFF;
 +}

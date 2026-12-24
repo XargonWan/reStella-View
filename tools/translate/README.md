@@ -32,7 +32,8 @@ Pass them through `PROBEARGS` to `boot_check.py`:
 - `-mouse -move "frame:dx/dy,..."` plus `MLEFT`/`MRIGHT` in `-keys`: a SNES mouse in port 1 (Mario Paint, the
   Special Tee Shot signature). Moves are delivered 4 px per frame per axis.
 - `-trace F1-F2[:LO-HI]`: every S-CPU byte/word read and general DMA in the bus range during frames F1-F2, with
-  PC and ROM (Memory Pack) offset, in `trace.tsv`; `trace-summary.txt` ranks PCs by ROM bytes read (a text
+  PC and offset in the core's ROM buffer, in `trace.tsv` (a BS program booted with `boot_check.py` runs from the
+  BS-X PSRAM copy: offset `0x4xxxxx` = file offset + 0x400000; the Memory Pack itself is at 0); `trace-summary.txt` ranks PCs by ROM bytes read (a text
   printer or decompressor is one PC reading a long run). Needs a core with `retro_restella_trace_*`: the patch
   is `snes9x-read-trace.patch` (RetroXR/snes9x `retroxr` + one commit, branch `feat/restella-trace`, built
   locally with `make -C libretro`; not in the published fork builds yet), set `RESTELLA_CORE` to that build.

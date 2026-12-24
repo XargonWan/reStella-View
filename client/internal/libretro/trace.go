@@ -14,7 +14,7 @@ type TraceRecord struct {
 	Kind uint32 // 0 byte read, 1 word read, 2 DMA (B-bus register in bits 8-15)
 	PC   uint32 // PBPC of the reading instruction; byte count for DMA
 	Addr uint32 // 24-bit bus address
-	Off  uint32 // offset in Memory.ROM (cartridge or BS-X Memory Pack), 0xFFFFFFFF if not ROM
+	Off  uint32 // offset in the core's ROM buffer (cartridge; BS-X: pack at 0, PSRAM at 0x400000), 0xFFFFFFFF if not there
 }
 
 // ErrNoTrace means the core does not export retro_restella_trace_* (only the RetroXR/snes9x fork does).
