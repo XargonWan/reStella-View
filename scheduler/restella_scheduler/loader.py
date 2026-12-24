@@ -154,6 +154,15 @@ def load_translation_patches(root: Path, catalog: dict[str, dict]) -> dict | Non
             src = f.get("catalog_source")
             if src and not any(c.get("sha256") == f.get("source_sha256") for c in catalog.get(src, {}).get("files", [])):
                 raise DataError(f"translation-patches.yml: {x['id']}: {f['name']} source_sha256 is not a file of {src}")
+    for m in catalog.values():
+        to = m.get("translation_origin") or {}
+        if not to.get("patch"):
+            continue
+        x = by_id.get(to["patch"])
+        if not x:
+            raise DataError(f"{m['id']}: translation_origin.patch {to['patch']} is not in translation-patches.yml")
+        if x.get("origin") and x["origin"] != to["origin"]:
+            raise DataError(f"{m['id']}: translation_origin.origin {to['origin']} differs from {x['id']}'s origin {x['origin']}")
     return doc
 
 

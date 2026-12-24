@@ -52,6 +52,11 @@
           "completeness": {"enum": ["complete", "partial", "menus_only", "unfinished"]},
           "checked": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
           "notes": {"type": "string"},
+          "origin": {"enum": ["restella", "third_party", "third_party_derived", "already_english"],
+                     "description": "restella = machine translation by reStella View (AI), unreviewed; third_party = the author's patch as published; third_party_derived = the author's work re-targeted by us; already_english = no patch. Optional (wiki Translation-provenance)."},
+          "our_changes": {"type": "string"},
+          "verification": {"type": "string"},
+          "known_issues": {"type": "string"},
           "bundle": {
             "type": "object",
             "additionalProperties": false,

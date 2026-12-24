@@ -77,9 +77,19 @@ def test_translation_patches_list_checks_ids_and_forbids_patch_bytes(tmp_path):
         {"version": 1, "patches": [patch], "untranslated": {some: {"text": "heavy"}}},
         {"version": 1, "patches": [{**patch, "data": "deadbeef"}], "untranslated": {}},
         {"version": 1, "patches": [{**patch, "url": "http://insecure/p"}], "untranslated": {}},
+        {"version": 1, "patches": [{**patch, "origin": "ai"}], "untranslated": {}},
     ]
     for doc in bad:
         write(doc)
+        with pytest.raises(L.DataError):
+            L.load_translation_patches(root, catalog)
+    # origin is optional; a manifest's translation_origin must agree with the patch it names
+    write({"version": 1, "patches": [{**patch, "origin": "restella"}], "untranslated": {}})
+    assert L.load_translation_patches(root, catalog)
+    catalog[some] = {**catalog[some], "translation_origin": {"origin": "restella", "credits": "reStella View", "patch": "p1"}}
+    assert L.load_translation_patches(root, catalog)
+    for to in ({"origin": "third_party", "credits": "x", "patch": "p1"}, {"origin": "restella", "credits": "x", "patch": "nope"}):
+        catalog[some] = {**catalog[some], "translation_origin": to}
         with pytest.raises(L.DataError):
             L.load_translation_patches(root, catalog)
 

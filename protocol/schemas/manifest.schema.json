@@ -209,6 +209,23 @@
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9_]{1,63}$",
       "description": "Catalog id of the programme this is the translation of. A variant whose languages do not cover the original airs this instead."
+    },
+    "translation_origin": {
+      "type": "object",
+      "description": "Where the English of this programme comes from (wiki Translation-provenance). Optional; clients show a one-line credit.",
+      "additionalProperties": false,
+      "required": ["origin", "credits"],
+      "properties": {
+        "origin": {
+          "enum": ["restella", "third_party", "third_party_derived", "already_english"],
+          "description": "restella = machine translation by reStella View (AI), unreviewed; third_party = the author's patch or ROM as published; third_party_derived = the author's work re-targeted by reStella (BPS from a pre-patched ROM, header/checksum restore, record-skipping port); already_english = no patch."
+        },
+        "credits": {"type": "string", "minLength": 1},
+        "changes": {"type": "string"},
+        "verification": {"type": "string"},
+        "known_issues": {"type": "string"},
+        "patch": {"type": "string", "description": "translation-patches.yml id the record comes from."}
+      }
     }
   },
   "$defs": {
