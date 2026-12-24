@@ -168,6 +168,15 @@ def test_gui_requirement_text_has_hashes_only(env):
         {"kind": "rom", "title": "T", "region": "NTSC-J", "revision": "1", "sha256": "a" * 64, "sha1": "b" * 40, "crc32": "c" * 8}]}}
     t = requirement_text(row)
     assert "a" * 64 in t and "http" not in t
+    assert "English: patch by K" in requirement_text({**row, "english": "English: patch by K"})
+
+
+def test_english_credit_names_the_translation_origin():
+    from restella_launcher.cli import english_credit
+    assert "machine translation" in english_credit({"translation_origin": {"origin": "restella", "credits": "reStella View"}})
+    assert english_credit({"translation_origin": {"origin": "third_party", "credits": "Krokodyl"}}) == "English: patch by Krokodyl"
+    assert "adapted by reStella" in english_credit({"translation_origin": {"origin": "third_party_derived", "credits": "Gan"}})
+    assert english_credit({}) == english_credit(None) == ""
 
 
 # ---------- BS-X export / SatellaWave ----------

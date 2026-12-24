@@ -73,6 +73,34 @@ type Patch struct {
 	ResultSHA256    string `json:"result_sha256"`
 }
 
+// TranslationOrigin is a manifest's `translation_origin`: restella (our machine translation), third_party (the
+// author's patch/ROM as published), third_party_derived (the author's work re-targeted by us) or already_english.
+type TranslationOrigin struct {
+	Origin      string `json:"origin"`
+	Credits     string `json:"credits"`
+	KnownIssues string `json:"known_issues,omitempty"`
+}
+
+// EnglishCredit is the short line shown to the player so a broken game can be traced to its translation; "" when
+// the manifest records no origin.
+func (m Manifest) EnglishCredit() string {
+	o := m.TranslationOrigin
+	if o == nil {
+		return ""
+	}
+	switch o.Origin {
+	case "restella":
+		return "English: reStella View machine translation (AI, unreviewed)"
+	case "third_party":
+		return "English: patch by " + o.Credits
+	case "third_party_derived":
+		return "English: patch by " + o.Credits + ", adapted by reStella View"
+	case "already_english":
+		return "English: original release"
+	}
+	return ""
+}
+
 type Manifest struct {
 	ID          string  `json:"id"`
 	Patches     []Patch `json:"patches,omitempty"`
@@ -89,8 +117,10 @@ type Manifest struct {
 		ID string `json:"id"`
 	} `json:"core"`
 	LoadMode string `json:"load_mode"`
-	Mugshot  *int   `json:"mugshot"`
-	Dialogue *struct {
+	// TranslationOrigin says where the English of a translation comes from (wiki Translation-provenance).
+	TranslationOrigin *TranslationOrigin `json:"translation_origin,omitempty"`
+	Mugshot           *int               `json:"mugshot"`
+	Dialogue          *struct {
 		Character string            `json:"character"`
 		Text      map[string]string `json:"text"`
 	} `json:"dialogue"`

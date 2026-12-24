@@ -326,6 +326,7 @@ func (g *Game) cycleClimate() {
 
 type libRow struct {
 	status, title, detail string
+	credit                string // where the English comes from (translations only)
 	col                   color.Color
 }
 
@@ -379,6 +380,7 @@ func (g *Game) libraryRows(d *station.Data) (rows []libRow, verified, total int)
 				row.detail = fmt.Sprintf("MSU-1 music incomplete: %d file(s) missing next to the ROM (it plays without them)", n)
 			}
 		}
+		row.credit = m.EnglishCredit()
 		rows = append(rows, row)
 	}
 	return
@@ -431,6 +433,10 @@ func (g *Game) drawLibrary(dst *ebiten.Image, d *station.Data, x0, w, y float64)
 		y += 20
 		if r.detail != "" {
 			drawText(dst, wrapOne(r.detail, w-130, 12), x0+100, y, 12, colMuted, false)
+			y += 18
+		}
+		if r.credit != "" {
+			drawText(dst, wrapOne(r.credit, w-130, 12), x0+100, y, 12, colMuted, false)
 			y += 18
 		}
 		y += 4

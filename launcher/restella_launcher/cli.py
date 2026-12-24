@@ -92,6 +92,15 @@ def cmd_scan(a, cfg: Config) -> int:
     return OK
 
 
+def english_credit(m: dict | None) -> str:
+    """Short line naming where a translation's English comes from (manifest translation_origin), '' if unknown."""
+    o = (m or {}).get("translation_origin") or {}
+    return {"restella": "English: reStella View machine translation (AI, unreviewed)",
+            "third_party": f"English: patch by {o.get('credits', '')}",
+            "third_party_derived": f"English: patch by {o.get('credits', '')}, adapted by reStella View",
+            "already_english": "English: original release"}.get(o.get("origin"), "")
+
+
 def _rows(a, cfg: Config, st: Station, count: int, until=None):
     local = _local(cfg, scan=not a.no_scan)
     sd = a.system_dir or cfg.system_dir
@@ -99,7 +108,8 @@ def _rows(a, cfg: Config, st: Station, count: int, until=None):
     curs = st.currents()
     for e in curs + st.upcoming(count, until):
         r = _status(st, cfg, e, local, sd)
-        rows.append({**e, "slot": st.slot_of(e), **seconds(e, st.now), "on_air": any(e is c for c in curs), "requirements": r})
+        rows.append({**e, "slot": st.slot_of(e), **seconds(e, st.now), "on_air": any(e is c for c in curs), "requirements": r,
+                     "english": english_credit(st.catalog.get(e["content_id"]))})
     return rows
 
 

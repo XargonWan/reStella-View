@@ -47,6 +47,8 @@ def _args(cfg: Config, **kw) -> SimpleNamespace:
 def requirement_text(row: dict) -> str:
     r = row["requirements"]
     lines = [row["title"], f"Status: {cli.LABEL.get(r['status'], r['status'])}"]
+    if row.get("english"):
+        lines.append(row["english"])
     for m in r["missing"]:
         if m["kind"] == "rom":
             lines += ["", "Required ROM (supply your own copy; any file name, ZIP is fine):",
