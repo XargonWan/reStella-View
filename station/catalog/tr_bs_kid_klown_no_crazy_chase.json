@@ -1,0 +1,66 @@
+{
+  "protocol_version": 1,
+  "id": "tr_bs_kid_klown_no_crazy_chase",
+  "title": "Kid Klown no Crazy Chase (English)",
+  "description": "reStella View English translation of the intro and ending story screens (gameplay was already English). Machine translation by reStella View (AI), unreviewed. Built on the user's machine from their Japanese original with the bundled BPS (station/translation-patches/bs_kid_klown_restella). The ROM itself is never distributed.",
+  "category": "satellaview_original",
+  "genres": [
+    "satellaview",
+    "translation"
+  ],
+  "duration_minutes": 20,
+  "region": "NTSC-J",
+  "revision": "1",
+  "availability": "user_provided",
+  "files": [
+    {
+      "role": "rom",
+      "name": "Kid Klown no Crazy Chase (Japan) (BS) [T-En by reStella View].sfc",
+      "size": 1048576,
+      "sha256": "a06e09f0b50e6856d034eccfd2e6a20ac537bb89f6ccd0d01354a4403237409a",
+      "sha1": "bb9e597ae1aaa7a31589f999fa1ddec9a72a7798",
+      "crc32": "bf54473b",
+      "source": "user_provided"
+    }
+  ],
+  "bios_required": {
+    "name": "BS-X.bin",
+    "region": "NTSC-J"
+  },
+  "core": {
+    "id": "snes9x"
+  },
+  "load_mode": "bsx_rom",
+  "license": "user-owned",
+  "provenance": "Original broadcast dump supplied by the user, patched on the user's machine; matched and verified by hash only.",
+  "scheduling": {
+    "slot": "game_museum",
+    "weight": 1.0,
+    "min_repeat_hours": 3,
+    "fallback_eligible": false,
+    "auto": false
+  },
+  "languages": [
+    "en"
+  ],
+  "translation_of": "bs_kid_klown_no_crazy_chase",
+  "patches": [
+    {
+      "id": "bs_kid_klown_restella",
+      "format": "bps",
+      "sha256": "8517f49fcceb1f55ffff49a30c9c286ff0f2b7fa24e600aca7d1a0d2049b7293",
+      "url": "https://github.com/XargonWan/reStella-View/blob/main/station/translation-patches/bs_kid_klown_restella/Kid%20Klown%20no%20Crazy%20Chase%20%28reStella%20English%29.bps",
+      "license": "reStella View translation, repository licence (see station/translation-patches/bs_kid_klown_restella/LICENSE-NOTICE.md)",
+      "applies_to_sha256": "fa4e1f405091f48019d677c15ed5377ffd1edceffc7375900b44b018282c1755",
+      "result_sha256": "a06e09f0b50e6856d034eccfd2e6a20ac537bb89f6ccd0d01354a4403237409a"
+    }
+  ],
+  "translation_origin": {
+    "origin": "restella",
+    "credits": "reStella View",
+    "changes": "Whole patch is ours: the five-page intro story and the ending story, rewritten in English with our own 5x9 font drawn two letters per 16x16 cell (the game's font has kana only); text maps and font recompressed with the game's LZSS.",
+    "verification": "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier. Real-BIOS run (probe Memory Pack boot): all intro pages in English with no garbage, title screen, stage 1 under control. The ending was decoded from the patched ROM and rendered offline, not reached in a run.",
+    "known_issues": "Machine translation by reStella View (AI), unreviewed by a human translator. The katakana subtitle under the title logo is graphics and stays Japanese; some lines have double spaces (font cell budget). Ending not seen in a real run.",
+    "patch": "bs_kid_klown_restella"
+  }
+}
