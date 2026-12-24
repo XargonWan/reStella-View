@@ -7,6 +7,10 @@ what reStella keeps. By the user's decision the patch files themselves are kept 
 (only patch files, never ROMs or pre-patched ROMs), each with the author's own readme and a `LICENSE-NOTICE.md`.
 Patches already imported as translations (`station/translations.yml`, `tr_*.json`) are not repeated here.
 
+**Where each aired English comes from** (ours = machine translation by reStella View, unreviewed; third party;
+derived by us), what we changed, how it was verified and how to report a broken game:
+[Translation provenance](Translation-provenance).
+
 ## Bundled patches and credits
 
 Every patch below is the author's unchanged work. **No licence was found for any of them**; each folder's

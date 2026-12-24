@@ -223,3 +223,12 @@ that manifests reference. Rule (Go `resolve/patched.go`, Python `resolve._patch_
 programme counts as found; at prepare time apply the patch to a copy of the original (copier header stripped), keep it
 only if its SHA-256 is `result_sha256`, cache it (`content/<sha256>/translated.sfc`), then apply `program_header` /
 `program_blocks` as usual. Never write the user's file. Credits: docs/wiki/Translation-patches.md.
+
+## 17. Translation credit line (manifest `translation_origin`)
+
+Optional object on `tr_*` manifests: `origin` (`restella` | `third_party` | `third_party_derived` | `already_english`),
+`credits` (short), plus `changes`, `verification`, `known_issues`, `patch`. Show one line wherever the programme's
+details are shown, same strings as Go `station.Manifest.EnglishCredit` / Python `cli.english_credit`:
+`restella` -> "English: reStella View machine translation (AI, unreviewed)", `third_party` -> "English: patch by
+<credits>", `third_party_derived` -> "English: patch by <credits>, adapted by reStella View", `already_english` ->
+"English: original release"; nothing when the field is absent. Details: docs/wiki/Translation-provenance.md.
