@@ -1493,6 +1493,41 @@ patches:
       The cartridge patch sfc_lord_monarch_gan writes its bytes on the BS dump; it only failed in the BIOS because the result kept
       the cartridge header bytes / a stale BS checksum. With the BS header restored and the checksum recomputed the pack boots in
       English in the real BS-X BIOS (probe Memory Pack boot, 2026-12-23).
+
+  - id: bs_konae_chan_restella
+    targets:
+      - bs_konae_chan_no_dokidoki_penguin_kazoku
+    name: "Konae-chan no Dokidoki Penguin Kazoku (reStella View English)"
+    version: "1.0"
+    authors: ["reStella View contributors"]
+    url: "https://github.com/XargonWan/reStella-View/tree/main/tools/translate/projects/bs_konae_chan_no_dokidoki_penguin_kazoku"
+    format: bps
+    base: bs_dump
+    source_rom:
+      name: "Konae-chan no Dokidoki Penguin Kazoku (Japan) (BS).sfc (the catalog dump)"
+      sha256: "c0b0e30d93f1933582ad424e3e3acee58ba7f492af09365e233077562076af5a"
+    source_matches_catalog: "yes"
+    output_rom:
+      name: "Konae-chan no Dokidoki Penguin Kazoku (Japan) [T-En by reStella View].sfc"
+      size: 262144
+      crc32: "06fa4f9d"
+      sha256: "30c37b7d8fabe1f48a32249fc6d529d4afff6682555a81c6f926b727fba1f937"
+    licence: "MIT (repository licence; our own work)"
+    redistribution: allowed
+    msu1: false
+    completeness: complete
+    checked: "2026-12-24"
+    bundle:
+      status: included
+      dir: station/translation-patches/bs_konae_chan_restella
+      licence: "MIT (repository licence)"
+      files:
+      - name: "Konae-chan no Dokidoki Penguin Kazoku (reStella English).bps"
+        format: bps
+        size: 15658
+        sha256: "385b32945e62d23cab909b9bc76ee4d36e9b1503b8f5fb84cf8506f451ba82fe"
+        target_size: 262144
+
 untranslated:
   # To translate (ours): an English patch exists but reStella cannot keep it (bundle.status excluded on that patch).
   bs_dragon_slayer_eiyuu_densetsu:
@@ -1500,11 +1535,6 @@ untranslated:
     status: to_translate_ours
     excluded_patch: sfc_dragon_slayer_game_translate
     notes: "RPG. Game Translate's patch is excluded: its page forbids re-uploading without written permission (and it targets the cartridge Rev 1)."
-  bs_konae_chan_no_dokidoki_penguin_kazoku:
-    text: light
-    status: to_translate_ours
-    excluded_patch: konae_penguin_vervalkon
-    notes: "5-stage arcade game. The vervalkon/LuigiBlood English version is excluded: it is published only as a pre-patched ROM, no patch file."
   bs_super_ninja_kun:
     text: light
     status: to_translate_ours
