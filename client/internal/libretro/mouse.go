@@ -21,9 +21,14 @@ func (c *Core) SetPortDevice(port, device uint32) {
 	var fn func(uint32, uint32)
 	purego.RegisterLibFunc(&fn, c.lib, "retro_set_controller_port_device")
 	fn(port, device)
+	if device == DeviceMouse {
+		c.mu.Lock()
+		c.mousePort = port
+		c.mu.Unlock()
+	}
 }
 
-// MoveMouse queues a relative mouse movement for port 0, delivered on the next poll(s) at most
+// MoveMouse queues a relative mouse movement for the mouse port, delivered on the next poll(s) at most
 // maxMouseStep per axis per frame (the SNES mouse reports small deltas; big jumps are clipped by games).
 func (c *Core) MoveMouse(dx, dy int) {
 	c.mu.Lock()
@@ -32,7 +37,7 @@ func (c *Core) MoveMouse(dx, dy int) {
 	c.mu.Unlock()
 }
 
-// SetMouseButton presses or releases MouseLeft/MouseRight on port 0.
+// SetMouseButton presses or releases MouseLeft/MouseRight of the mouse.
 func (c *Core) SetMouseButton(id int, down bool) {
 	if id == MouseLeft || id == MouseRight {
 		c.mu.Lock()

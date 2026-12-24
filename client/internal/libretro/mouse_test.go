@@ -34,3 +34,14 @@ func TestInputCallbackRoutesTheMouseDevice(t *testing.T) {
 		t.Fatal("device routing")
 	}
 }
+
+func TestMouseInPortTwoLeavesTheJoypadInPortOne(t *testing.T) {
+	c := &Core{mousePort: 1}
+	current = c
+	defer func() { current = nil }()
+	c.SetButton(BtnA, true)
+	c.MoveMouse(3, 0)
+	if inputCallback(0, DeviceMouse, 0, 0) != 0 || inputCallback(1, DeviceMouse, 0, 0) != 3 || inputCallback(0, DeviceJoypad, 0, BtnA) != 1 {
+		t.Fatal("port routing")
+	}
+}

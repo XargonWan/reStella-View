@@ -20,12 +20,16 @@ const (
 
 var (
 	mouseOn    bool
+	mouseAt    = -1 // frame at which the mouse replaces the joypad (-mouse-at)
 	mouseSpec  string
+	mousePort  int
 	mouseMoves map[int][2]int // frame -> relative move
 )
 
 func init() {
 	flag.BoolVar(&mouseOn, "mouse", false, "plug a SNES mouse into port 1 instead of the joypad; move it with -move, click with MLEFT/MRIGHT in -keys")
+	flag.IntVar(&mouseAt, "mouse-at", -1, "plug the mouse into port 1 at this frame (walk the BS-X town with the joypad first, then use the mouse in the game)")
+	flag.IntVar(&mousePort, "mouse-port", 0, "controller port for the mouse: 0 = port 1 (Mario Paint), 1 = port 2 (the joypad stays in port 1)")
 	flag.StringVar(&mouseSpec, "move", "", "with -mouse: relative moves frame:dx/dy,... (delivered 4 px per frame per axis)")
 	names["MLEFT"], names["MRIGHT"] = btnMouseLeft, btnMouseRight
 	buttonHooks[btnMouseLeft] = func(c *libretro.Core, down bool) { c.SetMouseButton(libretro.MouseLeft, down) }
@@ -37,10 +41,13 @@ func init() {
 			os.Exit(2)
 		}
 		if mouseOn {
-			c.SetPortDevice(0, libretro.DeviceMouse)
+			c.SetPortDevice(uint32(mousePort), libretro.DeviceMouse)
 		}
 	})
 	beforeHooks = append(beforeHooks, func(c *libretro.Core, i int, _ string) {
+		if i == mouseAt {
+			c.SetPortDevice(uint32(mousePort), libretro.DeviceMouse)
+		}
 		if mv, ok := mouseMoves[i]; ok {
 			c.MoveMouse(mv[0], mv[1])
 		}

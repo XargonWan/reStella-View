@@ -29,7 +29,7 @@ Pass them through `PROBEARGS` to `boot_check.py`:
   `.objsheet.png` (the 512 sprite tiles, tile t at column t%16, row t/16, 2x). OAM/CGRAM come from a savestate
   (`internal/snesstate`, Snes9x snapshot v14; the parser cross-checks the layout and fails loudly if it moves).
   Works with any Snes9x core.
-- `-mouse -move "frame:dx/dy,..."` plus `MLEFT`/`MRIGHT` in `-keys`: a SNES mouse in port 1 (Mario Paint, the
+- `-mouse` (or `-mouse-at FRAME`, after walking the town with the joypad; `-mouse-port 1` = port 2) `-move "frame:dx/dy,..."` plus `MLEFT`/`MRIGHT` in `-keys`: a SNES mouse (Mario Paint, the
   Special Tee Shot signature). Moves are delivered 4 px per frame per axis.
 - `-trace F1-F2[:LO-HI]`: every S-CPU byte/word read and general DMA in the bus range during frames F1-F2, with
   PC and offset in the core's ROM buffer, in `trace.tsv` (a BS program booted with `boot_check.py` runs from the

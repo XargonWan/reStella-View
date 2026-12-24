@@ -24,7 +24,8 @@ import (
 )
 
 var names = map[string]int{"B": libretro.BtnB, "Y": libretro.BtnY, "SELECT": libretro.BtnSelect, "START": libretro.BtnStart,
-	"UP": libretro.BtnUp, "DOWN": libretro.BtnDown, "LEFT": libretro.BtnLeft, "RIGHT": libretro.BtnRight, "A": libretro.BtnA, "X": libretro.BtnX}
+	"UP": libretro.BtnUp, "DOWN": libretro.BtnDown, "LEFT": libretro.BtnLeft, "RIGHT": libretro.BtnRight, "A": libretro.BtnA, "X": libretro.BtnX,
+	"L": libretro.BtnL, "R": libretro.BtnR}
 
 func main() {
 	core := flag.String("core", "", "libretro core")

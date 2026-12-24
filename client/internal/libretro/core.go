@@ -129,6 +129,7 @@ type Core struct {
 	mouseDX   int
 	mouseDY   int
 	mouseBtn  [2]bool
+	mousePort uint32 // port the mouse is plugged into (SetPortDevice)
 
 	keep   [][]byte // keeps C strings alive
 	srmPth string
@@ -535,15 +536,15 @@ func audioBatchCallback(data, frames uintptr) uintptr {
 
 func inputCallback(port, device, index, id uintptr) uintptr {
 	c := current
-	if c == nil || port != 0 {
+	if c == nil {
 		return 0
 	}
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	if device == DeviceMouse {
+	if device == DeviceMouse && port == uintptr(c.mousePort) {
 		return c.mouseState(id)
 	}
-	if device != DeviceJoypad || id >= BtnCount {
+	if port != 0 || device != DeviceJoypad || id >= BtnCount {
 		return 0
 	}
 	if c.input[id] {
