@@ -44,5 +44,12 @@
     "name": "BS-X.bin",
     "region": "NTSC-J"
   },
-  "translation_of": "bs_bs_fire_emblem_akaneia_senki_hen_dai_2_wa_akai_ryuu_kishi"
+  "translation_of": "bs_bs_fire_emblem_akaneia_senki_hen_dai_2_wa_akai_ryuu_kishi",
+  "translation_origin": {
+    "origin": "third_party",
+    "credits": "Darrman",
+    "changes": "None: the user's own translated ROM, matched by hash; reStella View does not distribute it.",
+    "verification": "Matched by hash.",
+    "known_issues": "Patch not bundled (the author asks for permission first): plays only if you have the translated ROM."
+  }
 }

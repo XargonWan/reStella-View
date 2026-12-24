@@ -54,5 +54,12 @@
       "applies_to_sha256": "59bfcfade50cf886f7338ac84a7608cd8b78ee32c2e3625dc61fa3c5d1bd386f",
       "result_sha256": "8aadbd9b817b3ac358741ca8f851bff0f925c584f0d626223ecfa56d787ac292"
     }
-  ]
+  ],
+  "translation_origin": {
+    "origin": "third_party_derived",
+    "credits": "Terminus Traduction",
+    "changes": "BPS derived by reStella View from our Japanese dump to the author's own translated ROM (tools/derive-patches); the author's text is unchanged.",
+    "verification": "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier.",
+    "patch": "bs_chrono_trigger_music_library_terminus"
+  }
 }

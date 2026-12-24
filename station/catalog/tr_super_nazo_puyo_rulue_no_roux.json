@@ -54,5 +54,12 @@
       "applies_to_sha256": "29118bfa6fe069daf06ef5af792d314b8cec9df256a1212b069207645dc178e8",
       "result_sha256": "663e9df36534b0e9d335ee0536b2631c208891d68ea39715de98d7a94c5eea91"
     }
-  ]
+  ],
+  "translation_origin": {
+    "origin": "third_party_derived",
+    "credits": "Momochi",
+    "changes": "The author's cartridge patch applied to our BS dump, with the BS header bytes put back and the BS checksum recomputed; the author's text is unchanged.",
+    "verification": "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier. Boots in English in the real BS-X BIOS (probe Memory Pack boot).",
+    "patch": "bs_super_nazo_puyo_momochi_derived"
+  }
 }

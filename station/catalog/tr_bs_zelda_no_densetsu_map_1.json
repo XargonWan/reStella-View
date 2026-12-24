@@ -180,5 +180,12 @@
     "weight": 1.0,
     "min_repeat_hours": 3,
     "fallback_eligible": false
+  },
+  "translation_origin": {
+    "origin": "third_party",
+    "credits": "author not stated in the pack",
+    "changes": "None: the user's own English MSU-1 pack, matched by hash; reStella View does not distribute it.",
+    "verification": "Matched by hash.",
+    "known_issues": "Credits unknown: if you made it, open an issue."
   }
 }

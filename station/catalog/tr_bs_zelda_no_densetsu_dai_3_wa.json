@@ -54,5 +54,13 @@
       "applies_to_sha256": "51202594b4cf39c2211ef6db6780e3fcb67222d819ec6f851d456523e6d673ec",
       "result_sha256": "0404477f3e1bea7360f950d8336f7cf81313296a8fcd24ad191f87b7d2881454"
     }
-  ]
+  ],
+  "translation_origin": {
+    "origin": "restella",
+    "credits": "reStella View",
+    "changes": "Whole patch is ours, from the Japanese (no fan English consulted): 56 messages, inventory labels and the ZELDA TIME plate, with our own capitals font.",
+    "verification": "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier. Boots in English in the real BS-X BIOS (probe Memory Pack boot).",
+    "known_issues": "Machine translation by reStella View (AI), unreviewed by a human translator. The SoundLink narration was audio and is not covered.",
+    "patch": "bs_zelda_dai_3_wa_restella"
+  }
 }

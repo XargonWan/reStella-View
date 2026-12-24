@@ -50,5 +50,12 @@
       "applies_to_sha256": "9d4204afa19b32c40476fbaeb918862fc0fbacc91dbde87e1f5b39518c5886bd",
       "result_sha256": "c888a363a665d6c80b494cc1540436ab350436446d5e90adcf74b714cc60adc4"
     }
-  ]
+  ],
+  "translation_origin": {
+    "origin": "third_party_derived",
+    "credits": "Svambo, Anonymousse",
+    "changes": "BPS derived by reStella View from our Japanese dump to the author's own translated ROM (tools/derive-patches); the author's text is unchanged.",
+    "verification": "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier.",
+    "patch": "bs_shubibinman_zero_svambo"
+  }
 }

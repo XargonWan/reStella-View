@@ -55,5 +55,13 @@
       "applies_to_sha256": "39f948b19a6c526dc4b5a78d2a64f31c848ac0a7d58b3f545b5cec18dec64766",
       "result_sha256": "b19f7f7adeb6f2a40d1c7d6940074c80d6c54e51de700723cd4ab9625fa9b298"
     }
-  ]
+  ],
+  "translation_origin": {
+    "origin": "third_party_derived",
+    "credits": "Conn, Duke Serkol, pacnsacdave",
+    "changes": "BPS derived by reStella View from our Japanese dump to the author's own translated ROM (tools/derive-patches); the author's text is unchanged.",
+    "verification": "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier.",
+    "known_issues": "Menus only. Attribution from the file names: probable, not hash-confirmed against the release.",
+    "patch": "bs_super_mario_usa_conn_pacnsacdave"
+  }
 }

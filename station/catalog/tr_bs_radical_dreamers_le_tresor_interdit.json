@@ -194,5 +194,13 @@
       "applies_to_sha256": "3b3b8ea66eba1b3c29ee420835c6f6776421e7e5c724ac93ecebc7b109dd08aa",
       "result_sha256": "e5cff9df2908f45e09600d4dcb327a617213951dd9cf181b1a2ed8d0b6ba215b"
     }
-  ]
+  ],
+  "translation_origin": {
+    "origin": "third_party_derived",
+    "credits": "Demiforce",
+    "changes": "BPS derived by reStella View from our Japanese dump to the author's own translated ROM (tools/derive-patches); the author's text is unchanged.",
+    "verification": "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier.",
+    "known_issues": "The .msu/.pcm MSU-1 audio is not patchable and stays user-provided; without it the game plays with no music. The MSU-1 build's author is not named in the pack.",
+    "patch": "bs_radical_dreamers_demiforce_msu1"
+  }
 }

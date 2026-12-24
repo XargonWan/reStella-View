@@ -54,5 +54,13 @@
       "applies_to_sha256": "d854ade5bfd63ce9fe1ba3e8beb298ecaad8c56d8cc668afed711ef113391974",
       "result_sha256": "7b211588004e0431a116a572acbf501140764486936a30d8ecf679acc70dfb09"
     }
-  ]
+  ],
+  "translation_origin": {
+    "origin": "third_party_derived",
+    "credits": "Aeon Genesis",
+    "changes": "The author's cartridge IPS ported to the BS build: 532 of 540 records at offset -512; the 8 records that land on BS code or already-English strings are skipped (tools/translate/projects/bs_cu_on_pa_sfc/build.py).",
+    "verification": "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier. Real-BIOS run: title, mode menu, Practice tutorial and Lesson 1 in English.",
+    "known_issues": "Ported by us: screens not reached in the run (later lessons) are unchecked.",
+    "patch": "bs_cu_on_pa_aeon_genesis_ported"
+  }
 }

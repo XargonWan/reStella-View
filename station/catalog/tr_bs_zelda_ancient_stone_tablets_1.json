@@ -84,5 +84,12 @@
     "auto": false,
     "fallback_eligible": false
   },
-  "translation_of": "bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_1_wa"
+  "translation_of": "bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_1_wa",
+  "translation_origin": {
+    "origin": "third_party",
+    "credits": "BS Zelda AST team (David, Euclid, Duke Serkol, Beno), MSU-1 by Conn",
+    "changes": "None: the user's own translated MSU-1 pack, matched by hash; reStella View does not distribute it.",
+    "verification": "Matched by hash.",
+    "known_issues": "Not bundled (game-data rule): plays only if you have the pack."
+  }
 }

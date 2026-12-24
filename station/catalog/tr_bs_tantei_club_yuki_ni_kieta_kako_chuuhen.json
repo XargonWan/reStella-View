@@ -55,5 +55,13 @@
       "applies_to_sha256": "0779a32b31809c32dec351884f2fab7d55e70512635f9d167bce01ad5e459e69",
       "result_sha256": "36db1b60bdf83cbc7b4a0d1f8b23543a0d5314ac5f3c0c99e369887313ce821b"
     }
-  ]
+  ],
+  "translation_origin": {
+    "origin": "third_party",
+    "credits": "MoonlightAegis",
+    "changes": "None: the author's patch as published.",
+    "verification": "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier.",
+    "known_issues": "SoundLink music and voice are not restored; the author says not every timed event was tested. The Part 3 BPS targets another dump: Kouhen airs through bs_tantei_club_kouhen_moonlightaegis_derived.",
+    "patch": "bs_tantei_club_moonlightaegis"
+  }
 }

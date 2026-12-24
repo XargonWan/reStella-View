@@ -54,5 +54,13 @@
       "applies_to_sha256": "c0b0e30d93f1933582ad424e3e3acee58ba7f492af09365e233077562076af5a",
       "result_sha256": "30c37b7d8fabe1f48a32249fc6d529d4afff6682555a81c6f926b727fba1f937"
     }
-  ]
+  ],
+  "translation_origin": {
+    "origin": "restella",
+    "credits": "reStella View",
+    "changes": "Whole patch is ours: title logo, pause/stage tally, results panels, Continue/Quit bar and the St.GIGA postcard.",
+    "verification": "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier. Real-BIOS run to the results panel, postcard and back to town.",
+    "known_issues": "Machine translation by reStella View (AI), unreviewed by a human translator.",
+    "patch": "bs_konae_chan_restella"
+  }
 }

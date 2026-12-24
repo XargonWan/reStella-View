@@ -54,5 +54,12 @@
       "applies_to_sha256": "5a12f060edf4f43fb97fe8571f39a1c4aca2e828e53824ac845b638773810998",
       "result_sha256": "6e1c5e562986cbc1dc49baed85f626642d564207b86897df68a2beb61b13652f"
     }
-  ]
+  ],
+  "translation_origin": {
+    "origin": "third_party_derived",
+    "credits": "Krokodyl",
+    "changes": "BPS derived by reStella View from our Japanese dump to the author's own translated ROM (tools/derive-patches); the author's text is unchanged.",
+    "verification": "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier.",
+    "patch": "bs_dynami_tracer_krokodyl"
+  }
 }

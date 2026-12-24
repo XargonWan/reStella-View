@@ -55,5 +55,13 @@
       "applies_to_sha256": "3a9f819cc0576bc23f9e2e85c6fbe5f3f0d36d5fc6042050371449328189c835",
       "result_sha256": "a6f21223eaa63556703ccc6533c92a19aa1b5db8d2017bec220e26e2be47ad01"
     }
-  ]
+  ],
+  "translation_origin": {
+    "origin": "third_party_derived",
+    "credits": "MoonlightAegis",
+    "changes": "BPS derived by reStella View from our Kouhen dump to the author's pre-patched Kouhen (the author's Part 3 BPS targets another dump); the author's text is unchanged.",
+    "verification": "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier. Boots in the real English BS-X BIOS.",
+    "known_issues": "Same as the other parts: SoundLink audio not restored.",
+    "patch": "bs_tantei_club_kouhen_moonlightaegis_derived"
+  }
 }

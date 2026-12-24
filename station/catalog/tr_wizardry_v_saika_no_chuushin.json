@@ -54,5 +54,13 @@
       "applies_to_sha256": "105ad027fabc604dde6a415c822e01ad912d54632e2cffd6731c4ddafdad8429",
       "result_sha256": "9b7b70cee60b31865c5c4090722e95b7b6a4d448591af9e043309dd045ddcf4e"
     }
-  ]
+  ],
+  "translation_origin": {
+    "origin": "third_party_derived",
+    "credits": "darkmoon2321",
+    "changes": "The author's cartridge patch applied to our BS dump, with the BS header bytes put back and the BS checksum recomputed; the author's text is unchanged.",
+    "verification": "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier. Boots in English in the real BS-X BIOS (probe Memory Pack boot).",
+    "known_issues": "Menus only (switch/options screen); the game text was already switchable to English.",
+    "patch": "bs_wizardry_v_darkmoon2321_derived"
+  }
 }

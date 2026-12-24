@@ -54,5 +54,13 @@
       "applies_to_sha256": "a7ce2926ffa11ca14c35e10283ae7dff7fe3288d99dd97535fcb635d0c38710b",
       "result_sha256": "3f3f11b1a9eb42b57b5b3e4d211a23fbe3f49e08097e0c393429a924a763d802"
     }
-  ]
+  ],
+  "translation_origin": {
+    "origin": "restella",
+    "credits": "reStella View",
+    "changes": "Whole patch is ours: the menu labels (title, game select, versus, options) redrawn with the game's own 8x8 arcade font; the arcade screens were already English.",
+    "verification": "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier. Boots in English in the real BS-X BIOS (probe Memory Pack boot).",
+    "known_issues": "Machine translation by reStella View (AI), unreviewed by a human translator.",
+    "patch": "bs_space_invaders_restella"
+  }
 }

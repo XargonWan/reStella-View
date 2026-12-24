@@ -50,5 +50,13 @@
       "applies_to_sha256": "9e8d92f486ec10609a83e7bff6337d61953ec0cea53919c9a790f82ea624e440",
       "result_sha256": "5f91d6793cda5d1ec60a7d6e1127448a15b286c6942a864e961cf98c11c0e9ec"
     }
-  ]
+  ],
+  "translation_origin": {
+    "origin": "third_party_derived",
+    "credits": "tettsui77",
+    "changes": "BPS derived by reStella View from our Japanese dump to the author's own translated ROM (tools/derive-patches); the author's text is unchanged.",
+    "verification": "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier.",
+    "known_issues": "Unfinished per romhacking.net: the ending stays Japanese.",
+    "patch": "bs_super_aleste_tettsui77"
+  }
 }

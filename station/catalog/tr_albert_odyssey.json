@@ -54,5 +54,13 @@
       "applies_to_sha256": "0630875957b22898120ce51a5c7f5212e4ac68f81a52e952ecd40a5c732a5968",
       "result_sha256": "5a08a2b221f17a848781ffaec94a73fef288f6f4c76cf7b7d8fe51e1481ac3db"
     }
-  ]
+  ],
+  "translation_origin": {
+    "origin": "third_party_derived",
+    "credits": "krom + unknown translator",
+    "changes": "BPS derived by reStella View from our dump to the circulating 'Albert Odyssey (English)' ROM (CDRomance), header and checksum made BS-valid.",
+    "verification": "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier. Real-BIOS run of 35,000 frames (prologue to the church): English on every text box.",
+    "known_issues": "krom's partial translation completed by an UNKNOWN translator (as found); the whole game was not played through.",
+    "patch": "bs_albert_odyssey_unknown_derived"
+  }
 }

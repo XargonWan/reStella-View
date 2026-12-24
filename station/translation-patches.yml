@@ -28,6 +28,10 @@
 version: 1
 patches:
   - id: bs_tantei_club_moonlightaegis
+    origin: third_party
+    our_changes: "None: the author's patch as published."
+    verification: "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier."
+    known_issues: "SoundLink music and voice are not restored; the author says not every timed event was tested. The Part 3 BPS targets another dump: Kouhen airs through bs_tantei_club_kouhen_moonlightaegis_derived."
     targets:
       - bs_bs_tantei_club_yuki_ni_kieta_kako_zenpen
       - bs_bs_tantei_club_yuki_ni_kieta_kako_chuuhen
@@ -88,6 +92,10 @@ patches:
       not every timed event was tested. Save data carries over by renaming the save to the next part.
 
   - id: bs_tantei_club_kouhen_moonlightaegis_derived
+    origin: third_party_derived
+    our_changes: "BPS derived by reStella View from our Kouhen dump to the author's pre-patched Kouhen (the author's Part 3 BPS targets another dump); the author's text is unchanged."
+    verification: "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier. Boots in the real English BS-X BIOS."
+    known_issues: "Same as the other parts: SoundLink audio not restored."
     targets:
       - bs_bs_tantei_club_yuki_ni_kieta_kako_kouhen
     name: "BS Detective Club ~Memories Lost in the Snow~ Part 3 (Kouhen) (derived)"
@@ -126,6 +134,10 @@ patches:
       Verified in the real English BIOS: the pack boots and shows "[BS Detective Club Part 3] The next start time is ...".
 
   - id: bs_space_invaders_restella
+    origin: restella
+    our_changes: "Whole patch is ours: the menu labels (title, game select, versus, options) redrawn with the game's own 8x8 arcade font; the arcade screens were already English."
+    verification: "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier. Boots in English in the real BS-X BIOS (probe Memory Pack boot)."
+    known_issues: "Machine translation by reStella View (AI), unreviewed by a human translator."
     targets:
       - bs_space_invaders_the_original_game
     name: "Space Invaders - The Original Game (reStella View English)"
@@ -167,6 +179,10 @@ patches:
       were already English. Boot-checked in the real BS-X BIOS.
 
   - id: bs_zelda_dai_3_wa_restella
+    origin: restella
+    our_changes: "Whole patch is ours, from the Japanese (no fan English consulted): 56 messages, inventory labels and the ZELDA TIME plate, with our own capitals font."
+    verification: "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier. Boots in English in the real BS-X BIOS (probe Memory Pack boot)."
+    known_issues: "Machine translation by reStella View (AI), unreviewed by a human translator. The SoundLink narration was audio and is not covered."
     targets:
       - bs_bs_zelda_no_densetsu_dai_3_wa
     name: "BS Zelda no Densetsu - Dai-3-wa (reStella View English)"
@@ -209,6 +225,10 @@ patches:
       not covered. Boot-checked in the real BS-X BIOS.
 
   - id: bs_waiwai_check_3_21_krokodyl
+    origin: third_party
+    our_changes: "None: the author's patch as published."
+    verification: "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier."
+    known_issues: "Krokodyl's 8-26 and 11-22 patches are kept but do not air: their Japanese dumps are not in the catalog. 11-15 exists only as a pre-patched ROM (not kept)."
     targets:
       - bs_waiwai_check_3_21_saihousou_yuki_no_waiwai_kids_3_16_ban
       - bs_yuki_no_waiwai_kids_3_16_ban
@@ -257,6 +277,10 @@ patches:
       only as a pre-patched ROM (CRC32 44e594da) with no original to derive from: not kept.
 
   - id: bs_golf_daisuki_ob_club_dynamic_designs
+    origin: third_party
+    our_changes: "None: the author's patch as published."
+    verification: "Not applied: made on another dump and grows the ROM to 1.5 MiB; the real BIOS shows 'This Memory Pack has no stored data'."
+    known_issues: "Does not air: needs its own dump or a re-based patch."
     targets: [bs_golf_daisuki_o_b_club]
     name: "I Love Golf!: Out of Bounds Club"
     version: "1.00"
@@ -292,6 +316,10 @@ patches:
       bot check).
 
   - id: bs_sutte_hakkun_bs2_sl1me
+    origin: third_party
+    our_changes: "None: the author's patch as published."
+    verification: "With the BS checksum recomputed the patched pack boots to the controls screen in the real BIOS; the translated save/load menu was not reached."
+    known_issues: "Menus only; not wired to a translation until the translated menu is seen (the game is already language-independent)."
     targets: [bs_sutte_hakkun_bs_version_2_xxxx_10_08]
     name: "Sutte Hakkun BS Version 2 menu patch"
     version: "beta menu patch"
@@ -326,6 +354,10 @@ patches:
     notes: "Old dump (1999). Translates the menus only (save/load), not the tutorial. The game is already in the language-independent set."
 
   - id: konae_penguin_vervalkon
+    origin: third_party
+    our_changes: "Nothing kept (pre-patched ROM only)."
+    verification: "Not applied."
+    known_issues: "Excluded: no patch file. Konae-chan airs our own translation instead."
     targets: [bs_konae_chan_no_dokidoki_penguin_kazoku]
     name: "KONAE's Penguin Family Frenzy"
     released: "2026-09-01"
@@ -352,6 +384,10 @@ patches:
       the language-independent list too.
 
   - id: bs_zelda_restoration_mottzilla
+    origin: third_party
+    our_changes: "Nothing kept."
+    verification: "Not applied."
+    known_issues: "Excluded by the game-data rule (restored broadcast data); its input dump is not in the catalog."
     targets: [bs_bs_zelda_no_densetsu_dai_3_wa]
     name: "BS Legend of Zelda, The (restoration, T-En)"
     version: "0.95"
@@ -386,6 +422,10 @@ patches:
   # Japanese Super Famicom cartridge releases that the Satellaview re-broadcast. These patches target the cartridge
   # ROM; the broadcast file differs (BS header, size, sometimes content), so none is expected to apply as is.
   - id: sfc_actraiser_aeon_genesis
+    origin: third_party
+    our_changes: "None: the author's patch as published."
+    verification: "Cartridge patch: on the BS dump it airs through bs_actraiser_aeon_genesis_derived."
+    known_issues: "Targets the cartridge."
     targets: [bs_actraiser]
     name: "ActRaiser"
     version: "1.00"
@@ -422,6 +462,10 @@ patches:
     notes: "An official English release (ActRaiser, SNES 1991) also exists."
 
   - id: sfc_albert_odyssey_krom
+    origin: third_party
+    our_changes: "None: the author's patch as published."
+    verification: "Cartridge patch: base of bs_albert_odyssey_krom_derived and contained in bs_albert_odyssey_unknown_derived."
+    known_issues: "Partial: town dialogue only for the first towns."
     targets: [bs_albert_odyssey]
     name: "Albert Odyssey Japanese To English Translation"
     released: "2018-03-01"
@@ -453,6 +497,10 @@ patches:
       newer complete AI-assisted patch by 'Squirrel' (vRC1, 2026-12-13), not checked here.
 
   - id: sfc_chou_aniki_stardust_crusaders
+    origin: third_party
+    our_changes: "None: the author's patch as published."
+    verification: "Not applied: the BPS checks for the 2 MiB cartridge; the BS file is a 1 MiB dump."
+    known_issues: "Kept for credit; cartridge only."
     targets: [bs_chou_aniki_bakuretsu_rantou_hen]
     name: "Cho Aniki: Buff Battle Ballad"
     version: "1.01"
@@ -488,6 +536,10 @@ patches:
         target_size: 2621440
 
   - id: sfc_dokapon_gaiden_krokodyl
+    origin: third_party
+    our_changes: "None: the author's patch as published."
+    verification: "Not applied: cartridge patch, no BS dump of this title in the catalog matches."
+    known_issues: "Cartridge only."
     targets: [bs_dokapon_gaiden_honoo_no_audition]
     name: "Dokapon Gaiden: Fiery Audition"
     version: "1.0"
@@ -524,6 +576,10 @@ patches:
     notes: "A LaunchBox community list says the BS broadcast looks identical to the cartridge game (not verified by hash)."
 
   - id: sfc_kessen_dokapon_iv_krokodyl
+    origin: third_party
+    our_changes: "None: the author's patch as published."
+    verification: "Not applied: cartridge patch."
+    known_issues: "Cartridge only."
     targets: [bs_kessen_dokapon_oukoku_iv_densetsu_no_yuusha_tachi]
     name: "Kessen! Dokapon Kingdom IV - English"
     version: "1.0"
@@ -561,6 +617,10 @@ patches:
         target_size: 2097152
 
   - id: sfc_super_ninja_kun_diogo_ribeiro
+    origin: third_party
+    our_changes: "Nothing kept."
+    verification: "Not applied."
+    known_issues: "Excluded: the author withdrew the patch."
     targets: [bs_super_ninja_kun]
     name: "Super Ninja-kun - English Translation"
     version: "1.0"
@@ -588,6 +648,10 @@ patches:
     notes: "The author asked romhacking.net (2023-07) to stop offering the download. Action game, already language-independent."
 
   - id: sfc_wizardry_v_darkmoon2321
+    origin: third_party
+    our_changes: "None: the author's patch as published."
+    verification: "Cartridge patch: on the BS dump it airs through bs_wizardry_v_darkmoon2321_derived."
+    known_issues: "Menus only (the game already has an English text switch)."
     targets: [bs_wizardry_v_saika_no_chuushin]
     name: "Wizardry V: Heart of the Maelstrom (switch screen translation)"
     version: "1.1"
@@ -621,6 +685,10 @@ patches:
       switch screen: worth an in-game check before writing any patch.
 
   - id: sfc_super_nazo_puyo_momochi
+    origin: third_party
+    our_changes: "None: the author's patch as published."
+    verification: "Cartridge patch: on the BS dump it airs through bs_super_nazo_puyo_momochi_derived."
+    known_issues: "Targets the cartridge."
     targets: [bs_super_nazo_puyo_rulue_no_roux]
     name: "Super Nazo Puyo: Rulue's Roux"
     version: "1.1"
@@ -653,6 +721,10 @@ patches:
         sha256: "99b6c5898e3493353fc92e187c3f22461843f5735d9cd33d192fc988121d13e3"
 
   - id: sfc_super_famicom_wars_optiroc
+    origin: third_party
+    our_changes: "None: the author's patch as published."
+    verification: "Not applied: patch for the 2 MiB Nintendo Power game; the BS Ban is a 1 MiB slice."
+    known_issues: "Needs its own patch (multi-session)."
     targets: [bs_super_famicom_wars_bs_ban_tsukinowa_jima]
     name: "Super Famicom Wars English translation"
     version: "1.1"
@@ -692,6 +764,10 @@ patches:
       patch; the published source and text tables make that the most reusable starting point in this list.
 
   - id: sfc_lord_monarch_gan
+    origin: third_party
+    our_changes: "None: the author's patch as published."
+    verification: "Cartridge patch: on the BS dump it airs through bs_lord_monarch_gan_derived."
+    known_issues: "Targets the cartridge."
     targets: [bs_lord_monarch]
     name: "Lord Monarch (English Translation)"
     version: "1.0"
@@ -723,6 +799,10 @@ patches:
     notes: "Hand translation (the author states no AI). The BS file is 512 KiB (HiROM header at 0xFFB0). Aired through the derived BPS bs_lord_monarch_gan_derived (BS header restored, checksum fixed). The pack seemed not to boot in probe because probe and libretro.LoadBSX replaced any Memory Pack image smaller than 1 MiB with a blank pack; padded to 1 MiB with 0xFF, both the Japanese and the English dump boot."
 
   - id: sfc_dragon_slayer_game_translate
+    origin: third_party
+    our_changes: "Nothing kept."
+    verification: "Not applied."
+    known_issues: "Excluded: the official page forbids re-uploading."
     targets: [bs_dragon_slayer_eiyuu_densetsu]
     name: "Dragon Slayer: The Legend of Heroes English Patch"
     version: "1.1"
@@ -746,6 +826,10 @@ patches:
     notes: "AI-assisted drafts, checked by hand per the authors; expands the ROM from 1 MiB to 2 MiB; Rev 0 does not match."
 
   - id: sfc_sutte_hakkun_raccoon_sam
+    origin: third_party
+    our_changes: "None: the author's patch as published."
+    verification: "Reproduces the circulating 'Sutte Hakkun (EPv1.0)' on the 3 MiB cartridge; does not apply to the 1 MiB BS versions."
+    known_issues: "Cartridge only."
     targets:
       - bs_sutte_hakkun_98_fuyu_event_version
       - bs_sutte_hakkun_bs_version_2_xxxx_06_03
@@ -784,6 +868,10 @@ patches:
     notes: "Cartridge game; the four BS versions are event/broadcast variants (puzzle, already language-independent)."
 
   - id: sfc_cu_on_pa_aeon_genesis
+    origin: third_party
+    our_changes: "None: the author's patch as published."
+    verification: "Cartridge patch: on the BS dump it airs through bs_cu_on_pa_aeon_genesis_ported."
+    known_issues: "Targets the headered cartridge."
     targets: [bs_cu_on_pa_sfc]
     name: "Cu-On-Pa SFC"
     version: "1.00"
@@ -818,6 +906,10 @@ patches:
     notes: "Patch for a headered cartridge dump. Puzzle game, already language-independent."
 
   - id: sfc_triforce_of_the_gods_relocalization
+    origin: third_party
+    our_changes: "Nothing kept."
+    verification: "Not applied."
+    known_issues: "Not obtained: HTML patcher that needs the Japanese and US cartridges."
     targets: [bs_zelda_no_densetsu_kamigami_no_triforce]
     name: "The Legend of Zelda - Triforce of the Gods English re-localization"
     version: "1.0"
@@ -845,6 +937,10 @@ patches:
       an official English release (A Link to the Past).
 
   - id: bs_radical_dreamers_demiforce_msu1
+    origin: third_party_derived
+    our_changes: "BPS derived by reStella View from our Japanese dump to the author's own translated ROM (tools/derive-patches); the author's text is unchanged."
+    verification: "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier."
+    known_issues: "The .msu/.pcm MSU-1 audio is not patchable and stays user-provided; without it the game plays with no music. The MSU-1 build's author is not named in the pack."
     targets:
       - bs_radical_dreamers_nusume_nai_houseki
     name: "Radical Dreamers - Le Tresor Interdit (English, MSU-1 build)"
@@ -883,6 +979,10 @@ patches:
       Derived by reStella from the author's translated ROM (tools/derive-patches); credit: Demiforce English translation v1.4 (Demi with MO, Loek van Kooten, Datenshi, Akujin; Radical R for the 1.4 source update), MSU-1 build of the user's pack (tag [n]; its author is not named in the pack: a 2023 MSU-1 patch for v1.4 by Cubear is the likely source, not confirmed). MSU-1: the .msu and the .pcm audio tracks of the pack are NOT patchable and stay user-provided; the patched ROM booted without them in the real core (no MSU-1 music).
 
   - id: bs_super_mario_usa_conn_pacnsacdave
+    origin: third_party_derived
+    our_changes: "BPS derived by reStella View from our Japanese dump to the author's own translated ROM (tools/derive-patches); the author's text is unchanged."
+    verification: "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier."
+    known_issues: "Menus only. Attribution from the file names: probable, not hash-confirmed against the release."
     targets:
       - bs_bs_super_mario_usa_power_challenge_dai_1_kai
       - bs_bs_super_mario_usa_power_challenge_dai_2_kai
@@ -957,6 +1057,9 @@ patches:
       Derived by reStella from the author's translated ROM (tools/derive-patches); credit: base patch v1.1 by Conn & Duke Serkol (BS-X skip, artwork and music) with the English menus by pacnsacdave v1.0. Attribution from the file names (rev-1.1, size); the CRC32s of the user's files differ from the libretro DAT entries of that release, so it is probable, not hash-confirmed.
 
   - id: bs_chrono_trigger_music_library_terminus
+    origin: third_party_derived
+    our_changes: "BPS derived by reStella View from our Japanese dump to the author's own translated ROM (tools/derive-patches); the author's text is unchanged."
+    verification: "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier."
     targets:
       - bs_chrono_trigger_music_library
     name: "Chrono Trigger: Music Library - English (derived)"
@@ -993,6 +1096,9 @@ patches:
       Derived by reStella from the author's translated ROM (tools/derive-patches); credit: English version 1.00e by Terminus Traduction (hacking credited to Neo Mithrandil), 2003.
 
   - id: bs_dynami_tracer_krokodyl
+    origin: third_party_derived
+    our_changes: "BPS derived by reStella View from our Japanese dump to the author's own translated ROM (tools/derive-patches); the author's text is unchanged."
+    verification: "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier."
     targets:
       - bs_dynami_tracer
     name: "Dynami Tracer (English) (derived)"
@@ -1031,6 +1137,9 @@ patches:
       Derived by reStella from the author's translated ROM (tools/derive-patches); credit: English translation and hacking by Krokodyl (VWF, longer names), v1.0 (Satellaview build).
 
   - id: bs_shubibinman_zero_svambo
+    origin: third_party_derived
+    our_changes: "BPS derived by reStella View from our Japanese dump to the author's own translated ROM (tools/derive-patches); the author's text is unchanged."
+    verification: "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier."
     targets:
       - bs_kaizou_chounin_shubibinman_zero
     name: "Kaizou Choujin Shubibinman Zero - English (derived)"
@@ -1067,6 +1176,9 @@ patches:
       Derived by reStella from the author's translated ROM (tools/derive-patches); credit: English translation by Svambo and Anonymousse (named on the title screen), v1.0 (2023-01-29).
 
   - id: bs_koi_wa_balance_krokodyl
+    origin: third_party_derived
+    our_changes: "BPS derived by reStella View from our Japanese dump to the author's own translated ROM (tools/derive-patches); the author's text is unchanged."
+    verification: "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier."
     targets:
       - bs_koi_wa_balance_tatoeba_k_kun_no_tabou_na_ichinichi_hen
     name: "Koi wa Balance - Battle of Lovers - English (derived)"
@@ -1105,6 +1217,10 @@ patches:
       Derived by reStella from the author's translated ROM (tools/derive-patches); credit: English translation and hacking by Krokodyl.
 
   - id: bs_super_aleste_tettsui77
+    origin: third_party_derived
+    our_changes: "BPS derived by reStella View from our Japanese dump to the author's own translated ROM (tools/derive-patches); the author's text is unchanged."
+    verification: "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier."
+    known_issues: "Unfinished per romhacking.net: the ending stays Japanese."
     targets:
       - bs_super_aleste
     name: "BS Super Aleste - English (derived)"
@@ -1141,6 +1257,9 @@ patches:
       Derived by reStella from the author's translated ROM (tools/derive-patches); credit: English translation by tettsui77, v1.0 (2016); romhacking.net lists it as Unfinished (the ending stays Japanese). The user's file matches the libretro DAT entry 'BS Super Aleste (Japan) [T-En by Tettsui77 v1.0] [i] [Splash screen removed]'.
 
   - id: bs_treasure_conflix_krokodyl
+    origin: third_party_derived
+    our_changes: "BPS derived by reStella View from our Japanese dump to the author's own translated ROM (tools/derive-patches); the author's text is unchanged."
+    verification: "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier."
     targets:
       - bs_treasure_conflix
     name: "BS Treasure Conflix (English) (derived)"
@@ -1180,6 +1299,10 @@ patches:
 
   # Derived-patch candidates NOT kept (the user's translated ROMs exist, but a patch from them may not be bundled).
   - id: bs_fire_emblem_akaneia_darrman
+    origin: third_party
+    our_changes: "Nothing kept: the translated ROMs stay user-provided (tr_bs_fire_emblem_*)."
+    verification: "The user's v1.01 ROMs are matched by hash."
+    known_issues: "Patch not bundled: the author's licence asks for permission first."
     targets:
       - bs_bs_fire_emblem_akaneia_senki_hen_dai_1_wa_palace_kanraku
       - bs_bs_fire_emblem_akaneia_senki_hen_dai_2_wa_akai_ryuu_kishi
@@ -1208,6 +1331,10 @@ patches:
       reason: "The author's licence requires asking permission before using the work. Derived BPS from the user's v1.01 ROMs apply and reproduce them (7,012-7,986 bytes each), but they are not kept; the translated ROMs stay user-provided. Can be added if Darrman grants permission."
 
   - id: bs_zelda_ast_msu1_conn
+    origin: third_party
+    our_changes: "Nothing kept: the translated ROMs and MSU-1 audio stay user-provided."
+    verification: "The user's ROMs are matched by hash."
+    known_issues: "Excluded by the game-data rule (large new data)."
     targets:
       - bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_1_wa
       - bs_bs_zelda_no_densetsu_inishie_no_sekiban_dai_2_wa
@@ -1235,6 +1362,10 @@ patches:
 # text: heavy = story/dialogue/articles; medium = menus and rules text over a known game; light = a few menu words;
 # none = playable without the language (mirrors language-independent.yml); unknown = genre not checked.
   - id: bs_wizardry_v_darkmoon2321_derived
+    origin: third_party_derived
+    our_changes: "The author's cartridge patch applied to our BS dump, with the BS header bytes put back and the BS checksum recomputed; the author's text is unchanged."
+    verification: "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier. Boots in English in the real BS-X BIOS (probe Memory Pack boot)."
+    known_issues: "Menus only (switch/options screen); the game text was already switchable to English."
     targets: [bs_wizardry_v_saika_no_chuushin]
     name: "Wizardry V: Heart of the Maelstrom (switch screen translation) (Satellaview dump, derived)"
     authors: ["darkmoon2321"]
@@ -1269,6 +1400,10 @@ patches:
       a cartridge header / stale BS checksum. With the BS header restored and the checksum recomputed the pack boots in
       English in the real BS-X BIOS (probe Memory Pack boot, 2026-12-23). The user-supplied pre-patched ROM Wizardry V - Saika no Chuushin (English).sfc equals the author patch output (header aside).
   - id: bs_albert_odyssey_krom_derived
+    origin: third_party_derived
+    our_changes: "The author's cartridge patch applied to our BS dump, with the BS header bytes put back and the BS checksum recomputed; the author's text is unchanged."
+    verification: "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier. Boots in English in the real BS-X BIOS (probe Memory Pack boot)."
+    known_issues: "Kept for the record; Albert Odyssey airs bs_albert_odyssey_unknown_derived (more complete)."
     targets: [bs_albert_odyssey]
     name: "Albert Odyssey Japanese To English Translation (Satellaview dump, derived)"
     authors: ["krom (Peter Lemon)"]
@@ -1304,6 +1439,9 @@ patches:
       English in the real BS-X BIOS (probe Memory Pack boot, 2026-12-23). Kept for the record; tr_albert_odyssey now airs
       bs_albert_odyssey_unknown_derived, which contains this patch and translates more text.
   - id: bs_super_nazo_puyo_momochi_derived
+    origin: third_party_derived
+    our_changes: "The author's cartridge patch applied to our BS dump, with the BS header bytes put back and the BS checksum recomputed; the author's text is unchanged."
+    verification: "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier. Boots in English in the real BS-X BIOS (probe Memory Pack boot)."
     targets: [bs_super_nazo_puyo_rulue_no_roux]
     name: "Super Nazo Puyo: Rulue's Roux (Satellaview dump, derived)"
     authors: ["Momochi"]
@@ -1338,6 +1476,10 @@ patches:
       a cartridge header / stale BS checksum. With the BS header restored and the checksum recomputed the pack boots in
       English in the real BS-X BIOS (probe Memory Pack boot, 2026-12-23). The user-supplied pre-patched ROM Super Nazo Puyo - Rulue no Roux (English v1.1).sfc equals the author patch output (header aside).
   - id: bs_zelda_3rd_quest_english_patched
+    origin: third_party
+    our_changes: "Nothing kept."
+    verification: "Not applied."
+    known_issues: "Excluded by the game-data rule (rebuilt 2 MiB ROM)."
     targets: [bs_bs_zelda_no_densetsu_dai_3_wa]
     name: "BS Zelda no Densetsu (3rd Quest) (English Patched)"
     authors: ["not stated in the file (CDRomance download)"]
@@ -1356,6 +1498,10 @@ patches:
       status: excluded
       reason: "Game-data rule (same check as bs_zelda_restoration_mottzilla): a BPS derived from our closest dump (Dai-3-wa, 1 MiB) to this 2 MiB ROM must store 82,144 new high-entropy bytes (7.0 bits/byte; 102,595 from Map 2 Dai-4-wa, 277,451 from Inishie Dai-1-wa) and doubles the ROM: a rebuilt/restored ROM, not only a translation, and over a 1 MiB Memory Pack. Nothing kept."
   - id: bs_albert_odyssey_unknown_derived
+    origin: third_party_derived
+    our_changes: "BPS derived by reStella View from our dump to the circulating 'Albert Odyssey (English)' ROM (CDRomance), header and checksum made BS-valid."
+    verification: "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier. Real-BIOS run of 35,000 frames (prologue to the church): English on every text box."
+    known_issues: "krom's partial translation completed by an UNKNOWN translator (as found); the whole game was not played through."
     targets: [bs_albert_odyssey]
     name: "Albert Odyssey (English), translator unknown (Satellaview dump, derived)"
     authors: ["krom (Peter Lemon) (base translation, contained byte for byte)", "unknown (completion; as found: CDRomance 'Albert Odyssey (English)')"]
@@ -1390,6 +1536,10 @@ patches:
       krom's translation completed by someone else. Real-BIOS run (probe, 35,000 frames: prologue, 'Ten years later',
       home, village, church) showed English on every text box for both patches; no Japanese line was reached.
   - id: bs_cu_on_pa_aeon_genesis_ported
+    origin: third_party_derived
+    our_changes: "The author's cartridge IPS ported to the BS build: 532 of 540 records at offset -512; the 8 records that land on BS code or already-English strings are skipped (tools/translate/projects/bs_cu_on_pa_sfc/build.py)."
+    verification: "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier. Real-BIOS run: title, mode menu, Practice tutorial and Lesson 1 in English."
+    known_issues: "Ported by us: screens not reached in the run (later lessons) are unchecked."
     targets: [bs_cu_on_pa_sfc]
     name: "Cu-On-Pa SFC (Aeon Genesis) (Satellaview dump, ported)"
     version: "1.00"
@@ -1426,6 +1576,9 @@ patches:
       are left out. Real-BIOS run: title, mode menu, the whole Practice tutorial and Lesson 1 in English.
 
   - id: bs_actraiser_aeon_genesis_derived
+    origin: third_party_derived
+    our_changes: "The author's cartridge patch applied to our BS dump, with the BS header bytes put back and the BS checksum recomputed; the author's text is unchanged."
+    verification: "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier. Boots in English in the real BS-X BIOS (probe Memory Pack boot)."
     targets: [bs_actraiser]
     name: "ActRaiser (Aeon Genesis) (Satellaview dump, derived)"
     authors: ["Aeon Genesis", "Ian Kelley"]
@@ -1460,6 +1613,9 @@ patches:
       the cartridge header bytes / a stale BS checksum. With the BS header restored and the checksum recomputed the pack boots in
       English in the real BS-X BIOS (probe Memory Pack boot, 2026-12-23).
   - id: bs_lord_monarch_gan_derived
+    origin: third_party_derived
+    our_changes: "The author's cartridge patch applied to our BS dump, with the BS header bytes put back and the BS checksum recomputed; the author's text is unchanged."
+    verification: "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier. Boots in English in the real BS-X BIOS (probe Memory Pack boot)."
     targets: [bs_lord_monarch]
     name: "Lord Monarch (English Translation) (Satellaview dump, derived)"
     authors: ["Gan"]
@@ -1495,6 +1651,10 @@ patches:
       English in the real BS-X BIOS (probe Memory Pack boot, 2026-12-23).
 
   - id: bs_konae_chan_restella
+    origin: restella
+    our_changes: "Whole patch is ours: title logo, pause/stage tally, results panels, Continue/Quit bar and the St.GIGA postcard."
+    verification: "Applies to our catalog dump and gives the published output hash with both the Go and the Python applier. Real-BIOS run to the results panel, postcard and back to town."
+    known_issues: "Machine translation by reStella View (AI), unreviewed by a human translator."
     targets:
       - bs_konae_chan_no_dokidoki_penguin_kazoku
     name: "Konae-chan no Dokidoki Penguin Kazoku (reStella View English)"
