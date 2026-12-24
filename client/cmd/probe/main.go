@@ -302,6 +302,9 @@ func runCore(core, system, path, keys, shots, out string, frames int, packIn str
 		fmt.Println("load:", err)
 		os.Exit(3)
 	}
+	for _, h := range startHooks {
+		h(c)
+	}
 	if strings.HasPrefix(keys, "@") { // @FILE: read the key list from a file (long scripted sessions)
 		b, rerr := os.ReadFile(keys[1:])
 		if rerr != nil {
@@ -340,13 +343,16 @@ func runCore(core, system, path, keys, shots, out string, frames int, packIn str
 	lastPeek := map[int]byte{}
 	held := map[int]int{} // button -> frame to release
 	for i := 0; i <= frames; i++ {
+		for _, h := range beforeHooks {
+			h(c, i, out)
+		}
 		if b, ok := press[i]; ok {
-			c.SetButton(b, true)
+			setButton(c, b, true)
 			held[b] = i + holdFor[i]
 		}
 		for b, until := range held {
 			if i >= until {
-				c.SetButton(b, false)
+				setButton(c, b, false)
 				delete(held, b)
 			}
 		}
@@ -390,6 +396,9 @@ func runCore(core, system, path, keys, shots, out string, frames int, packIn str
 					fmt.Printf("frame %d money %d flags970 % x items %d [% x] counters95A % x\n", i, m, sr[0x970:0x974], sr[0x24], sr[0x26:0x26+4*n], sr[0x95A:0x968])
 				}
 			}
+		}
+		for _, h := range afterHooks {
+			h(c, i, out, want[i])
 		}
 		if want[i] {
 			f, _ := c.Frame()
