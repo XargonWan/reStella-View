@@ -52,6 +52,11 @@ func dumpOAM(c *libretro.Core, base string) error {
 func oamText(s *snesstate.State) string {
 	var b strings.Builder
 	fmt.Fprintf(&b, "pc %06X obj_base %04X obj_gap %04X size_sel %d\n", s.PC, s.OBJBase, s.OBJGap, s.OBJSizeSel)
+	fmt.Fprintf(&b, "bg_mode %d", s.BGMode)
+	for i, g := range s.BGs {
+		fmt.Fprintf(&b, " | bg%d map %04X char %04X size %d scroll %d,%d tile16 %v", i+1, g.MapBase, g.CharBase, g.MapSize, g.HOffset, g.VOffset, g.Tile16)
+	}
+	b.WriteString("\n")
 	fmt.Fprintln(&b, "idx\tx\ty\tw\th\ttile\tpal\tprio\tflip\tcells")
 	for _, o := range s.Sprites() {
 		if !o.Visible() {

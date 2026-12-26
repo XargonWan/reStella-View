@@ -24,7 +24,16 @@ const (
 	ppuOBJSizeSel  = 1991 // uint8, OBSEL size bits
 	ppuOAMData     = 2003 // uint8[544]
 	regPB, regPC   = 0, 14
+	ppuBGMode      = 58 // uint8 (after VMA 10 bytes, WRAM u32, BG[4])
+	ppuBG          = 14 // 4 x {SCBase u16, HOffset u16, VOffset u16, BGSize u8, NameBase u16, SCSize u16}
+	ppuBGSize      = 11
 )
+
+// BG is one background layer's settings (VRAM byte addresses).
+type BG struct {
+	MapBase, CharBase, MapSize, HOffset, VOffset int
+	Tile16                                       bool
+}
 
 // State is the decoded subset of a savestate.
 type State struct {
@@ -36,6 +45,8 @@ type State struct {
 	OBJGap     int    // OBSEL name-select bytes (second table starts at OBJBase + 0x2000 + OBJGap)
 	OBJSizeSel int
 	PC         uint32 // PBPC when the state was taken
+	BGMode     int
+	BGs        [4]BG
 }
 
 // Blocks splits a savestate into its named blocks.
@@ -83,6 +94,12 @@ func Parse(b []byte) (*State, error) {
 	s.OBJBase = int(ppu[ppuOBJNameBase])<<8 | int(ppu[ppuOBJNameBase+1])
 	s.OBJGap = int(ppu[ppuOBJNameSel])<<8 | int(ppu[ppuOBJNameSel+1])
 	s.OBJSizeSel = int(ppu[ppuOBJSizeSel] & 7)
+	s.BGMode = int(ppu[ppuBGMode] & 7)
+	for i := range s.BGs {
+		o := ppu[ppuBG+i*ppuBGSize:]
+		w := func(k int) int { return int(o[k])<<8 | int(o[k+1]) }
+		s.BGs[i] = BG{MapBase: 2 * w(0), HOffset: w(2), VOffset: w(4), Tile16: o[6] != 0, CharBase: 2 * w(7), MapSize: w(9)}
+	}
 	for n := 0; n < 128; n++ {
 		o := ppu[ppuOBJ+n*ppuOBJSize:]
 		vpos := int(o[2])<<8 | int(o[3])
