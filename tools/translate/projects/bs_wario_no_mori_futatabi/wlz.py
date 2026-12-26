@@ -48,7 +48,11 @@ class Src:
 def decompress(rom, off, limit=0x40000):
     s = Src(rom, off)
     out = bytearray()
+    steps = 0
     while len(out) < limit:
+        steps += 1
+        if steps > 200000:
+            raise ValueError("no end marker")
         b = s.rd()
         if b < 0x40:
             for _ in range(b + 1):
@@ -137,6 +141,70 @@ def decompress(rom, off, limit=0x40000):
         else:
             break
     return bytes(out), s.maxp - off
+
+
+def compress(data):
+    """Greedy encoder using literals, RLE (F0/E0) and back references (80/C0). Output ends with FF."""
+    out = bytearray()
+    lit = bytearray()
+    n = len(data)
+    index = {}
+
+    def flush():
+        while lit:
+            chunk = lit[:64]
+            del lit[:64]
+            out.append(len(chunk) - 1)
+            out.extend(chunk)
+
+    i = 0
+    while i < n:
+        # run
+        r = 1
+        while i + r < n and data[i + r] == data[i] and r < 0x1002:
+            r += 1
+        # back reference
+        best_l, best_d = 0, 0
+        key = bytes(data[i:i + 3])
+        for j in reversed(index.get(key, [])[-256:]):
+            d = i - j
+            if d > 0x7FFF:
+                break
+            ln = 0
+            while i + ln < n and ln < 65 and data[j + ln] == data[i + ln]:
+                ln += 1
+            if ln > best_l:
+                best_l, best_d = ln, d
+                if ln == 65:
+                    break
+        cost_ref = 2 if (best_d <= 0x3FF and best_l <= 17) else 3
+        if r >= 3 and r >= best_l:
+            flush()
+            if r <= 10:
+                out += bytes([0xF0 | (r - 3), data[i]])
+            else:
+                r = min(r, 0xFFF + 3)
+                out += bytes([0xE0 | ((r - 3) >> 8), (r - 3) & 0xFF, data[i]])
+            step = r
+        elif best_l >= 3 or (best_l == 2 and cost_ref == 2 and False):
+            flush()
+            ln = best_l
+            if best_d <= 0x3FF and ln <= 17:
+                out += bytes([0x80 | ((ln - 2) << 2) | (best_d >> 8), best_d & 0xFF])
+            else:
+                ln = min(ln, 65)
+                v = ln - 2
+                out += bytes([0xC0 | (v >> 1), ((v & 1) << 7) | (best_d >> 8), best_d & 0xFF])
+            step = ln
+        else:
+            lit.append(data[i])
+            step = 1
+        for k in range(i, min(i + step, n - 2)):
+            index.setdefault(bytes(data[k:k + 3]), []).append(k)
+        i += step
+    flush()
+    out.append(0xFF)
+    return bytes(out)
 
 
 def main():

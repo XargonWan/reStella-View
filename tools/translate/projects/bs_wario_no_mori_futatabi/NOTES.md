@@ -1,53 +1,69 @@
 # Wario no Mori - Futatabi (`bs_wario_no_mori_futatabi`)
 
-Status: **in progress** (format found, no patch yet). ROM sha256 `aa0335af...`, 1 MiB LoROM.
+Status: **text done, graphic labels to do** (`tr_bs_wario_no_mori_futatabi`, patch
+`station/translation-patches/bs_wario_restella`, completeness `partial`). Machine translation by reStella View (AI),
+unreviewed, made from the Japanese only. ROM sha256 `aa0335af...`, 1 MiB LoROM.
 
-## Text formats (found with `probe -trace` + VRAM dumps, 2026-12-25)
+Build: `build.py ROM OUT_ROM --bps OUT.bps`. Script: `script.json`. Compression: `wlz.py`. Disassembler:
+`tools/translate/d65.py ROM OFFSET LEN [m] [x]`.
 
-- **Menus and lesson text**: plain fixed-width Shift-JIS strings at file `0xC390-0xE90C` (ending text `0xC390`,
-  lesson menus `0xD0E0`, lesson instructions `0xD8C1-0xE90C`). Control bytes: `00` end, `FE` new line (+0x40),
-  `FF` new line (+0x80). Pointer tables at `0xD0B8` (controller type A) and `0xD0CC` (type B), 16-bit, bank 81.
-- Renderer `81:D03A` (see `tools/translate/d65.py ROM 0xD03A 0x80`): SJIS code - 0x8140, then a lookup at
-  `81:C472` (u16 per code, 0 = not drawable) gives a 16x16 glyph index; it writes `(idx + 0x100) | 0x2000` and
-  `| 0x10` (lower half) to the WRAM map at `7F:40D8`. One glyph = one 16x16 cell, so 1 character per 16 px.
-- The font already has fullwidth A-Z, a-z, digits and punctuation (table indices 0x40-0xA9), but lines are only
-  11-13 cells wide: English needs two letters per cell (as Kid Klown), i.e. new glyph tiles for letter pairs and
-  table entries pointing at them.
-- **Character dialogue** (computer-opponent and event-corner talk, about 2.2 KB SJIS): `0x14684-0x14FCC`,
-  16 fullwidth characters per line padded with `　`. Renderer not traced yet.
-- Title/menu graphics (START, SAVE data delete prompt at `0xF328`): to check with `gfxlabel.py`.
-- `8A:8000-80C9` is a metasprite drawer, not text.
-- ROM is nearly full (largest free run 864 bytes at `0x7B40B`), so new strings must fit the old areas.
+## Text systems
 
-## Findings, second session
+1. **Bank-81 renderers** (8x16 cells, one map word per character, top tile `slot+0x100`, bottom `| 0x10`), all doing
+   `SJIS - 0x8140 -> LDA $81C472,X`:
+   `81:C23E` opponent names (`0xC290`, 8 x 10 chars, stride 20), `81:C330` ending (`0xC390`, `FD` line feed),
+   `81:D03A` speech bubble (`0xD0B8`/`0xD0CC` tables, `FE` +1 row, `FF` +2 rows), `81:D62B` lesson header
+   (`0xD6AB`/`0xD6B9`), `81:D83A` lesson explanation (`0xD8A5`/`0xD8B3`, `FF`), `81:DD10` practice steps (two-level
+   table `0xDD79`/`0xDD87` -> `0xDD95-0xDE12`, `FF`). Strings end with `00`.
+   `81:C1F0` and `9C:8578` draw the password buffer `$1DA6` and are left two-byte.
+2. **BIOS-font messages** `81:F0C4`: maps the BS-X BIOS ROM in (`$0E5000`, `$085000`) and draws its 16x12 kanji
+   font (range table `81:F052`, glyphs at BIOS banks 89-8D) as 16x16 cells, 12 per row, rows positional (24 bytes),
+   24 px apart. Messages via `0xF1D6` (`$06A5` index; `0xF1DC` when `$06A7` != 0, never set in this build): event
+   rules `0xF269`, save-delete prompt `0xF328`, empty `0xF3A1`, "corner in preparation" `0xF1E2`. Not reached in our
+   runs (trace filtered on the table, which was checked to work on `81:D0B8`).
+3. The 2.2 KB character dialogue at `0x14684` is never read (traced through every screen we reach; no pointer).
+   Left untouched.
+`8A:8000-80C9` is a metasprite drawer, not text.
 
-- Glyphs are **8x16**, not 16x16: renderers write one map word per character (top tile `idx+0x100`, bottom tile
-  `+0x10`), so a 12-13 character line is 96-104 px. The font is 2bpp at VRAM `0x5000` (char base `0x4000`, tiles
-  `0x100-0x2FF`) and already contains fullwidth A-Z, a-z, digits.
-- Eight copies of the renderer (all `SBC #$8140` + `LDA $81C472,X`): `81:C1F0` (5-char names), `81:C23E` (character
-  name list `0xC290`), `81:C330` (ending, `FD` = +0xC0 line), `81:D03A` (speech bubble, `FE`/`FF`), `81:D62B`,
-  `81:D83A` and `81:DD10` (lesson boxes, `FF` = +0x80 only), and one in bank 9C at file `0xE0596`.
-- Lesson box: 13 cells x about 9 rows of 16 px. 76 strings, 4979 bytes, 2369 characters, all referenced from
-  pointer tables in bank 81 (`0xCE70`, `0xD0B8`, `0xD6AB`, `0xD8A5`, `0xDD79` ...).
-- The 2.2 KB character-dialogue block at `0x14684` is **never read** (traced: title, controls, game select, VS COM
-  intro, match, loss, event menu, round attack; static search finds no pointer). Likely left over from another
-  broadcast build; candidate free space.
-- Compression (`wlz.py`, decoder `80:8E56`, validated: font stream `0x9A652` decodes to 0x2000 bytes identical to
-  VRAM `0x5000`; compressed size 0xD34). Modes documented in `wlz.py`.
+## Fonts
 
-## Plan
+Two compressed copies of the 8x16 font, one per screen type, both decoded by `80:8E56` (`wlz.py`, validated byte for
+byte against VRAM):
+- `0x9A652` (0xD34 bytes) -> 2bpp, VRAM `0x5000` (speech-bubble / menu screens);
+- `0x9959F` (0xFA6 bytes) -> 4bpp, VRAM `0xA000`, char base `0x8000` (lesson screen; also the button-letter glyphs
+  A/B/Y at slots `0x200-0x202`, the large digits and cursor at `0x203+`).
+Glyph colours: background 1, ink 3. Find stream starts with `probe -trace` (first read of `80:8F..-80:91..` after a
+gap) and decode them with `wlz.decompress`; bad starts can loop, hence its step limit.
 
-English does not fit as 8x16 glyphs (about 2.2x the Japanese character count, same byte cost per character).
-Planned approach, no code changes in the renderers' logic:
-1. Redraw the glyph slots as 8x8 letters in the top tile with a blank bottom tile; patch the lesson-box line feed
-   (`ADC #$0080` in `81:D89A` and the `81:DD10` routine) to `#$0040`, so lines are 8 px: about 13 x 18 characters per
-   box. The last line's bottom tile stays blank.
-2. Recompress the font into the 0xD34-byte area (needs a compressor for the modes above).
-3. Byte budget: 2 bytes per character; if it does not fit, a one-byte ASCII path in a shared renderer relocated to
-   the unused `0x14684` block.
+## What the patch does
 
-## Next steps (older)
+- All six bank-81 renderers read one byte per character: the load/convert window becomes
+  `LDA; AND #$00FF; CMP #$0020; BEQ skip` (space = no write), the table operand points to a new 128-entry table
+  `T1` (ASCII -> glyph slot; `01-03` = button letters), the source index steps by one.
+- Glyph slots for A-Z, a-z, 0-9 and punctuation keep the slots of the fullwidth glyphs (so the password renderers
+  still work); `: ( ) ; %` reuse kana slots. Each gets our 8x8 letter (latin5x9, descenders folded into row 7) in the
+  top tile and an empty bottom tile, in both streams; every other glyph slot is blanked (no original glyphs kept
+  except the large digits and cursor).
+- Line feeds: lesson explanation and practice steps `+0x80 -> +0x40` (8-px lines, 13 x 16 characters per box);
+  ending `+0xC0 -> +0x80`. Bubbles use `FE` (8 px) between lines; headers keep `FF`.
+- Strings are packed into the freed string areas of bank 81 (726 bytes left), pointer tables rewritten.
+- BIOS-font messages rewritten as fullwidth Latin, 12 cells per row, relocated, table `0xF1D6` updated.
 
-1. Trace the dialogue renderer (boot into a CPU match, `-trace` over the speech window).
-2. Build a two-letter-cell font (latin5x9) into the 16x16 glyph area and remap `81:C472`.
-3. Translate the strings in place within each string's byte budget, and the pointer tables if needed.
+## Verification (real English BS-X BIOS, `boot_check.py`, 2026-12-26)
+
+Title, controls, game select, lesson menu bubble, all seven lessons (explanation + numbered menu + first practice
+step), VS COM bubble and a match to the result plates, event menu and Round Attack: English, no garbage, no overlap.
+Not reached: ending (round 100), opponent names, BIOS-font messages (checked in the patched ROM only); controller
+type B (greyed out on the controls screen).
+
+Key paths for `boot_check.py --keys` (frames, from the named save): `3000:START/6,3600:START/6,5100:START/6` reaches
+game select (cursor on VS COM); then `5400:DOWN/6,5460:LEFT/6,5520:A/6` = lessons, `5900:A/6` = A-button lesson
+(explanation at about 6250, numbered menu at 6400, `A` again = practice step 1); `5400:A/6` = VS COM.
+
+## Graphic labels still Japanese (next step)
+
+Game select tiles (イベント, レッスン, オプション), lesson buttons (Aボタン ... ダイヤモンド, 連鎖, その他),
+difficulty (やさしい/ふつう/むずかしい), controls screen (操作説明, Aタイプ/Bタイプ, ゲームスタート, pad labels),
+rules page (モンスターの消し方), lesson footer (スタートボタンでメニューがめんへもどります), 負け!/勝ち!, event
+menu (イベントゲームセレクト, ラウンド/タイム/コインアタック), HUD (コイン). Find each with VRAM dumps +
+`find_assets.py`; most are probably inside compressed streams, so `wlz.compress` will be needed again.
