@@ -35,7 +35,38 @@ LABEL_STREAMS = [
         ("LESSON", _cells(0x28, 0x38), 64, (2, 1, 3)),
         ("OPTION", _cells(0x40, 0x50), 64, (2, 1, 3)),
     ]),
+    (0x976A5, 0x0, 2, [  # difficulty buttons (VS COM)
+        ("EASY", _cells(0x00, 0x10, 6), 48, (2, 1, 3)),
+        ("NORMAL", _cells(0x06, 0x16, 6), 48, (2, 1, 3), {"gap": 1}),
+        ("HARD", _cells(0x20, 0x26, 6), 48, (2, 1, 3)),
+    ]),
+    (0x97DAD, 0x0, 2, [  # option screen: sound / stereo / mono (outlined on a transparent background)
+        ("SOUND", _cells(0x10, 0x20, 6), 48, (0, 1, 3), {"font": "narrow", "gap": 2, "style": "outline"}),
+        ("STEREO", _cells(0x16, 0x26, 5), 40, (0, 1, 3), {"font": "narrow", "gap": 1, "style": "outline"}),
+        ("MONO", _cells(0x1B, 0x2B, 5), 40, (0, 1, 3), {"font": "narrow", "gap": 2, "style": "outline"}),
+    ]),
+    (0xE3027, 0x0, 2, [  # event menu buttons, relaid out (map cells rewritten in EVENT_BUTTON_CELLS)
+        ("ROUND ATTACK", list(range(0, 10)) + list(range(10, 20)), 80, (2, 1, 3), {"font": "narrow", "gap": 1}),
+        ("TIME ATTACK", list(range(20, 30)) + list(range(30, 40)), 80, (2, 1, 3), {"font": "narrow", "gap": 1}),
+        ("COIN ATTACK", list(range(40, 50)) + list(range(50, 60)), 80, (2, 1, 3), {"font": "narrow", "gap": 1}),
+    ]),
 ]
+# map cells of the event menu buttons (map stream 0xE2EE9): button k uses stream tiles 20k..20k+19 = map 0x260+
+EVENT_BUTTON_CELLS = [(r, 11 + c, 0x260 + 20 * k + c + 10 * h)
+                      for k, r0 in enumerate((9, 15, 21)) for h, r in enumerate((r0, r0 + 1)) for c in range(10)]
+# pictures stored as 128-pixel-wide 4bpp bitmaps (sprite sheets): stream -> [(clear rect x0,y0,x1,y1, bg colour,
+# text, style)]; style "big" = our bold capitals with drop shadow, "small" = latin5x9 capitals with drop shadow
+BITMAP_EDITS = {
+    0xC1CB9: [  # option screen controller panels (sprites): type A, then type B
+        ((64, 8, 114, 24), 4, "TYPE A", "big"),
+        ((75, 36, 112, 44), 4, "KICK", "small"), ((62, 48, 114, 56), 4, "LIFT ALL", "small"),
+        ((62, 60, 114, 68), 4, "LIFT ONE", "small"),
+        ((64, 88, 114, 104), 4, "TYPE B", "big"),
+        ((62, 116, 114, 124), 4, "LIFT ONE", "small"), ((75, 128, 112, 136), 4, "KICK", "small"),
+        ((62, 140, 114, 148), 4, "LIFT ALL", "small"),
+    ],
+}
+INK, SHADOW = 1, 7
 KANJI_ROW = 12
 _FW = {" ": 0x8140, ".": 0x8144, ",": 0x8143, "!": 0x8149, "?": 0x8148, "~": 0x8160, "'": 0x8166, ":": 0x8146,
        ";": 0x8147, "-": 0x817C}
@@ -215,6 +246,12 @@ def build_titles(rom):
     out = {}
     for mo, regions in TITLE_MAPS.items():
         m = maps[mo]
+        if mo == 0xE2EE9:
+            for r, c, t in EVENT_BUTTON_CELLS:
+                o = 2 * (r * 32 + c)
+                old = m[o] | m[o + 1] << 8
+                assert 0x260 <= old & 0x3FF < 0x2A0, (r, c, hex(old))
+                m[o:o + 2] = ((old & 0xFC00) | t).to_bytes(2, "little")
         for r, c0, c1, text in regions:
             attr = m[2 * (r * 32 + c0) + 1] & 0xFC
             width = c1 - c0
@@ -235,14 +272,80 @@ def build_titles(rom):
     return out
 
 
+def _bitmap(data, bpp=4, cols=16):
+    ts = 8 * bpp
+    n = len(data) // ts
+    img = [[0] * (cols * 8) for _ in range(((n + cols - 1) // cols) * 8)]
+    for t in range(n):
+        for y in range(8):
+            for x in range(8):
+                p = 0
+                for pl in range(bpp):
+                    p |= ((data[t * ts + (pl // 2) * 16 + y * 2 + (pl & 1)] >> (7 - x)) & 1) << pl
+                img[(t // cols) * 8 + y][(t % cols) * 8 + x] = p
+    return img
+
+
+def _unbitmap(img, n, bpp=4, cols=16):
+    out = bytearray(n * 8 * bpp)
+    for t in range(n):
+        for y in range(8):
+            for x in range(8):
+                p = img[(t // cols) * 8 + y][(t % cols) * 8 + x]
+                for pl in range(bpp):
+                    if p >> pl & 1:
+                        out[t * 8 * bpp + (pl // 2) * 16 + y * 2 + (pl & 1)] |= 0x80 >> x
+    return bytes(out)
+
+
+def build_bitmaps(rom):
+    out = {}
+    for off, edits in BITMAP_EDITS.items():
+        data, used = wlz.decompress(rom, off)
+        img = _bitmap(data)
+        for (x0, y0, x1, y1), bg, text, style in edits:
+            for y in range(y0, y1):
+                for x in range(x0, x1):
+                    img[y][x] = bg
+            if style == "big":
+                rows = biglabel.render(text, x1 - x0, height=y1 - y0, colours=(bg, INK, SHADOW))
+                for y, r in enumerate(rows):
+                    for x, c in enumerate(r):
+                        img[y0 + y][x0 + x] = c
+            else:
+                x = x0 + 1
+                for ch in text:
+                    g = latin5x9.glyph(ch)[:7]
+                    for yy, r in enumerate(g):
+                        for xx, c in enumerate(r):
+                            if c == "#":
+                                img[y0 + yy][x + xx] = INK
+                    x += len(g[0]) + 1
+                mask = [[img[y][x] == INK for x in range(x0, x1)] for y in range(y0, y1)]
+                for y in range(1, y1 - y0):
+                    for x in range(1, x1 - x0):
+                        if not mask[y][x] and mask[y - 1][x - 1] or not mask[y][x] and mask[y][x - 1] and \
+                                img[y0 + y][x0 + x] == bg:
+                            img[y0 + y][x0 + x] = SHADOW
+        new = _unbitmap(img, len(data) // 32)
+        enc = wlz.compress(new)
+        assert wlz.decompress(enc + b"\xff" * 4, 0)[0] == new
+        out[off] = (enc, used)
+    return out
+
+
 def build_labels(rom):
     """Graphic labels: (stream, bpp, size) -> recompressed stream with our English labels drawn in place."""
     out = {}
     for off, size, bpp, labels in LABEL_STREAMS:
-        data = bytearray(wlz.decompress(rom, off)[0])
+        data, used = wlz.decompress(rom, off)
+        data = bytearray(data)
+        size = size or used
         ts = 8 * bpp
-        for text, cells, width, colours in labels:
-            rows = biglabel.render(text, width, colours=colours)
+        for lab in labels:
+            text, cells, width, colours = lab[:4]
+            opts = lab[4] if len(lab) > 4 else {}
+            rows = biglabel.render(text, width, colours=colours, **opts)
             tiles = biglabel.to_tiles(rows, bpp)
             assert len(tiles) == len(cells), (text, len(tiles), len(cells))
             for t, c in zip(tiles, cells):
@@ -507,6 +610,7 @@ def build(src):
     fonts = build_font(src, slots)
     fonts.update(build_labels(src))
     fonts.update(build_titles(src))
+    fonts.update(build_bitmaps(src))
     place_streams(rom, src, fonts)
     bs_checksum.fix(rom)
     left = sum(b - a for a, b in ext)
