@@ -1,6 +1,6 @@
 # Wario no Mori - Futatabi (`bs_wario_no_mori_futatabi`)
 
-Status: **text done, graphic labels to do** (`tr_bs_wario_no_mori_futatabi`, patch
+Status: **done except the HUD coin label** (`tr_bs_wario_no_mori_futatabi`, patch
 `station/translation-patches/bs_wario_restella`, completeness `partial`). Machine translation by reStella View (AI),
 unreviewed, made from the Japanese only. ROM sha256 `aa0335af...`, 1 MiB LoROM.
 
@@ -60,7 +60,21 @@ Key paths for `boot_check.py --keys` (frames, from the named save): `3000:START/
 game select (cursor on VS COM); then `5400:DOWN/6,5460:LEFT/6,5520:A/6` = lessons, `5900:A/6` = A-button lesson
 (explanation at about 6250, numbered menu at 6400, `A` again = practice step 1); `5400:A/6` = VS COM.
 
-## Graphic labels still Japanese (next step)
+## Graphic labels (done 2026-12-26)
+
+All in `build.py` tables, verified in the real BIOS:
+- `LABEL_STREAMS`: compressed 2bpp label tiles redrawn in place (game select `0x96CE2`, difficulty `0x976A5`, option
+  sound row `0x97DAD`, lesson buttons `0x97A41`, event buttons `0xE3027` relaid out + map cells `EVENT_BUTTON_CELLS`).
+- `TITLE_MAPS`: the 16x16 katakana title font `0x98D4C` becomes our outlined capitals; the eight title banners
+  (game/level/course/round select, target/player times, event game select, sound test) are rewritten in their maps.
+- `BITMAP_EDITS`: option-screen controller panels (sprite sheet `0xC1CB9`, edited as a 128-px bitmap).
+- `REGION_TEXT`: rules pages (tiles `0xE468C`, map `0xE434E`): text rendered into the page, tiles reallocated.
+- `RAW_LABELS`: win/lose plates, uncompressed sprite tiles at `0x33400`.
+- Streams that grow are moved to the unused dialogue block `0x14684` (`place_streams`, loaders `LDA #bank; STA $F6;
+  LDX #addr` repointed). Find a screen's streams with `probe -oam -dump` + `tools/translate/bglayers.py`.
+- Left Japanese on purpose: the HUD コイン label (inside the 12 KB in-game graphics stream `0x88CB8`, see TILE_TEXT).
+
+## Graphic labels still Japanese (old list)
 
 Game select tiles (イベント, レッスン, オプション), lesson buttons (Aボタン ... ダイヤモンド, 連鎖, その他),
 difficulty (やさしい/ふつう/むずかしい), controls screen (操作説明, Aタイプ/Bタイプ, ゲームスタート, pad labels),
