@@ -78,6 +78,96 @@ BITMAP_EDITS = {
     ],
 }
 INK, SHADOW = 1, 7
+# text drawn into background tiles: (tile stream, map stream, map width in screens, bpp) -> regions
+# region: (screen, row0, row1, col0, col1, blank tile, kind, text); kind "para" = wrapped latin5x9 lines (bg 2,
+# ink 4), "title" = outlined capitals (bg 4, ink 1, outline 3). Tiles used only inside the regions are reallocated.
+REGION_TEXT = {
+    (0xE468C, 0xE434E, 2, 4): [  # rules pages shown after the title screen
+        (0, 3, 5, 5, 27, 0x001, "title", "CLEARING MONSTERS"),
+        (0, 11, 15, 4, 28, 0x010, "para", "Line up 3 or more across, down or diagonally, including at least "
+                                          "one bomb."),
+        (0, 21, 25, 4, 28, 0x010, "para", "These clear diagonally only. Across or down they do not clear."),
+        (1, 7, 13, 4, 28, 0x010, "para", "One hit makes it flash. Blow it up again while it is flashing to "
+                                         "clear it."),
+        (1, 19, 25, 4, 28, 0x010, "para", "One hit changes its colour. Blow it up once more to clear it."),
+    ],
+}
+
+
+def _wrap_words(text, width):
+    lines, cur = [], ""
+    for w in text.split():
+        c = (cur + " " + w) if cur else w
+        if len(c) <= width:
+            cur = c
+        else:
+            lines.append(cur)
+            cur = w
+    return lines + [cur]
+
+
+def build_regions(rom):
+    out = {}
+    for (toff, moff, screens, bpp), regions in REGION_TEXT.items():
+        ts = 8 * bpp
+        tiles_data, tused = wlz.decompress(rom, toff)
+        tiles_data = bytearray(tiles_data)
+        m, mused = wlz.decompress(rom, moff)
+        m = bytearray(m)
+        ntiles = len(tiles_data) // ts
+
+        def cell(s, r, c):
+            return s * 2048 + 2 * (r * 32 + c)
+        inside = set()
+        for s, r0, r1, c0, c1, *_ in regions:
+            inside |= {cell(s, r, c) for r in range(r0, r1) for c in range(c0, c1)}
+        refs = {}
+        for o in range(0, len(m), 2):
+            refs.setdefault((m[o] | m[o + 1] << 8) & 0x3FF, set()).add(o)
+        blanks = {reg[5] for reg in regions}
+        pool = sorted(t for t in range(ntiles) if t not in blanks and refs.get(t, set()) <= inside)
+        newtiles = {}
+        for s, r0, r1, c0, c1, blank, kind, text in regions:
+            W_, H_ = (c1 - c0) * 8, (r1 - r0) * 8
+            if kind == "title":
+                img = biglabel.render(text, W_, height=H_, colours=(4, 1, 3), font="narrow", gap=1, style="outline")
+                bgc = 4
+            else:
+                bgc = 2
+                img = [[bgc] * W_ for _ in range(H_)]
+                lines = _wrap_words(text, W_ // 6)
+                if 2 + 10 * len(lines) > H_ + 1:
+                    raise SystemExit(f"region text too long: {text!r}")
+                for i, line in enumerate(lines):
+                    for k, ch in enumerate(line):
+                        for y, row in enumerate(latin5x9.glyph(ch)):
+                            for x, c in enumerate(row):
+                                if c == "#":
+                                    img[2 + 10 * i + y][1 + 6 * k + x] = 4
+            for r in range(r0, r1):
+                for c in range(c0, c1):
+                    px = [row[(c - c0) * 8:(c - c0) * 8 + 8] for row in img[(r - r0) * 8:(r - r0) * 8 + 8]]
+                    tile = biglabel.to_tiles(px, bpp)[0]
+                    if all(p == bgc for row in px for p in row):
+                        t = blank
+                    elif tile in newtiles:
+                        t = newtiles[tile]
+                    else:
+                        if not pool:
+                            raise SystemExit(f"region tiles exhausted at {text!r}")
+                        t = pool.pop(0)
+                        newtiles[tile] = t
+                        tiles_data[t * ts:(t + 1) * ts] = tile
+                    o = cell(s, r, c)
+                    old = m[o] | m[o + 1] << 8
+                    m[o:o + 2] = ((old & 0xFC00) | t).to_bytes(2, "little")
+        for t in pool:  # leftover tiles that only the old text used
+            tiles_data[t * ts:(t + 1) * ts] = bytes(ts)
+        for off, data, used in ((toff, tiles_data, tused), (moff, m, mused)):
+            enc = wlz.compress(bytes(data))
+            assert wlz.decompress(enc + b"\xff" * 4, 0)[0] == bytes(data)
+            out[off] = (enc, used)
+    return out
 # labels whose tiles sit uncompressed in the ROM: (file offset of tile 0, bpp, [(text, cells, width, colours, opts)])
 RAW_LABELS = [
     (0x33400, 4, [  # match result plates (sprites): win / lose, the "!" tile is kept
@@ -682,6 +772,7 @@ def build(src):
     fonts.update(build_titles(src))
     fonts.update(build_bitmaps(src))
     fonts.update(build_tile_text(src))
+    fonts.update(build_regions(src))
     for base, bpp, labels in RAW_LABELS:
         for text, cells, width, colours, opts in labels:
             tiles = biglabel.to_tiles(biglabel.render(text, width, colours=colours, **opts), bpp)
