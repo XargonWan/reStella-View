@@ -1735,7 +1735,7 @@ patches:
     origin: restella
     our_changes: "Whole patch is ours: every string of the game's text routines rewritten in English; one-byte text renderers with a new glyph table; our 8x8 letters in both font streams (8-pixel lines in the lesson boxes), recompressed with the game's scheme; event and save messages in the BIOS font as fullwidth letters."
     verification: "Applies to our catalog dump and gives the published output hash. Real-BIOS run (probe Memory Pack boot): title, controls, game select, lesson menu bubble, all seven lessons (explanation and practice steps), VS COM bubble and match, event menu and Round Attack, with English text and no garbage. Ending, opponent names and the event/save messages (BIOS font) were not reached in a run; checked in the patched ROM only."
-    known_issues: "Machine translation by reStella View (AI), unreviewed by a human translator. Partial: some labels drawn as graphics stay Japanese (lesson buttons, controls page, rules page, lesson footer, win/lose plates, HUD); game select, difficulty, event menu, option screen and the eight title banners are English. Controller type B button letters assume type A (type B is greyed out in this build). Ending, names and event messages not seen in a real run."
+    known_issues: "Machine translation by reStella View (AI), unreviewed by a human translator. Partial: some labels drawn as graphics stay Japanese (rules pages, lesson footer, win/lose plates, HUD coin label); game select, difficulty, lesson menu, event menu, option screen and the eight title banners are English. Controller type B button letters assume type A (type B is greyed out in this build). Ending, names and event messages not seen in a real run."
     targets:
       - bs_wario_no_mori_futatabi
     name: "Wario no Mori - Futatabi (reStella View English)"
@@ -1751,8 +1751,8 @@ patches:
     output_rom:
       name: "Wario no Mori - Futatabi (Japan) (BS) [T-En by reStella View].sfc"
       size: 1048576
-      crc32: "7245d190"
-      sha256: "c84ce09fc404ea5369e1affb86662a15685588c66d1c7fdb2d1c90c4dceb17e3"
+      crc32: "6ce89f20"
+      sha256: "e972faa3aae1eb5efebb1b67c1708f672ff5d4256c606cb8fc02ca0485388b91"
     licence: "MIT (repository licence; our own work)"
     redistribution: allowed
     msu1: false
@@ -1765,12 +1765,12 @@ patches:
       files:
       - name: "Wario no Mori - Futatabi (reStella English).bps"
         format: bps
-        size: 24116
-        sha256: "b8a96ce07eb8cc0337c78b1e156e8f6ae4d173b11fc99bbd75dd3c42d2b40c87"
+        size: 24989
+        sha256: "b30360cb5d66a54aaea43b7ffa316d5440ef96de3d3b93d6d73634705a0f8cea"
         target_size: 1048576
         catalog_source: bs_wario_no_mori_futatabi
         source_sha256: "aa0335af75bedb508998314651ab9cd112b9ffc8e1f0bbdf6d9dd744b59bfa54"
-        output_sha256: "c84ce09fc404ea5369e1affb86662a15685588c66d1c7fdb2d1c90c4dceb17e3"
+        output_sha256: "e972faa3aae1eb5efebb1b67c1708f672ff5d4256c606cb8fc02ca0485388b91"
     notes: >-
       Our own translation of the game's text by tools/translate/projects/bs_wario_no_mori_futatabi/build.py (one-byte renderers, 8x8 glyphs in both font streams, the game's compression rebuilt in wlz.py). Boot-checked in the real BS-X BIOS through lessons, VS COM and Round Attack. Graphic labels are the next step.
 

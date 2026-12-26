@@ -45,6 +45,17 @@ LABEL_STREAMS = [
         ("STEREO", _cells(0x16, 0x26, 5), 40, (0, 1, 3), {"font": "narrow", "gap": 1, "style": "outline"}),
         ("MONO", _cells(0x1B, 0x2B, 5), 40, (0, 1, 3), {"font": "narrow", "gap": 2, "style": "outline"}),
     ]),
+    (0x97A41, 0x0, 2, [  # lesson menu buttons ("A" + shared "BUTTON" cells)
+        ("A", _cells(0x01, 0x11, 2), 16, (2, 1, 3)),
+        ("B", _cells(0x04, 0x14, 2), 16, (2, 1, 3)),
+        ("X", _cells(0x07, 0x17, 2), 16, (2, 1, 3)),
+        ("Y", _cells(0x21, 0x31, 2), 16, (2, 1, 3)),
+        ("BUTTON", [0x03, 0x24, 0x25, 0x26, 0x27, 0x28, 0x13, 0x34, 0x35, 0x36, 0x37, 0x38], 48, (2, 1, 3),
+         {"gap": 1}),
+        ("DIAMONDS", _cells(0x40, 0x50), 64, (2, 1, 3), {"gap": 1}),
+        ("CHAINS", _cells(0x2A, 0x3A, 6), 48, (2, 1, 3), {"gap": 1}),
+        ("OTHER", _cells(0x49, 0x59, 6), 48, (2, 1, 3), {"gap": 1}),
+    ]),
     (0xE3027, 0x0, 2, [  # event menu buttons, relaid out (map cells rewritten in EVENT_BUTTON_CELLS)
         ("ROUND ATTACK", list(range(0, 10)) + list(range(10, 20)), 80, (2, 1, 3), {"font": "narrow", "gap": 1}),
         ("TIME ATTACK", list(range(20, 30)) + list(range(30, 40)), 80, (2, 1, 3), {"font": "narrow", "gap": 1}),
