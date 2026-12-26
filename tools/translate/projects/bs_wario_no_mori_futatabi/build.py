@@ -78,6 +78,65 @@ BITMAP_EDITS = {
     ],
 }
 INK, SHADOW = 1, 7
+# labels whose tiles sit uncompressed in the ROM: (file offset of tile 0, bpp, [(text, cells, width, colours, opts)])
+RAW_LABELS = [
+    (0x33400, 4, [  # match result plates (sprites): win / lose, the "!" tile is kept
+        ("WIN", _cells(0x67, 0x77, 4), 32, (0xF, 8, 0xF), {"gap": 2}),
+        ("LOSE", _cells(0x6B, 0x7B, 4), 32, (0xF, 8, 0xF), {"gap": 1}),
+    ]),
+]
+# small text written over a row of 8x8 tiles: stream -> [(first tile, n tiles, bpp, text, ink, outline)]; the old
+# ink is replaced by the dithered background of the HUD panels
+TILE_TEXT = {
+    # 0x88CB8: [(0x0C, 4, 4, "COIN", 4, 0xA)],  # HUD coin label: left out, it would put the whole 12 KB in-game
+    # graphics stream (re-encoded) into the patch for four tiles
+}
+
+
+def build_tile_text(rom):
+    out = {}
+    for off, edits in TILE_TEXT.items():
+        data, used = wlz.decompress(rom, off)
+        data = bytearray(data)
+        for first, n, bpp, text, ink, outline in edits:
+            ts = 8 * bpp
+            img = [[0] * (8 * n) for _ in range(8)]
+            for k in range(n):
+                b = data[(first + k) * ts:(first + k + 1) * ts]
+                for y in range(8):
+                    for x in range(8):
+                        img[y][k * 8 + x] = sum(((b[(p // 2) * 16 + y * 2 + (p & 1)] >> (7 - x)) & 1) << p
+                                                for p in range(bpp))
+            for y in range(8):
+                for x in range(8 * n):
+                    if img[y][x] in (ink, outline):
+                        img[y][x] = outline if (x + y) & 1 else 0
+            mask = [[0] * (8 * n) for _ in range(8)]
+            w = 8 * n // len(text)
+            for i, ch in enumerate(text):
+                for y, r in enumerate(latin5x9.glyph(ch)[:7]):
+                    for x, c in enumerate(r):
+                        if c == "#":
+                            mask[y][i * w + (w - 5) // 2 + x] = 1
+            for y in range(8):
+                for x in range(8 * n):
+                    if mask[y][x]:
+                        img[y][x] = ink
+                    elif any(0 <= y + dy < 8 and 0 <= x + dx < 8 * n and mask[y + dy][x + dx]
+                             for dy in (-1, 0, 1) for dx in (-1, 0, 1)):
+                        img[y][x] = outline
+            for k in range(n):
+                b = bytearray(ts)
+                for y in range(8):
+                    for x in range(8):
+                        for p in range(bpp):
+                            if img[y][k * 8 + x] >> p & 1:
+                                b[(p // 2) * 16 + y * 2 + (p & 1)] |= 0x80 >> x
+                data[(first + k) * ts:(first + k + 1) * ts] = b
+        enc = wlz.compress(bytes(data))
+        assert wlz.decompress(enc + b"\xff" * 4, 0)[0] == bytes(data)
+        out[off] = (enc, used)
+    return out
 KANJI_ROW = 12
 _FW = {" ": 0x8140, ".": 0x8144, ",": 0x8143, "!": 0x8149, "?": 0x8148, "~": 0x8160, "'": 0x8166, ":": 0x8146,
        ";": 0x8147, "-": 0x817C}
@@ -622,6 +681,12 @@ def build(src):
     fonts.update(build_labels(src))
     fonts.update(build_titles(src))
     fonts.update(build_bitmaps(src))
+    fonts.update(build_tile_text(src))
+    for base, bpp, labels in RAW_LABELS:
+        for text, cells, width, colours, opts in labels:
+            tiles = biglabel.to_tiles(biglabel.render(text, width, colours=colours, **opts), bpp)
+            for t, c in zip(tiles, cells):
+                rom[base + c * 8 * bpp:base + (c + 1) * 8 * bpp] = t
     place_streams(rom, src, fonts)
     bs_checksum.fix(rom)
     left = sum(b - a for a, b in ext)
