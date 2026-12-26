@@ -144,6 +144,116 @@ def decompress(rom, off, limit=0x40000):
 
 
 def compress(data):
+    """Optimal-parse encoder (dynamic programming over literals, RLE, back references and the 50/60/70 pair modes);
+    falls back to the greedy encoder if that is ever shorter. Output ends with FF."""
+    a = _compress_dp(data)
+    b = _compress_greedy(data)
+    return a if len(a) <= len(b) else b
+
+
+def _compress_dp(data):
+    n = len(data)
+    INF = 1 << 30
+    cost = [INF] * (n + 1)
+    choice = [None] * (n + 1)
+    cost[n] = 0
+    # match candidates: positions by 2-byte key
+    index = {}
+    starts = [[] for _ in range(n)]
+    for i in range(n - 1):
+        k = data[i] | data[i + 1] << 8
+        lst = index.setdefault(k, [])
+        starts[i] = lst[-64:]
+        lst.append(i)
+    for i in range(n - 1, -1, -1):
+        best, bc = INF, None
+        # literals
+        for k in range(1, min(64, n - i) + 1):
+            c = k + 1 + cost[i + k]
+            if c < best:
+                best, bc = c, ("lit", k)
+        # RLE
+        r = 1
+        while i + r < n and data[i + r] == data[i] and r < 0x1002:
+            r += 1
+        for ln in range(3, r + 1):
+            c = (2 if ln <= 10 else 3) + cost[i + ln]
+            if c < best:
+                best, bc = c, ("rle", ln)
+        # 50: doubled bytes
+        k = 0
+        while k < 16 and i + 2 * k + 1 < n and data[i + 2 * k] == data[i + 2 * k + 1]:
+            k += 1
+            c = 1 + k + cost[i + 2 * k]
+            if c < best:
+                best, bc = c, ("dbl", k)
+        # 60: v,x,v,y,...  70: x,v,y,v,...
+        for mode, ph in ((0x60, 0), (0x70, 1)):
+            if i + 1 >= n:
+                break
+            v = data[i + ph]
+            k = 0
+            while k < 17 and i + 2 * k + 1 < n and data[i + 2 * k + ph] == v:
+                k += 1
+                if k >= 2:
+                    c = 2 + k + cost[i + 2 * k]
+                    if c < best:
+                        best, bc = c, ("pair", mode, k, v)
+        # back references
+        if i < n - 1:
+            for j in starts[i]:
+                d = i - j
+                if d > 0x7FFF:
+                    continue
+                ln = 0
+                while i + ln < n and ln < 65 and data[j + ln] == data[i + ln]:
+                    ln += 1
+                for L in range(2, ln + 1):
+                    cs = 2 if (d <= 0x3FF and L <= 17) else 3
+                    c = cs + cost[i + L]
+                    if c < best:
+                        best, bc = c, ("ref", L, d)
+        cost[i], choice[i] = best, bc
+    out = bytearray()
+    i = 0
+    while i < n:
+        ch = choice[i]
+        if ch[0] == "lit":
+            k = ch[1]
+            out.append(k - 1)
+            out += data[i:i + k]
+            i += k
+        elif ch[0] == "rle":
+            ln = ch[1]
+            if ln <= 10:
+                out += bytes([0xF0 | (ln - 3), data[i]])
+            else:
+                out += bytes([0xE0 | ((ln - 3) >> 8), (ln - 3) & 0xFF, data[i]])
+            i += ln
+        elif ch[0] == "dbl":
+            k = ch[1]
+            out.append(0x50 | (k - 1))
+            out += bytes(data[i + 2 * t] for t in range(k))
+            i += 2 * k
+        elif ch[0] == "pair":
+            _, mode, k, v = ch
+            ph = 0 if mode == 0x60 else 1
+            out += bytes([mode | (k - 2), v])
+            out += bytes(data[i + 2 * t + 1 - ph] for t in range(k))
+            i += 2 * k
+        else:
+            _, L, d = ch
+            if d <= 0x3FF and L <= 17:
+                out += bytes([0x80 | ((L - 2) << 2) | (d >> 8), d & 0xFF])
+            else:
+                v = L - 2
+                out += bytes([0xC0 | (v >> 1), ((v & 1) << 7) | (d >> 8), d & 0xFF])
+            i += L
+    out.append(0xFF)
+    return bytes(out)
+
+
+def _compress_greedy(data):
     """Greedy encoder using literals, RLE (F0/E0) and back references (80/C0). Output ends with FF."""
     out = bytearray()
     lit = bytearray()

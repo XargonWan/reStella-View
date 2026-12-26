@@ -17,11 +17,25 @@ import argparse, hashlib, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", ".."))
 sys.path.insert(0, HERE)
-import bs_checksum, bps, latin5x9, wlz  # noqa: E402
+import biglabel, bs_checksum, bps, latin5x9, wlz  # noqa: E402
 
 ROM_SHA = "aa0335af75bedb508998314651ab9cd112b9ffc8e1f0bbdf6d9dd744b59bfa54"
 FONT_STREAMS = [(0x9A652, 0xD34, 2), (0x9959F, 0xFA6, 4)]  # (offset, compressed size, bpp)
 ICONS = {0x200: "A", 0x201: "B", 0x202: "Y"}
+
+
+def _cells(top, bottom, n=8):
+    return list(range(top, top + n)) + list(range(bottom, bottom + n))
+
+
+# graphic label streams: (offset, compressed size, bpp, [(text, tile cells row-major, width px, (bg, ink, shadow))])
+LABEL_STREAMS = [
+    (0x96CE2, 0x35D, 2, [  # game select panels (VRAM 0x4000, BG3)
+        ("EVENT", _cells(0x10, 0x18), 64, (2, 1, 3)),
+        ("LESSON", _cells(0x28, 0x38), 64, (2, 1, 3)),
+        ("OPTION", _cells(0x40, 0x50), 64, (2, 1, 3)),
+    ]),
+]
 KANJI_ROW = 12
 _FW = {" ": 0x8140, ".": 0x8144, ",": 0x8143, "!": 0x8149, "?": 0x8148, "~": 0x8160, "'": 0x8166, ":": 0x8146,
        ";": 0x8147, "-": 0x817C}
@@ -119,6 +133,162 @@ def tile2bpp(rows, ink=3, bg=1):
 
 
 BLANK = tile2bpp(["........"] * 8)
+
+
+TITLE_FONT = (0x98D4C, 0x853)  # 2bpp 16x16 title font (slot s: top tile s, bottom s + 0x10; map tile = s + 0x100)
+TITLE_BLANK = 0xAE
+# title banners: map stream -> [(row, first col, end col, English text)]
+TITLE_MAPS = {
+    0x8366B: [(2, 4, 27, "GAME SELECT")],
+    0x83A02: [(2, 4, 27, "LEVEL SELECT")],
+    0x8395E: [(2, 4, 27, "COURSE SELECT")],
+    0x83CDC: [(2, 7, 26, "ROUND SELECT")],
+    0x83C56: [(2, 10, 22, "TARGET TIMES")],
+    0x83BBA: [(2, 7, 25, "PLAYER TIMES")],
+    0xE2EE9: [(2, 4, 28, "EVENT GAME SELECT")],
+    0x83E6D: [(2, 4, 27, "SOUND TEST"), (7, 10, 18, "SOUND"), (11, 10, 18, "SOUND"), (15, 10, 18, "SOUND")],
+}
+
+
+def title_glyph(ch):
+    """latin5x9 capital, rows doubled to 13, 1-px outline (colour 3) around ink (colour 1); 8x16 cell."""
+    g = latin5x9.glyph(ch)[:7]
+    tall = []
+    for i, r in enumerate(g):
+        tall.append(r)
+        if i < 6:
+            tall.append(r)
+    ink = [[0] * 8 for _ in range(16)]
+    for y, r in enumerate(tall):
+        for x, c in enumerate(r):
+            if c == "#":
+                ink[1 + y][1 + x] = 1
+    out = [[0] * 8 for _ in range(16)]
+    for y in range(16):
+        for x in range(8):
+            if ink[y][x]:
+                out[y][x] = 1
+            elif any(0 <= y + dy < 16 and 0 <= x + dx < 8 and ink[y + dy][x + dx]
+                     for dy in (-1, 0, 1) for dx in (-1, 0, 1)):
+                out[y][x] = 3
+    return out
+
+
+def build_titles(rom):
+    """Title banners in English: our letters go into katakana slots of the title font that only these banners used,
+    and the banner cells of every map that uses the font are rewritten. Returns {stream: (data, old size)}."""
+    font = bytearray(wlz.decompress(rom, TITLE_FONT[0])[0])
+    maps = {}
+    used = set()
+    for mo, regions in TITLE_MAPS.items():
+        m = bytearray(wlz.decompress(rom, mo)[0])
+        maps[mo] = m
+        for r, c0, c1, _ in regions:
+            for c in range(c0, c1):
+                for rr in (r, r + 1):
+                    t = (m[2 * (rr * 32 + c)] | m[2 * (rr * 32 + c) + 1] << 8) & 0x3FF
+                    if 0x100 <= t < 0x260:
+                        used.add((t - 0x100) & ~0x10)
+    chars = sorted({ch for regions in TITLE_MAPS.values() for *_, text in regions for ch in text if ch != " "})
+    free = sorted(s for s in used if s not in (TITLE_BLANK, TITLE_BLANK + 1))
+    if len(free) < len(chars):
+        raise SystemExit(f"title font: {len(chars)} letters, {len(free)} slots")
+    slot = dict(zip(chars, free))
+    # every map that loads this font is listed here: check no cell outside the banners uses it, then keep only our
+    # letters (and the blank) in the font
+    for mo, regions in TITLE_MAPS.items():
+        m = maps[mo]
+        inside = {(rr, c) for r, c0, c1, _ in regions for c in range(c0, c1) for rr in (r, r + 1)}
+        for i in range(len(m) // 2):
+            t = (m[2 * i] | m[2 * i + 1] << 8) & 0x3FF
+            if 0x100 <= t < 0x260 and (i // 32, i % 32) not in inside and (t - 0x100) & ~0x10 != TITLE_BLANK:
+                raise SystemExit(f"map {mo:#x} uses title font tile {t:#x} at {i // 32},{i % 32} outside a banner")
+    keep = set(slot.values()) | {TITLE_BLANK}
+    for s in range(len(font) // 16):
+        if (s & ~0x10) not in keep:
+            font[s * 16:(s + 1) * 16] = bytes(16)
+    for ch, s in slot.items():
+        px = title_glyph(ch)
+        for half in (0, 1):
+            t = biglabel.to_tiles([row for row in px[half * 8:half * 8 + 8]], 2)[0]
+            font[(s + 16 * half) * 16:(s + 16 * half + 1) * 16] = t
+    out = {}
+    for mo, regions in TITLE_MAPS.items():
+        m = maps[mo]
+        for r, c0, c1, text in regions:
+            attr = m[2 * (r * 32 + c0) + 1] & 0xFC
+            width = c1 - c0
+            assert len(text) <= width, text
+            x0 = c0 + (width - len(text)) // 2
+            for c in range(c0, c1):
+                k = c - x0
+                ch = text[k] if 0 <= k < len(text) else " "
+                s = TITLE_BLANK if ch == " " else slot[ch]
+                for rr, t in ((r, s), (r + 1, s + 0x10)):
+                    v = (t + 0x100) | attr << 8
+                    m[2 * (rr * 32 + c):2 * (rr * 32 + c) + 2] = v.to_bytes(2, "little")
+        enc = wlz.compress(bytes(m))
+        assert wlz.decompress(enc + b"\xff" * 4, 0)[0] == bytes(m)
+        out[mo] = (enc, wlz.decompress(rom, mo)[1])
+    enc = wlz.compress(bytes(font))
+    out[TITLE_FONT[0]] = (enc, TITLE_FONT[1])
+    return out
+
+
+def build_labels(rom):
+    """Graphic labels: (stream, bpp, size) -> recompressed stream with our English labels drawn in place."""
+    out = {}
+    for off, size, bpp, labels in LABEL_STREAMS:
+        data = bytearray(wlz.decompress(rom, off)[0])
+        ts = 8 * bpp
+        for text, cells, width, colours in labels:
+            rows = biglabel.render(text, width, colours=colours)
+            tiles = biglabel.to_tiles(rows, bpp)
+            assert len(tiles) == len(cells), (text, len(tiles), len(cells))
+            for t, c in zip(tiles, cells):
+                data[c * ts:(c + 1) * ts] = t
+        enc = wlz.compress(bytes(data))
+        assert wlz.decompress(enc + b"\xff" * 4, 0)[0] == bytes(data)
+        out[off] = (enc, size)
+    return out
+
+
+FREE_AREA = [0x14684, 0x14FCC]  # unused character-dialogue block (never read, see NOTES.md)
+
+
+def load_sites(rom, off):
+    """Code sites `LDA #bank; STA $F6; LDX #addr` that load the compressed stream at file offset off."""
+    bank, addr = 0x80 | (off >> 15), 0x8000 | (off & 0x7FFF)
+    sites = []
+    for b in (bank, bank & 0x7F):
+        pat = bytes([0xA9, b, 0x85, 0xF6, 0xA2, addr & 0xFF, addr >> 8])
+        i = rom.find(pat)
+        while i >= 0:
+            sites.append(i)
+            i = rom.find(pat, i + 1)
+    return sorted(sites)
+
+
+def place_streams(rom, src, streams):
+    """Write each stream in place, or, when it grew past its old size, into FREE_AREA with its loaders repointed."""
+    for off, (data, size) in streams.items():
+        if len(data) <= size:
+            rom[off:off + size] = data + b"\xff" * (size - len(data))
+            continue
+        sites = load_sites(src, off)
+        assert sites, f"no loader found for stream {off:#x}"
+        a = FREE_AREA[0]
+        if a + len(data) > FREE_AREA[1]:
+            raise SystemExit(f"free area full for stream {off:#x}")
+        if (a >> 15) != ((a + len(data)) >> 15):
+            raise SystemExit("stream would cross a bank")
+        FREE_AREA[0] += len(data)
+        rom[a:a + len(data)] = data
+        rom[off:off + size] = b"\xff" * size
+        for s in sites:
+            rom[s + 1] = 0x80 | (a >> 15)
+            rom[s + 5:s + 7] = (0x8000 | (a & 0x7FFF)).to_bytes(2, "little")
+        print(f"stream {off:#x} moved to {a:#x} ({len(data):#x} > {size:#x}), {len(sites)} loader(s)")
 
 
 def build_font(rom, slots):
@@ -335,8 +505,9 @@ def build(src):
             rom[p:p + 2] = (0x8000 + (kpos[v] & 0x7FFF)).to_bytes(2, "little")
             moved += 1
     fonts = build_font(src, slots)
-    for off, (data, size) in fonts.items():
-        rom[off:off + size] = data + b"\xff" * (size - len(data))
+    fonts.update(build_labels(src))
+    fonts.update(build_titles(src))
+    place_streams(rom, src, fonts)
     bs_checksum.fix(rom)
     left = sum(b - a for a, b in ext)
     print(f"strings {len(texts)}, pointers {moved}, table at {t1_off:#x}, string space left {left}, fonts "

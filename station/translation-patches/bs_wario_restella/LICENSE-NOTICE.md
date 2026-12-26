@@ -14,8 +14,8 @@ The BPS holds only the bytes we changed (our text, our glyphs and tables, the fo
 patches, pointers, checksum): source reads everywhere else. The rebuilt font streams still contain 26 original tiles
 the game draws outside the text (the large lesson-menu digits and the cursor, about 0.8 KB before compression).
 Input: the catalog dump `bs_wario_no_mori_futatabi` (sha256 `aa0335af...`); output sha256
-`131056e3fa44594d73ff388309b710efb2dadefd36e40efd895ae95e2f22e7ab`. No ROM, no pre-patched ROM is here.
+`6f85fab8706f970b3f5bcd0fb2da6604092b2a46caafac4c09f4f70c13c9bedc`. No ROM, no pre-patched ROM is here.
 
 | file | bytes | sha256 |
 |---|---|---|
-| `Wario no Mori - Futatabi (reStella English).bps` | 13146 | `e7710c4be9b942ced5cb1214e5a9ebe6c48253c63cefd3b414a0fbf81d6a649b` |
+| `Wario no Mori - Futatabi (reStella English).bps` | 19957 | `30042da96a59e34cb98419106c0b4d0511c35885759b658d742acd1b72c5afc4` |
